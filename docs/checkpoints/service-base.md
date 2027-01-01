@@ -114,3 +114,5 @@ Protocol, written on 2026-12-30 before any rule: 6.1 without its data model, 6.3
 2027-01-01, three new readers of Opus 5.5. 29.500: 185 of 194 clauses without remark, **$13.25**. 29.510: 127 of 131, **$5.48**; the table of the parameters of a discovery (6.2.3.2.3.1) was hardly written, and 28 of its demands are missing. A repair is under way.
 
 29.509 (AUSF) and 29.511 (5G-EIR), by an author on Opus 5.6, for **$19.66**: 117 rules in `FiveG/Ausf/` and `FiveG/Eir/`, no new conflict, 16 problems of the text, not checked yet. Since the readings of 29.500 end when a rule gets one more source, the author cites nothing of the new clauses in the shared rules and states what they repeat in short rules of its own.
+
+First reading of 29.509, the same day, by a new reader of Opus 5.5: 111 of 119 clauses without remark, **$4.94**. One rule is refused: `scpNamesTheNewAusf` also demands the instance of the service, which 29.500 only recommends. Missing: that the authentication result is removed in the named cases only, and that no key is given after a failed authentication.

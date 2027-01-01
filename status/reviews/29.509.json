@@ -1,0 +1,4019 @@
+{
+ "5.1": {
+  "text": "4da066fd1c068ef0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOffersItsServices": {
+    "digest": "e50389c105ce5ede45fd",
+    "match": true,
+    "observable": true,
+    "why": "The clause lists the three services the AUSF offers and the item requires it to offer them."
+   },
+   "FiveG.Ausf.ausfServesSnpnScenarios": {
+    "digest": "cab02be65e7096fc4362",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF serves the listed SNPN scenarios, as the clause says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.1": {
+  "text": "9a9b0798b0c80404",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The consumer uses the Authenticate operation of the service for the purpose the clause gives it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.1": {
+  "text": "a331d6fb64a580dc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The consumer uses Authenticate, Deregister and ProseAuthenticate for the purposes listed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.1": {
+  "text": "4c36b0bfe46782e8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.amfRemovesTheResult": {
+    "digest": "8aad77f7e19901a19489",
+    "match": true,
+    "observable": true,
+    "why": "The AMF informs the AUSF to remove the result in the listed cases; the condition comes from the removal clauses among its sources."
+   },
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 5: the consumer uses Authenticate for its purposes."
+   },
+   "FiveG.Ausf.ausfRetrievesWhatItNeeds": {
+    "digest": "734596908791251f789a",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF retrieves the authentication method and data (or SUPI and no-authentication indication) from the UDM."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "Requests carry the content of their defined types, including at least UE id and serving network name."
+   },
+   "FiveG.Ausf.fnRgIsNotAuthenticated": {
+    "digest": "48feb135159df36f62b0",
+    "match": true,
+    "observable": true,
+    "why": "For an FN-RG registration via W-AGF the AUSF shall not perform the authentication, as stated."
+   },
+   "FiveG.Ausf.methodIsTheOneOfTheUdm": {
+    "digest": "13d883ed9b0e6cabc3ff",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF enters the procedure that matches the method from the UDM, so authType must be that method."
+   },
+   "FiveG.Ausf.rgIndicationIsTrue": {
+    "digest": "d764e817697de47911b9",
+    "match": true,
+    "observable": true,
+    "why": "The authInd returned for an FN-RG reflects the UDM indication that authentication is not required."
+   },
+   "FiveG.Ausf.servingNameHasTheSelectedPlmn": {
+    "digest": "a79e8ecb19dbd75d1a82",
+    "match": true,
+    "observable": true,
+    "why": "With indirect network sharing the AMF sets the PLMN ID in the serving network name to the PLMN selected by the UE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.2": {
+  "text": "a7260e8c54712ddc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseIsGiven": {
+    "digest": "486a590545d44f1f6408",
+    "match": true,
+    "observable": true,
+    "why": "If the serving network is not authorized the AUSF shall use SERVING_NETWORK_NOT_AUTHORIZED."
+   },
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "A 4xx/5xx answer may carry a cause from the application errors of the table."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code listed in the table, or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A failure for a listed reason uses the status of the table row for that reason."
+   },
+   "FiveG.Ausf.ausfRetrievesWhatItNeeds": {
+    "digest": "734596908791251f789a",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF retrieves UE data and the method from the UDM."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 201 Created (then 200 OK) is returned."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The answers carry the content of their defined types (resource representation)."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST content carries at least UE id and serving network name as its type requires."
+   },
+   "FiveG.Ausf.confirmationCarriesTheResponse": {
+    "digest": "f85be369c0d3a2a1d4c5",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends RES* from the UE, or null in the three failure cases listed."
+   },
+   "FiveG.Ausf.consumerFollowsTheLink": {
+    "digest": "dce0c55bbde335e83163",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends the PUT (or POST) to the URI given by the link or derived by itself."
+   },
+   "FiveG.Ausf.contextLinksItsSubresource": {
+    "digest": "bee862a5eef9d57274d7",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF provides a hypermedia link towards the sub-resource in the content."
+   },
+   "FiveG.Ausf.createdContextIsLocated": {
+    "digest": "ba771541b0846a2a3380",
+    "match": true,
+    "observable": true,
+    "why": "The Location header contains the URI of the created resource."
+   },
+   "FiveG.Ausf.methodIsTheOneOfTheUdm": {
+    "digest": "13d883ed9b0e6cabc3ff",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 10."
+   },
+   "FiveG.Ausf.oneSubresourcePerUe": {
+    "digest": "9010e3f00ea55efb9ceb",
+    "match": true,
+    "observable": true,
+    "why": "Only one sub-resource per UE per serving network: none is created when one exists."
+   },
+   "FiveG.Ausf.provisioningServersMayBeGiven": {
+    "digest": "aa82fbc117f91803c556",
+    "match": true,
+    "observable": true,
+    "why": "In SNPN onboarding after a successful authentication the AUSF may include PVS addresses."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "Each request uses the method and URI of its operation (POST, then PUT to the confirmation URI)."
+   },
+   "FiveG.Ausf.resultMeansWhatItSays": {
+    "digest": "feff0ee55122df1f9b8e",
+    "match": true,
+    "observable": true,
+    "why": "A UE not authenticated gets AUTHENTICATION_FAILURE, and an authenticated one does not."
+   },
+   "FiveG.Ausf.subresourceIsCreated": {
+    "digest": "978b23e7cfab31e799fd",
+    "match": true,
+    "observable": true,
+    "why": "On success the AUSF generates the 5g-aka-confirmation sub-resource."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.3.1": {
+  "text": "722fc2631ca6c0c0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The consumer uses Authenticate for EAP-based authentication as described."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.3.2": {
+  "text": "cbb9398354d82b6c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseIsGiven": {
+    "digest": "486a590545d44f1f6408",
+    "match": true,
+    "observable": true,
+    "why": "If the serving network is not authorized the AUSF shall use SERVING_NETWORK_NOT_AUTHORIZED."
+   },
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "A 4xx/5xx answer may carry a cause of the table."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A failure for a listed reason uses the status of its table row."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "Success codes are 201 then 200 as stated."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The answers carry the content of their defined types."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST carries at least UE id and serving network name as its type requires."
+   },
+   "FiveG.Ausf.consumerFollowsTheLink": {
+    "digest": "dce0c55bbde335e83163",
+    "match": true,
+    "observable": true,
+    "why": "The consumer sends the POST to the URI provided by the AUSF or derived by itself."
+   },
+   "FiveG.Ausf.contextLinksItsSubresource": {
+    "digest": "bee862a5eef9d57274d7",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF provides a hypermedia link towards the eap-session sub-resource."
+   },
+   "FiveG.Ausf.createdContextIsLocated": {
+    "digest": "ba771541b0846a2a3380",
+    "match": true,
+    "observable": true,
+    "why": "The Location header contains the URI of the generated resource."
+   },
+   "FiveG.Ausf.eapPacketIsTheOneOfTheUe": {
+    "digest": "6884051d9c492a96f5f5",
+    "match": true,
+    "observable": true,
+    "why": "The consumer's POST carries the EAP response received from the UE (null when it has none)."
+   },
+   "FiveG.Ausf.firstPacketIsTheChallenge": {
+    "digest": "3d3a1aacc81662bff447",
+    "match": true,
+    "observable": true,
+    "why": "The 201 content contains the EAP-Request/AKA'-Challenge (code 1, type 50, subtype 1)."
+   },
+   "FiveG.Ausf.notificationFollowsTheChallenge": {
+    "digest": "cd2ce43bf216a0d0460e",
+    "match": true,
+    "observable": true,
+    "why": "With protected result indications, the answer to the AKA'-Challenge response carries an AKA'-Notification request."
+   },
+   "FiveG.Ausf.nswofGivesItsIndicator": {
+    "digest": "f420ccd1cb7ead4f2d91",
+    "match": true,
+    "observable": true,
+    "why": "If the consumer is an NSWOF the NSWO indicator shall be present."
+   },
+   "FiveG.Ausf.oneSubresourcePerUe": {
+    "digest": "9010e3f00ea55efb9ceb",
+    "match": true,
+    "observable": true,
+    "why": "Only one eap-session sub-resource per UE per serving network."
+   },
+   "FiveG.Ausf.provisioningServersMayBeGiven": {
+    "digest": "aa82fbc117f91803c556",
+    "match": true,
+    "observable": true,
+    "why": "In SNPN onboarding after a successful authentication the AUSF may include PVS addresses."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "Each request uses the method and URI of its operation (POST to the eap-session URI)."
+   },
+   "FiveG.Ausf.resultMeansWhatItSays": {
+    "digest": "feff0ee55122df1f9b8e",
+    "match": true,
+    "observable": true,
+    "why": "A UE not authenticated gets AUTHENTICATION_FAILURE in authResult."
+   },
+   "FiveG.Ausf.sessionEndsWithAResult": {
+    "digest": "1bd1dfcaca170e88c78d",
+    "match": true,
+    "observable": true,
+    "why": "The final 200 OK carries the authentication result and an EAP success or failure."
+   },
+   "FiveG.Ausf.sessionKeepsItsLink": {
+    "digest": "14b052b20d8a09c49e79",
+    "match": true,
+    "observable": true,
+    "why": "While the session goes on the answer carries the eap-session link, and it can end without links only with an EAP success or failure."
+   },
+   "FiveG.Ausf.subresourceIsCreated": {
+    "digest": "978b23e7cfab31e799fd",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF generates the eap-session sub-resource on success."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "A successful end gives Kseaf to an AMF and MSK to an NSWOF (and the SUPI when needed)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.3.3": {
+  "text": "c3255781a97c38be",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.otherEapMethodsMayBeUsed": {
+    "digest": "88ca07d48b4699123749",
+    "match": true,
+    "observable": true,
+    "why": "EAP-TLS may be used in private networks or for N5GC devices behind cable RGs or wireline access (and EAP-TTLS for a Credentials Holder with AAA)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.3.4": {
+  "text": "6a140da1da619483",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.otherEapMethodsMayBeUsed": {
+    "digest": "88ca07d48b4699123749",
+    "match": true,
+    "observable": true,
+    "why": "EAP-TTLS may be used for SNPN access with credentials of a Credentials Holder with an AAA server."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.4": {
+  "text": "4615d71de1577045",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "A 4xx/5xx answer may carry a cause of the table."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 201 Created is returned."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 201 content contains the representation of the created resource."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST carries at least the SUCI and the authenticated indication as its type requires."
+   },
+   "FiveG.Ausf.createdContextIsLocated": {
+    "digest": "ba771541b0846a2a3380",
+    "match": true,
+    "observable": true,
+    "why": "The Location header contains the URI of the created resource."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends a POST to the rg-authentications collection."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.5": {
+  "text": "eceecac1b988d107",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.amfRemovesTheResult": {
+    "digest": "8aad77f7e19901a19489",
+    "match": true,
+    "observable": true,
+    "why": "After a purge following deregistration or a failed NAS SMC the AMF requests the removal."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfRemovesTheResultAtTheUdm": {
+    "digest": "c368e9485b46150adf7c",
+    "match": true,
+    "observable": true,
+    "why": "After the DELETE the AUSF sends a DELETE to the UDM to remove the authentication result."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 204 No Content is returned."
+   },
+   "FiveG.Ausf.removalsHaveNoBody": {
+    "digest": "77ac6906742c7eb35bbb",
+    "match": true,
+    "observable": true,
+    "why": "The DELETE request body is empty (and so is the 204 No Content answer)."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends a DELETE to the 5g-aka-confirmation sub-resource URI."
+   }
+  },
+  "missing": [
+   "No accepted item objects to the AMF requesting the removal of the authentication result outside the cases the clause lists.",
+   "No accepted item objects to the AUSF deleting the authentication result at the UDM without having received the DELETE request."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.6": {
+  "text": "e9590edee820ad43",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.amfRemovesTheResult": {
+    "digest": "8aad77f7e19901a19489",
+    "match": true,
+    "observable": true,
+    "why": "After a purge following deregistration or a failed NAS SMC the AMF requests the removal."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfRemovesTheResultAtTheUdm": {
+    "digest": "c368e9485b46150adf7c",
+    "match": true,
+    "observable": true,
+    "why": "After the DELETE the AUSF sends a DELETE to the UDM to remove the authentication result."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 204 No Content is returned."
+   },
+   "FiveG.Ausf.removalsHaveNoBody": {
+    "digest": "77ac6906742c7eb35bbb",
+    "match": true,
+    "observable": true,
+    "why": "The DELETE request body is empty (and so is the 204 No Content answer)."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends a DELETE to the eap-session sub-resource URI."
+   }
+  },
+  "missing": [
+   "No accepted item objects to the AMF requesting the removal of the authentication result outside the cases the clause lists.",
+   "No accepted item objects to the AUSF deleting the authentication result at the UDM without having received the DELETE request."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.3.1": {
+  "text": "7032cf7d8776e81d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "A 4xx/5xx answer may carry a cause of the table."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The UDM uses Deregister to clear the security context."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 204 No Content is returned."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST content contains the UE id (SUPI) as DeregistrationInfo requires."
+   },
+   "FiveG.Ausf.contextMayBeClearedAfterDeregistration": {
+    "digest": "f09c46bbf91c24adb900",
+    "match": true,
+    "observable": true,
+    "why": "The UDM may also use the service when the UE is no longer registered, provided the context is not the one with the latest Kausf for a UE connected elsewhere."
+   },
+   "FiveG.Ausf.latestKausfIsNotCleared": {
+    "digest": "4877bbf9e659d9c944ae",
+    "match": true,
+    "observable": true,
+    "why": "Consumers ensure the context being deleted does not hold the latest Kausf when the UE is connected via another serving network."
+   },
+   "FiveG.Ausf.requestGoesToTheAusfOfTheUe": {
+    "digest": "2e0929574df858a6cb7c",
+    "match": true,
+    "observable": true,
+    "why": "The POST goes to the AUSF that was used to authenticate the UE."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The consumer sends a POST to the deregister URI."
+   },
+   "FiveG.Ausf.staleContextIsCleared": {
+    "digest": "8790c6a21fcf70edf586",
+    "match": true,
+    "observable": true,
+    "why": "After the UE is (re)authenticated via another AUSF the consumer requests the AUSF to clear the stale context."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.4.1": {
+  "text": "7be55846ae9aa03c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "A 4xx/5xx answer may carry a cause of the table."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The AMF uses ProseAuthenticate to authenticate a 5G ProSe Remote UE or End UE."
+   },
+   "FiveG.Ausf.ausfRetrievesWhatItNeeds": {
+    "digest": "734596908791251f789a",
+    "match": true,
+    "observable": true,
+    "why": "With a CP-PRUK ID the AUSF retrieves the CP-PRUK from the PAnF, with a SUCI it retrieves data and method from the UDM."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "201 is returned when a SUCI is received, 200 when a CP-PRUK ID is received."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The answers carry the content of their defined types."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST contains SUCI or CP-PRUK ID, Relay Service Code and Nonce_1 as its type requires."
+   },
+   "FiveG.Ausf.consumerFollowsTheLink": {
+    "digest": "dce0c55bbde335e83163",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends the POST to the URI provided by the AUSF or derived by itself."
+   },
+   "FiveG.Ausf.contextLinksItsSubresource": {
+    "digest": "bee862a5eef9d57274d7",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF provides a hypermedia link towards the prose-auth sub-resource."
+   },
+   "FiveG.Ausf.createdContextIsLocated": {
+    "digest": "ba771541b0846a2a3380",
+    "match": true,
+    "observable": true,
+    "why": "The Location header contains the URI of the generated prose-authentications resource."
+   },
+   "FiveG.Ausf.eapPacketIsTheOneOfTheUe": {
+    "digest": "6884051d9c492a96f5f5",
+    "match": true,
+    "observable": true,
+    "why": "The AMF's POST includes the EAP response received from the ProSe UE."
+   },
+   "FiveG.Ausf.firstPacketIsTheChallenge": {
+    "digest": "3d3a1aacc81662bff447",
+    "match": true,
+    "observable": true,
+    "why": "The 201 content contains the EAP-Request/AKA'-Challenge."
+   },
+   "FiveG.Ausf.methodIsTheOneOfTheUdm": {
+    "digest": "13d883ed9b0e6cabc3ff",
+    "match": true,
+    "observable": true,
+    "why": "The method in the created context is the one retrieved from the UDM."
+   },
+   "FiveG.Ausf.notificationFollowsTheChallenge": {
+    "digest": "cd2ce43bf216a0d0460e",
+    "match": true,
+    "observable": true,
+    "why": "With protected result indications the AUSF replies with the AKA'-Notification request."
+   },
+   "FiveG.Ausf.oneSubresourcePerUe": {
+    "digest": "9010e3f00ea55efb9ceb",
+    "match": true,
+    "observable": true,
+    "why": "Only one prose-auth sub-resource per UE."
+   },
+   "FiveG.Ausf.proseRequestNamesTheUe": {
+    "digest": "ac0ad7c46a428256ec3b",
+    "match": true,
+    "observable": true,
+    "why": "The POST contains the SUCI or the CP-PRUK ID of the UE."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends POST requests to the prose-authentications and prose-auth URIs."
+   },
+   "FiveG.Ausf.resultMeansWhatItSays": {
+    "digest": "feff0ee55122df1f9b8e",
+    "match": true,
+    "observable": true,
+    "why": "A UE not authenticated gets AUTHENTICATION_FAILURE in authResult."
+   },
+   "FiveG.Ausf.sessionEndsWithAResult": {
+    "digest": "1bd1dfcaca170e88c78d",
+    "match": true,
+    "observable": true,
+    "why": "The final 200 OK contains the result of the authentication and an EAP success or failure."
+   },
+   "FiveG.Ausf.sessionKeepsItsLink": {
+    "digest": "14b052b20d8a09c49e79",
+    "match": true,
+    "observable": true,
+    "why": "While the exchange goes on the answer carries the prose-auth link."
+   },
+   "FiveG.Ausf.subresourceIsCreated": {
+    "digest": "978b23e7cfab31e799fd",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF generates the prose-auth sub-resource on success."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "The 200 with CP-PRUK ID contains KNR_ProSe and Nonce_2, and the final success also the CP-PRUK ID."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.4.2": {
+  "text": "7fa0717f9e63f746",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.amfRemovesTheResult": {
+    "digest": "8aad77f7e19901a19489",
+    "match": true,
+    "observable": true,
+    "why": "When the ProSe authentication fails the AMF requests the removal of the result."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfRemovesTheResultAtTheUdm": {
+    "digest": "c368e9485b46150adf7c",
+    "match": true,
+    "observable": true,
+    "why": "After the DELETE the AUSF sends a DELETE to the UDM to remove the authentication result."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 204 No Content is returned."
+   },
+   "FiveG.Ausf.removalsHaveNoBody": {
+    "digest": "77ac6906742c7eb35bbb",
+    "match": true,
+    "observable": true,
+    "why": "The DELETE request body is empty (and so is the 204 No Content answer)."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends a DELETE to the prose-auth sub-resource URI."
+   }
+  },
+  "missing": [
+   "No accepted item objects to the AMF requesting the removal of the authentication result outside the cases the clause lists.",
+   "No accepted item objects to the AUSF deleting the authentication result at the UDM without having received the DELETE request."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.1": {
+  "text": "e63492561ae733d9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The consumer (e.g. UDM) uses the SoRProtection service to obtain the protection material."
+   },
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "When an acknowledgement is requested the AUSF provides the SoR-XMAC-IUE (or UPU-XMAC-IUE)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.2.1": {
+  "text": "2f0a2f8074ed9db2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The consumer uses the Protect operation for steering of roaming."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.2.2.1": {
+  "text": "f4462a69c10ec608",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseIsGiven": {
+    "digest": "486a590545d44f1f6408",
+    "match": true,
+    "observable": true,
+    "why": "If CounterSoR is about to wrap around the AUSF shall use the COUNTER_WRAP cause."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The consumer uses Protect for steering of UE in VPLMN during and after registration."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A failure for a listed reason uses the status of its table row."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 200 OK is returned."
+   },
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "When an acknowledgement is requested the AUSF provides SoR-XMAC-IUE."
+   },
+   "FiveG.Ausf.protectionAnswerHasItsTypes": {
+    "digest": "7f2e18433f2bb8d69a96",
+    "match": true,
+    "observable": true,
+    "why": "The 200 content contains the requested security material as SorSecurityInfo requires."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "The POST contains the Steering Information and the acknowledge indication as SorInfo requires."
+   },
+   "FiveG.Ausf.requestGoesToTheAusfOfTheUe": {
+    "digest": "2e0929574df858a6cb7c",
+    "match": true,
+    "observable": true,
+    "why": "The POST goes to the AUSF that was used to authenticate the UE."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The consumer sends a POST to the ue-sor URI."
+   },
+   "FiveG.Ausf.sorHeaderIsUsed": {
+    "digest": "47324ab04e58f54e425b",
+    "match": true,
+    "observable": true,
+    "why": "The SoR Header is an input of SoR-MAC-IAUSF and is built by the AUSF from the request when the consumer does not provide it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.1": {
+  "text": "df0e2fa756a27b58",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The consumer uses the UPUProtection service to obtain UPU-MAC-IAUSF and CounterUPU."
+   },
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "When an acknowledgement is requested the AUSF provides UPU-XMAC-IUE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.2.1": {
+  "text": "06bfe5de2361a274",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The consumer uses the Protect operation of UPUProtection."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.2.2.1": {
+  "text": "41ebcb59707dc3c3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseIsGiven": {
+    "digest": "486a590545d44f1f6408",
+    "match": true,
+    "observable": true,
+    "why": "If CounterUPU is about to wrap around the AUSF shall use the COUNTER_WRAP cause."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The consumer uses Protect for the UE parameters update procedure."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A failure for a listed reason uses the status of its table row."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 200 OK is returned."
+   },
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "When an acknowledgement is requested the AUSF provides UPU-XMAC-IUE."
+   },
+   "FiveG.Ausf.protectionAnswerHasItsTypes": {
+    "digest": "7f2e18433f2bb8d69a96",
+    "match": true,
+    "observable": true,
+    "why": "The 200 content contains the requested security material as UpuSecurityInfo requires."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "The POST contains the UPU data and the acknowledge indication as UpuInfo requires."
+   },
+   "FiveG.Ausf.requestGoesToTheAusfOfTheUe": {
+    "digest": "2e0929574df858a6cb7c",
+    "match": true,
+    "observable": true,
+    "why": "The POST goes to the AUSF that authenticated the UE and stores its latest KAUSF."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The consumer sends a POST to the ue-upu URI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.1": {
+  "text": "429ef38216ea4ecd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfApiVersionIsV1": {
+    "digest": "f3b4576807c559176aa0",
+    "match": true,
+    "observable": true,
+    "why": "The apiVersion in the request URI shall be v1."
+   },
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "The apiRoot and the resource URI structure follow TS 29.501 clause 4.4.1."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "Request URIs have the structure apiRoot/nausf-auth/v1/resource part of their operation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.2.1": {
+  "text": "b1227f771f8d389d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "HTTP/2 is used as specified in clause 5 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.2.2.1": {
+  "text": "556fb3c5ae889ebe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Standard headers are used as specified in clause 5.2.2 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.2.2.2": {
+  "text": "32ba60fc6fa5b5d2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfBodiesHaveTheirMediaType": {
+    "digest": "91c6abc2761ef429c35a",
+    "match": true,
+    "observable": true,
+    "why": "Bodies are signalled as application/json, application/problem+json for Problem Details and application/3gppHal+json for hypermedia."
+   },
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "JSON is used as indicated in clause 5.4 of TS 29.500."
+   },
+   "FiveG.Ausf.ausfContentTypesAreSupported": {
+    "digest": "b01cc663d52b4aa6c757",
+    "match": true,
+    "observable": true,
+    "why": "JSON, problem+json and 3gppHal+json content types shall be supported."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.2.3.1": {
+  "text": "e203e976cffa9207",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Custom headers are supported as specified in clause 5.2.3 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.1": {
+  "text": "014291405a94f5e5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.createdContextIsLocated": {
+    "digest": "ba771541b0846a2a3380",
+    "match": true,
+    "observable": true,
+    "why": "The URI of the created resource is contained in the Location header of the 201 Created answer (NOTE 1 and 3 of the table)."
+   },
+   "FiveG.Ausf.onlyTheDefinedOperations": {
+    "digest": "05155d85fa6bfe9ecae0",
+    "match": true,
+    "observable": true,
+    "why": "Only the resources and methods of the table are used; no operation is defined on the individual authentication resources."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "Each operation uses the resource URI and method of the table."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.2.2": {
+  "text": "b033233b094336c9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The resource URI is apiRoot/nausf-auth/v1/ue-authentications."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.2.3.1": {
+  "text": "19c1151d80729974",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseIsGiven": {
+    "digest": "486a590545d44f1f6408",
+    "match": true,
+    "observable": true,
+    "why": "For an AV generation problem the AUSF shall indicate AV_GENERATION_PROBLEM."
+   },
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "The cause attribute may indicate the application errors listed for 403, 404 and 501."
+   },
+   "FiveG.Ausf.ausfErrorMeansWhatItSays": {
+    "digest": "c66137af1c45b2bd7fc8",
+    "match": true,
+    "observable": true,
+    "why": "A cause of the table is used only with the status of its row and for its reason."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code of TS 29.500)."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A failure for a listed reason uses the status of its table row (400, 403, 404, 500, 501)."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI of the resource on another instance of the AUSF or its set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 201 Created is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header (optional in the table)."
+   },
+   "FiveG.Ausf.authDataFitsTheMethod": {
+    "digest": "416ccc7df53e86cb349e",
+    "match": true,
+    "observable": true,
+    "why": "With 5G AKA the body contains an AV, with an EAP method an EAP packet."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 201 body is a UEAuthenticationCtx."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST body is an AuthenticationInfo with UE id and serving network name."
+   },
+   "FiveG.Ausf.contextLinksItsSubresource": {
+    "digest": "bee862a5eef9d57274d7",
+    "match": true,
+    "observable": true,
+    "why": "The 201 body contains a link for the AMF to PUT the confirmation or POST the EAP response."
+   },
+   "FiveG.Ausf.createdContextIsLocated": {
+    "digest": "ba771541b0846a2a3380",
+    "match": true,
+    "observable": true,
+    "why": "The 201 answer includes a Location header with the URI of the created resource."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (307/308) redirecting to another SCP, whose targetScp names it."
+   },
+   "FiveG.Ausf.unsupportedSchemeIsNotCached": {
+    "digest": "a7c7dd32e7f480882765",
+    "match": true,
+    "observable": true,
+    "why": "The 501 response shall not be cached."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.2.4.1": {
+  "text": "fd82b3e1480b7057",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The deregister custom operation is a POST on ue-authentications/deregister."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.2.4.2.1": {
+  "text": "8d1235296afcfca0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The UDM uses deregister to clear the security context."
+   },
+   "FiveG.Ausf.staleContextIsCleared": {
+    "digest": "8790c6a21fcf70edf586",
+    "match": true,
+    "observable": true,
+    "why": "After a (re)authentication elsewhere the consumer requests the AUSF to clear the stale security context."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.2.4.2.2": {
+  "text": "59a50e837b6a678b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "The cause may indicate CONTEXT_NOT_FOUND."
+   },
+   "FiveG.Ausf.ausfErrorMeansWhatItSays": {
+    "digest": "c66137af1c45b2bd7fc8",
+    "match": true,
+    "observable": true,
+    "why": "CONTEXT_NOT_FOUND is used with 404 for its reason."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A context not found gives 404."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI of the resource within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 204 No Content is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST body is a DeregistrationInfo."
+   },
+   "FiveG.Ausf.removalsHaveNoBody": {
+    "digest": "77ac6906742c7eb35bbb",
+    "match": true,
+    "observable": true,
+    "why": "The 204 answer has no body."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.3.1": {
+  "text": "794c258d2a92e3a9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.subresourceIsCreated": {
+    "digest": "978b23e7cfab31e799fd",
+    "match": true,
+    "observable": true,
+    "why": "The 5g-aka-confirmation sub-resource is generated by the AUSF."
+   },
+   "FiveG.Ausf.subresourceIsNotKept": {
+    "digest": "7d759dc7c2323c232bea",
+    "match": true,
+    "observable": true,
+    "why": "The sub-resource should not persist after the AUSF has read its content."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.3.2": {
+  "text": "ee11188d71574151",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.oneSubresourcePerUe": {
+    "digest": "9010e3f00ea55efb9ceb",
+    "match": true,
+    "observable": true,
+    "why": "authCtxId represents one ue-authentication per UE per serving network, so no second sub-resource is created."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The resource URI is apiRoot/nausf-auth/v1/ue-authentications/{authCtxId}/5g-aka-confirmation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.3.3.1": {
+  "text": "7da45d5d73b86199",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308, 400, 500 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "Input errors give 400 and internal errors 500."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 200 OK is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body is a ConfirmationDataResponse."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The PUT body is a ConfirmationData with the RES*."
+   },
+   "FiveG.Ausf.confirmationCarriesTheResponse": {
+    "digest": "f85be369c0d3a2a1d4c5",
+    "match": true,
+    "observable": true,
+    "why": "The PUT contains the RES* generated by the UE and provided to the AMF."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body contains the result and the Kseaf if the authentication is successful."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.3.3.2": {
+  "text": "3b3b02c7d3dcc9b5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.amfRemovesTheResult": {
+    "digest": "8aad77f7e19901a19489",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends the DELETE on the 5g-aka-confirmation resource when the removal is due."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 204 No Content is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.removalsHaveNoBody": {
+    "digest": "77ac6906742c7eb35bbb",
+    "match": true,
+    "observable": true,
+    "why": "The DELETE request has no body and the 204 answer none either."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.4.1": {
+  "text": "81588e2274889818",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.subresourceIsCreated": {
+    "digest": "978b23e7cfab31e799fd",
+    "match": true,
+    "observable": true,
+    "why": "The eap-session is generated by the AUSF when an EAP-based method is selected."
+   },
+   "FiveG.Ausf.subresourceIsNotKept": {
+    "digest": "7d759dc7c2323c232bea",
+    "match": true,
+    "observable": true,
+    "why": "The eap-session sub-resource should not persist after the EAP exchanges."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.4.2": {
+  "text": "64eba31cd45ee74c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.oneSubresourcePerUe": {
+    "digest": "9010e3f00ea55efb9ceb",
+    "match": true,
+    "observable": true,
+    "why": "authCtxId represents one ue-authentication per UE per serving network."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The resource URI is apiRoot/nausf-auth/v1/ue-authentications/{authCtxId}/eap-session."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.4.3.1": {
+  "text": "36335d92a0cda33c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308, 400, 500 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "Input errors give 400 and internal errors 500."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 200 OK is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body is an EapSession."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST body is an EapSession."
+   },
+   "FiveG.Ausf.eapPacketIsTheOneOfTheUe": {
+    "digest": "6884051d9c492a96f5f5",
+    "match": true,
+    "observable": true,
+    "why": "The request contains the EAP packet response from the UE transferred by the AMF."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   },
+   "FiveG.Ausf.sessionEndsWithAResult": {
+    "digest": "1bd1dfcaca170e88c78d",
+    "match": true,
+    "observable": true,
+    "why": "At the end of the EAP session the body contains the EAP Success or Failure and the result."
+   },
+   "FiveG.Ausf.sessionKeepsItsLink": {
+    "digest": "14b052b20d8a09c49e79",
+    "match": true,
+    "observable": true,
+    "why": "During the EAP session the body contains the EAP packet and a hypermedia link."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "At the end of a successful EAP session the body contains the Kseaf."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.4.3.2": {
+  "text": "dda0e0c038e8d91b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.amfRemovesTheResult": {
+    "digest": "8aad77f7e19901a19489",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends the DELETE on the eap-session resource when the removal is due."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 204 No Content is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.removalsHaveNoBody": {
+    "digest": "77ac6906742c7eb35bbb",
+    "match": true,
+    "observable": true,
+    "why": "The DELETE request has no body and the 204 answer none either."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.5.2": {
+  "text": "9407b376067fd8ed",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The resource URI is apiRoot/nausf-auth/v1/rg-authentications."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.5.3.1": {
+  "text": "bbd30a18cb949f61",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "The cause may indicate AUTHENTICATION_REJECTED, INVALID_SCHEME_OUTPUT or USER_NOT_FOUND."
+   },
+   "FiveG.Ausf.ausfErrorMeansWhatItSays": {
+    "digest": "c66137af1c45b2bd7fc8",
+    "match": true,
+    "observable": true,
+    "why": "AUTHENTICATION_REJECTED, INVALID_SCHEME_OUTPUT and USER_NOT_FOUND are used with the status of their row and for their reason."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308, 400, 403, 404 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "Input errors give 400, a UE not allowed 403 and an unknown user 404."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 201 Created is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 201 body is an RgAuthCtx."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST body is an RgAuthenticationInfo with SUCI and authenticated indication."
+   },
+   "FiveG.Ausf.createdContextIsLocated": {
+    "digest": "ba771541b0846a2a3380",
+    "match": true,
+    "observable": true,
+    "why": "The 201 answer includes a Location header with the URI of the created resource."
+   },
+   "FiveG.Ausf.rgIndicationIsTrue": {
+    "digest": "d764e817697de47911b9",
+    "match": true,
+    "observable": true,
+    "why": "The 201 body contains the authentication indication retrieved for the FN-RG."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.6.2": {
+  "text": "d1b01cc7aba50433",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The resource URI is apiRoot/nausf-auth/v1/prose-authentications."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.6.3.1": {
+  "text": "4c389282261ac937",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseIsGiven": {
+    "digest": "486a590545d44f1f6408",
+    "match": true,
+    "observable": true,
+    "why": "For an AV generation problem the AUSF shall indicate AV_GENERATION_PROBLEM."
+   },
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "The cause may indicate the application errors listed for 403 and 404."
+   },
+   "FiveG.Ausf.ausfErrorMeansWhatItSays": {
+    "digest": "c66137af1c45b2bd7fc8",
+    "match": true,
+    "observable": true,
+    "why": "A cause is used with the status of its row and for its reason."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308, 400, 403, 404, 500 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "Each failure reason uses the status of its row."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "201 when a SUCI was received, 200 when a CP-PRUK ID was received."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The bodies are ProSeAuthenticationCtx (201) and ProSeAuthenticationResult (200)."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST body is a ProSeAuthenticationInfo."
+   },
+   "FiveG.Ausf.createdContextIsLocated": {
+    "digest": "ba771541b0846a2a3380",
+    "match": true,
+    "observable": true,
+    "why": "The 201 answer includes a Location header with the URI of the created resource."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body for a CP-PRUK ID contains KNR_ProSe and Nonce_2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.7.1": {
+  "text": "7508a4a23764295e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.subresourceIsCreated": {
+    "digest": "978b23e7cfab31e799fd",
+    "match": true,
+    "observable": true,
+    "why": "The prose-auth sub-resource is generated by the AUSF when an EAP-based method is selected."
+   },
+   "FiveG.Ausf.subresourceIsNotKept": {
+    "digest": "7d759dc7c2323c232bea",
+    "match": true,
+    "observable": true,
+    "why": "The prose-auth sub-resource should not persist after the EAP exchanges."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.7.2": {
+  "text": "2b07b3e9ded292fa",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.oneSubresourcePerUe": {
+    "digest": "9010e3f00ea55efb9ceb",
+    "match": true,
+    "observable": true,
+    "why": "authCtxId represents one prose-authentication per UE."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The resource URI is apiRoot/nausf-auth/v1/prose-authentications/{authCtxId}/prose-auth."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.7.3.1": {
+  "text": "52be7239a9e25743",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308, 400, 500 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "Input errors give 400 and internal errors 500."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 200 OK is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body is a ProSeEapSession."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The POST body is a ProSeEapSession."
+   },
+   "FiveG.Ausf.eapPacketIsTheOneOfTheUe": {
+    "digest": "6884051d9c492a96f5f5",
+    "match": true,
+    "observable": true,
+    "why": "The request contains the EAP packet response from the ProSe UE transferred by the AMF."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   },
+   "FiveG.Ausf.sessionEndsWithAResult": {
+    "digest": "1bd1dfcaca170e88c78d",
+    "match": true,
+    "observable": true,
+    "why": "At the end of the session the body contains the EAP Success or Failure and the result."
+   },
+   "FiveG.Ausf.sessionKeepsItsLink": {
+    "digest": "14b052b20d8a09c49e79",
+    "match": true,
+    "observable": true,
+    "why": "During the session the body contains the EAP packet and a hypermedia link."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "At the end of a successful session the body contains the KNR_ProSe (with Nonce_2 and CP-PRUK ID)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.3.7.3.2": {
+  "text": "b30c497cfbc52f48",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.amfRemovesTheResult": {
+    "digest": "8aad77f7e19901a19489",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends the DELETE on prose-auth when the ProSe authentication failed."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 204 No Content is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.removalsHaveNoBody": {
+    "digest": "77ac6906742c7eb35bbb",
+    "match": true,
+    "observable": true,
+    "why": "The DELETE request has no body and the 204 answer none either."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.2": {
+  "text": "729afc94fc348223",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.9 is supported."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The request body fits AuthenticationInfo with its mandatory supiOrSuci and servingNetworkName."
+   },
+   "FiveG.Ausf.requestIndicatorsAreTrue": {
+    "digest": "45823f278f7927041ae4",
+    "match": true,
+    "observable": true,
+    "why": "The indicators, when present, are set to true or false according to the case, and routingIndicator gives the Routing Indicator of the UE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.3": {
+  "text": "62961f841928456a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.authDataFitsTheMethod": {
+    "digest": "416ccc7df53e86cb349e",
+    "match": true,
+    "observable": true,
+    "why": "5gAuthData contains 5G-AKA or EAP information according to authType."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 201 body fits UEAuthenticationCtx."
+   },
+   "FiveG.Ausf.contextLinksItsSubresource": {
+    "digest": "bee862a5eef9d57274d7",
+    "match": true,
+    "observable": true,
+    "why": "_links contains one member, 5g-aka or eap-session, with the URI to use."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.4": {
+  "text": "211de76da7e99832",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.authDataFitsTheMethod": {
+    "digest": "416ccc7df53e86cb349e",
+    "match": true,
+    "observable": true,
+    "why": "5gAuthData is an Av5gAka with 5G-AKA and an EAP packet otherwise."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The answer fits its type, including the 5gAuthData alternatives."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.5": {
+  "text": "c463825b020c6744",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The Av5gAka has its mandatory rand, autn and hxresStar."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.6": {
+  "text": "1a50a5a479df3dc1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.9 is supported."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The PUT body fits ConfirmationData with its mandatory resStar."
+   },
+   "FiveG.Ausf.confirmationCarriesTheResponse": {
+    "digest": "f85be369c0d3a2a1d4c5",
+    "match": true,
+    "observable": true,
+    "why": "resStar contains the RES* provided by the UE, or null if none was provided."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.7": {
+  "text": "1c54c3369d424179",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.9 is supported."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body fits EapSession."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The request body fits EapSession."
+   },
+   "FiveG.Ausf.eapPacketIsTheOneOfTheUe": {
+    "digest": "6884051d9c492a96f5f5",
+    "match": true,
+    "observable": true,
+    "why": "eapPayload contains the EAP packet of the UE, or null if the UE provided none."
+   },
+   "FiveG.Ausf.noKseafForAnN5gcDevice": {
+    "digest": "e05d740e935deef7f477",
+    "match": true,
+    "observable": true,
+    "why": "kSeaf shall be absent for N5GC device authentication."
+   },
+   "FiveG.Ausf.provisioningServersMayBeGiven": {
+    "digest": "aa82fbc117f91803c556",
+    "match": true,
+    "observable": true,
+    "why": "pvsInfo, optional, may give the onboarding Provisioning Servers."
+   },
+   "FiveG.Ausf.sessionKeepsItsLink": {
+    "digest": "14b052b20d8a09c49e79",
+    "match": true,
+    "observable": true,
+    "why": "If the session needs another exchange _links contains the eap-session member with its URI."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "On success Kseaf is included for an AMF, MSK for an NSWOF or with the MSK indicator, and the SUPI when a SUCI was given."
+   }
+  },
+  "missing": [
+   "No accepted item objects to the key or SUPI being given when the authentication failed, though the clause ties them to a successful authentication."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.8": {
+  "text": "6d63e7eb75ae7908",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body fits ConfirmationDataResponse with its mandatory authResult."
+   },
+   "FiveG.Ausf.provisioningServersMayBeGiven": {
+    "digest": "aa82fbc117f91803c556",
+    "match": true,
+    "observable": true,
+    "why": "pvsInfo, optional, may give the onboarding Provisioning Servers."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "On success kseaf is contained, and the SUPI when the AMF provided a SUCI."
+   }
+  },
+  "missing": [
+   "No accepted item objects to the key or SUPI being given when the authentication failed, though the clause ties them to a successful authentication."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.9": {
+  "text": "dc67bd08b34dc5e7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.9 is supported."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The request body fits RgAuthenticationInfo with its mandatory suci and authenticatedInd."
+   },
+   "FiveG.Ausf.requestIndicatorsAreTrue": {
+    "digest": "45823f278f7927041ae4",
+    "match": true,
+    "observable": true,
+    "why": "authenticatedInd is true when the W-AGF authenticated the FN-RG and false otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.10": {
+  "text": "c55483ca845531fc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 201 body fits RgAuthCtx with its mandatory authResult."
+   },
+   "FiveG.Ausf.rgIndicationIsTrue": {
+    "digest": "d764e817697de47911b9",
+    "match": true,
+    "observable": true,
+    "why": "authInd, when present, is true when authentication is not required and false otherwise."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "On success the SUPI of the FN-RG is contained."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.11": {
+  "text": "56aa0ae65e9b467b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.9 is supported."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The request body fits DeregistrationInfo with its mandatory supi."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.12": {
+  "text": "a52ccb0883124882",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.9 is supported."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The request body fits ProSeAuthenticationInfo with relayServiceCode, nonce1 and servingNetworkName."
+   },
+   "FiveG.Ausf.proseRequestNamesTheUe": {
+    "digest": "ac0ad7c46a428256ec3b",
+    "match": true,
+    "observable": true,
+    "why": "supiOrSuci is present with the SUCI received, and 5gPrukId with the CP-PRUK ID received."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.13": {
+  "text": "ef248c3a8529304a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.9 is supported."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 201 body fits ProSeAuthenticationCtx."
+   },
+   "FiveG.Ausf.contextLinksItsSubresource": {
+    "digest": "bee862a5eef9d57274d7",
+    "match": true,
+    "observable": true,
+    "why": "_links shall contain a prose-auth member with the URI of the EAP session."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.14": {
+  "text": "4f2f1d34daabb36a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.9 is supported."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body fits ProSeEapSession."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "The request body fits ProSeEapSession with its eapPayload."
+   },
+   "FiveG.Ausf.eapPacketIsTheOneOfTheUe": {
+    "digest": "6884051d9c492a96f5f5",
+    "match": true,
+    "observable": true,
+    "why": "eapPayload contains the EAP packet of the UE, or null if none was provided."
+   },
+   "FiveG.Ausf.sessionEndsWithAResult": {
+    "digest": "1bd1dfcaca170e88c78d",
+    "match": true,
+    "observable": true,
+    "why": "authResult is present when no EAP packet was provided by the UE (and at the end of the session)."
+   },
+   "FiveG.Ausf.sessionKeepsItsLink": {
+    "digest": "14b052b20d8a09c49e79",
+    "match": true,
+    "observable": true,
+    "why": "If another exchange is needed _links contains the prose-auth member with its URI."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "On success with no EAP packet from the UE, knrProSe, nonce2 and 5gPrukId are included."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.15": {
+  "text": "a06c99f376f38e3f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "proSeAuthData contains the EAP packet request."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.2.16": {
+  "text": "6fec763bc6a77cc2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.9 is supported."
+   },
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body fits ProSeAuthenticationResult."
+   },
+   "FiveG.Ausf.successGivesTheKeys": {
+    "digest": "35fd4661bf94839b5291",
+    "match": true,
+    "observable": true,
+    "why": "On success KNR_ProSe and Nonce_2 are included."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.3.2": {
+  "text": "8bcd793dff990c34",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "Answer attributes follow the simple types and patterns of the table (Kseaf, Msk, KnrProSe, EapPayload)."
+   },
+   "FiveG.Ausf.authenticationRequestHasItsTypes": {
+    "digest": "f30c88b059b7ad5a2e15",
+    "match": true,
+    "observable": true,
+    "why": "Request attributes follow the simple types (base64 EapPayload, ResStar pattern or null, Nonce1)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.3.3": {
+  "text": "8ec79e4f09de4713",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "authType takes one of the four enumeration values."
+   },
+   "FiveG.Ausf.eapMethodsNeedTheirAnnex": {
+    "digest": "8c8de87b9132422df2f5",
+    "match": true,
+    "observable": true,
+    "why": "EAP-TLS is only used where Annex B is supported, and EAP-TTLS where Annex U is."
+   },
+   "FiveG.Ausf.otherEapMethodsMayBeUsed": {
+    "digest": "88ca07d48b4699123749",
+    "match": true,
+    "observable": true,
+    "why": "EAP_TLS and EAP_TTLS may be used in their cases when their annex is supported."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.3.4": {
+  "text": "04e172a2a16ca337",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.authenticationAnswerHasItsTypes": {
+    "digest": "573e4386b0c128fcc104",
+    "match": true,
+    "observable": true,
+    "why": "authResult takes one of the three enumeration values."
+   },
+   "FiveG.Ausf.resultMeansWhatItSays": {
+    "digest": "feff0ee55122df1f9b8e",
+    "match": true,
+    "observable": true,
+    "why": "AUTHENTICATION_FAILURE only when the UE is not authenticated, ONGOING only during an EAP session."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.3.5.1": {
+  "text": "3eb955594703a560",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.contextLinksItsSubresource": {
+    "digest": "bee862a5eef9d57274d7",
+    "match": true,
+    "observable": true,
+    "why": "The link uses one of the registered relation names, 5g-aka or eap-session."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.3.5.2": {
+  "text": "9e525ccb157049a2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.consumerFollowsTheLink": {
+    "digest": "dce0c55bbde335e83163",
+    "match": true,
+    "observable": true,
+    "why": "The consumer sends a PUT with the RES* to the href of the 5g-aka link."
+   },
+   "FiveG.Ausf.contextLinksItsSubresource": {
+    "digest": "bee862a5eef9d57274d7",
+    "match": true,
+    "observable": true,
+    "why": "The 5g-aka link gives in href the URI for the PUT."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.6.3.5.3": {
+  "text": "839fc90cd9210060",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.consumerFollowsTheLink": {
+    "digest": "dce0c55bbde335e83163",
+    "match": true,
+    "observable": true,
+    "why": "The consumer uses a POST to the URI of the eap-session link."
+   },
+   "FiveG.Ausf.contextLinksItsSubresource": {
+    "digest": "bee862a5eef9d57274d7",
+    "match": true,
+    "observable": true,
+    "why": "The eap-session link gives in href the URI for the EAP responses."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.7.1": {
+  "text": "a4f98de58791ccb5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Error handling follows clause 5.2.4 of TS 29.500, and the AMF maps the causes as in clause 4.2.2 of TS 29.524."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.7.2": {
+  "text": "7925f872d656ef9f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Protocol errors are supported as in clause 5.2.7 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.7.3": {
+  "text": "0c2a12b57223e3b2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCauseMayBeGiven": {
+    "digest": "b6e3b15ce0d3bbb2f962",
+    "match": true,
+    "observable": true,
+    "why": "The application errors of the table may be used as causes."
+   },
+   "FiveG.Ausf.ausfCommonErrorsMayBeUsed": {
+    "digest": "46efb0f49d96315e1daa",
+    "match": true,
+    "observable": true,
+    "why": "The common application errors of Table 5.2.7.2-1 of TS 29.500 may also be used."
+   },
+   "FiveG.Ausf.ausfErrorMeansWhatItSays": {
+    "digest": "c66137af1c45b2bd7fc8",
+    "match": true,
+    "observable": true,
+    "why": "An application error is sent with the status of its row and for its reason."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "Each reason uses the HTTP status of its row in the table."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.8": {
+  "text": "be6b56511d319220",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfAccessMayUseOauth": {
+    "digest": "e96316975e8949a2a4d3",
+    "match": true,
+    "observable": true,
+    "why": "Access to the API may be authorized by means of OAuth2."
+   },
+   "FiveG.Ausf.ausfScopesAreTheDefinedOnes": {
+    "digest": "827aae3a1373179a8c2d",
+    "match": true,
+    "observable": true,
+    "why": "Scopes asked for the AUSF APIs are among the defined ones."
+   },
+   "FiveG.Ausf.ausfTokenIsObtainedFirst": {
+    "digest": "8de64573018090868e98",
+    "match": true,
+    "observable": true,
+    "why": "If OAuth2 is used the consumer obtains a token from the authorization server before consuming the service."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.9": {
+  "text": "aa2a3e33366af852",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "The features are negotiated with the mechanism of clause 6.6 of TS 29.500."
+   },
+   "FiveG.Ausf.ausfExtendedRedirectionIsSupported": {
+    "digest": "6f00800ba201570aea53",
+    "match": true,
+    "observable": true,
+    "why": "ES3XX is a mandatory feature, so it is supported."
+   },
+   "FiveG.Ausf.ausfFeatureIsCarriedOut": {
+    "digest": "540e20537cb9d8fbc381",
+    "match": true,
+    "observable": true,
+    "why": "A consumer supporting ES3XX handles 307/308 redirection for any operation of the service."
+   },
+   "FiveG.Ausf.ausfOldRedirectionWithoutTheFeature": {
+    "digest": "e37649536866b292b6d4",
+    "match": true,
+    "observable": true,
+    "why": "A consumer that does not support ES3XX only supports the Release 15 redirection, not the extended one."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.10": {
+  "text": "9a729694113cb28c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfRedirectionMayBeUsed": {
+    "digest": "90764f83f82310d34add",
+    "match": true,
+    "observable": true,
+    "why": "A request may be redirected to another AUSF service instance with 307 or 308."
+   },
+   "FiveG.Ausf.newAusfIsNamed": {
+    "digest": "fc47db7f4b8a143377e5",
+    "match": true,
+    "observable": true,
+    "why": "An AUSF redirecting to another AUSF of its set shall name it in 3gpp-Sbi-Target-Nf-Id."
+   },
+   "FiveG.Ausf.scpNamesTheNewAusf": {
+    "digest": "69f639897190220a0921",
+    "match": false,
+    "observable": true,
+    "why": "It requires the NF service instance ID in 3gpp-Sbi-Producer-Id, which the text does not ask and TS 29.500 only recommends; only the NF Instance ID is due."
+   }
+  },
+  "missing": [
+   "No accepted item requires an SCP that reselects a different AUSF producer instance to return the NF Instance ID of the new AUSF in the 3gpp-Sbi-Producer-Id header."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.1": {
+  "text": "70b22ac1b067339d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfApiVersionIsV1": {
+    "digest": "f3b4576807c559176aa0",
+    "match": true,
+    "observable": true,
+    "why": "The apiVersion shall be v1."
+   },
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "apiRoot and the URI structure follow TS 29.501."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "Request URIs follow apiRoot/nausf-sorprotection/v1 and the resource part of clause 6.2.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.2.1": {
+  "text": "b1227f771f8d389d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "HTTP/2 is used as specified in clause 5 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.2.2.1": {
+  "text": "556fb3c5ae889ebe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Standard headers are used as in clause 5.2.2 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.2.2.2": {
+  "text": "f68e470918a9c7ec",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfBodiesHaveTheirMediaType": {
+    "digest": "91c6abc2761ef429c35a",
+    "match": true,
+    "observable": true,
+    "why": "Bodies are signalled as application/json, and Problem Details as application/problem+json."
+   },
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "JSON is used as indicated in clause 5.4 of TS 29.500."
+   },
+   "FiveG.Ausf.ausfContentTypesAreSupported": {
+    "digest": "b01cc663d52b4aa6c757",
+    "match": true,
+    "observable": true,
+    "why": "JSON and Problem Details content types are supported."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.2.3.1": {
+  "text": "1904a674f080fe14",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Custom headers follow clause 5.2.3 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.3.1": {
+  "text": "d1464b063abf66d8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.onlyTheDefinedOperations": {
+    "digest": "05155d85fa6bfe9ecae0",
+    "match": true,
+    "observable": true,
+    "why": "Only the ue-sor custom operation is defined on this API."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The ue-sor custom operation is a POST on /{supi}/ue-sor."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.3.2.2": {
+  "text": "11f3562dd69b9e75",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The resource URI is apiRoot/nausf-sorprotection/v1/{supi}/."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.3.2.3": {
+  "text": "191db34308573eff",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.onlyTheDefinedOperations": {
+    "digest": "05155d85fa6bfe9ecae0",
+    "match": true,
+    "observable": true,
+    "why": "No standard method is supported, so requests use only the defined custom operation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.3.2.4.1": {
+  "text": "5a2cedfa78858256",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "When an acknowledgement is requested the AUSF calculates and returns SoR-XMAC-IUE."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The ue-sor custom operation is mapped to POST."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.3.2.4.2.1": {
+  "text": "083dc2c2e1146337",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The UDM uses ue-sor to obtain the SoR security material."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.3.2.4.2.2": {
+  "text": "1a778d542bfe9c62",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfErrorMeansWhatItSays": {
+    "digest": "c66137af1c45b2bd7fc8",
+    "match": true,
+    "observable": true,
+    "why": "COUNTER_WRAP is used with 503 for its reason."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308, 503 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A counter about to wrap gives 503."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 200 OK is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.protectionAnswerHasItsTypes": {
+    "digest": "7f2e18433f2bb8d69a96",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body is a SorSecurityInfo with SoR-MAC-IAUSF and CounterSoR."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "The POST body is a SorInfo with the acknowledgement indication."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.6.2.2": {
+  "text": "8d4a16cd673e06ac",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.2.9 is supported."
+   },
+   "FiveG.Ausf.headerForTransparentContainers": {
+    "digest": "a26af42be411f4420b2f",
+    "match": true,
+    "observable": true,
+    "why": "sorHeader shall be present if the AUSF supports receiving SoR information as transparent containers."
+   },
+   "FiveG.Ausf.noContainerWithoutChange": {
+    "digest": "fd79fecff7704e5df3c6",
+    "match": true,
+    "observable": true,
+    "why": "If no change of the list stored in the USIM is needed steeringContainer shall be absent."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "The request body fits SorInfo with its mandatory ackInd."
+   },
+   "FiveG.Ausf.steeringListIsInPriorityOrder": {
+    "digest": "1ecc2deb297105540ff7",
+    "match": true,
+    "observable": true,
+    "why": "The array of preferred PLMNs is in priority order, highest first."
+   },
+   "FiveG.Ausf.transparentInfoMayBeSent": {
+    "digest": "d7955ce5dbcf9c4b9388",
+    "match": true,
+    "observable": true,
+    "why": "sorTransparentInfo may be present if the AUSF supports transparent containers."
+   },
+   "FiveG.Ausf.transparentInfoNeedsTheSupport": {
+    "digest": "caf0888e0b5bb1d8618b",
+    "match": true,
+    "observable": true,
+    "why": "The transparent container may be present only if the AUSF supports receiving it, so not when it does not."
+   },
+   "FiveG.Ausf.transparentSteeringMayBeLeftOut": {
+    "digest": "be0c17c25870ed2ed0c9",
+    "match": true,
+    "observable": true,
+    "why": "sorTransparentInfo may be absent when no change of the list stored in the USIM is needed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.6.2.3": {
+  "text": "84b2e1049216e245",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "sorXmacIue shall be included if the UDM requests the acknowledgement from the UE."
+   },
+   "FiveG.Ausf.protectionAnswerHasItsTypes": {
+    "digest": "7f2e18433f2bb8d69a96",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body fits SorSecurityInfo with sorMacIausf and counterSor."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.6.2.4": {
+  "text": "3c299e91da9c7183",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.absentTechnologiesAreAllPreferred": {
+    "digest": "316b75a429d0265aae56",
+    "match": true,
+    "observable": true,
+    "why": "An absent accessTechList means all access technologies are equivalently preferred in this PLMN."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "SteeringInfo has its mandatory plmnId and optional accessTechList."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.6.2.5": {
+  "text": "bac317b50cc9d684",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "steeringContainer is either an array of SteeringInfo or a secured packet."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.6.3.2": {
+  "text": "8c71a8b6a5d703df",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "ackInd true means SoR-XMAC-IUE shall be computed and returned in the response."
+   },
+   "FiveG.Ausf.protectionAnswerHasItsTypes": {
+    "digest": "7f2e18433f2bb8d69a96",
+    "match": true,
+    "observable": true,
+    "why": "SorMac and CounterSor follow their patterns."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "Request attributes follow the simple types (AckInd, SecuredPacket, SorHeader, SorTransparentInfo)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.6.3.3": {
+  "text": "cde88c83d2a4090c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "accessTechList values are among the AccessTech enumeration."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.7.1": {
+  "text": "3b14df468ea13548",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "HTTP error handling follows clause 5.2.4 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.7.2": {
+  "text": "492f959b794a2619",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Protocol error handling follows clause 5.2.7.2 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.7.3": {
+  "text": "9b287ee1113a9aaf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonErrorsMayBeUsed": {
+    "digest": "46efb0f49d96315e1daa",
+    "match": true,
+    "observable": true,
+    "why": "The common application errors of Table 5.2.7.2-1 of TS 29.500 may also be used."
+   },
+   "FiveG.Ausf.ausfErrorMeansWhatItSays": {
+    "digest": "c66137af1c45b2bd7fc8",
+    "match": true,
+    "observable": true,
+    "why": "COUNTER_WRAP is sent with 503 and for its reason."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A counter about to wrap gives 503 Service Unavailable."
+   },
+   "FiveG.Ausf.protectionWaitsForANewKausf": {
+    "digest": "3af39dca78f0161e9b30",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF suspends the protection service for the UE until a new KAUSF is generated."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.8": {
+  "text": "3053a2b098bf780e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfAccessMayUseOauth": {
+    "digest": "e96316975e8949a2a4d3",
+    "match": true,
+    "observable": true,
+    "why": "Access to the SoRProtection API may be authorized by OAuth2."
+   },
+   "FiveG.Ausf.ausfScopesAreTheDefinedOnes": {
+    "digest": "827aae3a1373179a8c2d",
+    "match": true,
+    "observable": true,
+    "why": "The API defines the single scope nausf-sorprotection and no other."
+   },
+   "FiveG.Ausf.ausfTokenIsObtainedFirst": {
+    "digest": "8de64573018090868e98",
+    "match": true,
+    "observable": true,
+    "why": "If OAuth2 is used the consumer obtains a token before consuming the SoRProtection API."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.9": {
+  "text": "e755e84d0250b2d3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "The features are negotiated with the mechanism of clause 6.6 of TS 29.500."
+   },
+   "FiveG.Ausf.ausfExtendedRedirectionIsSupported": {
+    "digest": "6f00800ba201570aea53",
+    "match": true,
+    "observable": true,
+    "why": "ES3XX is mandatory, so it is supported."
+   },
+   "FiveG.Ausf.ausfFeatureIsCarriedOut": {
+    "digest": "540e20537cb9d8fbc381",
+    "match": true,
+    "observable": true,
+    "why": "A consumer with ES3XX handles 307/308 for any operation, and an AUSF with sorTransparentSupport registers it in the NRF."
+   },
+   "FiveG.Ausf.ausfOldRedirectionWithoutTheFeature": {
+    "digest": "e37649536866b292b6d4",
+    "match": true,
+    "observable": true,
+    "why": "A consumer without ES3XX only supports the Release 15 redirection."
+   },
+   "FiveG.Ausf.transparentFeaturesAreOptional": {
+    "digest": "e2d8ed7a3a46fdea1b5a",
+    "match": true,
+    "observable": true,
+    "why": "sorTransparentSupport is optional."
+   },
+   "FiveG.Ausf.transparentInfoNeedsTheSupport": {
+    "digest": "caf0888e0b5bb1d8618b",
+    "match": true,
+    "observable": true,
+    "why": "The UDM sends transparent information only to an AUSF that registered its support."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.10": {
+  "text": "4cf6ef790044f092",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfRedirectionMayBeUsed": {
+    "digest": "90764f83f82310d34add",
+    "match": true,
+    "observable": true,
+    "why": "A request may be redirected to another AUSF service instance with 307 or 308."
+   },
+   "FiveG.Ausf.newAusfIsNamed": {
+    "digest": "fc47db7f4b8a143377e5",
+    "match": true,
+    "observable": true,
+    "why": "An AUSF redirecting to another AUSF of its set shall name it in 3gpp-Sbi-Target-Nf-Id."
+   },
+   "FiveG.Ausf.scpNamesTheNewAusf": {
+    "digest": "69f639897190220a0921",
+    "match": false,
+    "observable": true,
+    "why": "It requires the NF service instance ID in 3gpp-Sbi-Producer-Id, which the text does not ask and TS 29.500 only recommends."
+   }
+  },
+  "missing": [
+   "No accepted item requires an SCP that reselects a different AUSF producer instance to return the NF Instance ID of the new AUSF in the 3gpp-Sbi-Producer-Id header."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.1": {
+  "text": "5c0cc8f371f06712",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfApiVersionIsV1": {
+    "digest": "f3b4576807c559176aa0",
+    "match": true,
+    "observable": true,
+    "why": "The apiVersion shall be v1."
+   },
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "apiRoot and the URI structure follow TS 29.501."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "Request URIs follow apiRoot/nausf-upuprotection/v1 and the resource part of clause 6.3.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.2.1": {
+  "text": "70f9dc8d60fe60d1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "HTTP/2 is used as specified in clause 5 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.2.2.1": {
+  "text": "556fb3c5ae889ebe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Standard headers are used as in clause 5.2.2 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.2.2.2": {
+  "text": "d5cd08ea9f7dc628",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfBodiesHaveTheirMediaType": {
+    "digest": "91c6abc2761ef429c35a",
+    "match": true,
+    "observable": true,
+    "why": "Bodies are signalled as application/json, and Problem Details as application/problem+json."
+   },
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "JSON is used as indicated in clause 5.4 of TS 29.500."
+   },
+   "FiveG.Ausf.ausfContentTypesAreSupported": {
+    "digest": "b01cc663d52b4aa6c757",
+    "match": true,
+    "observable": true,
+    "why": "JSON and Problem Details content types are supported."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.2.3.1": {
+  "text": "1f1ce9e3eaaec0ab",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Custom headers follow clause 5.2.3 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.3.1": {
+  "text": "c8ed707669c28b26",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.onlyTheDefinedOperations": {
+    "digest": "05155d85fa6bfe9ecae0",
+    "match": true,
+    "observable": true,
+    "why": "Only the ue-upu custom operation is defined on this API."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The ue-upu custom operation is a POST on /{supi}/ue-upu."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.3.2.2": {
+  "text": "63d402d540cc3b06",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The resource URI is apiRoot/nausf-upuprotection/v1/{supi}/."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.3.2.3": {
+  "text": "191db34308573eff",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.onlyTheDefinedOperations": {
+    "digest": "05155d85fa6bfe9ecae0",
+    "match": true,
+    "observable": true,
+    "why": "No standard method is supported, so requests use only the defined custom operation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.3.2.4.1": {
+  "text": "cbfcb6ec654a42e6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "When an acknowledgement is requested the AUSF calculates and returns UPU-XMAC-IUE."
+   },
+   "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
+    "digest": "48e12e05206716ece957",
+    "match": true,
+    "observable": true,
+    "why": "The ue-upu custom operation is mapped to POST."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.3.2.4.2.1": {
+  "text": "1913d258dcbab84c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose": {
+    "digest": "b66549d1c71f1b48978e",
+    "match": true,
+    "observable": true,
+    "why": "The UDM uses ue-upu to obtain the UPU security material."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.3.2.4.2.2": {
+  "text": "3c7cdebcf021858f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfErrorMeansWhatItSays": {
+    "digest": "c66137af1c45b2bd7fc8",
+    "match": true,
+    "observable": true,
+    "why": "COUNTER_WRAP is sent with 503 and for its reason."
+   },
+   "FiveG.Ausf.ausfFailureHasAListedCode": {
+    "digest": "231de3d57fd0345674c3",
+    "match": true,
+    "observable": true,
+    "why": "Failure or redirection uses 307, 308, 503 or a mandatory common code."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A counter about to wrap gives 503."
+   },
+   "FiveG.Ausf.ausfRedirectionGivesAnotherUri": {
+    "digest": "63e86685e72c80096167",
+    "match": true,
+    "observable": true,
+    "why": "The Location of a 307/308 gives an alternative URI within the same AUSF or AUSF set."
+   },
+   "FiveG.Ausf.ausfSuccessHasItsCode": {
+    "digest": "d69b833a0f151a6df166",
+    "match": true,
+    "observable": true,
+    "why": "On success 200 OK is returned."
+   },
+   "FiveG.Ausf.ausfTargetMayBeNamed": {
+    "digest": "57846f2cab6f6cc1a686",
+    "match": true,
+    "observable": true,
+    "why": "The 307/308 answer may carry the 3gpp-Sbi-Target-Nf-Id header."
+   },
+   "FiveG.Ausf.protectionAnswerHasItsTypes": {
+    "digest": "7f2e18433f2bb8d69a96",
+    "match": true,
+    "observable": true,
+    "why": "The 200 body is a UpuSecurityInfo with UPU-MAC-IAUSF and CounterUPU."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "The POST body is a UpuInfo with the UPU data and the acknowledgement indication."
+   },
+   "FiveG.Ausf.scpMayRedirectAusfRequests": {
+    "digest": "4a0dbb1af10cd17cabee",
+    "match": true,
+    "observable": true,
+    "why": "An SCP may insert a RedirectResponse (NOTE 2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.6.2.2": {
+  "text": "0caa41c4578344ac",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfFeaturesAreTold": {
+    "digest": "9c89add3a8d40e7fc177",
+    "match": true,
+    "observable": true,
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.3.9 is supported."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "The request body fits UpuInfo with upuDataList and upuAckInd."
+   },
+   "FiveG.Ausf.transparentInfoMayBeSent": {
+    "digest": "d7955ce5dbcf9c4b9388",
+    "match": true,
+    "observable": true,
+    "why": "upuTransparentInfo may be present if the AUSF supports transparent containers."
+   },
+   "FiveG.Ausf.transparentInfoNeedsTheSupport": {
+    "digest": "caf0888e0b5bb1d8618b",
+    "match": true,
+    "observable": true,
+    "why": "upuTransparentInfo is sent only to an AUSF that supports receiving it."
+   },
+   "FiveG.Ausf.transparentInfoReplacesTheList": {
+    "digest": "a0af2afc75c2a4238732",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF ignores upuDataList when upuTransparentInfo is present."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.6.2.3": {
+  "text": "c5d12087f65e8192",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "upuXmacIue shall be included if the UDM requests the acknowledgement from the UE."
+   },
+   "FiveG.Ausf.protectionAnswerHasItsTypes": {
+    "digest": "7f2e18433f2bb8d69a96",
+    "match": true,
+    "observable": true,
+    "why": "The answer fits UpuSecurityInfo with its mandatory upuMacIausf and counterUpu."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.6.2.4": {
+  "text": "18aba3fbca8da9ae",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.defaultNssaiIsOfTheDefaults": {
+    "digest": "75438c052275ecf25177",
+    "match": true,
+    "observable": true,
+    "why": "The default configured S-NSSAIs should be a subset of defaultSingleNssais."
+   },
+   "FiveG.Ausf.defaultNssaiIsSubscribed": {
+    "digest": "d74fc163b7753565330f",
+    "match": true,
+    "observable": true,
+    "why": "The default configured S-NSSAIs shall be a subset of the union of singleNssais and defaultSingleNssais."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "UpuData attributes follow their types."
+   },
+   "FiveG.Ausf.routingIdGoesThroughNspaf": {
+    "digest": "86b74b3089dda61c9a2b",
+    "match": true,
+    "observable": true,
+    "why": "The UDM shall use Nspaf services to encapsulate the routing id in a secured packet."
+   },
+   "FiveG.Ausf.updateCarriesWhatChanges": {
+    "digest": "1691a70a67cf5d29168b",
+    "match": true,
+    "observable": true,
+    "why": "secPacket is present when the routing indicator is to be updated and defaultConfNssai when the Default configured NSSAI is."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.6.3.2": {
+  "text": "86d33c6ba942e0b0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.expectedMacWhenAckAsked": {
+    "digest": "a6d4788a42212cae7da8",
+    "match": true,
+    "observable": true,
+    "why": "upuAckInd true means UPU-XMAC-IUE shall be computed and returned."
+   },
+   "FiveG.Ausf.protectionAnswerHasItsTypes": {
+    "digest": "7f2e18433f2bb8d69a96",
+    "match": true,
+    "observable": true,
+    "why": "UpuMac and CounterUpu follow their patterns."
+   },
+   "FiveG.Ausf.protectionRequestHasItsTypes": {
+    "digest": "3070d0997f8012bb61fe",
+    "match": true,
+    "observable": true,
+    "why": "UpuHeader and UpuTransparentInfo follow their patterns and encodings."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.7.1": {
+  "text": "3b14df468ea13548",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "HTTP error handling follows clause 5.2.4 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.7.2": {
+  "text": "492f959b794a2619",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "Protocol error handling follows clause 5.2.7.2 of TS 29.500."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.7.3": {
+  "text": "277f7a729e6779f4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonErrorsMayBeUsed": {
+    "digest": "46efb0f49d96315e1daa",
+    "match": true,
+    "observable": true,
+    "why": "The common application errors of TS 29.500 may also be used."
+   },
+   "FiveG.Ausf.ausfErrorMeansWhatItSays": {
+    "digest": "c66137af1c45b2bd7fc8",
+    "match": true,
+    "observable": true,
+    "why": "COUNTER_WRAP is sent with 503 and for its reason."
+   },
+   "FiveG.Ausf.ausfReasonHasItsCode": {
+    "digest": "5d7c3d84d1b687ddecbb",
+    "match": true,
+    "observable": true,
+    "why": "A counter about to wrap gives 503 Service Unavailable."
+   },
+   "FiveG.Ausf.protectionWaitsForANewKausf": {
+    "digest": "3af39dca78f0161e9b30",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF suspends the UPU protection service for the UE until a new KAUSF is generated."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.8": {
+  "text": "8c5fb932c5250888",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfAccessMayUseOauth": {
+    "digest": "e96316975e8949a2a4d3",
+    "match": true,
+    "observable": true,
+    "why": "Access to the UPUProtection API may be authorized by OAuth2."
+   },
+   "FiveG.Ausf.ausfScopesAreTheDefinedOnes": {
+    "digest": "827aae3a1373179a8c2d",
+    "match": true,
+    "observable": true,
+    "why": "The API defines the single scope nausf-upuprotection and no other."
+   },
+   "FiveG.Ausf.ausfTokenIsObtainedFirst": {
+    "digest": "8de64573018090868e98",
+    "match": true,
+    "observable": true,
+    "why": "If OAuth2 is used the consumer obtains a token before consuming the UPUProtection API."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.9": {
+  "text": "9a3ea6ea56594eb5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfCommonClausesAreFollowed": {
+    "digest": "f934ddcb852af363e9e2",
+    "match": true,
+    "observable": true,
+    "why": "The features are negotiated with the mechanism of clause 6.6 of TS 29.500."
+   },
+   "FiveG.Ausf.ausfExtendedRedirectionIsSupported": {
+    "digest": "6f00800ba201570aea53",
+    "match": true,
+    "observable": true,
+    "why": "ES3XX is mandatory, so it is supported."
+   },
+   "FiveG.Ausf.ausfFeatureIsCarriedOut": {
+    "digest": "540e20537cb9d8fbc381",
+    "match": true,
+    "observable": true,
+    "why": "A consumer with ES3XX handles 307/308 for any operation, and an AUSF with upuTransparentSupport registers it."
+   },
+   "FiveG.Ausf.ausfOldRedirectionWithoutTheFeature": {
+    "digest": "e37649536866b292b6d4",
+    "match": true,
+    "observable": true,
+    "why": "A consumer without ES3XX only supports the Release 15 redirection."
+   },
+   "FiveG.Ausf.transparentFeaturesAreOptional": {
+    "digest": "e2d8ed7a3a46fdea1b5a",
+    "match": true,
+    "observable": true,
+    "why": "upuTransparentSupport is optional."
+   },
+   "FiveG.Ausf.transparentInfoNeedsTheSupport": {
+    "digest": "caf0888e0b5bb1d8618b",
+    "match": true,
+    "observable": true,
+    "why": "The UDM sends UPU transparent information only to an AUSF that registered its support."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.10": {
+  "text": "84481ed7bf55ac92",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ausf.ausfRedirectionMayBeUsed": {
+    "digest": "90764f83f82310d34add",
+    "match": true,
+    "observable": true,
+    "why": "A request may be redirected to another AUSF service instance with 307 or 308."
+   },
+   "FiveG.Ausf.newAusfIsNamed": {
+    "digest": "fc47db7f4b8a143377e5",
+    "match": true,
+    "observable": true,
+    "why": "An AUSF redirecting to another AUSF of its set shall name it in 3gpp-Sbi-Target-Nf-Id."
+   },
+   "FiveG.Ausf.scpNamesTheNewAusf": {
+    "digest": "69f639897190220a0921",
+    "match": false,
+    "observable": true,
+    "why": "It requires the NF service instance ID in 3gpp-Sbi-Producer-Id, which the text does not ask and TS 29.500 only recommends."
+   }
+  },
+  "missing": [
+   "No accepted item requires an SCP that reselects a different AUSF producer instance to return the NF Instance ID of the new AUSF in the 3gpp-Sbi-Producer-Id header."
+  ],
+  "out": null,
+  "failed": 0
+ }
+}
