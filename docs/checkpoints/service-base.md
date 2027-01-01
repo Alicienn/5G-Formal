@@ -108,3 +108,9 @@ Protocol, written on 2026-12-30 before any rule: 6.1 without its data model, 6.3
 **Check of the reported problems**, 2026-12-30: a new agent of Opus 5.5 took 29.510/1 to 19, 38.321/12 to 16 and 24.501/202 for **$2.60**: 19 confirmed, 6 rejected, 4 more found, not checked by anyone else (29.510/20 to 22, 38.321/17). No rule contradicts a rejection. One can say more: the event of a change to CANARY_RELEASE (29.510/19), which `eventIsOfTheOccasion` leaves open, is fixed by the note of table 6.1.6.3.6-1, for the slice on 6.1.6.
 
 29.510 6.1 without its data model, 6.3 and 6.4 done on 2026-12-30 for **$17.32** by an agent of Opus 5.6, alone: 73 new rules, 24 older ones that now cite these clauses, 9 problems of the text, 29.510/23 to 31, not checked yet. No forbidden source was opened. One more rule is contradicted by a capture, `createdResourceIsAtItsUri`: Open5GS answers a registration with a relative Location where the table gives the whole URI. The rule stays. Of the NRF, 6.1.6 and 6.2 are left.
+
+# First readings of 29.500 and 29.510, and the AUSF
+
+2027-01-01, three new readers of Opus 5.5. 29.500: 185 of 194 clauses without remark, **$13.25**. 29.510: 127 of 131, **$5.48**; the table of the parameters of a discovery (6.2.3.2.3.1) was hardly written, and 28 of its demands are missing. A repair is under way.
+
+29.509 (AUSF) and 29.511 (5G-EIR), by an author on Opus 5.6, for **$19.66**: 117 rules in `FiveG/Ausf/` and `FiveG/Eir/`, no new conflict, 16 problems of the text, not checked yet. Since the readings of 29.500 end when a rule gets one more source, the author cites nothing of the new clauses in the shared rules and states what they repeat in short rules of its own.
