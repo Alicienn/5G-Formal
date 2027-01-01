@@ -258,19 +258,21 @@ abbrev reconfCompleteLocations : Rule (RrcDeed [submission rrcReconfigurationCom
 def reconfCompleteLocations.watch : Watch reconfCompleteLocations where read := rrcDeeds [submission rrcReconfigurationComplete]
 
 /-! The configurations whose applicability the UE reports. A CSI-ReportConfig is named by its reportConfigId, an ApplicabilitySetConfigCSI by `reconfSet` of its identity.
-The message has those that it adds or modifies in `csi-ReportConfigToAddModList` and `applicabilityConfigToAddModList`: once for each serving cell, and `… of 1` for each one in the serving cell 1. Of the first, only those for prediction are written, as `resumePredicts` says. -/
+The message has those that it adds or modifies in `csi-ReportConfigToAddModList` and `applicabilityConfigToAddModList`: once for each serving cell, and `… of 1` for each one in the serving cell 1. A CSI-ReportConfig there counts as one for prediction unless `reconfNoPrediction` says that it is not. -/
 def reconfSet (id : String) : String := "set " ++ id
 def reconfPredictLists : List String := ["csi-ReportConfigToAddModList", "applicabilityConfigToAddModList"]
+/-- Fact: this CSI-ReportConfig, as the UE has it after the message, has neither csi-InferencePrediction nor configurationForBM-PredictionAndDataCollection with a reportQuantity-r19 of p-CRI, p-SSB-Index, p-CRI-RSRP or p-SSB-Index-RSRP. -/
+def reconfNoPrediction (cell id : String) : Act := { verb := "has without any prediction to report the CSI-ReportConfig of the serving cell", name := cell, value := id }
 /-- Facts: the UE stores this ApplicabilitySetConfigCSI for the serving cell; the prediction of this CSI-ReportConfig is asked for only by configurationForBM-PredictionAndDataCollection, without csi-InferencePrediction; the applicability status of this one has changed since the last message with applicabilityReportList. -/
 def reconfHasSet (cell id : String) : Act := { verb := "stores the ApplicabilitySetConfigCSI of the serving cell", name := cell, value := reconfSet id }
 def reconfBmOnly (cell id : String) : Act := { verb := "has without csi-InferencePrediction the CSI-ReportConfig of the serving cell", name := cell, value := id }
 def reconfStatusChanged (cell id : String) : Act := { verb := "has a changed applicability status in the serving cell", name := cell, value := id }
 def reconfBmDisabled := "disableApplicabilityCSI-ReportConfig"
-/-- The pairs of a serving cell and a configuration that the answer reports: those of the message, and those configured whose status has changed; while disableApplicabilityCSI-ReportConfig is configured, without those that only configurationForBM-PredictionAndDataCollection asks for. -/
+/-- The pairs of a serving cell and a configuration that the answer reports: those of the message, and those configured whose status has changed; while disableApplicabilityCSI-ReportConfig is configured, without those that only configurationForBM-PredictionAndDataCollection asks for; never a CSI-ReportConfig that is not for prediction. -/
 def reconfApplicable {l : List Act} (x : RrcDeed l) : List (String × String) :=
   let here := reconfPredictLists.flatMap fun f => (x.message.all f).flatMap fun c => (x.message.all (resumeEntryOf f c)).map fun id => (c, id)
   let stored := (x.known.filter fun a => (a.verb == (resumePredicts "" "").verb || a.verb == (reconfHasSet "" "").verb) && x.is (reconfStatusChanged a.name a.value)).map fun a => (a.name, a.value)
-  (here ++ stored.filter fun p => !here.contains p).filter fun (c, id) => !((x.message.has reconfBmDisabled || x.is (configuredWith reconfBmDisabled)) && x.is (reconfBmOnly c id))
+  (here ++ stored.filter fun p => !here.contains p).filter fun (c, id) => x.isNot (reconfNoPrediction c id) && !((x.message.has reconfBmDisabled || x.is (configuredWith reconfBmDisabled)) && x.is (reconfBmOnly c id))
 def reconfApplicabilityRight {l : List Act} (x : RrcDeed l) : Bool :=
   let due := reconfApplicable x
   (due.all fun (c, id) => ((x.sent.all "applicabilityReportList").filter (· == c)).length == 1 && ((x.sent.all (resumeEntryOf "applicabilityInfoReportList" c)).filter (· == id)).length == 1 &&
@@ -278,7 +280,7 @@ def reconfApplicabilityRight {l : List Act} (x : RrcDeed l) : Bool :=
     x.sent.has (resumeEntryOf "releaseConfigurationPreference" (c ++ " " ++ id)) == (x.sent.get (resumeStatusOf c id) == some "inapplicable" && x.is (resumePrefersRelease c id))) &&
   ((x.sent.all "applicabilityReportList").all fun c => (due.map (·.1)).contains c && (x.sent.all (resumeEntryOf "applicabilityInfoReportList" c)).all fun id => due.contains (c, id))
 /-- RRCReconfigurationComplete reports in applicabilityReportList each CSI-ReportConfig for prediction and each ApplicabilitySetConfigCSI that the message adds or modifies, or that the UE has and whose applicability status has changed since the last message with that list. A CSI-ReportConfig for prediction is one with csi-InferencePrediction, or, unless disableApplicabilityCSI-ReportConfig is configured, one with configurationForBM-PredictionAndDataCollection and a reportQuantity-r19 of p-CRI, p-SSB-Index, p-CRI-RSRP or p-SSB-Index-RSRP.
-    The list has one entry, with applicabilityCellId, for each serving cell that has one of them, and in it one entry for each, with its reportConfigId or its applicabilitySetConfigId, and its applicability status, with releaseConfigurationPreference if that is inapplicable and the UE prefers its release. There is no entry for another cell or configuration. -/
+    The list has one entry, with applicabilityCellId, for each serving cell that has one of them, and in it one entry for each, with its reportConfigId or its applicabilitySetConfigId, and its applicability status, with releaseConfigurationPreference if that is inapplicable and the UE prefers its release. There is no entry for another cell or configuration, such as a CSI-ReportConfig of the message that is not for prediction. -/
 abbrev reconfCompleteApplicability : Rule (RrcDeed [submission rrcReconfigurationComplete]) where
   sources := [⟨"38.331", "5.3.5.3"⟩]
   strength := .must
@@ -286,7 +288,7 @@ abbrev reconfCompleteApplicability : Rule (RrcDeed [submission rrcReconfiguratio
   applies x := reconfCompletes x
   demands x := reconfApplicabilityRight x
   respected := reconfRich
-  broken := reconfAnswer [] [("applicabilityReportList", "1")] [reconfHasSet "1" "7", reconfStatusChanged "1" (reconfSet "7")] [(resumeStatusOf "1" (reconfSet "7"), "applicable")]
+  broken := reconfAnswer [("csi-ReportConfigToAddModList", "1"), ("csi-ReportConfigToAddModList of 1", "4")] [("applicabilityReportList", "1"), ("applicabilityInfoReportList of 1", "4"), (resumeStatusOf "1" "4", "applicable")] [reconfNoPrediction "1" "4"] [(resumeStatusOf "1" "4", "applicable")]
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reconfCompleteApplicability.watch : Watch reconfCompleteApplicability where read := rrcDeeds [submission rrcReconfigurationComplete]

@@ -15,3 +15,5 @@ First readings of the second part, and the repair of what readers left open in s
 The third part (6.10 to 6.17, 8, 9 and annex A), the same day, by another author on Opus 5.6, for **$7.13**: 409 rules, the derivation of each key compared octet by octet, 15 problems of the text. No capture shows these rules: they rest on their examples and on events that the nodes declare.
 
 The fourth part (7, 7A, 7B, 10 to 12, 14 to 18, annexes B, C and D), the night after, by another author on Opus 5.6, for **$10.17**: 556 rules, 29 problems of the text. The schemes that conceal the identity are computed, curves included, and proved against the test data of annex C.4.
+
+The fifth part (clause 13, the services between functions and between operators), 2 January 2027, by another author on Opus 5.6, for **$6.73**: 277 rules, 14 problems of the text. 33.501 is now written whole.

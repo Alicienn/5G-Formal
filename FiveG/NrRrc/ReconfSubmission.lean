@@ -130,6 +130,8 @@ def reconfStepsAround.watch : Watch reconfStepsAround where read := rrcDeeds (re
 
 def reconfReportsHo := actsAs "5.7.10.6"
 def reconfReportsPsCell := actsAs "5.7.10.7"
+/-- Fact, on the completion of the sync of the SCG: the RRCReconfiguration that asked for it came on SRB3, in no DLInformationTransferMRDC. -/
+def reconfSyncOnSrb3 := fact "with the sync of the SCG asked for by an RRCReconfiguration on SRB3, in no DLInformationTransferMRDC"
 /-- The stored message is applied after a cell selection made while T311 ran. -/
 def reconfAfterT311 {l : List Act} (x : RrcDeed l) : Bool := (x.is reconfByCond && x.is reconfCondAfterT311) || (x.is reconfByLtm && x.is reconfLtmAfterT311)
 /-- Once the Random Access of a sync of the MCG succeeds, or its LTM cell switch, a UE with the successHO-Config of the source PCell determines the successful handover report as 5.7.10.6 says, if the message did not come while T316 ran; not without that configuration, nor if the message came while T316 ran and was applied upon a cell selection made while T311 ran. The text can be read in two ways for a message that came while T316 ran but was not applied upon such a selection: the rule leaves it open. -/
@@ -145,15 +147,15 @@ abbrev reconfReportsHandover : Rule (RrcDeed [reconfReportsHo]) where
   broken_ok := by decide +kernel
 def reconfReportsHandover.watch : Watch reconfReportsHandover where read := rrcDeeds [reconfReportsHo]
 
-/-- Once the Random Access of a sync of the SCG succeeds, a UE in NR-DC that has the successPSCell-Config of the source PSCell or of the PCell determines the report of a successful PSCell change or addition as 5.7.10.7 says; not without that configuration, nor after the Random Access to the MCG. -/
+/-- Once the Random Access of a sync of the SCG succeeds, a UE in NR-DC that has the successPSCell-Config of the source PSCell, or, unless the message came on SRB3 in no DLInformationTransferMRDC, that of the PCell, determines the report of a successful PSCell change or addition as 5.7.10.7 says; not without such a configuration, nor after the Random Access to the MCG. -/
 abbrev reconfReportsPsCellChange : Rule (RrcDeed [reconfReportsPsCell]) where
   sources := [⟨"38.331", "5.3.5.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.after (reconfAccessDone "SCG") ∧ reconfInNrDc x) ∨ x.after (reconfAccessDone "MCG")
-  demands x := x.done = (x.after (reconfAccessDone "SCG") && (x.is (reconfPsCellConfigOf "source PSCell") || x.is (reconfPsCellConfigOf "source PCell")))
+  demands x := x.done = (x.after (reconfAccessDone "SCG") && (x.is (reconfPsCellConfigOf "source PSCell") || (x.is (reconfPsCellConfigOf "source PCell") && x.isNot reconfSyncOnSrb3)))
   respected := reconfDoneAt (reconfAccessDone "SCG") [] reconfReportsPsCell [generalNrScg, reconfPsCellConfigOf "source PSCell"]
-  broken := reconfDoneAt (reconfAccessDone "SCG") [] reconfReportsPsCell [generalNrScg, reconfPsCellConfigOf "source PSCell"] (done := false)
+  broken := reconfDoneAt (reconfAccessDone "SCG") [] reconfReportsPsCell [generalNrScg, reconfPsCellConfigOf "source PCell", reconfSyncOnSrb3]
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reconfReportsPsCellChange.watch : Watch reconfReportsPsCellChange where read := rrcDeeds [reconfReportsPsCell]

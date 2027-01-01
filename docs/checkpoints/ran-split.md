@@ -5,3 +5,5 @@
 The information elements (9.3), the same day, by another author on Opus 5.6, for **$15.62**: 904 rules over 386 clauses, every row and every type compared with the ASN.1, those named by the messages included; 31 more problems of the text. Not expressed: a default that applies when its element is absent, and conditions that the receiver cannot see in the message.
 
 The procedures (clause 8), the same day, by a third author on Opus 5.6, for **$18.63**, a second pass included: 541 rules over 236 clauses, then 84 rules on what each message is for, which the first reading of the messages had found missing. F1AP is now written whole: about 2,100 rules for $46.70. First readings: 71 of 117 clauses of the messages (23 refused mostly because the reader followed a table that the ASN.1 overrules), then nearly all the elements.
+
+First reading of the procedures: 32 of the 42 clauses 8.1 to 8.3.1.2, for $4.49.

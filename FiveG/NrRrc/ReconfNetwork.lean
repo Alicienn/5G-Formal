@@ -20,9 +20,9 @@ def reconfScgBhChannel := networkSees "a BH RLC channel set up in the SCG"
 def reconfOnSrb3 := fact "sending the message on SRB3"
 def reconfNeedsMn := fact "sending a configuration that requires the MN to be involved"
 
-/-- The message sets up something that waits for AS security: a radio bearer other than SRB1, a BH RLC channel, NCR-Fwd or the NCR-RNTI, a Uu Relay RLC channel, a PC5 Relay RLC channel other than SL-RLC0 and SL-RLC1, an SCG, an SCell, an indirect path for MP. -/
+/-- The message sets up something that waits for AS security: a radio bearer other than SRB1, a BH RLC channel, NCR-Fwd or the NCR-RNTI, a Uu Relay RLC channel, a PC5 Relay RLC channel of an L2 relay or remote UE, U2N or U2U, an SCG, an SCell, an indirect path for MP. Any PC5 Relay RLC channel in sl-RLC-ChannelToAddModList counts: SL-RLC0 and SL-RLC1, which need no security, have the configurations of 9.1.1.4 and 9.2.4 and are in no list. -/
 def reconfSetsUpMore (m : RrcMessage) : Bool :=
-  (m.all generalSrbAdd).any (· != "1") || generalAddsBearer m || (m.all "sl-PC5-RelayRLC-ChannelToAddModList").any (fun c => c != "SL-RLC0" && c != "SL-RLC1") ||
+  (m.all generalSrbAdd).any (· != "1") || generalAddsBearer m || m.has "sl-RLC-ChannelToAddModList" ||
   ["bh-RLC-ChannelToAddModList", "ncr-FwdConfig", "ncr-RNTI", "uu-RelayRLC-ChannelToAddModList", "secondaryCellGroup", "mrdc-SecondaryCellGroupConfig", "sCellToAddModList", "sl-IndirectPathAddChange",
    "n3c-IndirectPathAddChange", "n3c-ExtIndirectPathAddChange"].any (reconfSets m)
 /-- AS security is activated, and SRB2 is set up and not suspended, with a DRB or multicast MRB; one of these kinds of UE needs SRB2 only. -/
@@ -90,7 +90,7 @@ abbrev reconfOnlyConnected : Rule (RrcDeed reconfSendings) where
   broken_ok := by decide +kernel
 def reconfOnlyConnected.watch : Watch reconfOnlyConnected where read := rrcDeeds reconfSendings
 
-/-- Before AS security is activated, the network does not set up a radio bearer other than SRB1, a BH RLC channel, NCR-Fwd or the NCR-RNTI, a Uu Relay RLC channel, a PC5 Relay RLC channel other than SL-RLC0 and SL-RLC1, an SCG, an SCell, or an indirect path for MP. -/
+/-- Before AS security is activated, the network does not set up a radio bearer other than SRB1, a BH RLC channel, NCR-Fwd or the NCR-RNTI, a Uu Relay RLC channel, a PC5 Relay RLC channel other than SL-RLC0 and SL-RLC1, for L2 U2N relay and remote UEs as for L2 U2U ones, an SCG, an SCell, or an indirect path for MP. -/
 abbrev reconfWaitsForSecurity : Rule (RrcDeed reconfSendings) where
   sources := [⟨"38.331", "5.3.5.2"⟩]
   strength := .must
@@ -190,15 +190,25 @@ abbrev reconfRecoveryOnSrb3 : Rule (RrcDeed [submission dlInformationTransferMrd
   broken_ok := by decide +kernel
 def reconfRecoveryOnSrb3.watch : Watch reconfRecoveryOnSrb3 where read := rrcDeeds [submission dlInformationTransferMrdc, submission ulInformationTransferMrdc]
 
-/-- In (NG)EN-DC and NR-DC, a UE may use SRB3 for measurement reports, for the reports of its assistance information for power savings, and, as IAB-node, for reports on its IP addresses, where the MN need not be involved. -/
+/-- The fields of UEAssistanceInformation with a preference for power saving, as 5.7.4.1 names them: on DRX, the aggregated bandwidth, the secondary component carriers, the MIMO layers and the scheduling offset. Its other fields. -/
+def reconfPowerFields : List String :=
+  ["drx-Preference", "maxBW-Preference", "maxBW-PreferenceFR2-2", "maxCC-Preference", "maxMIMO-LayerPreference", "maxMIMO-LayerPreferenceFR2-2", "minSchedulingOffsetPreference", "minSchedulingOffsetPreferenceExt"]
+def reconfOtherAssistance : List String :=
+  ["delayBudgetReport", "overheatingAssistance", "idc-Assistance", "releasePreference", "sl-UE-AssistanceInformationNR", "referenceTimeInfoPreference", "ul-GapFR2-Preference", "musim-Assistance",
+   "rlm-MeasRelaxationState", "bfd-MeasRelaxationState", "nonSDT-DataIndication", "scg-DeactivationPreference", "uplinkData", "rrm-MeasRelaxationFulfilment", "propagationDelayDifference", "idc-FDM-Assistance",
+   "idc-TDM-Assistance", "multiRx-PreferenceFR2", "flightPathInfoAvailable", "ul-TrafficInfo", "n3c-RelayUE-InfoList", "sl-PRS-UE-AssistanceInformationNR", "gapOccasionCancelRatio", "lpwus-OffsetPreference",
+   "applicabilityReportList", "dataCollectionPreference", "loggedDataCollectionAssistance", "assisted-SSB-MTC-MG-Report", "fbs-Preference"]
+/-- The message is no UEAssistanceInformation, or one for power savings only. -/
+def reconfForPower {l : List Act} (x : RrcDeed l) : Bool := x.sent.name != ueAssistanceInformation || (reconfPowerFields.any x.sent.has && !reconfOtherAssistance.any x.sent.has)
+/-- In (NG)EN-DC and NR-DC, a UE may use SRB3 for measurement reports, for the reports of its assistance information for power savings, with no other assistance information in them, and, as IAB-node, for reports on its IP addresses, where the MN need not be involved. -/
 abbrev reconfReportsOnSrb3 : Rule (RrcDeed [submission measurementReport, submission ueAssistanceInformation, submission iabOtherInformation]) where
   sources := [⟨"38.331", "5.3.5.1"⟩]
   strength := .may
   actors := ["UE"]
-  applies x := x.is reconfOnSrb3 ∧ x.isNot reconfNeedsMn ∧ (reconfInEnDc x ∨ reconfInNrDc x) ∧ x.is asSecurityOn
+  applies x := x.is reconfOnSrb3 ∧ x.isNot reconfNeedsMn ∧ (reconfInEnDc x ∨ reconfInNrDc x) ∧ x.is asSecurityOn ∧ reconfForPower x
   demands x := x.done = true
   respected := upon (meetsInRrc "a report triggered") (submitsRrc { name := measurementReport }) [generalNrScg, asSecurityOn, reconfOnSrb3]
-  broken := upon (meetsInRrc "a report triggered") (submitsRrc { name := measurementReport }) [generalNrScg, asSecurityOn, reconfOnSrb3] (done := false)
+  broken := upon (meetsInRrc "a report triggered") (submitsRrc { name := ueAssistanceInformation, fields := [("drx-Preference", present)] }) [generalNrScg, asSecurityOn, reconfOnSrb3] (done := false)
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reconfReportsOnSrb3.watch : Watch reconfReportsOnSrb3 where read := rrcDeeds [submission measurementReport, submission ueAssistanceInformation, submission iabOtherInformation]
