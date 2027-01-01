@@ -428,109 +428,109 @@
  "8.2.1.2": {
   "text": "5e59d5625b8dda32",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.acceptedFlowHasADrb": {
     "digest": "0550ddf8e7fb2536dc88",
     "match": true,
     "observable": true,
-    "why": "Each accepted QoS flow not associated with an MBS QoS flow must be associated with an established DRB."
+    "why": "Each accepted QoS flow not tied to an MBS QoS flow must be associated with an established DRB."
    },
    "FiveG.Ngap.acceptsOnlyWhatItFulfils": {
     "digest": "83a9a32b01ed3e7f55c3",
     "match": true,
     "observable": true,
-    "why": "Acceptance is allowed only if the requested QoS, or with notification control an alternative set, can be fulfilled, so otherwise the flow must not be accepted."
+    "why": "The node may accept with alternative sets only when notification control is enabled and some set can be fulfilled, so it must not accept otherwise."
    },
    "FiveG.Ngap.allocatesOrFreesResources": {
     "digest": "5cc0d1cc17a7031404a7",
     "match": true,
     "observable": true,
-    "why": "With resources available the node allocates resources over NG and Uu for each PDU session to set up."
+    "why": "With resources available the node allocates resources over NG and Uu, and frees them on release."
    },
    "FiveG.Ngap.amfTransfersToSmf": {
     "digest": "89aa339abf5174771ddf",
     "match": true,
     "observable": true,
-    "why": "The AMF transfers the response and unsuccessful transfers transparently to the SMF of the PDU session."
+    "why": "The AMF must transfer the transfer IE transparently to the SMF of the session."
    },
    "FiveG.Ngap.amfUsesIes": {
     "digest": "dae6b197860643fab8a2",
     "match": true,
     "observable": true,
-    "why": "The AMF handles the User Location Information and the other IEs the text gives it, as specified in TS 23.501."
+    "why": "The AMF must handle the listed IEs as the text says."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The request must be answered by its response."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.closesInterruptedProcedure": {
     "digest": "b18b1aba0618cde7cf79",
     "match": true,
     "observable": true,
-    "why": "When interrupting for a handover the node sends the response and then triggers the handover."
+    "why": "When it interrupts the procedure for a handover the node must send the response and trigger the handover."
    },
    "FiveG.Ngap.commonNetworkInstancePrevails": {
     "digest": "b09d795c4ce2e9809cc1",
     "match": true,
     "observable": true,
-    "why": "The Network Instance is used only when the Common Network Instance is absent, so it must not be used when the Common Network Instance is present."
+    "why": "The Network Instance IE is not used when the Common Network Instance IE is present."
    },
    "FiveG.Ngap.establishesADrb": {
     "digest": "ee49b094ecba76e9d80b",
     "match": true,
     "observable": true,
-    "why": "When resources are available for a requested PDU session the NG-RAN node must establish at least one DRB."
+    "why": "With resources available the node must establish at least one DRB for the session."
    },
    "FiveG.Ngap.executesTheRequest": {
     "digest": "bce72f7eca4f1285d62d",
     "match": true,
     "observable": true,
-    "why": "With resources available the node must execute the requested configuration."
+    "why": "The node must execute the requested configuration under the stated conditions."
    },
    "FiveG.Ngap.failedSessionHasACause": {
     "digest": "2c07442e351cd572ec5a",
     "match": true,
     "observable": true,
-    "why": "Each PDU session that failed carries an Unsuccessful Transfer with a cause value."
+    "why": "Each failed PDU session is reported with a cause."
    },
    "FiveG.Ngap.givesAppropriateCause": {
     "digest": "f13f9b1d56a670158f67",
     "match": true,
     "observable": true,
-    "why": "Failure reports must carry an appropriate cause value, including when the procedure is interrupted by a handover."
+    "why": "Failure reports must carry an appropriate cause value, as the text says."
    },
    "FiveG.Ngap.givesPreciseCause": {
     "digest": "7c99258368777c0225e3",
     "match": true,
     "observable": true,
-    "why": "Cause values for failed PDU sessions and QoS flows should be precise enough for the SMF to know the reason."
+    "why": "The cause for a failed session or flow should be precise enough for the SMF."
    },
    "FiveG.Ngap.includesOnlyPreemptable": {
     "digest": "3f60b76baa27929740a0",
     "match": true,
     "observable": true,
-    "why": "A QoS flow is included in the pre-emption process exactly when it is 'pre-emptable'."
+    "why": "Pre-emptable flows are included in the pre-emption process and not pre-emptable ones are not."
    },
    "FiveG.Ngap.includesTheReplyDue": {
     "digest": "f0319869cc59955aa568",
     "match": true,
     "observable": true,
-    "why": "If supported, the node must include the reply the text ties to each received IE, for example the Redundant DL QoS Flow per TNL Information, the Uplink TL Container or the PDU Set based Handling Indicator."
+    "why": "When the node supports the function it must include the reply IE that the text ties to the received IE."
    },
    "FiveG.Ngap.indicatesTheSetFulfilled": {
     "digest": "60125e086fed23c533ab",
     "match": true,
     "observable": true,
-    "why": "When the node accepts while fulfilling an alternative QoS parameters set it must indicate that set in the Current QoS Parameters Set Index IE."
+    "why": "When accepting with an alternative set the node must indicate its index, and not otherwise."
    },
    "FiveG.Ngap.initiatesImsVoiceFallback": {
     "digest": "30861f6f36517772c9c3",
     "match": true,
     "observable": true,
-    "why": "A node unable to support IMS voice must initiate EPS fallback or RAT fallback."
+    "why": "A node not able to support IMS voice must initiate EPS or RAT fallback."
    },
    "FiveG.Ngap.lastRetentionValuesPrevail": {
     "digest": "f142446c5900dda0658b",
@@ -542,233 +542,239 @@
     "digest": "8beff0b70fbe43a0f426",
     "match": true,
     "observable": true,
-    "why": "The request must contain at least one PDU session resource and list each PDU session resource to set up."
+    "why": "The request must list at least one PDU session and each session to set up."
    },
    "FiveG.Ngap.mayAcceptWithAlternatives": {
     "digest": "b0edc9c8cbdcd4d7ee88",
     "match": true,
     "observable": true,
-    "why": "With notification control enabled and at least one parameter set that can be fulfilled, the node may accept the QoS flow."
+    "why": "With notification control enabled and some set fulfillable, the node may accept the QoS flow."
    },
    "FiveG.Ngap.mayAllocateFurtherBearer": {
     "digest": "cadf3bd3b14a1ab1c3a7",
     "match": true,
     "observable": true,
-    "why": "The NG-RAN node may allocate an additional NG-U bearer for some or all of the requested QoS flows when the additional UL tunnel information is proposed."
+    "why": "The node may allocate an additional NG-U bearer for some or all of the requested QoS flows."
    },
    "FiveG.Ngap.mayCompressEthernet": {
     "digest": "0cd286ff997b1b4bcc41",
     "match": true,
     "observable": true,
-    "why": "For an ethernet PDU session the node may perform header compression."
+    "why": "Header compression may be performed for an ethernet PDU session."
    },
    "FiveG.Ngap.mayInterruptForHandover": {
     "digest": "87653bb20644a857e27d",
     "match": true,
     "observable": true,
-    "why": "If a handover becomes necessary the node may interrupt the ongoing procedure."
+    "why": "The node may interrupt the procedure when a handover becomes necessary."
    },
    "FiveG.Ngap.mayPreemptAnyUe": {
     "digest": "c98b01bae56032b33fa8",
     "match": true,
     "observable": true,
-    "why": "Pre-emption may be done for QoS flows of the same UE or of other UEs."
+    "why": "Pre-emption may concern flows of the same UE or of other UEs."
    },
    "FiveG.Ngap.mayReportAnDelayBudget": {
     "digest": "2a87ac5fbf1346d3da18",
     "match": true,
     "observable": true,
-    "why": "With a Burst Arrival Time in the TSC Assistance Information Uplink the node may include the AN Packet Delay Budget Uplink."
+    "why": "The node may include the AN Packet Delay Budget Uplink when Burst Arrival Time was given."
    },
    "FiveG.Ngap.mayTriggerPreemption": {
     "digest": "4878aa209c9520af88f7",
     "match": true,
     "observable": true,
-    "why": "A flow marked 'may trigger pre-emption' may trigger pre-emption when the resource situation requires so."
+    "why": "A request marked 'may trigger pre-emption' may trigger it when resources require."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "Optional uses the text permits, such as the RAN Paging Priority, the Additional QoS Flow Information, the ARP for unconditional setup and the PDU Session Pair ID."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.neverCompressesUnstructured": {
     "digest": "dfa75a52c117ba11acac",
     "match": true,
     "observable": true,
-    "why": "For an unstructured PDU session the node must not perform header compression."
+    "why": "No header compression for an unstructured PDU session."
    },
    "FiveG.Ngap.ngEnbFollows33501": {
     "digest": "7aa848adcdb75d9cd068",
     "match": true,
     "observable": true,
-    "why": "An ng-eNB handling the Security Indication must behave as specified in TS 33.501."
+    "why": "An ng-eNB follows TS 33.501 for user plane security."
    },
    "FiveG.Ngap.notifiesPreferredProtection": {
     "digest": "15b9cc636dc0d0abcfde",
     "match": true,
     "observable": true,
-    "why": "For 'preferred' the node must report whether it performed the protection in the Integrity Protection Result or Confidentiality Protection Result IE."
+    "why": "For 'preferred' protection the node must report whether it performed it."
+   },
+   "FiveG.Ngap.omitsDelayBudgetWithoutBurst": {
+    "digest": "f7248720015749bb3ba6",
+    "match": true,
+    "observable": true,
+    "why": "The AN Packet Delay Budget Uplink is only indicated when Burst Arrival Time was given, so by 4.1 it must be left out otherwise."
    },
    "FiveG.Ngap.omitsUnneededProtection": {
     "digest": "164385a3502f87a4a193",
     "match": true,
     "observable": true,
-    "why": "An indication set to 'not needed' forbids user plane integrity protection or ciphering respectively."
+    "why": "Protection indicated as 'not needed' must not be performed."
    },
    "FiveG.Ngap.passesNasOfRequest": {
     "digest": "b0dd5eafcb88d614e8e6",
     "match": true,
     "observable": true,
-    "why": "A NAS-PDU IE included at message level must be passed to the UE."
+    "why": "The NAS-PDU IE received in the request must be passed to the UE."
    },
    "FiveG.Ngap.passesNasOfSession": {
     "digest": "97b262ea63ed0eb0351e",
     "match": true,
     "observable": true,
-    "why": "The PDU Session NAS-PDU of each successfully established PDU session must be passed to the UE."
+    "why": "The PDU Session NAS-PDU of a successful session must be passed to the UE."
    },
    "FiveG.Ngap.performsPreferredProtection": {
     "digest": "e0288ab60dc3d66d2a82",
     "match": true,
     "observable": true,
-    "why": "For 'preferred' the node should, if supported, perform the protection."
+    "why": "For 'preferred' protection the node should, if supported, perform it."
    },
    "FiveG.Ngap.performsRequiredProtection": {
     "digest": "a8b00a4bd9d8125514a3",
     "match": true,
     "observable": true,
-    "why": "A gNB able to do so must perform the protection marked 'required'."
+    "why": "A gNB must perform a required protection when it can."
    },
    "FiveG.Ngap.preemptsLowerPriorityFirst": {
     "digest": "0397729af65884d9b603",
     "match": true,
     "observable": true,
-    "why": "Only lower priority QoS flows are pre-empted, in ascending order of priority."
+    "why": "Pre-emption only takes flows of lower priority, in ascending order of priority."
    },
    "FiveG.Ngap.rejectsImpossibleProtection": {
     "digest": "67bcab8ebeb53da92acc",
     "match": true,
     "observable": true,
-    "why": "A gNB that cannot perform required integrity protection or ciphering must reject the PDU session setup with a cause value."
+    "why": "When a required protection cannot be performed, a gNB must reject the session with a cause."
    },
    "FiveG.Ngap.reportsEachResult": {
     "digest": "0a18f19cb92ba9674507",
     "match": true,
     "observable": true,
-    "why": "Each requested PDU session and QoS flow appears in exactly one of the successful and failed lists."
+    "why": "Each requested session or flow is reported either as successful or as failed, not both."
    },
    "FiveG.Ngap.reportsFlowsOfFurtherBearer": {
     "digest": "62b598a4ea8c3027ed28",
     "match": true,
     "observable": true,
-    "why": "The QoS flows allocated to the additional bearer must be indicated in the Additional (Redundant) DL QoS Flow per TNL Information."
+    "why": "The flows of the additional bearer must be indicated in the additional DL QoS flow per TNL information."
    },
    "FiveG.Ngap.reportsImsVoiceFallback": {
     "digest": "e8c81ea9085d5f15fb0c",
     "match": true,
     "observable": true,
-    "why": "The QoS flow for IMS voice is reported failed with cause 'IMS voice EPS fallback or RAT fallback triggered'."
+    "why": "The failed IMS voice QoS flow is reported with the cause 'IMS voice EPS fallback or RAT fallback triggered'."
    },
    "FiveG.Ngap.reportsItsEndpoint": {
     "digest": "fbc2b607e02d6d8c8545",
     "match": true,
     "observable": true,
-    "why": "The response transfer contains the NG-U UP transport layer information to be used for the PDU session."
+    "why": "The response gives the NG-U UP transport information that the node will use."
    },
    "FiveG.Ngap.reportsSecondaryNode": {
     "digest": "80fc6e2e25e6a309d585",
     "match": true,
     "observable": true,
-    "why": "For an ethernet PDU session whose redundancy uses a secondary NG-RAN node, the node must, if supported, include the Global RAN Node ID of Secondary NG-RAN Node."
+    "why": "For an ethernet session made redundant with a secondary node, the node must, if supported, report that node's ID."
    },
    "FiveG.Ngap.reportsTheTrueResult": {
     "digest": "f6ff0093b0540dd38a99",
     "match": true,
     "observable": true,
-    "why": "Each PDU session and QoS flow is reported in the successful list if it was set up and in the failed list otherwise, as the result report requires."
+    "why": "Each session or flow appears in the successful list exactly when it succeeded."
    },
    "FiveG.Ngap.reportsUserLocation": {
     "digest": "e37d8e84672b0240e68c",
     "match": true,
     "observable": true,
-    "why": "If supported, the node reports the User Location Information in the response."
+    "why": "The node must, if supported, report the User Location Information in the response."
    },
    "FiveG.Ngap.sendsUeAmbrOnce": {
     "digest": "884086fca1525f7cb47c",
     "match": true,
     "observable": true,
-    "why": "The AMF should send the UE Aggregate Maximum Bit Rate if it has not sent it previously."
+    "why": "The AMF should send the UE AMBR if it has not sent it before."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here PDU SESSION RESOURCE SETUP REQUEST from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.smfTakesBackUnusedProposal": {
     "digest": "77d928a633c2f3032ba1",
     "match": true,
     "observable": true,
-    "why": "If the response gives no Additional (Redundant) DL QoS Flow per TNL Information, the SMF must consider the proposed additional UL tunnel information as available again."
+    "why": "When the additional DL QoS flow per TNL information is not returned, the SMF considers the proposed UL tunnel information available again."
    },
    "FiveG.Ngap.smfUsesIes": {
     "digest": "67376e54a16730fb3002",
     "match": true,
     "observable": true,
-    "why": "The SMF uses the IEs the text tells it to handle, such as the Global RAN Node ID of Secondary NG-RAN Node, ECN status, PDU Set based Handling Indicator and MBS Support Indicator, if supported."
+    "why": "The SMF must use the listed IEs as the text says."
    },
    "FiveG.Ngap.storesFlowIes": {
     "digest": "fa5e590df8af7b4e9fec",
     "match": true,
     "observable": true,
-    "why": "Flow-level IEs such as TSC Traffic Characteristics, Redundant QoS Flow Indicator, QoS Monitoring Request and the E-RAB ID are stored under the stated conditions."
+    "why": "The node must store the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.storesSessionIes": {
     "digest": "b07fb9675f2710359242",
     "match": true,
     "observable": true,
-    "why": "Session-level IEs such as the UL NG-U UP TNL Information, PDU Session AMBR and maximum integrity protected data rates must be stored."
+    "why": "The node must store the listed session IEs as the text says."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "The UE-level IEs listed in the store table, such as the UE Aggregate Maximum Bit Rate and the UE Slice Maximum Bit Rate List if supported, must be stored as received."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.triggersPreemptionOnlyIfAllowed": {
     "digest": "6e9f823d03d0c4b6ecb6",
     "match": true,
     "observable": true,
-    "why": "A flow marked 'shall not trigger pre-emption', or a situation not requiring it, must not trigger pre-emption."
+    "why": "A request marked 'shall not trigger pre-emption', or one that does not need it, must not trigger pre-emption."
    },
    "FiveG.Ngap.usesFlowIes": {
     "digest": "728f34dfde88d5e6c825",
     "match": true,
     "observable": true,
-    "why": "Flow-level IEs are used as the text says, including the Maximum Data Burst Volume of the Dynamic 5QI Descriptor when absent from the alternative sets."
+    "why": "The node must use the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.usesSessionIes": {
     "digest": "cc7ce437f3b1adcbf4f0",
     "match": true,
     "observable": true,
-    "why": "Session-level IEs (UL NG-U UP TNL Information, Network Instance, Common Network Instance, PDU Session AMBR, maximum integrity protected rates and others) are used as the text says, under its conditions."
+    "why": "The node must use the listed session IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs such as the UE Aggregate Maximum Bit Rate and the UE Slice Maximum Bit Rate List are used as the text says."
+    "why": "The node must use the listed UE IEs as the text says."
    },
    "FiveG.Ngap.withholdsNasOfFailedSession": {
     "digest": "f2d8c9ede910c6806fbb",
     "match": true,
     "observable": true,
-    "why": "The PDU Session NAS-PDU of a failed PDU session must not be sent to the UE."
+    "why": "NAS PDUs of failed PDU sessions must not be sent to the UE."
    }
   },
   "missing": [
-   "The AN Packet Delay Budget Uplink may be included only for a QoS flow whose TSC Assistance Information Uplink carries a Burst Arrival Time; no item objects when it is included otherwise."
+   "The node may interrupt the setup procedure for a handover only when the handover has become necessary; no item objects to an interruption without that condition."
   ],
   "out": null,
   "failed": 0
@@ -864,305 +870,311 @@
  "8.2.3.2": {
   "text": "5c1c0fafb1d68340",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.acceptedFlowHasADrb": {
     "digest": "0550ddf8e7fb2536dc88",
     "match": true,
     "observable": true,
-    "why": "Each QoS flow accepted to set up or modify, not associated with an MBS QoS flow, must be associated with a DRB of the PDU session."
+    "why": "Each accepted QoS flow not tied to an MBS QoS flow must be associated with an established DRB."
    },
    "FiveG.Ngap.acceptsOnlyWhatItFulfils": {
     "digest": "83a9a32b01ed3e7f55c3",
     "match": true,
     "observable": true,
-    "why": "Acceptance is allowed only when the requested QoS, or with notification control an alternative set, can be fulfilled."
+    "why": "The node may accept with alternative sets only when notification control is enabled and some set can be fulfilled, so it must not accept otherwise."
    },
    "FiveG.Ngap.amfTransfersToSmf": {
     "digest": "89aa339abf5174771ddf",
     "match": true,
     "observable": true,
-    "why": "The AMF must transfer the response and unsuccessful transfers transparently to the SMF."
+    "why": "The AMF must transfer the transfer IE transparently to the SMF of the session."
    },
    "FiveG.Ngap.amfUsesIes": {
     "digest": "dae6b197860643fab8a2",
     "match": true,
     "observable": true,
-    "why": "The AMF handles the User Location Information of the modify response as specified in TS 23.501."
+    "why": "The AMF must handle the listed IEs as the text says."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The modify request must be answered by its response."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.carriesOutFailureDecision": {
     "digest": "17d789e7257cf798d107",
     "match": true,
     "observable": true,
-    "why": "The node carries out the action chosen after a user plane failure, using the UL NG-U UP TNL Information of the indication when it replaces the tunnel."
+    "why": "The node carries out the action it chose after a user plane failure."
    },
    "FiveG.Ngap.closesInterruptedProcedure": {
     "digest": "b18b1aba0618cde7cf79",
     "match": true,
     "observable": true,
-    "why": "When interrupting for a handover the node sends the response and then triggers the handover."
+    "why": "When it interrupts the procedure for a handover the node must send the response and trigger the handover."
    },
    "FiveG.Ngap.commonNetworkInstancePrevails": {
     "digest": "b09d795c4ce2e9809cc1",
     "match": true,
     "observable": true,
-    "why": "The Network Instance is not used when the Common Network Instance is present."
+    "why": "The Network Instance IE is not used when the Common Network Instance IE is present."
    },
    "FiveG.Ngap.concernsEstablishedSessions": {
     "digest": "91b2b3a78ad281257888",
     "match": true,
     "observable": true,
-    "why": "The modify request concerns existing PDU sessions only."
+    "why": "The messages may only concern existing PDU sessions."
    },
    "FiveG.Ngap.emptyBearerIsRemoved": {
     "digest": "c35d3cbc60f9861c0e13",
     "match": true,
     "observable": true,
-    "why": "With several bearers, a bearer whose QoS flows are all released is considered removed and its TNL information available again, by NG-RAN node and 5GC."
+    "why": "A bearer left without QoS flows is considered removed and its information available again."
    },
    "FiveG.Ngap.executesTheRequest": {
     "digest": "bce72f7eca4f1285d62d",
     "match": true,
     "observable": true,
-    "why": "When modification is triggered and resources are available, the node must execute the configuration modification."
+    "why": "The node must execute the requested configuration under the stated conditions."
    },
    "FiveG.Ngap.failedSessionHasACause": {
     "digest": "2c07442e351cd572ec5a",
     "match": true,
     "observable": true,
-    "why": "Each PDU session that failed to be modified carries an Unsuccessful Transfer with a cause."
+    "why": "Each failed PDU session is reported with a cause."
    },
    "FiveG.Ngap.fallsBackToConfiguration": {
     "digest": "0d48b30f0da88622cdb4",
     "match": true,
     "observable": true,
-    "why": "For a PDU session or QoS flow that failed to be modified the node falls back to the configuration prior to the request."
+    "why": "A session or flow that failed to be modified falls back to its previous configuration."
    },
    "FiveG.Ngap.givesAppropriateCause": {
     "digest": "f13f9b1d56a670158f67",
     "match": true,
     "observable": true,
-    "why": "Failure reports carry an appropriate cause value, including when interrupted by a handover."
+    "why": "Failure reports must carry an appropriate cause value, as the text says."
    },
    "FiveG.Ngap.includesTheReplyDue": {
     "digest": "f0319869cc59955aa568",
     "match": true,
     "observable": true,
-    "why": "If supported, the node includes the replies due, such as the DL NG-U UP TNL Information for a QoS flow with UL NG-U UP TNL Information, and the Uplink TL Container."
+    "why": "When the node supports the function it must include the reply IE that the text ties to the received IE."
    },
    "FiveG.Ngap.indicatesTheSetFulfilled": {
     "digest": "60125e086fed23c533ab",
     "match": true,
     "observable": true,
-    "why": "When accepting with an alternative QoS parameters set the node indicates it in the Current QoS Parameters Set Index."
+    "why": "When accepting with an alternative set the node must indicate its index, and not otherwise."
    },
    "FiveG.Ngap.initiatesImsVoiceFallback": {
     "digest": "30861f6f36517772c9c3",
     "match": true,
     "observable": true,
-    "why": "A node unable to support IMS voice for the QoS flow must initiate EPS fallback or RAT fallback."
+    "why": "A node not able to support IMS voice must initiate EPS or RAT fallback."
    },
    "FiveG.Ngap.mayAcceptWithAlternatives": {
     "digest": "b0edc9c8cbdcd4d7ee88",
     "match": true,
     "observable": true,
-    "why": "With notification control and a parameter set that can be fulfilled, the node may accept the QoS flow."
+    "why": "With notification control enabled and some set fulfillable, the node may accept the QoS flow."
    },
    "FiveG.Ngap.mayAllocateFurtherBearer": {
     "digest": "cadf3bd3b14a1ab1c3a7",
     "match": true,
     "observable": true,
-    "why": "With Additional (Redundant) or Redundant UL NG-U UP TNL Information the node may allocate a further bearer for some or all of the requested QoS flows."
+    "why": "The node may allocate an additional NG-U bearer for some or all of the requested QoS flows."
    },
    "FiveG.Ngap.mayChangeConfiguration": {
     "digest": "033b5f0b09b80999cb46",
     "match": true,
     "observable": true,
-    "why": "Based on the QoS parameters the node may establish, modify or release the DRB configuration and change resources on NG or Uu."
+    "why": "The node may change the DRB configuration and the resources on NG or Uu."
    },
    "FiveG.Ngap.mayIndicateMapping": {
     "digest": "4169df3ba43a6c72e327",
     "match": true,
     "observable": true,
-    "why": "The node may indicate the mapping between each new DL transport layer address and the corresponding UL address."
+    "why": "The node may indicate the mapping between new DL and UL addresses."
    },
    "FiveG.Ngap.mayInterruptForHandover": {
     "digest": "87653bb20644a857e27d",
     "match": true,
     "observable": true,
-    "why": "If a handover becomes necessary the node may interrupt the ongoing procedure."
+    "why": "The node may interrupt the procedure when a handover becomes necessary."
    },
    "FiveG.Ngap.mayReportAnDelayBudget": {
     "digest": "2a87ac5fbf1346d3da18",
     "match": true,
     "observable": true,
-    "why": "With a Burst Arrival Time in the TSC Assistance Information Uplink the node may include the AN Packet Delay Budget Uplink."
+    "why": "The node may include the AN Packet Delay Budget Uplink when Burst Arrival Time was given."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "The RAN Paging Priority may be used for paging in RRC_INACTIVE."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.modifiedFlowMayKeepItsDrb": {
     "digest": "ee690287b7828db02654",
     "match": true,
     "observable": true,
-    "why": "The DRB associated with a QoS flow accepted to modify may stay the same."
+    "why": "The DRB of a modified QoS flow may stay the same."
+   },
+   "FiveG.Ngap.omitsDelayBudgetWithoutBurst": {
+    "digest": "f7248720015749bb3ba6",
+    "match": true,
+    "observable": true,
+    "why": "The AN Packet Delay Budget Uplink is only indicated when Burst Arrival Time was given, so by 4.1 it must be left out otherwise."
    },
    "FiveG.Ngap.overwritesFlowItem": {
     "digest": "bc6f34b5af912a5326b4",
     "match": true,
     "observable": true,
-    "why": "A QoS Flow Add or Modify Request Item for an existing QoS flow overwrites the full item."
+    "why": "An item for an existing QoS flow overwrites the whole stored item."
    },
    "FiveG.Ngap.passesNasOfSession": {
     "digest": "97b262ea63ed0eb0351e",
     "match": true,
     "observable": true,
-    "why": "The NAS-PDU of a PDU session is passed to the UE when at least one of its requests succeeded."
+    "why": "The PDU Session NAS-PDU of a successful session must be passed to the UE."
    },
    "FiveG.Ngap.reactsToTunnelFailure": {
     "digest": "8dc9ac40e1f107c37a09",
     "match": true,
     "observable": true,
-    "why": "If supported, after a User Plane Failure Indication the node must choose one of the three actions listed."
+    "why": "On a User Plane Failure Indication the node must, if supported, take one of the three actions."
    },
    "FiveG.Ngap.releasedFlowLeavesItsDrb": {
     "digest": "61370426483d4ada3cdb",
     "match": true,
     "observable": true,
-    "why": "A QoS flow in the QoS Flow to Release List must be de-associated from its previous DRB."
+    "why": "A QoS flow to release is de-associated from its previous DRB."
    },
    "FiveG.Ngap.replacesSnssai": {
     "digest": "4940a021a7ce3872f3dc",
     "match": true,
     "observable": true,
-    "why": "A received S-NSSAI must replace the previously provided one for the PDU session."
+    "why": "The received S-NSSAI replaces the previous one."
    },
    "FiveG.Ngap.reportsEachResult": {
     "digest": "0a18f19cb92ba9674507",
     "match": true,
     "observable": true,
-    "why": "Each PDU session and QoS flow requested appears in exactly one of the successful and failed lists."
+    "why": "Each requested session or flow is reported either as successful or as failed, not both."
    },
    "FiveG.Ngap.reportsFailureDecision": {
     "digest": "7428636406c457c53c46",
     "match": true,
     "observable": true,
-    "why": "After a User Plane Failure Indication the User Plane Failure Indication Report is set to the value matching the action chosen, with a new DL address when the tunnel is replaced."
+    "why": "The User Plane Failure Indication Report is set according to the action the node took."
    },
    "FiveG.Ngap.reportsFlowsOfFurtherBearer": {
     "digest": "62b598a4ea8c3027ed28",
     "match": true,
     "observable": true,
-    "why": "The QoS flows put on the additional bearer must be indicated in the Additional (Redundant) DL QoS Flow per TNL Information, the redundant one if supported."
+    "why": "The flows of the additional bearer must be indicated in the additional DL QoS flow per TNL information."
    },
    "FiveG.Ngap.reportsImsVoiceFallback": {
     "digest": "e8c81ea9085d5f15fb0c",
     "match": true,
     "observable": true,
-    "why": "The IMS voice QoS flow is reported failed with cause 'IMS voice EPS fallback or RAT fallback triggered'."
+    "why": "The failed IMS voice QoS flow is reported with the cause 'IMS voice EPS fallback or RAT fallback triggered'."
    },
    "FiveG.Ngap.reportsRedundantEndpoint": {
     "digest": "6ec9ca0b57e23f108b2f",
     "match": true,
     "observable": true,
-    "why": "If supported, the node must indicate the NG-RAN endpoint of the redundant bearer in the Redundant DL NG-U UP TNL Information."
+    "why": "When it allocates a redundant bearer the node must, if supported, indicate its endpoint in the Redundant DL NG-U UP TNL Information."
    },
    "FiveG.Ngap.reportsTheTrueResult": {
     "digest": "f6ff0093b0540dd38a99",
     "match": true,
     "observable": true,
-    "why": "Each PDU session and QoS flow is reported where its true result places it."
+    "why": "Each session or flow appears in the successful list exactly when it succeeded."
    },
    "FiveG.Ngap.reportsUserLocation": {
     "digest": "e37d8e84672b0240e68c",
     "match": true,
     "observable": true,
-    "why": "If supported, the node reports the User Location Information in the PDU SESSION RESOURCE MODIFY RESPONSE."
+    "why": "The node must, if supported, report the User Location Information in the response."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here PDU SESSION RESOURCE MODIFY REQUEST from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.smfTakesBackUnusedProposal": {
     "digest": "77d928a633c2f3032ba1",
     "match": true,
     "observable": true,
-    "why": "Without Additional (Redundant) DL QoS Flow per TNL Information in the answer, the SMF must consider the proposed UL tunnel information as available again."
+    "why": "When the additional DL QoS flow per TNL information is not returned, the SMF considers the proposed UL tunnel information available again."
    },
    "FiveG.Ngap.smfTakesNewValues": {
     "digest": "f47b5f2b7149de4182c3",
     "match": true,
     "observable": true,
-    "why": "The SMF must take the DL NG-U UP TNL Information, and if supported the Additional (Redundant) NG-U UP TNL Information, as the new DL transport layer address."
+    "why": "The SMF must take the new DL addresses as the text says."
    },
    "FiveG.Ngap.smfUsesIes": {
     "digest": "67376e54a16730fb3002",
     "match": true,
     "observable": true,
-    "why": "The SMF handles the ECN status, PDU Set based Handling Indicator, MBS Support Indicator, Secondary RAT Usage Information and User Plane Failure Indication Report of the modify response."
+    "why": "The SMF must use the listed IEs as the text says."
    },
    "FiveG.Ngap.stopsRedundantTransmission": {
     "digest": "e4492b8568ea8e4f71cf",
     "match": true,
     "observable": true,
-    "why": "If supported, when the Redundant QoS Flow Indicator is 'false' for all QoS flows the node stops the redundant transmission and releases the redundant tunnel."
+    "why": "With all Redundant QoS Flow Indicators set to false, the node must, if supported, stop redundant transmission and release the redundant tunnel."
    },
    "FiveG.Ngap.storesFlowIes": {
     "digest": "fa5e590df8af7b4e9fec",
     "match": true,
     "observable": true,
-    "why": "Flow-level IEs of the modify request are stored under the stated conditions."
+    "why": "The node must store the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.storesSessionIes": {
     "digest": "b07fb9675f2710359242",
     "match": true,
     "observable": true,
-    "why": "The PDU Session Aggregate Maximum Bit Rate of the modify request must be stored."
+    "why": "The node must store the listed session IEs as the text says."
    },
    "FiveG.Ngap.updatesOnlyMaximumRates": {
     "digest": "2d3ec3869090dcdfaac5",
     "match": true,
     "observable": true,
-    "why": "A received Security Indication only updates the maximum integrity protected data rates, all else staying as before."
+    "why": "With a Security Indication the node only updates the maximum integrity protected data rates."
    },
    "FiveG.Ngap.updatesUplinkEndpoint": {
     "digest": "ecd59c150f24bffc2ce1",
     "match": true,
     "observable": true,
-    "why": "The uplink transport information in the UL NG-U UP TNL Modify List must be updated, the redundant one if supported."
+    "why": "The node must update the uplink transport information of the bearer identified by the DL information, the redundant one if supported."
    },
    "FiveG.Ngap.usesFlowIes": {
     "digest": "728f34dfde88d5e6c825",
     "match": true,
     "observable": true,
-    "why": "Flow-level IEs of the modify request are used as the text says, under its conditions."
+    "why": "The node must use the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.usesSessionIes": {
     "digest": "cc7ce437f3b1adcbf4f0",
     "match": true,
     "observable": true,
-    "why": "Session-level IEs of the modify request (Network Instance, Common Network Instance, PDU Session AMBR, S-NSSAI, User Plane Failure Indication and others) are used as the text says."
+    "why": "The node must use the listed session IEs as the text says."
    },
    "FiveG.Ngap.withholdsNasOfFailedSession": {
     "digest": "f2d8c9ede910c6806fbb",
     "match": true,
     "observable": true,
-    "why": "The NAS-PDU of a PDU session none of whose requests succeeded is not passed to the UE."
+    "why": "NAS PDUs of failed PDU sessions must not be sent to the UE."
    }
   },
   "missing": [
-   "The AN Packet Delay Budget Uplink may be included only for a QoS flow with a Burst Arrival Time in the TSC Assistance Information Uplink; no item objects when it is included otherwise."
+   "The node may interrupt the modify procedure for a handover only when the handover has become necessary; no item objects to an interruption without that condition."
   ],
   "out": null,
   "failed": 0
@@ -1296,175 +1308,175 @@
  "8.3.1.2": {
   "text": "46f50d1ce84453c3",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnContextRequest": {
     "digest": "0fc74147c57b94bda128",
     "match": true,
     "observable": true,
-    "why": "Actions the text requires on the request, such as executing the PDU session configuration, storing an initial NCC, starting trace and MDT, taking NIA0 into use and requesting the radio capability."
+    "why": "The node must take the listed actions when the text's conditions hold."
    },
    "FiveG.Ngap.amfTransfersToSmf": {
     "digest": "89aa339abf5174771ddf",
     "match": true,
     "observable": true,
-    "why": "The AMF transfers each response or unsuccessful transfer transparently to the SMF of the PDU session."
+    "why": "The AMF must transfer the transfer IE transparently to the SMF of the session."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The INITIAL CONTEXT SETUP REQUEST is answered."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.answersWithTheOutcome": {
     "digest": "e7ebca69c8be74d0439d",
     "match": true,
     "observable": true,
-    "why": "The INITIAL CONTEXT SETUP REQUEST is answered by the response when the node can do what is asked and by the failure otherwise."
+    "why": "The node answers with the successful message when it can do what is asked and the failure message otherwise, as 4.1 says for class 1 procedures."
    },
    "FiveG.Ngap.cagOnlyWithAllowedList": {
     "digest": "a18646412a6882b68a68",
     "match": true,
     "observable": true,
-    "why": "Without the Allowed PNI-NPN List roaming or access to CAG cells is not allowed."
+    "why": "Roaming or access to CAG cells is only allowed when the Allowed PNI-NPN List IE was received."
    },
    "FiveG.Ngap.coreIsPreparedForData": {
     "digest": "45f19537d292166fd194",
     "match": true,
     "observable": true,
-    "why": "The 5GC must be prepared to receive user data before the INITIAL CONTEXT SETUP RESPONSE is received."
+    "why": "In case of PDU session establishment the 5GC must be prepared to receive user data before the response arrives."
    },
    "FiveG.Ngap.coverageRestrictionPrevails": {
     "digest": "58c702fe391dbbaa7986",
     "match": true,
     "observable": true,
-    "why": "CE-mode-B Restricted is stored only when Enhanced Coverage Restriction is not 'restricted', so it must not be stored otherwise."
+    "why": "CE-mode-B Restricted is stored only when enhanced coverage is not restricted, so it must not be stored otherwise."
    },
    "FiveG.Ngap.establishesConnectionByDownlinkNas": {
     "digest": "1a283a3727df1adc6bbc",
     "match": true,
     "observable": true,
-    "why": "Without an existing UE-associated logical NG-connection, the connection is established at reception of the INITIAL CONTEXT SETUP REQUEST."
+    "why": "A UE-associated logical NG-connection that does not exist is established at reception of the message."
    },
    "FiveG.Ngap.ignoresContextIes": {
-    "digest": "e2db50c5697629bdc26a",
+    "digest": "9b196d3a08c07e05fee9",
     "match": true,
     "observable": true,
-    "why": "IEs the text says to ignore, such as the Security Key when NIA0 is taken into use or the Interfaces To Trace for MDT only, are not used."
+    "why": "The listed IEs must be ignored in the circumstances the text gives."
    },
    "FiveG.Ngap.mayActOnContext": {
     "digest": "7ef84f717cbed727b5ce",
     "match": true,
     "observable": true,
-    "why": "Optional actions the text permits, such as mobility actions for the emergency service fallback if supported."
+    "why": "The listed actions are allowed with 'may' in the text."
    },
    "FiveG.Ngap.mayStartProcedure": {
     "digest": "4ac6a11de78612ea77ca",
     "match": true,
     "observable": true,
-    "why": "Procedures the text lets a node start, such as requesting MT communication handling after storing the CN MT Communication Handling IE."
+    "why": "The node may start the listed procedures on the occasions the text gives."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "Optional uses the text permits, such as the Target NSSAI Information, the CN Assisted RAN Parameters Tuning and the Signalling Based MDT PLMN List."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.mdtConfigurationFitsNode": {
     "digest": "4dc255436198848c03e7",
     "match": true,
     "observable": true,
-    "why": "An MDT Configuration must contain at least the MDT Configuration-NR for a gNB and the MDT Configuration-EUTRA for an ng-eNB."
+    "why": "An MDT Configuration must include at least the MDT Configuration-NR for a gNB and the MDT Configuration-EUTRA for an ng-eNB."
    },
    "FiveG.Ngap.noListMeansNoRestriction": {
     "digest": "234836efafe83bcf00cf",
     "match": true,
     "observable": true,
-    "why": "Without a Mobility Restriction List, or with a QoS flow carrying the particular ARP, the node considers that no roaming or access restriction applies."
+    "why": "Without a Mobility Restriction List, or with the particular ARP value, the node considers that no restriction applies."
    },
    "FiveG.Ngap.passesNasOfRequest": {
     "digest": "b0dd5eafcb88d614e8e6",
     "match": true,
     "observable": true,
-    "why": "A NAS-PDU in the INITIAL CONTEXT SETUP REQUEST is passed transparently to the UE."
+    "why": "The NAS-PDU IE received in the request must be passed to the UE."
    },
    "FiveG.Ngap.reportsEachResult": {
     "digest": "0a18f19cb92ba9674507",
     "match": true,
     "observable": true,
-    "why": "Each PDU session requested in the INITIAL CONTEXT SETUP REQUEST is reported in exactly one of the successful and failed lists."
+    "why": "Each requested session or flow is reported either as successful or as failed, not both."
    },
    "FiveG.Ngap.reportsRrcTransitions": {
     "digest": "2bbbdd4598500d71bae9",
     "match": true,
     "observable": true,
-    "why": "If supported, the node reports RRC state transitions to and from RRC_INACTIVE as requested."
+    "why": "When asked, the node must, if supported, report entering or leaving RRC_INACTIVE with the new state."
    },
    "FiveG.Ngap.reportsTheTrueResult": {
     "digest": "f6ff0093b0540dd38a99",
     "match": true,
     "observable": true,
-    "why": "Each PDU session is listed according to its true result."
+    "why": "Each session or flow appears in the successful list exactly when it succeeded."
    },
    "FiveG.Ngap.sendsAllPagingCapabilities": {
     "digest": "7244eb9e0b2ced6fc30a",
     "match": true,
     "observable": true,
-    "why": "If supported, when the UE Radio Capability for Paging lacks RATs the UE supports, the node sends a UE RADIO CAPABILITY INFO INDICATION with all of them."
+    "why": "When the received paging capability misses some RATs of the UE, the node must, if supported, send all of them in UE RADIO CAPABILITY INFO INDICATION."
    },
    "FiveG.Ngap.sendsMissingCapability": {
     "digest": "adbcc8e3956822868177",
     "match": true,
     "observable": true,
-    "why": "If supported, with neither UE Radio Capability nor its ID the node requests the capability from the UE and sends it in a UE RADIO CAPABILITY INFO INDICATION."
+    "why": "Without UE Radio Capability or its ID, a node that retrieved the capability from the UE must send it to the AMF."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here INITIAL CONTEXT SETUP REQUEST from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.setupHasWhatIsDue": {
     "digest": "f45848ff480bf1a0ecd3",
     "match": true,
     "observable": true,
-    "why": "The request must contain the Index to RAT/Frequency Selection Priority if available in the AMF and the UE AMBR when PDU sessions are set up."
+    "why": "The request contains the Index to RAT/Frequency Selection Priority when available, and the UE AMBR when PDU sessions are set up."
    },
    "FiveG.Ngap.shouldActOnContext": {
     "digest": "7dcd58bf71b3885e9aec",
     "match": true,
     "observable": true,
-    "why": "Actions the text advises, such as performing the requested location reporting and the SMF removing unused Additional Transport Layer Information."
+    "why": "The listed actions are recommended with 'should' in the text."
    },
    "FiveG.Ngap.storesFlowIes": {
     "digest": "fa5e590df8af7b4e9fec",
     "match": true,
     "observable": true,
-    "why": "Flow-level IEs such as the PDU Set QoS Parameters are stored if supported."
+    "why": "The node must store the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs listed are stored as the text requires, some only if supported."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesFlowIes": {
     "digest": "728f34dfde88d5e6c825",
     "match": true,
     "observable": true,
-    "why": "Flow-level IEs, including the PDU Set QoS Parameters if supported, are used as the text says."
+    "why": "The node must use the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.usesSessionIes": {
     "digest": "cc7ce437f3b1adcbf4f0",
     "match": true,
     "observable": true,
-    "why": "Session-level IEs, including the PDU Session Expected UE Activity Behaviour, are used as in the PDU Session Resource Setup procedure."
+    "why": "The node must use the listed session IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs of the INITIAL CONTEXT SETUP REQUEST are used as the text says, under its conditions."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -1520,31 +1532,31 @@
  "8.3.1.4": {
   "text": "f652e1c756ccff11",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.contradictoryNssaiFails": {
     "digest": "f41a3f415327664ec3ee",
     "match": true,
     "observable": true,
-    "why": "More than eight S-NSSAIs in Allowed plus Partially Allowed NSSAI, or an S-NSSAI in both, makes the node consider the procedure as failed."
+    "why": "With more than eight S-NSSAIs in total or an S-NSSAI in both lists, the procedure is considered failed."
    },
    "FiveG.Ngap.ignoresContextIes": {
-    "digest": "e2db50c5697629bdc26a",
+    "digest": "9b196d3a08c07e05fee9",
     "match": true,
     "observable": true,
-    "why": "The PNI-NPN Area Scope of MDT is ignored in that case and the Network Slice Area Scope of MDT is ignored for 'Logged MDT only'."
+    "why": "The listed IEs must be ignored in the circumstances the text gives."
    },
    "FiveG.Ngap.noCommonAlgorithmFails": {
     "digest": "b8f4120966469d3163bd",
     "match": true,
     "observable": true,
-    "why": "When no allowed algorithm matches the UE's supported ones plus the null algorithms, the node rejects with the failure message."
+    "why": "When no allowed algorithm matches the UE's algorithms plus the null ones, the node rejects with the failure message."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "With the Area Scope of MDT set to 'PNI-NPN Based MDT' the node uses it, if supported, for the MDT area scope in PNI-NPN areas."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -1734,97 +1746,97 @@
  "8.3.4.2": {
   "text": "c0f47fa262188711",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnContextRequest": {
     "digest": "0fc74147c57b94bda128",
     "match": true,
     "observable": true,
-    "why": "Actions the text requires on the request, such as AS key re-keying, deactivating QMC and stopping service access when not authorized."
+    "why": "The node must take the listed actions when the text's conditions hold."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The UE CONTEXT MODIFICATION REQUEST is answered."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.answersWithTheOutcome": {
     "digest": "e7ebca69c8be74d0439d",
     "match": true,
     "observable": true,
-    "why": "The modification request is answered by the response on success and by the failure otherwise."
+    "why": "The node answers with the successful message when it can do what is asked and the failure message otherwise, as 4.1 says for class 1 procedures."
    },
    "FiveG.Ngap.ignoresContextIes": {
-    "digest": "e2db50c5697629bdc26a",
+    "digest": "9b196d3a08c07e05fee9",
     "match": true,
     "observable": true,
-    "why": "The TAI List for RRC Inactive is ignored with MICO All PLMN."
+    "why": "The listed IEs must be ignored in the circumstances the text gives."
    },
    "FiveG.Ngap.mayActOnContext": {
     "digest": "7ef84f717cbed727b5ce",
     "match": true,
     "observable": true,
-    "why": "Permitted actions such as mobility actions for the emergency service fallback."
+    "why": "The listed actions are allowed with 'may' in the text."
    },
    "FiveG.Ngap.mayStartProcedure": {
     "digest": "4ac6a11de78612ea77ca",
     "match": true,
     "observable": true,
-    "why": "The node may request MT communication handling after storing the CN MT Communication Handling IE."
+    "why": "The node may start the listed procedures on the occasions the text gives."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "Permitted uses such as the RAN Paging Priority and the CN Assisted RAN Parameters Tuning."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.reportsRrcTransitions": {
     "digest": "2bbbdd4598500d71bae9",
     "match": true,
     "observable": true,
-    "why": "If supported, the node sends RRC INACTIVE TRANSITION REPORT for subsequent transitions, or once on reaching RRC_CONNECTED for a single report."
+    "why": "When asked, the node must, if supported, report entering or leaving RRC_INACTIVE with the new state."
    },
    "FiveG.Ngap.reportsStateInResponse": {
     "digest": "c23a470623ca2f2dc810",
     "match": true,
     "observable": true,
-    "why": "With the RRC Inactive Transition Report Request, if supported, the response reports both the User Location Information and the RRC State."
+    "why": "With an RRC Inactive Transition Report Request, the node must, if supported, report the User Location Information and RRC State in the response."
    },
    "FiveG.Ngap.reportsTheCurrentState": {
     "digest": "446bf2166f119c69f0ab",
     "match": true,
     "observable": true,
-    "why": "The RRC State reported in the modification response or transition report is the UE's actual state."
+    "why": "The reported RRC state is the UE's actual state."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here UE CONTEXT MODIFICATION REQUEST from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.stopsReporting": {
     "digest": "c69e5ee37d359484461b",
     "match": true,
     "observable": true,
-    "why": "After 'cancel report', or once the single report is sent, the node sends no further transition report."
+    "why": "After 'cancel report', or once the single report has been sent, the node must not send further reports."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs such as the Security Key, UE Security Capabilities, UE AMBR and new GUAMI are stored or replaced as required."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesUeAssociatedSignalling": {
     "digest": "9fb0908ad8437fdbecdf",
     "match": true,
     "observable": true,
-    "why": "UE-associated messages carry the AMF and RAN UE NGAP IDs of the connection."
+    "why": "UE-associated messages carry the NGAP IDs of their connection, the new AMF UE NGAP ID once given."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs of the modification request are used as the text says, some only if supported."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -1974,49 +1986,49 @@
  "8.3.6.2": {
   "text": "7c64e68b3d31c713",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnContextRequest": {
     "digest": "0fc74147c57b94bda128",
     "match": true,
     "observable": true,
-    "why": "Actions required on the indication, such as considering no further NAS PDUs and forwarding the DL CP Security Information to the UE."
+    "why": "The node must take the listed actions when the text's conditions hold."
    },
    "FiveG.Ngap.allocatesUniqueIdentifier": {
     "digest": "47b12805ce9b65a35a51",
     "match": true,
     "observable": true,
-    "why": "The AMF includes a unique AMF UE NGAP ID in the indication when it allocates one."
+    "why": "When no connection exists, the node allocates a unique UE NGAP ID and includes it in the message."
    },
    "FiveG.Ngap.coverageRestrictionPrevails": {
     "digest": "58c702fe391dbbaa7986",
     "match": true,
     "observable": true,
-    "why": "CE-mode-B Restricted is not stored when the Enhanced Coverage Restriction is 'restricted'."
+    "why": "CE-mode-B Restricted is stored only when enhanced coverage is not restricted, so it must not be stored otherwise."
    },
    "FiveG.Ngap.sendsMissingCapability": {
     "digest": "adbcc8e3956822868177",
     "match": true,
     "observable": true,
-    "why": "If supported, with neither UE Radio Capability nor its ID the node requests it from the UE and sends a UE RADIO CAPABILITY INFO INDICATION."
+    "why": "Without UE Radio Capability or its ID, a node that retrieved the capability from the UE must send it to the AMF."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here CONNECTION ESTABLISHMENT INDICATION from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs such as UE Radio Capability, S-NSSAI, Allowed NSSAI and NB-IoT UE Priority are stored."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs of the indication, such as the UE Radio Capability, S-NSSAI and Masked IMEISV, are used as the text says."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -2226,25 +2238,25 @@
  "8.3.10.2": {
   "text": "d5138376f496532a",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here UE INFORMATION TRANSFER from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "NB-IoT UE Priority, UE Radio Capability, S-NSSAI, Allowed NSSAI and the others are stored as required."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs of the transfer, such as the Masked IMEISV if supported, are used as the text says."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -2418,73 +2430,73 @@
  "8.3.12.2": {
   "text": "2279763842c906b5",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnReleaseSuspendOrPaging": {
     "digest": "845f310f9e3b14cda88e",
     "match": true,
     "observable": true,
-    "why": "The node releases resources of each PDU session or QoS flow failed to resume and suspends the UE on the Suspend Response Indication."
+    "why": "The node must take the listed release, suspend, resume and paging actions."
    },
    "FiveG.Ngap.amfActsAsDefined": {
     "digest": "2e29144d67d1150a4ced",
     "match": true,
     "observable": true,
-    "why": "On the resume request the AMF acts as defined in TS 23.502."
+    "why": "The AMF must act as the text defines in these cases."
    },
    "FiveG.Ngap.amfMayUseIes": {
     "digest": "e3b863d172b756cf1e6f",
     "match": true,
     "observable": true,
-    "why": "The AMF may use the stored Information on Recommended Cells and RAN Nodes for Paging for subsequent paging."
+    "why": "The AMF may use the recommended cells and RAN nodes for subsequent paging."
    },
    "FiveG.Ngap.amfStoresIes": {
     "digest": "4d292980fb4c5d076eab",
     "match": true,
     "observable": true,
-    "why": "If supported, the AMF stores the Information on Recommended Cells and RAN Nodes for Paging and the Paging Assistance Data."
+    "why": "The AMF must, if supported, store the paging information received."
    },
    "FiveG.Ngap.amfUsesIes": {
     "digest": "dae6b197860643fab8a2",
     "match": true,
     "observable": true,
-    "why": "If supported, the AMF handles the User Location Information and the Suspend Request Indication and uses the Paging Assistance Data."
+    "why": "The AMF must handle the listed IEs as the text says."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The UE CONTEXT RESUME REQUEST is answered."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.answersWithTheOutcome": {
     "digest": "e7ebca69c8be74d0439d",
     "match": true,
     "observable": true,
-    "why": "The resume request is answered by the UE CONTEXT RESUME RESPONSE on success and by the failure otherwise."
+    "why": "The node answers with the successful message when it can do what is asked and the failure message otherwise, as 4.1 says for class 1 procedures."
    },
    "FiveG.Ngap.indicatesFailedToResume": {
     "digest": "d2ef7e092e54d7705ac5",
     "match": true,
     "observable": true,
-    "why": "PDU sessions and QoS flows not admitted are listed as failed to resume, in the request by the node and in the response by AMF and SMF."
+    "why": "Sessions and QoS flows not admitted are listed as failed to resume, and admitted ones are not."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here UE CONTEXT RESUME REQUEST and RESPONSE."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "The node stores the Security Context received in the resume response."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "The node uses the Security Context and, if supported, the Extended Connected Time of the response."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -2640,25 +2652,25 @@
  "8.3.14.2": {
   "text": "0187e8a7db1fa03e",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnReleaseSuspendOrPaging": {
     "digest": "845f310f9e3b14cda88e",
     "match": true,
     "observable": true,
-    "why": "On the RAN PAGING REQUEST the node performs RAN Paging for the UE in RRC_INACTIVE."
+    "why": "The node must take the listed release, suspend, resume and paging actions."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here RAN PAGING REQUEST from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "If supported, the node takes the Paging Policy Differentiation and DL Signalling into account when paging."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -2690,121 +2702,121 @@
  "8.4.1.2": {
   "text": "0dd3d6467b7fadf8",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "Mobility actions the text requires, such as starting MRB data forwarding, considering forwarding accepted and failed QoS flows, and using the forwarding addresses."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    },
    "FiveG.Ngap.amfActsAsDefined": {
     "digest": "2e29144d67d1150a4ced",
     "match": true,
     "observable": true,
-    "why": "The AMF acts on the HANDOVER REQUIRED as the text defines."
+    "why": "The AMF must act as the text defines in these cases."
    },
    "FiveG.Ngap.amfTransfersToSmf": {
     "digest": "89aa339abf5174771ddf",
     "match": true,
     "observable": true,
-    "why": "The AMF transfers each Handover Required Transfer transparently to the SMF of the PDU session."
+    "why": "The AMF must transfer the transfer IE transparently to the SMF of the session."
    },
    "FiveG.Ngap.amfUsesIes": {
     "digest": "dae6b197860643fab8a2",
     "match": true,
     "observable": true,
-    "why": "The AMF handles the Direct Forwarding Path Availability and, if supported, the mobile IAB-MT with no PDU session."
+    "why": "The AMF must handle the listed IEs as the text says."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The HANDOVER REQUIRED is answered."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.answersWithTheOutcome": {
     "digest": "e7ebca69c8be74d0439d",
     "match": true,
     "observable": true,
-    "why": "The HANDOVER REQUIRED is answered by the HANDOVER COMMAND when preparation succeeds and by the preparation failure otherwise."
+    "why": "The node answers with the successful message when it can do what is asked and the failure message otherwise, as 4.1 says for class 1 procedures."
    },
    "FiveG.Ngap.choosesBetweenProcedures": {
     "digest": "ba093ddc497cbd1681c7",
     "match": true,
     "observable": true,
-    "why": "Meeting an AMF initiated PDU session procedure, the source node either cancels the handover and then continues, or terminates that procedure and goes on."
+    "why": "Met by a PDU session management procedure of the AMF, the source node either cancels the preparation and then continues that procedure, or terminates it and continues the handover."
    },
    "FiveG.Ngap.encodesForTheTarget": {
-    "digest": "67d76f665d71f904c5ab",
+    "digest": "5af59a283b5b8dd2073a",
     "match": true,
     "observable": true,
-    "why": "The transparent containers are encoded per the intra-system or LTE definitions."
+    "why": "The transparent containers must be encoded by the definition that the handover type calls for."
    },
    "FiveG.Ngap.givesAppropriateCause": {
     "digest": "f13f9b1d56a670158f67",
     "match": true,
     "observable": true,
-    "why": "The HANDOVER REQUIRED carries an appropriate cause."
+    "why": "Failure reports must carry an appropriate cause value, as the text says."
    },
    "FiveG.Ngap.includesWhatIsDue": {
     "digest": "53c996b2ee09a23de345",
     "match": true,
     "observable": true,
-    "why": "IEs due on the occasion, such as the PDU Session Resource Handover List in an intra-system HANDOVER COMMAND, are included."
+    "why": "The IE that the text requires on this occasion must be included."
    },
    "FiveG.Ngap.includesWhatItHas": {
     "digest": "9d31bc18db51118f7030",
     "match": true,
     "observable": true,
-    "why": "A Target to Source Transparent Container received from the target is included in the HANDOVER COMMAND."
+    "why": "The message carries the container or IE exactly as it was received or held."
    },
    "FiveG.Ngap.indicatesWhatIsSo": {
     "digest": "7d6cb5d0a2bd113fc02d",
     "match": true,
     "observable": true,
-    "why": "The forwarding and mapping indications of the transparent container are set only when what they mean is so."
+    "why": "The IE is only present when the fact it indicates holds."
    },
    "FiveG.Ngap.listsWhatIsDue": {
     "digest": "32cf74479ddeaac0230f",
     "match": true,
     "observable": true,
-    "why": "PDU sessions not admitted in the target are listed in the PDU Session Resource to Release List."
+    "why": "The list must give every item the text says it gives, and only those where the text says so."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "The source node may use the MRB Progress Information to decide when to stop data forwarding."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here HANDOVER REQUIRED and HANDOVER COMMAND."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.shouldActOnContext": {
     "digest": "7dcd58bf71b3885e9aec",
     "match": true,
     "observable": true,
-    "why": "The source node should initiate data forwarding for the QoS flows and split tunnels the command lists."
+    "why": "The listed actions are recommended with 'should' in the text."
    },
    "FiveG.Ngap.smfUsesIes": {
     "digest": "67376e54a16730fb3002",
     "match": true,
     "observable": true,
-    "why": "The SMF handles the Direct Forwarding Path Availability in the Handover Required Transfer."
+    "why": "The SMF must use the listed IEs as the text says."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "The target stores the Index to RAT/Frequency Selection Priority of the transparent container."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "The source node uses the NAS Security Parameters from NG-RAN of the HANDOVER COMMAND."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -2814,73 +2826,89 @@
  "8.4.1.3": {
   "text": "b94e332095b5bd79",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "If supported, the source node stores and replaces the PNI-NPN information on the Cell CAG Information of the failure container."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The HANDOVER REQUIRED is answered, here by the preparation failure."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.answersWithTheOutcome": {
     "digest": "e7ebca69c8be74d0439d",
     "match": true,
     "observable": true,
-    "why": "Preparation that fails is answered by the HANDOVER PREPARATION FAILURE."
+    "why": "The node answers with the successful message when it can do what is asked and the failure message otherwise, as 4.1 says for class 1 procedures."
    },
    "FiveG.Ngap.cancelsAtExpiry": {
     "digest": "c24a09c363585e394d6e",
     "match": true,
     "observable": true,
-    "why": "Without a response before TNGRELOCprep expires the source node should cancel with an appropriate cause."
+    "why": "Without an answer before TNGRELOCprep expires, the source node should cancel the preparation with a fitting cause."
    },
    "FiveG.Ngap.givesAppropriateCause": {
     "digest": "f13f9b1d56a670158f67",
     "match": true,
     "observable": true,
-    "why": "The HANDOVER PREPARATION FAILURE carries an appropriate cause."
+    "why": "Failure reports must carry an appropriate cause value, as the text says."
+   },
+   "FiveG.Ngap.ignoresCommandAfterCancel": {
+    "digest": "cd100c31405a80966a9c",
+    "match": true,
+    "observable": true,
+    "why": "The actions triggered by a HANDOVER COMMAND are not taken once the cancellation has been initiated."
+   },
+   "FiveG.Ngap.ignoresCommandIesAfterCancel": {
+    "digest": "2014d814d4f8203718b3",
+    "match": true,
+    "observable": true,
+    "why": "After initiating the cancellation the node ignores the IEs of a late HANDOVER COMMAND."
    },
    "FiveG.Ngap.includesWhatItHas": {
     "digest": "9d31bc18db51118f7030",
     "match": true,
     "observable": true,
-    "why": "A Target to Source Failure Transparent Container received from the target is included in the preparation failure."
+    "why": "The message carries the container or IE exactly as it was received or held."
+   },
+   "FiveG.Ngap.keepsCagAfterCancel": {
+    "digest": "2c38c89c0099ccc4caa6",
+    "match": true,
+    "observable": true,
+    "why": "A HANDOVER PREPARATION FAILURE received after the cancellation is ignored, so its Cell CAG Information is not stored."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here HANDOVER PREPARATION FAILURE from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "The source node stores the Cell CAG Information of the failure container, if supported."
+    "why": "The node must store the listed UE IEs as the text says."
    }
   },
-  "missing": [
-   "The source NG-RAN node must ignore any HANDOVER COMMAND or HANDOVER PREPARATION FAILURE received after it initiated the Handover Cancel procedure; no item objects to acting on them."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "8.4.1.4": {
   "text": "c51a85a66b577e00",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "The node performs the mobility actions the clause sets (timers, ignoring messages, logical error, release of listed sessions) when their conditions hold."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    }
   },
   "missing": [],
@@ -2906,241 +2934,241 @@
  "8.4.2.2": {
   "text": "bbe534ef2975da5a",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.acknowledgesAfterAllocation": {
     "digest": "b1b77d804d9327dbc103",
     "match": true,
     "observable": true,
-    "why": "The acknowledge is generated only after all necessary resources for the admitted PDU sessions have been allocated."
+    "why": "The acknowledge is generated only after the resources of the admitted sessions are allocated."
    },
    "FiveG.Ngap.actsOnContextRequest": {
     "digest": "0fc74147c57b94bda128",
     "match": true,
     "observable": true,
-    "why": "Actions required on the HANDOVER REQUEST, such as executing the PDU session configuration, starting trace and ignoring PDU session setup for a mobile IAB-MT with no PDU session."
+    "why": "The node must take the listed actions when the text's conditions hold."
    },
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "Mobility actions required of the target, such as collecting UE History Information and including direct forwarding data."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    },
    "FiveG.Ngap.amfActsAsDefined": {
     "digest": "2e29144d67d1150a4ced",
     "match": true,
     "observable": true,
-    "why": "The AMF acts on the acknowledge as defined, such as ignoring the Admitted List when no PDU session was indicated."
+    "why": "The AMF must act as the text defines in these cases."
    },
    "FiveG.Ngap.amfTransfersToSmf": {
     "digest": "89aa339abf5174771ddf",
     "match": true,
     "observable": true,
-    "why": "The AMF transfers each acknowledge transfer or unsuccessful transfer to the SMF."
+    "why": "The AMF must transfer the transfer IE transparently to the SMF of the session."
    },
    "FiveG.Ngap.amfUsesIes": {
     "digest": "dae6b197860643fab8a2",
     "match": true,
     "observable": true,
-    "why": "If supported, the AMF uses the NPN Access Information and the RedCap or eRedCap Indication of the acknowledge."
+    "why": "The AMF must handle the listed IEs as the text says."
    },
    "FiveG.Ngap.answersOnIeSupport": {
     "digest": "794752322392933adae7",
     "match": true,
     "observable": true,
-    "why": "When accepting the handover, the target sets NGAP IE support and presence information for each requested IE."
+    "why": "Support is answered from what the node knows and presence from whether the IE was received."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The HANDOVER REQUEST is answered."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.answersWithTheOutcome": {
     "digest": "e7ebca69c8be74d0439d",
     "match": true,
     "observable": true,
-    "why": "The HANDOVER REQUEST is answered by the acknowledge when resources are allocated and by the HANDOVER FAILURE otherwise."
+    "why": "The node answers with the successful message when it can do what is asked and the failure message otherwise, as 4.1 says for class 1 procedures."
    },
    "FiveG.Ngap.cagOnlyWithAllowedList": {
     "digest": "a18646412a6882b68a68",
     "match": true,
     "observable": true,
-    "why": "Without the Allowed PNI-NPN List roaming or access to CAG cells is not allowed."
+    "why": "Roaming or access to CAG cells is only allowed when the Allowed PNI-NPN List IE was received."
    },
    "FiveG.Ngap.coverageRestrictionPrevails": {
     "digest": "58c702fe391dbbaa7986",
     "match": true,
     "observable": true,
-    "why": "CE-mode-B Restricted is not stored when the Enhanced Coverage Restriction is 'restricted'."
+    "why": "CE-mode-B Restricted is stored only when enhanced coverage is not restricted, so it must not be stored otherwise."
    },
    "FiveG.Ngap.failedSessionHasACause": {
     "digest": "2c07442e351cd572ec5a",
     "match": true,
     "observable": true,
-    "why": "Each failed PDU session in the acknowledge carries a cause."
+    "why": "Each failed PDU session is reported with a cause."
    },
    "FiveG.Ngap.givesPreciseCause": {
     "digest": "7c99258368777c0225e3",
     "match": true,
     "observable": true,
-    "why": "The cause of a session that failed to be set up should be precise enough for the SMF."
+    "why": "The cause for a failed session or flow should be precise enough for the SMF."
    },
    "FiveG.Ngap.ignoresContextIes": {
-    "digest": "e2db50c5697629bdc26a",
+    "digest": "9b196d3a08c07e05fee9",
     "match": true,
     "observable": true,
-    "why": "The Interfaces To Trace and Trace Depth are ignored for MDT only, and the TAI List for RRC Inactive with MICO All PLMN."
+    "why": "The listed IEs must be ignored in the circumstances the text gives."
    },
    "FiveG.Ngap.includesWhatIsDue": {
     "digest": "53c996b2ee09a23de345",
     "match": true,
     "observable": true,
-    "why": "IEs due on the occasion, such as the NPN Access Information for a CAG target cell and the DAPS Response Information List, are included."
+    "why": "The IE that the text requires on this occasion must be included."
    },
    "FiveG.Ngap.indicatesWhatIsSo": {
     "digest": "7d6cb5d0a2bd113fc02d",
     "match": true,
     "observable": true,
-    "why": "Indications of the acknowledge, such as UL forwarding requested for a DRB, are set only when so."
+    "why": "The IE is only present when the fact it indicates holds."
    },
    "FiveG.Ngap.knowsActiveMbsSessions": {
     "digest": "4a537237bee48e8f809b",
     "match": true,
     "observable": true,
-    "why": "If supported, the target considers active exactly the MBS sessions listed in the MBS Active Session Information."
+    "why": "The node must, if supported, consider active exactly the MBS sessions listed as active."
    },
    "FiveG.Ngap.listsWhatIsDue": {
     "digest": "32cf74479ddeaac0230f",
     "match": true,
     "observable": true,
-    "why": "QoS flows established and failed are listed in the acknowledge transfer as due."
+    "why": "The list must give every item the text says it gives, and only those where the text says so."
    },
    "FiveG.Ngap.mayIncludeOrOmit": {
     "digest": "75373892c13d440ee45f",
     "match": true,
     "observable": true,
-    "why": "The target may omit the DL forwarding addresses when data forwarding is not possible, and may include them when it accepts forwarding."
+    "why": "The text leaves the inclusion of these IEs open on these occasions."
    },
    "FiveG.Ngap.mayStartProcedure": {
     "digest": "4ac6a11de78612ea77ca",
     "match": true,
     "observable": true,
-    "why": "The target may request MT communication handling after storing the CN MT Communication Handling IE."
+    "why": "The node may start the listed procedures on the occasions the text gives."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "Permitted uses such as the CN Assisted RAN Parameters Tuning, SgNB UE X2AP ID, UE Context Reference at Source and Time Based Handover Information."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.mdtConfigurationFitsNode": {
     "digest": "4dc255436198848c03e7",
     "match": true,
     "observable": true,
-    "why": "An MDT Configuration must contain the NR part for a gNB and the EUTRA part for an ng-eNB."
+    "why": "An MDT Configuration must include at least the MDT Configuration-NR for a gNB and the MDT Configuration-EUTRA for an ng-eNB."
    },
    "FiveG.Ngap.noListMeansNoRestriction": {
     "digest": "234836efafe83bcf00cf",
     "match": true,
     "observable": true,
-    "why": "Without a Mobility Restriction List, or with the particular ARP, no roaming or access restriction applies."
+    "why": "Without a Mobility Restriction List, or with the particular ARP value, the node considers that no restriction applies."
    },
    "FiveG.Ngap.notifiesPreferredProtection": {
     "digest": "15b9cc636dc0d0abcfde",
     "match": true,
     "observable": true,
-    "why": "The security result for a preferred protection reports whether it was performed."
+    "why": "For 'preferred' protection the node must report whether it performed it."
    },
    "FiveG.Ngap.reportsEachResult": {
     "digest": "0a18f19cb92ba9674507",
     "match": true,
     "observable": true,
-    "why": "Each PDU session requested is in exactly one of the admitted and failed lists."
+    "why": "Each requested session or flow is reported either as successful or as failed, not both."
    },
    "FiveG.Ngap.reportsItsEndpoint": {
     "digest": "fbc2b607e02d6d8c8545",
     "match": true,
     "observable": true,
-    "why": "The UP transport layer information reported for each PDU session is the one to be used."
+    "why": "The response gives the NG-U UP transport information that the node will use."
    },
    "FiveG.Ngap.reportsRrcTransitions": {
     "digest": "2bbbdd4598500d71bae9",
     "match": true,
     "observable": true,
-    "why": "If supported, the target reports RRC transitions for 'subsequent state transition report'."
+    "why": "When asked, the node must, if supported, report entering or leaving RRC_INACTIVE with the new state."
    },
    "FiveG.Ngap.reportsSecondaryNode": {
     "digest": "80fc6e2e25e6a309d585",
     "match": true,
     "observable": true,
-    "why": "If supported, for an ethernet PDU session served with a secondary node the target includes that node's Global RAN Node ID."
+    "why": "For an ethernet session made redundant with a secondary node, the node must, if supported, report that node's ID."
    },
    "FiveG.Ngap.reportsTheTrueResult": {
     "digest": "f6ff0093b0540dd38a99",
     "match": true,
     "observable": true,
-    "why": "Each PDU session is listed in the HANDOVER REQUEST ACKNOWLEDGE according to its true result."
+    "why": "Each session or flow appears in the successful list exactly when it succeeded."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here HANDOVER REQUEST and HANDOVER REQUEST ACKNOWLEDGE."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.shouldActOnContext": {
     "digest": "7dcd58bf71b3885e9aec",
     "match": true,
     "observable": true,
-    "why": "Advised actions such as performing the requested location reporting."
+    "why": "The listed actions are recommended with 'should' in the text."
    },
    "FiveG.Ngap.smfTakesNewValues": {
     "digest": "f47b5f2b7149de4182c3",
     "match": true,
     "observable": true,
-    "why": "The SMF takes the Additional DL and UL forwarding addresses of the acknowledge as the termination points."
+    "why": "The SMF must take the new DL addresses as the text says."
    },
    "FiveG.Ngap.smfUsesIes": {
     "digest": "67376e54a16730fb3002",
     "match": true,
     "observable": true,
-    "why": "The SMF handles the Current QoS Parameters Set Index, the Global RAN Node ID of Secondary NG-RAN Node, MBS Support Indicator and ECN status."
+    "why": "The SMF must use the listed IEs as the text says."
    },
    "FiveG.Ngap.storesFlowIes": {
     "digest": "fa5e590df8af7b4e9fec",
     "match": true,
     "observable": true,
-    "why": "Flow-level IEs such as QoS Monitoring Request and Reporting Frequency are stored."
+    "why": "The node must store the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.storesSessionIes": {
     "digest": "b07fb9675f2710359242",
     "match": true,
     "observable": true,
-    "why": "Session-level IEs such as Redundant PDU Session Information are stored if supported."
+    "why": "The node must store the listed session IEs as the text says."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs such as UE AMBR, Mobility Restriction List, UE Security Capabilities and Security Context are stored."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesFlowIes": {
     "digest": "728f34dfde88d5e6c825",
     "match": true,
     "observable": true,
-    "why": "Flow-level IEs such as QoS Monitoring Request and PDU Set QoS parameters are used as the text says."
+    "why": "The node must use the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.usesSessionIes": {
     "digest": "cc7ce437f3b1adcbf4f0",
     "match": true,
     "observable": true,
-    "why": "Session-level IEs such as the Redundant PDU Session Information and MBS Session Setup Request List are used as the text says."
+    "why": "The node must use the listed session IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs of the HANDOVER REQUEST are used as the text says, some only if supported."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -3190,55 +3218,55 @@
  "8.4.2.4": {
   "text": "797239132e6608a1",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnContextRequest": {
     "digest": "0fc74147c57b94bda128",
     "match": true,
     "observable": true,
-    "why": "Actions required on the abnormal HANDOVER REQUEST as the text defines."
+    "why": "The node must take the listed actions when the text's conditions hold."
    },
    "FiveG.Ngap.contradictoryNssaiFails": {
     "digest": "f41a3f415327664ec3ee",
     "match": true,
     "observable": true,
-    "why": "More than eight S-NSSAIs in Allowed plus Partially Allowed NSSAI, or an S-NSSAI in both, makes the node consider the procedure failed."
+    "why": "With more than eight S-NSSAIs in total or an S-NSSAI in both lists, the procedure is considered failed."
    },
    "FiveG.Ngap.givesAppropriateCause": {
     "digest": "f13f9b1d56a670158f67",
     "match": true,
     "observable": true,
-    "why": "Rejections for a PNI-NPN list or serving PLMN and NID that bar the target cell carry an appropriate cause."
+    "why": "Failure reports must carry an appropriate cause value, as the text says."
    },
    "FiveG.Ngap.ignoresContextIes": {
-    "digest": "e2db50c5697629bdc26a",
+    "digest": "9b196d3a08c07e05fee9",
     "match": true,
     "observable": true,
-    "why": "The PNI-NPN Area Scope of MDT is ignored in that case and the Network Slice Area Scope of MDT for 'Logged MDT only'."
+    "why": "The listed IEs must be ignored in the circumstances the text gives."
    },
    "FiveG.Ngap.mayIncludeOrOmit": {
     "digest": "75373892c13d440ee45f",
     "match": true,
     "observable": true,
-    "why": "The target may include the Cell CAG Information when rejecting for the Allowed PNI-NPN List."
+    "why": "The text leaves the inclusion of these IEs open on these occasions."
    },
    "FiveG.Ngap.noCommonAlgorithmFails": {
     "digest": "b8f4120966469d3163bd",
     "match": true,
     "observable": true,
-    "why": "When no allowed algorithm matches the UE's supported ones plus the null algorithms, the target rejects with HANDOVER FAILURE."
+    "why": "When no allowed algorithm matches the UE's algorithms plus the null ones, the node rejects with the failure message."
    },
    "FiveG.Ngap.rejectsImpossibleHandover": {
     "digest": "211c10f6dc57c7714471",
     "match": true,
     "observable": true,
-    "why": "The target rejects with HANDOVER FAILURE when the serving PLMN is unknown or unsupported or the cell is not allowed."
+    "why": "For each listed reason the target node must reject the handover with HANDOVER FAILURE."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "With Area Scope of MDT set to 'PNI-NPN Based MDT', the node uses it, if supported, for the PNI-NPN area scope."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -3314,211 +3342,211 @@
  "8.4.4.2": {
   "text": "209ed0359510f57c",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnContextRequest": {
     "digest": "0fc74147c57b94bda128",
     "match": true,
     "observable": true,
-    "why": "Actions required on the acknowledge, such as stopping service access when not authorized."
+    "why": "The node must take the listed actions when the text's conditions hold."
    },
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "The node releases the QoS flows of PDU sessions in the Released List and regards those sessions released."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    },
    "FiveG.Ngap.amfActsAsDefined": {
     "digest": "2e29144d67d1150a4ced",
     "match": true,
     "observable": true,
-    "why": "The AMF acts on the path switch as defined, such as deactivating MT communication handling."
+    "why": "The AMF must act as the text defines in these cases."
    },
    "FiveG.Ngap.amfTransfersToSmf": {
     "digest": "89aa339abf5174771ddf",
     "match": true,
     "observable": true,
-    "why": "The AMF transfers each Path Switch Request Transfer transparently to the SMF."
+    "why": "The AMF must transfer the transfer IE transparently to the SMF of the session."
    },
    "FiveG.Ngap.amfUsesIes": {
     "digest": "dae6b197860643fab8a2",
     "match": true,
     "observable": true,
-    "why": "If supported, the AMF uses the RRC Resume Cause and the RedCap or eRedCap Indication."
+    "why": "The AMF must handle the listed IEs as the text says."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The PATH SWITCH REQUEST is answered."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.answersWithTheOutcome": {
     "digest": "e7ebca69c8be74d0439d",
     "match": true,
     "observable": true,
-    "why": "The PATH SWITCH REQUEST is answered by the acknowledge when at least one PDU session is switched and by the failure otherwise."
+    "why": "The node answers with the successful message when it can do what is asked and the failure message otherwise, as 4.1 says for class 1 procedures."
    },
    "FiveG.Ngap.coverageRestrictionPrevails": {
     "digest": "58c702fe391dbbaa7986",
     "match": true,
     "observable": true,
-    "why": "CE-mode-B Restricted is not stored when the Enhanced Coverage Restriction is 'restricted'."
+    "why": "CE-mode-B Restricted is stored only when enhanced coverage is not restricted, so it must not be stored otherwise."
    },
    "FiveG.Ngap.failedSessionHasACause": {
     "digest": "2c07442e351cd572ec5a",
     "match": true,
     "observable": true,
-    "why": "Each released PDU session in the acknowledge carries a cause."
+    "why": "Each failed PDU session is reported with a cause."
    },
    "FiveG.Ngap.givesAppropriateCause": {
     "digest": "f13f9b1d56a670158f67",
     "match": true,
     "observable": true,
-    "why": "The PATH SWITCH REQUEST ACKNOWLEDGE carries an appropriate cause for each released PDU session."
+    "why": "Failure reports must carry an appropriate cause value, as the text says."
    },
    "FiveG.Ngap.ignoresContextIes": {
-    "digest": "e2db50c5697629bdc26a",
+    "digest": "9b196d3a08c07e05fee9",
     "match": true,
     "observable": true,
-    "why": "The TAI List for RRC Inactive is ignored with MICO All PLMN, and the Switched List for an IAB-MT without PDU session."
+    "why": "The listed IEs must be ignored in the circumstances the text gives."
    },
    "FiveG.Ngap.includesWhatIsDue": {
     "digest": "53c996b2ee09a23de345",
     "match": true,
     "observable": true,
-    "why": "IEs due on the occasion, such as the accepted QoS flows and, if supported, the PDU Set based Handling Indicator and ECN status, are included."
+    "why": "The IE that the text requires on this occasion must be included."
    },
    "FiveG.Ngap.includesWhatItHas": {
     "digest": "9d31bc18db51118f7030",
     "match": true,
     "observable": true,
-    "why": "If supported, the node includes the Source AMF GUAMI when the serving AMF's GUAMI is available."
+    "why": "The message carries the container or IE exactly as it was received or held."
    },
    "FiveG.Ngap.listsWhatIsDue": {
     "digest": "32cf74479ddeaac0230f",
     "match": true,
     "observable": true,
-    "why": "Accepted QoS flows and PDU sessions failed to be set up are listed in the PATH SWITCH REQUEST."
+    "why": "The list must give every item the text says it gives, and only those where the text says so."
    },
    "FiveG.Ngap.mayIncludeOrOmit": {
     "digest": "75373892c13d440ee45f",
     "match": true,
     "observable": true,
-    "why": "The SMF may include the Security Indication in the acknowledge transfer."
+    "why": "The text leaves the inclusion of these IEs open on these occasions."
    },
    "FiveG.Ngap.mayStartProcedure": {
     "digest": "4ac6a11de78612ea77ca",
     "match": true,
     "observable": true,
-    "why": "The node may request MT communication handling after storing the CN MT Communication Handling IE."
+    "why": "The node may start the listed procedures on the occasions the text gives."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "Permitted uses such as the CN Assisted RAN Parameters Tuning."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.notifiesInTheRightList": {
     "digest": "d3550408b0c42a903a6a",
     "match": true,
     "observable": true,
-    "why": "Refused QoS parameters are notified in the right list of the NOTIFY."
+    "why": "Each notified QoS flow event goes in the list, and with the cause, that the text assigns to it."
    },
    "FiveG.Ngap.notifiesRefusedParameters": {
     "digest": "b569883e31af09c2c62b",
     "match": true,
     "observable": true,
-    "why": "If supported, QoS parameters that cannot be accepted are notified with PDU SESSION RESOURCE NOTIFY."
+    "why": "When updated QoS parameters cannot be accepted, the node must, if supported, notify the AMF with PDU SESSION RESOURCE NOTIFY."
    },
    "FiveG.Ngap.reportsRrcTransitions": {
     "digest": "2bbbdd4598500d71bae9",
     "match": true,
     "observable": true,
-    "why": "If supported, the node reports RRC transitions after the path switch as requested."
+    "why": "When asked, the node must, if supported, report entering or leaving RRC_INACTIVE with the new state."
    },
    "FiveG.Ngap.reportsStateAfterPathSwitch": {
     "digest": "7681ba8dcbf62cca9004",
     "match": true,
     "observable": true,
-    "why": "With a single or subsequent report request, if supported, the node reports the RRC state once at once."
+    "why": "With a single or subsequent report requested in the acknowledge, the node must, if supported, report the RRC state at once."
    },
    "FiveG.Ngap.reportsTheCurrentState": {
     "digest": "446bf2166f119c69f0ab",
     "match": true,
     "observable": true,
-    "why": "The RRC State reported in a transition report is the UE's actual state."
+    "why": "The reported RRC state is the UE's actual state."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here PATH SWITCH REQUEST and its acknowledge."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.shouldActOnContext": {
     "digest": "7dcd58bf71b3885e9aec",
     "match": true,
     "observable": true,
-    "why": "Advised actions such as continuing to use old QoS values that cannot be accepted."
+    "why": "The listed actions are recommended with 'should' in the text."
    },
    "FiveG.Ngap.smfMayUseIes": {
     "digest": "b637ea85193b73a38f54",
     "match": true,
     "observable": true,
-    "why": "The SMF may use the Additional and Additional Redundant DL QoS Flow per TNL Information and may send back a Security Indication."
+    "why": "The SMF may use the additional DL tunnel information as the downlink termination points."
    },
    "FiveG.Ngap.smfTakesNewValues": {
     "digest": "f47b5f2b7149de4182c3",
     "match": true,
     "observable": true,
-    "why": "The SMF takes the reused redundant DL address for the redundant transmission."
+    "why": "The SMF must take the new DL addresses as the text says."
    },
    "FiveG.Ngap.smfUsesIes": {
     "digest": "67376e54a16730fb3002",
     "match": true,
     "observable": true,
-    "why": "The SMF handles the accepted QoS flows, User Plane Security Information, TNL reuse, secondary node ID, QoS set index, PDU Set and ECN information."
+    "why": "The SMF must use the listed IEs as the text says."
    },
    "FiveG.Ngap.stopsReporting": {
     "digest": "c69e5ee37d359484461b",
     "match": true,
     "observable": true,
-    "why": "After the single report is sent, no further transition report is sent."
+    "why": "After 'cancel report', or once the single report has been sent, the node must not send further reports."
    },
    "FiveG.Ngap.storesFlowIes": {
     "digest": "fa5e590df8af7b4e9fec",
     "match": true,
     "observable": true,
-    "why": "Flow-level values such as CN Packet Delay Budgets and Burst Arrival Time Downlink are replaced if supported."
+    "why": "The node must store the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.storesSessionIes": {
     "digest": "b07fb9675f2710359242",
     "match": true,
     "observable": true,
-    "why": "The node stores the UL NG-U UP TNL addresses of the acknowledge transfer."
+    "why": "The node must store the listed session IEs as the text says."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs of the acknowledge, such as the Security Context and Core Network Assistance Information, are stored."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesFlowIes": {
     "digest": "728f34dfde88d5e6c825",
     "match": true,
     "observable": true,
-    "why": "Flow-level IEs such as the Alternative QoS Parameters Set List are used if supported."
+    "why": "The node must use the listed QoS flow IEs as the text says."
    },
    "FiveG.Ngap.usesSessionIes": {
     "digest": "cc7ce437f3b1adcbf4f0",
     "match": true,
     "observable": true,
-    "why": "Session-level IEs of the acknowledge such as PDU Session Expected UE Activity Behaviour are used."
+    "why": "The node must use the listed session IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs of the acknowledge are used as the text says."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -3528,43 +3556,43 @@
  "8.4.4.3": {
   "text": "3195b6d20b4689ae",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "The node releases the QoS flows of PDU sessions in the failure's Released List and regards them released."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The PATH SWITCH REQUEST is answered, here by the failure."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.answersWithTheOutcome": {
     "digest": "e7ebca69c8be74d0439d",
     "match": true,
     "observable": true,
-    "why": "When no PDU session can be switched the AMF answers with the PATH SWITCH REQUEST FAILURE."
+    "why": "The node answers with the successful message when it can do what is asked and the failure message otherwise, as 4.1 says for class 1 procedures."
    },
    "FiveG.Ngap.failedSessionHasACause": {
     "digest": "2c07442e351cd572ec5a",
     "match": true,
     "observable": true,
-    "why": "Each released PDU session in the failure carries a cause."
+    "why": "Each failed PDU session is reported with a cause."
    },
    "FiveG.Ngap.givesAppropriateCause": {
     "digest": "f13f9b1d56a670158f67",
     "match": true,
     "observable": true,
-    "why": "The PATH SWITCH REQUEST FAILURE carries appropriate causes."
+    "why": "Failure reports must carry an appropriate cause value, as the text says."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here PATH SWITCH REQUEST FAILURE from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    }
   },
   "missing": [],
@@ -3634,13 +3662,13 @@
  "8.4.5.4": {
   "text": "841e95b11a862992",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "The node performs the mobility actions the clause sets (timers, ignoring messages, logical error, release of listed sessions) when their conditions hold."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    }
   },
   "missing": [],
@@ -3716,37 +3744,37 @@
  "8.4.7.2": {
   "text": "e99e6ca2816e1c35",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "The target uses the DL COUNT Value for the first downlink packet without a PDCP-SN."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    },
    "FiveG.Ngap.dropsPacketsBelowTheCount": {
     "digest": "bf48c0819d1bae22c3b3",
     "match": true,
     "observable": true,
-    "why": "Without Full Configuration, the target does not deliver uplink packets with a PDCP-SN below the UL COUNT Value."
+    "why": "Uplink packets below the UL COUNT are not delivered, and forwarded downlink SDUs below the DISCARD DL COUNT are not transmitted but discarded."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "The target may use the Receive Status of UL PDCP SDUs in a Status Report to the UE."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here DOWNLINK RAN STATUS TRANSFER from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "UE-level information of the status transfer is used as the text says."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -3756,13 +3784,13 @@
  "8.4.7.3": {
   "text": "ef1c12378ba23d6d",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "The node performs the mobility actions the clause sets (timers, ignoring messages, logical error, release of listed sessions) when their conditions hold."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    }
   },
   "missing": [],
@@ -3816,13 +3844,13 @@
  "8.4.8.3": {
   "text": "9510be07e8c9c6d4",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "The node performs the mobility actions the clause sets (timers, ignoring messages, logical error, release of listed sessions) when their conditions hold."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    }
   },
   "missing": [],
@@ -3898,25 +3926,25 @@
  "8.4.10.2": {
   "text": "f37833709598c9dd",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.dropsPacketsBelowTheCount": {
     "digest": "bf48c0819d1bae22c3b3",
     "match": true,
     "observable": true,
-    "why": "Forwarded downlink SDUs with COUNT below the DISCARD DL COUNT Value are discarded rather than transmitted."
+    "why": "Uplink packets below the UL COUNT are not delivered, and forwarded downlink SDUs below the DISCARD DL COUNT are not transmitted but discarded."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here DOWNLINK RAN EARLY STATUS TRANSFER from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "The target uses the FIRST DL COUNT Value as the COUNT of the first forwarded downlink SDU."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -3926,13 +3954,13 @@
  "8.4.10.3": {
   "text": "ef1c12378ba23d6d",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnMobility": {
-    "digest": "08c6b3c523829230972b",
+    "digest": "b7f433d322af80b60c89",
     "match": true,
     "observable": true,
-    "why": "The node performs the mobility actions the clause sets (timers, ignoring messages, logical error, release of listed sessions) when their conditions hold."
+    "why": "The node must take the listed handover actions when the text's conditions hold."
    }
   },
   "missing": [],
@@ -4156,49 +4184,49 @@
  "8.6.2.2": {
   "text": "84ea2eb1aefb55d6",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.allocatesUniqueIdentifier": {
     "digest": "47b12805ce9b65a35a51",
     "match": true,
     "observable": true,
-    "why": "When the connection is not established the AMF allocates and includes a unique AMF UE NGAP ID."
+    "why": "When no connection exists, the node allocates a unique UE NGAP ID and includes it in the message."
    },
    "FiveG.Ngap.cagOnlyWithAllowedList": {
     "digest": "a18646412a6882b68a68",
     "match": true,
     "observable": true,
-    "why": "Without the Allowed PNI-NPN List roaming or access to CAG cells is not allowed."
+    "why": "Roaming or access to CAG cells is only allowed when the Allowed PNI-NPN List IE was received."
    },
    "FiveG.Ngap.coverageRestrictionPrevails": {
     "digest": "58c702fe391dbbaa7986",
     "match": true,
     "observable": true,
-    "why": "CE-mode-B Restricted is not stored when the Enhanced Coverage Restriction is 'restricted'."
+    "why": "CE-mode-B Restricted is stored only when enhanced coverage is not restricted, so it must not be stored otherwise."
    },
    "FiveG.Ngap.establishesConnectionByDownlinkNas": {
     "digest": "1a283a3727df1adc6bbc",
     "match": true,
     "observable": true,
-    "why": "Receiving the AMF UE NGAP ID in the DOWNLINK NAS TRANSPORT establishes the UE-associated logical NG-connection."
+    "why": "A UE-associated logical NG-connection that does not exist is established at reception of the message."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "Permitted uses such as the RAN Paging Priority and the Target NSSAI Information."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.noListMeansNoRestriction": {
     "digest": "234836efafe83bcf00cf",
     "match": true,
     "observable": true,
-    "why": "Without a Mobility Restriction List and with none stored, no roaming or access restriction applies."
+    "why": "Without a Mobility Restriction List, or with the particular ARP value, the node considers that no restriction applies."
    },
    "FiveG.Ngap.passesNasUnchanged": {
     "digest": "a4a5d64408908216e2f4",
     "match": true,
     "observable": true,
-    "why": "The NAS-PDU is passed on without interpretation."
+    "why": "The NAS-PDU is passed on without change in both directions."
    },
    "FiveG.Ngap.sendsUeAmbrOnce": {
     "digest": "884086fca1525f7cb47c",
@@ -4210,31 +4238,28 @@
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "Each message travels in the direction its definition gives, here DOWNLINK NAS TRANSPORT from AMF to NG-RAN node."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.startsTheProcedureAsked": {
     "digest": "c34a8bcf957fa6859533",
     "match": true,
     "observable": true,
-    "why": "With UE Capability Info Request 'requested' and the capability retrieved, the node triggers UE Radio Capability Info Indication."
+    "why": "The procedure asked for is started: the context setup on a UE Context Request, and the capability indication once the capability is retrieved."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs such as Mobility Restriction List, UE AMBR, UE Radio Capability and Mobile IAB Authorization are stored."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "UE-level IEs such as the Mobility Restriction List, Index to RAT/Frequency Selection Priority and Masked IMEISV are used."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
-  "missing": [
-   "With End Indication 'no further data' the NG-RAN node must consider that no further NAS PDUs are to be transmitted for the UE; no item of this clause states it.",
-   "With Mobile IAB Authorized set to 'not authorized' the NG-RAN node must, if supported, ensure the mobile IAB node serves no UE; no item of this clause states it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -4383,48 +4408,53 @@
  "4.1": {
   "text": "5ff0077d77b19594",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "Each Class 1 request is answered by its response message."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.answersWithTheOutcome": {
     "digest": "e7ebca69c8be74d0439d",
     "match": true,
     "observable": true,
-    "why": "A node that supports the procedure answers with the successful message when it can perform what is asked and with the unsuccessful one otherwise."
+    "why": "The node answers with the successful message when it can do what is asked and the failure message otherwise, as 4.1 says for class 1 procedures."
    },
    "FiveG.Ngap.givesAppropriateCause": {
     "digest": "f13f9b1d56a670158f67",
     "match": true,
     "observable": true,
-    "why": "Unsuccessful outcomes and failure messages must carry an appropriate cause, as clause 4.1 and the listed procedure clauses require."
+    "why": "Failure reports must carry an appropriate cause value, as the text says."
    },
    "FiveG.Ngap.ignoresAndContinues": {
     "digest": "9db0584f4a37883c2bbb",
     "match": true,
     "observable": true,
-    "why": "IEs in error with criticality ignore or notify are ignored, the procedure continues, and only a notify error is reported, which matches clause 10.3 cited with 4.1."
+    "why": "The ignore-and-notify handling of IEs in error matches the principle that a node proceeds with the procedure, possibly informing the sender, as developed in clause 10."
    },
    "FiveG.Ngap.includesOnlyIndicatedIes": {
-    "digest": "92591afcdfd9e34e66bd",
-    "match": false,
+    "digest": "96f71bd0ffd7b8f55b35",
+    "match": true,
     "observable": true,
-    "why": "The list wrongly forbids the Target to Source Failure Transparent Container in HANDOVER FAILURE, although clause 8.4.2.3 explicitly asks the target node to fill it in."
+    "why": "Optional IEs whose inclusion the procedure text never indicates must not be included, as 4.1 says."
+   },
+   "FiveG.Ngap.omitsDelayBudgetWithoutBurst": {
+    "digest": "f7248720015749bb3ba6",
+    "match": true,
+    "observable": true,
+    "why": "The AN Packet Delay Budget Uplink is only indicated when Burst Arrival Time was given, so by 4.1 it must be left out otherwise."
    },
    "FiveG.Ngap.omitsWhatIsNotIndicated": {
     "digest": "68bf6f28f148a8f6f331",
     "match": true,
     "observable": true,
-    "why": "When the request carries Shared NG-U Unicast TNL Information the text never asks for the Shared NG-U Multicast TNL Information, so the MB-SMF leaves it out."
+    "why": "The MB-SMF leaves out an optional IE that the procedure text does not ask for in this case, as the 4.1 principle requires."
    }
   },
   "missing": [
-   "A node that supports the procedure but not a functionality marked 'shall, if supported' must still proceed with the execution of the elementary procedure; no item states this.",
-   "Optional IEs that the procedure text never asks for must be left out of every response message; the accepted items cover only the Shared NG-U Multicast TNL Information case."
+   "When the receiving node does not support a functionality that the text says it shall perform 'if supported', it must still proceed with the execution of the elementary procedure instead of failing it; no item states this."
   ],
   "out": null,
   "failed": 0
@@ -5680,61 +5710,64 @@
  "8.9.1.2": {
   "text": "8ee003258bc2f8c4",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnInterfaceMessage": {
     "digest": "f708d65e26f9f3994361",
     "match": true,
     "observable": true,
-    "why": "On receiving WRITE-REPLACE WARNING REQUEST the NG-RAN node must prioritise its resources to process the warning message."
+    "why": "The node must take the listed actions on interface messages when the text's conditions hold."
    },
    "FiveG.Ngap.amfActsOnInterfaceMessage": {
     "digest": "424aa2d680fd76e6e308",
     "match": true,
     "observable": true,
-    "why": "Without the Broadcast Completed Area List IE the AMF must consider the broadcast unsuccessful in all cells of the NG-RAN node."
+    "why": "The AMF must take the listed actions when the text's conditions hold."
    },
    "FiveG.Ngap.answersTheRequest": {
     "digest": "40a8bfe592637c22afe6",
     "match": true,
     "observable": true,
-    "why": "The NG-RAN node must answer WRITE-REPLACE WARNING REQUEST with WRITE-REPLACE WARNING RESPONSE, also when it starts no new broadcast."
+    "why": "A class 1 request must be answered by its receiving node, which the procedure texts and 4.1 require."
    },
    "FiveG.Ngap.broadcastsEachPart": {
     "digest": "50139f4befce32cab09c",
     "match": true,
     "observable": true,
-    "why": "The Primary Notification is broadcast when Warning Type is present, the secondary notification is broadcast when the contents are present unless 8.9.1.3 bars it, and a concurrent message with 0 broadcasts and a non-zero period is broadcast indefinitely."
+    "why": "Each part of the warning (primary notification, secondary notification, indefinite repetition) is broadcast as the request calls for."
    },
    "FiveG.Ngap.broadcastsTheWarning": {
     "digest": "c1575c190bbe87a3f382",
     "match": true,
     "observable": true,
-    "why": "Per area asked for (all cells without a Warning Area List): same identifiers change nothing, a concurrent message is added to the ongoing ones, otherwise the new message replaces or starts the broadcast, and a barred message without Warning Type is not broadcast."
+    "why": "The warning is replaced, added to concurrent ones or left as is, as the text says for each case."
    },
    "FiveG.Ngap.includesWhatIsDue": {
     "digest": "53c996b2ee09a23de345",
     "match": true,
     "observable": true,
-    "why": "When the warning message is already being broadcast, the WRITE-REPLACE WARNING RESPONSE must include the Broadcast Completed Area List IE, as the clause requires."
+    "why": "The IE that the text requires on this occasion must be included."
+   },
+   "FiveG.Ngap.listsTheOngoingBroadcast": {
+    "digest": "262939d539de986fd7c5",
+    "match": true,
+    "observable": true,
+    "why": "For a warning already being broadcast, the response lists the areas of the ongoing broadcast as completed."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "WRITE-REPLACE WARNING REQUEST goes from the AMF to the NG-RAN node and the response back, as the tables give."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.usesInterfaceIes": {
     "digest": "ed51f313c9a3ece37e37",
     "match": true,
     "observable": true,
-    "why": "The NG-RAN node must broadcast the Warning Area Coordinates IE together with the warning message."
+    "why": "The node must use the listed interface IEs as the text says."
    }
   },
-  "missing": [
-   "The Broadcast Completed Area List IE must be filled according to the ongoing broadcast of the warning message, and no item checks its content, only its inclusion.",
-   "The NG-RAN node must schedule the broadcast according to the Repetition Period IE and the Number of Broadcasts Requested IE, and no item checks the period or the count of broadcasts."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -6049,61 +6082,61 @@
  "8.11.1.2": {
   "text": "b80b2d4d7b4b1095",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.actsOnContextRequest": {
     "digest": "0fc74147c57b94bda128",
     "match": true,
     "observable": true,
-    "why": "On TRACE START the NG-RAN node initiates the trace session (unless a handover prevents it) and, if supported, the MDT session as the MDT Activation value asks, and applies the MN-only and area scope rules."
+    "why": "The node must take the listed actions when the text's conditions hold."
    },
    "FiveG.Ngap.givesAppropriateCause": {
     "digest": "f13f9b1d56a670158f67",
     "match": true,
     "observable": true,
-    "why": "The TRACE FAILURE INDICATION must carry an appropriate cause value."
+    "why": "Failure reports must carry an appropriate cause value, as the text says."
    },
    "FiveG.Ngap.ignoresContextIes": {
-    "digest": "e2db50c5697629bdc26a",
+    "digest": "9b196d3a08c07e05fee9",
     "match": true,
     "observable": true,
-    "why": "For an MDT-only activation the NG-RAN node ignores Interfaces To Trace and Trace Depth, and it ignores the PNI-NPN and Network Slice area scopes in the cases 8.11.1.3 gives."
+    "why": "The listed IEs must be ignored in the circumstances the text gives."
    },
    "FiveG.Ngap.mayUseIes": {
     "digest": "a773248888c8c3c2b066",
     "match": true,
     "observable": true,
-    "why": "For an MDT-only activation the NG-RAN node may use the Signalling Based MDT PLMN List IE to propagate the MDT Configuration."
+    "why": "The node may use the listed IEs as the text allows."
    },
    "FiveG.Ngap.mdtConfigurationFitsNode": {
     "digest": "4dc255436198848c03e7",
     "match": true,
     "observable": true,
-    "why": "When the MDT Configuration IE is sent, it holds at least MDT Configuration-EUTRA towards an ng-eNB and at least MDT Configuration-NR towards a gNB."
+    "why": "An MDT Configuration must include at least the MDT Configuration-NR for a gNB and the MDT Configuration-EUTRA for an ng-eNB."
    },
    "FiveG.Ngap.sendsMessageDue": {
     "digest": "c6d3da515705e1bda8a2",
     "match": true,
     "observable": true,
-    "why": "When a handover prevents it from starting the trace session, the NG-RAN node must send TRACE FAILURE INDICATION."
+    "why": "The message that the text requires on this occasion (trace failure, NG reset, location reporting failure) must be sent."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "TRACE START goes from the AMF to the NG-RAN node, as the table gives."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.storesUeIes": {
     "digest": "ab1c968ca0424e39da41",
     "match": true,
     "observable": true,
-    "why": "When it supports it, the NG-RAN node must store the MDT Location Information IE received in TRACE START."
+    "why": "The node must store the listed UE IEs as the text says."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "When supported, the NG-RAN node uses the MDT Location Information, PNI-NPN and Network Slice area scopes and Bluetooth, WLAN and Sensor configurations of TRACE START for their stated purposes."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -6113,19 +6146,19 @@
  "8.11.1.3": {
   "text": "cb38f860e262018a",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.ignoresContextIes": {
-    "digest": "e2db50c5697629bdc26a",
+    "digest": "9b196d3a08c07e05fee9",
     "match": true,
     "observable": true,
-    "why": "The NG-RAN node ignores the PNI-NPN Area Scope of MDT IE when the Area Scope is PNI-NPN Based MDT, and the Network Slice Area Scope of MDT IE for Logged MDT only."
+    "why": "The listed IEs must be ignored in the circumstances the text gives."
    },
    "FiveG.Ngap.usesUeIes": {
-    "digest": "4fc0a8d8b6148c20641c",
+    "digest": "42bd2b16322724443e3c",
     "match": true,
     "observable": true,
-    "why": "With Area Scope of MDT set to PNI-NPN Based MDT, the NG-RAN node uses that IE for the PNI-NPN area scope, if supported."
+    "why": "The node must use the listed UE IEs as the text says."
    }
   },
   "missing": [],
@@ -8247,19 +8280,25 @@
  "10.3.4.1": {
   "text": "31a348b5b95bf2be",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.handlesUnknownProcedures": {
     "digest": "92490b30d4224022cf52",
     "match": true,
     "observable": true,
-    "why": "The clause gives this rule: a Procedure Code or Type of Message not comprehended is handled by its criticality."
+    "why": "A not comprehended procedure code is ignored, with an Error Indication for 'reject' and 'ignore and notify' and none for 'ignore'."
+   },
+   "FiveG.Ngap.handlesUnlistedMessage": {
+    "digest": "903faca2eaca21082aff",
+    "match": true,
+    "observable": true,
+    "why": "An unlisted message is not acted upon and is reported or silently ignored by its procedure criticality, as for a not comprehended Procedure Code."
    },
    "FiveG.Ngap.reportsWhatWasWrong": {
     "digest": "699c08fc92560a59889f",
     "match": true,
     "observable": true,
-    "why": "The clause gives this rule: the report lists the errors as clause 10 requires."
+    "why": "The Error Indication includes the Procedure Code, Triggering Message and Procedure Criticality in the Criticality Diagnostics."
    }
   },
   "missing": [],
@@ -11997,30 +12036,34 @@
  "9.3.2.1": {
   "text": "dd67f60cde186caa",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.hasMandatoryParts": {
     "digest": "c0032925b7bae93b37ff",
     "match": true,
     "observable": true,
-    "why": "Every part marked M in the clause's table must be included, as in the table."
+    "why": "Every mandatory IE is present in each instance of its element."
    },
    "FiveG.Ngap.partsWithinRange": {
     "digest": "6a6400645e7da3678b67",
     "match": true,
     "observable": true,
-    "why": "Each part occurs at most once and lists keep the sizes that the clause's ranges set."
+    "why": "Each IE of an element appears at most once and each list keeps its range."
+   },
+   "FiveG.Ngap.twoConnectivitiesInThisVersion": {
+    "digest": "2b845a0732e867978f54",
+    "match": true,
+    "observable": true,
+    "why": "The current version supports one additional connectivity, so these lists carry at most that many items."
    },
    "FiveG.Ngap.valuesMeanWhatTheTextSays": {
     "digest": "11ddf470860f32aad4e4",
     "match": true,
     "observable": true,
-    "why": "The values must carry the meanings that the semantics descriptions give."
+    "why": "Values are only sent with the meaning that the semantics description gives them."
    }
   },
-  "missing": [
-   "The current version supports one item only (maxnoofMultiConnectivityMinusOne), so the list must not carry more than one; the items allow up to three."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -12327,66 +12370,74 @@
  "9.3.2.11": {
   "text": "0b8f27b1fcbf33f8",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.hasMandatoryParts": {
     "digest": "c0032925b7bae93b37ff",
     "match": true,
     "observable": true,
-    "why": "Every part marked M in the clause's table must be included, as in the table."
+    "why": "Every mandatory IE is present in each instance of its element."
    },
    "FiveG.Ngap.partsWithinRange": {
     "digest": "6a6400645e7da3678b67",
     "match": true,
     "observable": true,
-    "why": "Each part occurs at most once and lists keep the sizes that the clause's ranges set."
+    "why": "Each IE of an element appears at most once and each list keeps its range."
+   },
+   "FiveG.Ngap.twoConnectivitiesInThisVersion": {
+    "digest": "2b845a0732e867978f54",
+    "match": true,
+    "observable": true,
+    "why": "The current version supports one additional connectivity, so these lists carry at most that many items."
    },
    "FiveG.Ngap.valuesMeanWhatTheTextSays": {
     "digest": "11ddf470860f32aad4e4",
     "match": true,
     "observable": true,
-    "why": "The values must carry the meanings that the semantics descriptions give."
+    "why": "Values are only sent with the meaning that the semantics description gives them."
    }
   },
-  "missing": [
-   "The current version supports one item only (maxnoofMultiConnectivityMinusOne), so the list must not carry more than one; the items allow up to three."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "9.3.2.12": {
   "text": "3f3b9ebcb086a85c",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.elementCriticalityAsAssigned": {
     "digest": "b7777985d229547eef09",
     "match": true,
     "observable": true,
-    "why": "IEs with a criticality column must carry the assigned criticality."
+    "why": "IEs inside elements carry the criticality assigned in their table."
    },
    "FiveG.Ngap.hasMandatoryParts": {
     "digest": "c0032925b7bae93b37ff",
     "match": true,
     "observable": true,
-    "why": "Every part marked M in the clause's table must be included, as in the table."
+    "why": "Every mandatory IE is present in each instance of its element."
    },
    "FiveG.Ngap.partsWithinRange": {
     "digest": "6a6400645e7da3678b67",
     "match": true,
     "observable": true,
-    "why": "Each part occurs at most once and lists keep the sizes that the clause's ranges set."
+    "why": "Each IE of an element appears at most once and each list keeps its range."
+   },
+   "FiveG.Ngap.twoConnectivitiesInThisVersion": {
+    "digest": "2b845a0732e867978f54",
+    "match": true,
+    "observable": true,
+    "why": "The current version supports one additional connectivity, so these lists carry at most that many items."
    },
    "FiveG.Ngap.valuesMeanWhatTheTextSays": {
     "digest": "11ddf470860f32aad4e4",
     "match": true,
     "observable": true,
-    "why": "The values must carry the meanings that the semantics descriptions give."
+    "why": "Values are only sent with the meaning that the semantics description gives them."
    }
   },
-  "missing": [
-   "The current version supports one item only (maxnoofMultiConnectivityMinusOne), so the list must not carry more than one; the items allow up to three."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -15399,60 +15450,64 @@
  "9.3.4.3": {
   "text": "b2a6adbaafd02229",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.commonNetworkInstancePrevails": {
     "digest": "b09d795c4ce2e9809cc1",
     "match": true,
     "observable": true,
-    "why": "Network Instance is ignored when the Common Network Instance IE is included."
+    "why": "The Network Instance IE is not used when the Common Network Instance IE is present."
    },
    "FiveG.Ngap.elementCriticalityAsAssigned": {
     "digest": "b7777985d229547eef09",
     "match": true,
     "observable": true,
-    "why": "IEs with a criticality column must carry the assigned criticality."
+    "why": "IEs inside elements carry the criticality assigned in their table."
    },
    "FiveG.Ngap.hasMandatoryParts": {
     "digest": "c0032925b7bae93b37ff",
     "match": true,
     "observable": true,
-    "why": "Every part marked M in the clause's table must be included, as in the table."
+    "why": "Every mandatory IE is present in each instance of its element."
    },
    "FiveG.Ngap.ignoresParts": {
     "digest": "6b8df5ea1151fcf4a11a",
     "match": true,
     "observable": true,
-    "why": "The receiver must ignore the IEs that the clause says are ignored in these conditions."
+    "why": "A part that the description says is ignored in this case is not used."
    },
    "FiveG.Ngap.interpretsNoOpaqueContent": {
     "digest": "1d3ea581d7a17cc77c7a",
     "match": true,
     "observable": true,
-    "why": "The IE is transparent to the AMF, which must not interpret it."
+    "why": "A container transparent to the AMF is not interpreted by it."
    },
    "FiveG.Ngap.partsWithinRange": {
     "digest": "6a6400645e7da3678b67",
     "match": true,
     "observable": true,
-    "why": "Each part occurs at most once and lists keep the sizes that the clause's ranges set."
+    "why": "Each IE of an element appears at most once and each list keeps its range."
    },
    "FiveG.Ngap.presentOnItsCondition": {
     "digest": "d385721cc409be343349",
     "match": true,
     "observable": true,
-    "why": "Conditional and 'shall be present' IEs must be present exactly as their conditions say."
+    "why": "These IEs are present exactly under the condition their description gives."
+   },
+   "FiveG.Ngap.twoConnectivitiesInThisVersion": {
+    "digest": "2b845a0732e867978f54",
+    "match": true,
+    "observable": true,
+    "why": "The current version supports one additional connectivity, so these lists carry at most that many items."
    },
    "FiveG.Ngap.valuesMeanWhatTheTextSays": {
     "digest": "11ddf470860f32aad4e4",
     "match": true,
     "observable": true,
-    "why": "The values must carry the meanings that the semantics descriptions give."
+    "why": "Values are only sent with the meaning that the semantics description gives them."
    }
   },
-  "missing": [
-   "The current version supports up to 2 connectivity, so the UL NG-U UP TNL Modify List must not carry more than two items; the items allow four."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -15769,48 +15824,52 @@
  "9.3.4.11": {
   "text": "f1a3b0c8e7b249fd",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.elementCriticalityAsAssigned": {
     "digest": "b7777985d229547eef09",
     "match": true,
     "observable": true,
-    "why": "IEs with a criticality column must carry the assigned criticality."
+    "why": "IEs inside elements carry the criticality assigned in their table."
    },
    "FiveG.Ngap.followsTheOrderOfTheUpf": {
     "digest": "2e2ac14c731997fbc3d9",
     "match": true,
     "observable": true,
-    "why": "The additional DL UP TNL information follows the order of the UPF endpoints received in the Handover Request Transfer."
+    "why": "The additional DL tunnel information follows the order of the UPF endpoints received in the request."
    },
    "FiveG.Ngap.hasMandatoryParts": {
     "digest": "c0032925b7bae93b37ff",
     "match": true,
     "observable": true,
-    "why": "Every part marked M in the clause's table must be included, as in the table."
+    "why": "Every mandatory IE is present in each instance of its element."
    },
    "FiveG.Ngap.interpretsNoOpaqueContent": {
     "digest": "1d3ea581d7a17cc77c7a",
     "match": true,
     "observable": true,
-    "why": "The IE is transparent to the AMF, which must not interpret it."
+    "why": "A container transparent to the AMF is not interpreted by it."
    },
    "FiveG.Ngap.partsWithinRange": {
     "digest": "6a6400645e7da3678b67",
     "match": true,
     "observable": true,
-    "why": "Each part occurs at most once and lists keep the sizes that the clause's ranges set."
+    "why": "Each IE of an element appears at most once and each list keeps its range."
+   },
+   "FiveG.Ngap.twoConnectivitiesInThisVersion": {
+    "digest": "2b845a0732e867978f54",
+    "match": true,
+    "observable": true,
+    "why": "The current version supports one additional connectivity, so these lists carry at most that many items."
    },
    "FiveG.Ngap.valuesMeanWhatTheTextSays": {
     "digest": "11ddf470860f32aad4e4",
     "match": true,
     "observable": true,
-    "why": "The values must carry the meanings that the semantics descriptions give."
+    "why": "Values are only sent with the meaning that the semantics description gives them."
    }
   },
-  "missing": [
-   "The current version supports one item only (maxnoofMultiConnectivityMinusOne), so the list must not carry more than one; the items allow up to three."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -27631,48 +27690,52 @@
  "9.2.10.2": {
   "text": "880e1f086f5fa490",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.criticalityAsAssigned": {
     "digest": "6b65a1519e98d99cf428",
     "match": true,
     "observable": true,
-    "why": "The IEs of the message must carry the assigned criticality of the table."
+    "why": "Each IE with a criticality carries the criticality assigned in its message table."
    },
    "FiveG.Ngap.hasMandatoryIes": {
     "digest": "78253eca4dd6b4ac82a0",
     "match": true,
     "observable": true,
-    "why": "Every IE marked M in the message table must be included."
+    "why": "Every mandatory IE of the message table is present."
    },
    "FiveG.Ngap.indicationsAreTrue": {
     "digest": "0a8567550a0be6dcc720",
     "match": true,
     "observable": true,
-    "why": "The IEs whose semantics say what they indicate must state the truth."
+    "why": "An IE says what is true: its value is the one the semantics description calls for."
    },
    "FiveG.Ngap.keepsTheSizes": {
     "digest": "1f8dd643e628ea0c2b15",
     "match": true,
     "observable": true,
-    "why": "The sized IEs keep the SIZE given in the table."
+    "why": "Sized IEs keep the size of their type."
    },
    "FiveG.Ngap.listsWithinRange": {
     "digest": "d021e630402d316ee39b",
     "match": true,
     "observable": true,
-    "why": "IEs occur at most once and lists stay within the ranges and range bounds of the table."
+    "why": "Each IE appears at most once and each list has a number of items within its range."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "The message must be sent only in the direction the clause gives."
+    "why": "Each message must be sent in a direction that its table allows."
+   },
+   "FiveG.Ngap.tellsOnlyARealTraceFailure": {
+    "digest": "5ebe272b134179634a49",
+    "match": true,
+    "observable": true,
+    "why": "TRACE FAILURE INDICATION is only sent when a trace procedure has failed."
    }
   },
-  "missing": [
-   "The message is sent only to report that a Trace Start or a Deactivate Trace procedure has failed for the UE; no item objects to sending it otherwise."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -27725,66 +27788,70 @@
  "9.2.10.4": {
   "text": "ab1f52145ec1f5f9",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.amfIgnoresInterfaceIes": {
     "digest": "612a1447a74ecc79f5e0",
     "match": true,
     "observable": true,
-    "why": "The AMF ignores Trace Collection Entity IP Address when the URI is present."
+    "why": "The Trace Collection Entity IP Address is ignored when the Trace Collection Entity URI is present."
    },
    "FiveG.Ngap.criticalityAsAssigned": {
     "digest": "6b65a1519e98d99cf428",
     "match": true,
     "observable": true,
-    "why": "The IEs of the message must carry the assigned criticality of the table."
+    "why": "Each IE with a criticality carries the criticality assigned in its message table."
    },
    "FiveG.Ngap.enumeratedValues": {
     "digest": "0c665b9d5ec8ab15480f",
     "match": true,
     "observable": true,
-    "why": "The enumerated IEs of the message take only their listed values."
+    "why": "Each enumerated IE takes one of the values of its enumeration."
    },
    "FiveG.Ngap.hasMandatoryIes": {
     "digest": "78253eca4dd6b4ac82a0",
     "match": true,
     "observable": true,
-    "why": "Every IE marked M in the message table must be included."
+    "why": "Every mandatory IE of the message table is present."
    },
    "FiveG.Ngap.indicationsAreTrue": {
     "digest": "0a8567550a0be6dcc720",
     "match": true,
     "observable": true,
-    "why": "The IEs whose semantics say what they indicate must state the truth."
+    "why": "An IE says what is true: its value is the one the semantics description calls for."
    },
    "FiveG.Ngap.keepsTheSizes": {
     "digest": "1f8dd643e628ea0c2b15",
     "match": true,
     "observable": true,
-    "why": "The sized IEs keep the SIZE given in the table."
+    "why": "Sized IEs keep the size of their type."
    },
    "FiveG.Ngap.listsWithinRange": {
     "digest": "d021e630402d316ee39b",
     "match": true,
     "observable": true,
-    "why": "IEs occur at most once and lists stay within the ranges and range bounds of the table."
+    "why": "Each IE appears at most once and each list has a number of items within its range."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "The message must be sent only in the direction the clause gives."
+    "why": "Each message must be sent in a direction that its table allows."
    },
    "FiveG.Ngap.traceIdLaidOut": {
     "digest": "0b22f903439cee2a0aad",
     "match": true,
     "observable": true,
-    "why": "NG-RAN Trace ID is the 6-octet Trace Reference followed by the 2-octet Trace Recording Session Reference."
+    "why": "The NG-RAN Trace ID is the 6-octet Trace Reference followed by the 2-octet Trace Recording Session Reference."
+   },
+   "FiveG.Ngap.tracePlmnCoded": {
+    "digest": "ddebe0b31cc1552ba5cd",
+    "match": true,
+    "observable": true,
+    "why": "The PLMN part of the NG-RAN Trace ID is encoded as in 9.3.3.5."
    }
   },
-  "missing": [
-   "In NG-RAN Trace ID, the PLMN information of the Trace Reference must be encoded as in 9.3.3.5; no item states this for CELL TRAFFIC TRACE."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -28397,42 +28464,46 @@
  "9.2.16.4": {
   "text": "5b9e4d37609af168",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
+   "FiveG.Ngap.asksOfAnEstablishedBroadcast": {
+    "digest": "569549601a8a7b1de1f1",
+    "match": true,
+    "observable": true,
+    "why": "These requests only concern a previously established broadcast MBS session."
+   },
    "FiveG.Ngap.containersHoldTheirContent": {
     "digest": "ce4beb74da6f6d2fd3a3",
     "match": true,
     "observable": true,
-    "why": "Each OCTET STRING container must hold the IE the table names."
+    "why": "An OCTET STRING container holds the IE that its semantics description names."
    },
    "FiveG.Ngap.criticalityAsAssigned": {
     "digest": "6b65a1519e98d99cf428",
     "match": true,
     "observable": true,
-    "why": "The IEs of the message must carry the assigned criticality of the table."
+    "why": "Each IE with a criticality carries the criticality assigned in its message table."
    },
    "FiveG.Ngap.hasMandatoryIes": {
     "digest": "78253eca4dd6b4ac82a0",
     "match": true,
     "observable": true,
-    "why": "Every IE marked M in the message table must be included."
+    "why": "Every mandatory IE of the message table is present."
    },
    "FiveG.Ngap.listsWithinRange": {
     "digest": "d021e630402d316ee39b",
     "match": true,
     "observable": true,
-    "why": "IEs occur at most once and lists stay within the ranges and range bounds of the table."
+    "why": "Each IE appears at most once and each list has a number of items within its range."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "The message must be sent only in the direction the clause gives."
+    "why": "Each message must be sent in a direction that its table allows."
    }
   },
-  "missing": [
-   "The request concerns only a previously established broadcast MBS session; no item objects to sending it for a session not set up."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -28531,36 +28602,40 @@
  "9.2.16.7": {
   "text": "1693b4f47ebec8d4",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
+   "FiveG.Ngap.asksOfAnEstablishedBroadcast": {
+    "digest": "569549601a8a7b1de1f1",
+    "match": true,
+    "observable": true,
+    "why": "These requests only concern a previously established broadcast MBS session."
+   },
    "FiveG.Ngap.criticalityAsAssigned": {
     "digest": "6b65a1519e98d99cf428",
     "match": true,
     "observable": true,
-    "why": "The IEs of the message must carry the assigned criticality of the table."
+    "why": "Each IE with a criticality carries the criticality assigned in its message table."
    },
    "FiveG.Ngap.hasMandatoryIes": {
     "digest": "78253eca4dd6b4ac82a0",
     "match": true,
     "observable": true,
-    "why": "Every IE marked M in the message table must be included."
+    "why": "Every mandatory IE of the message table is present."
    },
    "FiveG.Ngap.listsWithinRange": {
     "digest": "d021e630402d316ee39b",
     "match": true,
     "observable": true,
-    "why": "IEs occur at most once and lists stay within the ranges and range bounds of the table."
+    "why": "Each IE appears at most once and each list has a number of items within its range."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "The message must be sent only in the direction the clause gives."
+    "why": "Each message must be sent in a direction that its table allows."
    }
   },
-  "missing": [
-   "The request concerns only a previously established broadcast MBS session; no item objects to sending it for a session not set up."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -29449,42 +29524,46 @@
  "9.2.18.4": {
   "text": "0d32ee2c1b5111c1",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Ngap.criticalityAsAssigned": {
     "digest": "6b65a1519e98d99cf428",
     "match": true,
     "observable": true,
-    "why": "The IEs of the message must carry the assigned criticality of the table."
+    "why": "Each IE with a criticality carries the criticality assigned in its message table."
    },
    "FiveG.Ngap.hasMandatoryIes": {
     "digest": "78253eca4dd6b4ac82a0",
     "match": true,
     "observable": true,
-    "why": "Every IE marked M in the message table must be included."
+    "why": "Every mandatory IE of the message table is present."
    },
    "FiveG.Ngap.indicationsAreTrue": {
     "digest": "0a8567550a0be6dcc720",
     "match": true,
     "observable": true,
-    "why": "The IEs whose semantics say what they indicate must state the truth."
+    "why": "An IE says what is true: its value is the one the semantics description calls for."
    },
    "FiveG.Ngap.listsWithinRange": {
     "digest": "d021e630402d316ee39b",
     "match": true,
     "observable": true,
-    "why": "IEs occur at most once and lists stay within the ranges and range bounds of the table."
+    "why": "Each IE appears at most once and each list has a number of items within its range."
+   },
+   "FiveG.Ngap.reportsTimingOnRequest": {
+    "digest": "cb35e1f98b02a3a287c6",
+    "match": true,
+    "observable": true,
+    "why": "The report is only sent for previously requested information."
    },
    "FiveG.Ngap.sentInItsDirection": {
     "digest": "96fa3c5e2997bcedaa24",
     "match": true,
     "observable": true,
-    "why": "The message must be sent only in the direction the clause gives."
+    "why": "Each message must be sent in a direction that its table allows."
    }
   },
-  "missing": [
-   "The report carries only timing synchronisation status information that was previously requested; no item objects to an unrequested report."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -29900,6 +29979,312 @@
     "match": true,
     "observable": true,
     "why": "The message must travel in the direction the clause gives."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.4.1": {
+  "text": "30f7f007659af1fd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ngap.encodesInAlignedPer": {
+    "digest": "27cb4df9cc8012947b36",
+    "match": true,
+    "observable": true,
+    "why": "NGAP PDUs are encoded with the aligned variant of BASIC-PER."
+   },
+   "FiveG.Ngap.givesIesByTheirPresence": {
+    "digest": "70aa35166ff9bdacd7b7",
+    "match": true,
+    "observable": true,
+    "why": "Mandatory IEs appear exactly once, optional and conditional ones at most once."
+   },
+   "FiveG.Ngap.givesValuesOfTheirTypes": {
+    "digest": "f211685209856e5cb660",
+    "match": true,
+    "observable": true,
+    "why": "Each IE on the wire carries a value of its ASN.1 type."
+   },
+   "FiveG.Ngap.oneKindOfElementInAList": {
+    "digest": "0ea9c0d0e02fc827c54e",
+    "match": true,
+    "observable": true,
+    "why": "An IE container list holds only one kind of list element."
+   },
+   "FiveG.Ngap.ordersIesAsTheirSet": {
+    "digest": "d498f1bc607e118f1c55",
+    "match": true,
+    "observable": true,
+    "why": "IEs in a container follow the order of their object set definition."
+   },
+   "FiveG.Ngap.sendsTheValueItself": {
+    "digest": "76e97ef8faff373ed4a2",
+    "match": true,
+    "observable": true,
+    "why": "The value sent on the wire is the value of the IE in the message."
+   },
+   "FiveG.Ngap.takesIesFromTheirSet": {
+    "digest": "d776af80ffbd60cf8728",
+    "match": true,
+    "observable": true,
+    "why": "Each IE in a container is one of its object set, with the ID and criticality it assigns."
+   },
+   "FiveG.Ngap.wrongConstructionIsAbstractSyntaxError": {
+    "digest": "04453fef66ea04d30682",
+    "match": true,
+    "observable": true,
+    "why": "A message not constructed by these rules is treated as Abstract Syntax Error and handled as in 10.3.6."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.4.2": {
+  "text": "6ba9aa9c1fa2ddb8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ngap.basicFunctionsAreNotPrivate": {
+    "digest": "2e4e7da59ba6e8b8c4f3",
+    "match": true,
+    "observable": false,
+    "why": "The private message mechanism is not used for basic functionality, which is standardised."
+   },
+   "FiveG.Ngap.mayUsePrivateMessages": {
+    "digest": "bebe4b79854d05e4d43a",
+    "match": true,
+    "observable": false,
+    "why": "The private message mechanism may be used for operator or vendor specific features and for research."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.4.3": {
+  "text": "85a3b0d80c3711a9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ngap.encodesInAlignedPer": {
+    "digest": "27cb4df9cc8012947b36",
+    "match": true,
+    "observable": true,
+    "why": "NGAP PDUs are encoded with the aligned variant of BASIC-PER."
+   },
+   "FiveG.Ngap.givesTheCodeOfTheMessage": {
+    "digest": "86ae854a206dd8d6eaa6",
+    "match": true,
+    "observable": true,
+    "why": "The procedure code and outcome on the wire are those of the message sent."
+   },
+   "FiveG.Ngap.sendsKnownProcedure": {
+    "digest": "5a68bb80c4f58d1c5776",
+    "match": true,
+    "observable": true,
+    "why": "Each PDU carries a known procedure code with its criticality and a message defined for that outcome."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.4.4": {
+  "text": "8d1005d2e314176e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ngap.givesIesByTheirPresence": {
+    "digest": "70aa35166ff9bdacd7b7",
+    "match": true,
+    "observable": true,
+    "why": "Mandatory IEs appear exactly once, optional and conditional ones at most once."
+   },
+   "FiveG.Ngap.givesTheCodeOfTheMessage": {
+    "digest": "86ae854a206dd8d6eaa6",
+    "match": true,
+    "observable": true,
+    "why": "The procedure code and outcome on the wire are those of the message sent."
+   },
+   "FiveG.Ngap.givesTheIdOfEachIe": {
+    "digest": "8e6f67bc6eb4b9e50870",
+    "match": true,
+    "observable": true,
+    "why": "Each IE of the message is sent with its ID, and every ID sent belongs to an IE of the message."
+   },
+   "FiveG.Ngap.givesValuesOfTheirTypes": {
+    "digest": "f211685209856e5cb660",
+    "match": true,
+    "observable": true,
+    "why": "Each IE on the wire carries a value of its ASN.1 type."
+   },
+   "FiveG.Ngap.ordersIesAsTheirSet": {
+    "digest": "d498f1bc607e118f1c55",
+    "match": true,
+    "observable": true,
+    "why": "IEs in a container follow the order of their object set definition."
+   },
+   "FiveG.Ngap.takesIesFromTheirSet": {
+    "digest": "d776af80ffbd60cf8728",
+    "match": true,
+    "observable": true,
+    "why": "Each IE in a container is one of its object set, with the ID and criticality it assigns."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.4.5": {
+  "text": "26b0c53d43815c75",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ngap.givesIesByTheirPresence": {
+    "digest": "70aa35166ff9bdacd7b7",
+    "match": true,
+    "observable": true,
+    "why": "Mandatory IEs appear exactly once, optional and conditional ones at most once."
+   },
+   "FiveG.Ngap.givesValuesOfTheirTypes": {
+    "digest": "f211685209856e5cb660",
+    "match": true,
+    "observable": true,
+    "why": "Each IE on the wire carries a value of its ASN.1 type."
+   },
+   "FiveG.Ngap.ordersIesAsTheirSet": {
+    "digest": "d498f1bc607e118f1c55",
+    "match": true,
+    "observable": true,
+    "why": "IEs in a container follow the order of their object set definition."
+   },
+   "FiveG.Ngap.sendsTheValueItself": {
+    "digest": "76e97ef8faff373ed4a2",
+    "match": true,
+    "observable": true,
+    "why": "The value sent on the wire is the value of the IE in the message."
+   },
+   "FiveG.Ngap.takesIesFromTheirSet": {
+    "digest": "d776af80ffbd60cf8728",
+    "match": true,
+    "observable": true,
+    "why": "Each IE in a container is one of its object set, with the ID and criticality it assigns."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.4.6": {
+  "text": "b2ae1eb29285f9bf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ngap.encodesInAlignedPer": {
+    "digest": "27cb4df9cc8012947b36",
+    "match": true,
+    "observable": true,
+    "why": "NGAP PDUs are encoded with the aligned variant of BASIC-PER."
+   },
+   "FiveG.Ngap.givesIesByTheirPresence": {
+    "digest": "70aa35166ff9bdacd7b7",
+    "match": true,
+    "observable": true,
+    "why": "Mandatory IEs appear exactly once, optional and conditional ones at most once."
+   },
+   "FiveG.Ngap.givesValuesOfTheirTypes": {
+    "digest": "f211685209856e5cb660",
+    "match": true,
+    "observable": true,
+    "why": "Each IE on the wire carries a value of its ASN.1 type."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.4.7": {
+  "text": "7f957c88efb2b14c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ngap.givesTheCodeOfTheMessage": {
+    "digest": "86ae854a206dd8d6eaa6",
+    "match": true,
+    "observable": true,
+    "why": "The procedure code and outcome on the wire are those of the message sent."
+   },
+   "FiveG.Ngap.givesTheIdOfEachIe": {
+    "digest": "8e6f67bc6eb4b9e50870",
+    "match": true,
+    "observable": true,
+    "why": "Each IE of the message is sent with its ID, and every ID sent belongs to an IE of the message."
+   },
+   "FiveG.Ngap.givesValuesOfTheirTypes": {
+    "digest": "f211685209856e5cb660",
+    "match": true,
+    "observable": true,
+    "why": "Each IE on the wire carries a value of its ASN.1 type."
+   },
+   "FiveG.Ngap.sendsKnownProcedure": {
+    "digest": "5a68bb80c4f58d1c5776",
+    "match": true,
+    "observable": true,
+    "why": "Each PDU carries a known procedure code with its criticality and a message defined for that outcome."
+   },
+   "FiveG.Ngap.takesIesFromTheirSet": {
+    "digest": "d776af80ffbd60cf8728",
+    "match": true,
+    "observable": true,
+    "why": "Each IE in a container is one of its object set, with the ID and criticality it assigns."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.4.8": {
+  "text": "eaf84d3d483f4e8e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ngap.encodesInAlignedPer": {
+    "digest": "27cb4df9cc8012947b36",
+    "match": true,
+    "observable": true,
+    "why": "NGAP PDUs are encoded with the aligned variant of BASIC-PER."
+   },
+   "FiveG.Ngap.givesValuesOfTheirTypes": {
+    "digest": "f211685209856e5cb660",
+    "match": true,
+    "observable": true,
+    "why": "Each IE on the wire carries a value of its ASN.1 type."
+   },
+   "FiveG.Ngap.takesIesFromTheirSet": {
+    "digest": "d776af80ffbd60cf8728",
+    "match": true,
+    "observable": true,
+    "why": "Each IE in a container is one of its object set, with the ID and criticality it assigns."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.5": {
+  "text": "d3376c104ec5aa8f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Ngap.encodesInAlignedPer": {
+    "digest": "27cb4df9cc8012947b36",
+    "match": true,
+    "observable": true,
+    "why": "NGAP PDUs are encoded with the aligned variant of BASIC-PER."
    }
   },
   "missing": [],
