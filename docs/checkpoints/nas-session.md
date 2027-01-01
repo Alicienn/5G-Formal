@@ -43,3 +43,8 @@ Two slices written at the same time meet only in the main copy: 6.4.1 and 6.4.2 
 - With it, every clause of the package with a duty word has its rules. About 30 short clauses of 8.3 say in the present tense when an optional element is included, such as 8.3.7.12, and no rule cites them: whether they ask for something is to be decided. Most of clause 6, 8.3 and 9.11.4 is still to be read by someone independent.
 
 The reading of 9.11.4, the same day, by one agent on Opus 5.5: **$2.01** for 39 clauses, all 39 accepted without a missing demand, every altered rule refused. The tables were read with the rules. The reader looked at the table of the places of the elements for the main messages only.
+
+# First reading of the whole package
+
+2027-01-01, new readers of Opus 5.5. 6.1.1 to 6.3.2.3: 59 of 62 clauses without remark, **$6.82**. 6.4.1.4.3 to 8.3.20: 104 of 114, **$6.41**; most of the missing demands are a limit on retries or on a second sending.
+6.3.2.4 to 6.4.1.4.2, the clauses on congestion: 8 of 13, **$4.87**; four rules on T3585 barred emergency requests too. The package: 171 of its 189 read clauses without remark, for $18.10.

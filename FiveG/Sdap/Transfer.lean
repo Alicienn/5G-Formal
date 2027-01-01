@@ -186,18 +186,18 @@ abbrev othersUseNoMrb : Rule SdapConfig where
   broken_ok := by decide +kernel
 def othersUseNoMrb.watch : Watch othersUseNoMrb where read := survey SdapMoment.setup
 
-/-- There is no SDAP header for an MRB. -/
-abbrev noHeaderForMrb : Rule SdapConfig where
+/-- There is no SDAP header for an MRB, in neither direction, whatever the session of the entity: that of an MBS session, or a PDU session. -/
+abbrev noHeaderForMrb : Rule SdapBearer where
   sources := [⟨"37.324", "4.2.2"⟩]
   strength := .must
   actors := ["RRC"]
-  applies x := x.scope = .mbsSession ∧ ∃ b ∈ x.bearers, b.mrb = true
-  demands x := ∀ b ∈ x.bearers, b.mrb = true → b.sendHeader = false ∧ b.receiveHeader = false
-  respected := { scope := .mbsSession, bearers := [{ id := 1, mrb := true }] }
-  broken := { scope := .mbsSession, bearers := [{ id := 1, mrb := true, receiveHeader := true }] }
+  applies x := x.mrb = true
+  demands x := x.sendHeader = false ∧ x.receiveHeader = false
+  respected := { id := 1, mrb := true }
+  broken := { id := 1, mrb := true, receiveHeader := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noHeaderForMrb.watch : Watch noHeaderForMrb where read := survey SdapMoment.setup
+def noHeaderForMrb.watch : Watch noHeaderForMrb where read := survey fun m => m.setup.flatMap (·.bearers)
 
 /-- For groupcast and broadcast of NR sidelink communication, only SDAP data PDUs without SDAP header are supported. -/
 abbrev noHeaderInGroupcast : Rule SdapConfig where
@@ -599,18 +599,31 @@ def SdapMoment.nasInformed (m : SdapMoment) : List NasInformed :=
       | none => [⟨false, 0, told⟩]
     | _ => [⟨false, 0, told⟩]
 
-/-- For each DL SDAP data PDU received with RQI set to 1, the entity informs the NAS layer of the RQI and the QFI. -/
-abbrev informsNasOfRqi : Rule NasInformed where
+/-- A DL SDAP data PDU received from a DRB with SDAP header. `rqi`: its RQI is 1. `flow`: its QFI. `informed`: the QFIs of which the entity then informs the NAS layer, none when it stays silent.
+From: 37.324 5.4, 37.324 5.2.2
+Differs: FiveG.Sdap.NasInformed, which is only there when the entity said something of NAS -/
+structure HeaderForNas where
+  rqi : Bool
+  flow : Nat
+  informed : List Nat
+deriving DecidableEq
+/-- Nothing when nobody sees what goes to the upper layers. -/
+def SdapMoment.headerForNas (m : SdapMoment) : List HeaderForNas := match m.act with
+  | .receives b p => if m.before.hidden then [] else (m.before.downlinkHeader b p).toList.map fun h => ⟨h.low == 1, h.flow, m.notes.filterMap fun | .informsNas f true => some f | _ => none⟩
+  | _ => []
+
+/-- For each DL SDAP data PDU received with RQI set to 1, the entity informs the NAS layer of the RQI and the QFI: to say nothing breaks the rule. -/
+abbrev informsNasOfRqi : Rule HeaderForNas where
   sources := [⟨"37.324", "5.4"⟩, ⟨"37.324", "5.2.2"⟩, ⟨"37.324", "6.3.6"⟩]
   strength := .must
   actors := ["receiving SDAP entity"]
   applies x := x.rqi = true
-  demands x := (x.flow, true) ∈ x.told
-  respected := ⟨true, 9, [(9, true)]⟩
-  broken := ⟨true, 9, [(9, false)]⟩
+  demands x := x.flow ∈ x.informed
+  respected := ⟨true, 9, [9]⟩
+  broken := ⟨true, 9, []⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def informsNasOfRqi.watch : Watch informsNasOfRqi where read := survey SdapMoment.nasInformed
+def informsNasOfRqi.watch : Watch informsNasOfRqi where read := survey SdapMoment.headerForNas
 
 /-- When RQI is 0, and when no DL SDAP data PDU with SDAP header is received, there is nothing to tell NAS. -/
 abbrev informsNasOnlyThen : Rule NasInformed where

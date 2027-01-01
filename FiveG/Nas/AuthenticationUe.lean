@@ -245,19 +245,19 @@ def derivesKeys.watch : Watch derivesKeys where read := commonAbout (derivesKeys
 /-- The keys that are not generated. -/
 def derivesNoOtherKeysCases : List StepCase :=
   byMsk.flatMap (fun (so, no) =>
-  [(so ++ [yieldsKeys], no, [generates emsk, generatesFrom newKausf emsk])]) ++
+  [(so ++ [yieldsKeys], no, [generatesFrom newKausf emsk])]) ++
   byEmsk.flatMap (fun (so, no) =>
-  [(so ++ [yieldsKeys], no, [generates msk, generatesFrom newKausf msk])])
+  [(so ++ [yieldsKeys], no, [generatesFrom newKausf msk])])
 
-/-- The ME does not generate EMSK when it has to generate MSK, nor MSK when it has to generate EMSK, and generates no KAUSF from the other one. -/
+/-- The ME generates no new KAUSF from the EMSK when the credentials used contain an indication to use the MSK, nor from the MSK when they do not. -/
 abbrev derivesNoOtherKeys : Rule (Step (gets authenticationRequestName)) where
-  sources := [⟨"24.501", "5.4.1.2.2.1"⟩, ⟨"24.501", "5.4.1.2.2.3"⟩, ⟨"24.501", "5.4.1.2.3.1"⟩, ⟨"24.501", "5.4.1.2.3A.1"⟩]
+  sources := [⟨"24.501", "5.4.1.2.2.3"⟩, ⟨"24.501", "5.4.1.2.3.1"⟩, ⟨"24.501", "5.4.1.2.3A.1"⟩]
   strength := .must
   actors := ["UE", "ME"]
   applies x := x.inCase derivesNoOtherKeysCases
   demands x := x.done = false
-  respected := { facts := [(byMethod eapAkaPrime, true), (snpnMode, true), (mskIn usimCredentials, true), (yieldsKeys, true), (byMethod eapTls, false), (byMethod otherMethod, false)], deed := generates emsk, done := false }
-  broken := { facts := [(byMethod eapAkaPrime, true), (snpnMode, true), (mskIn usimCredentials, true), (yieldsKeys, true), (byMethod eapTls, false), (byMethod otherMethod, false)], deed := generates emsk, done := true }
+  respected := { facts := [(byMethod eapAkaPrime, true), (snpnMode, true), (mskIn usimCredentials, true), (yieldsKeys, true), (byMethod eapTls, false), (byMethod otherMethod, false)], deed := generatesFrom newKausf emsk, done := false }
+  broken := { facts := [(byMethod eapAkaPrime, true), (snpnMode, true), (mskIn usimCredentials, true), (yieldsKeys, true), (byMethod eapTls, false), (byMethod otherMethod, false)], deed := generatesFrom newKausf emsk, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def derivesNoOtherKeys.watch : Watch derivesNoOtherKeys where read := commonAbout (derivesNoOtherKeysCases.flatMap (·.2.2)) isUe (gets authenticationRequestName)

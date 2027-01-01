@@ -26,7 +26,6 @@ def n4ValuesCourse1 : List Event := [
   n4Writes 19 "upf" .nodeReport [.informationOfNoSession, .n6DelayDue] [(.ownUpfId, [65]), (.ownNetworkInstance, [93]), (.ownDnn, [27]), (.ownSnssai, [29]), (.measuredN6Delay, [85]), (.measuredEndpoint, [89])] [(.upfId, [65]), (.networkInstance, [93]), (.dnn, [27]), (.snssai, [29]), (.n6Delay, [85]), (.endpointAddress, [89]), (.eventName, [117])] true,
   n4Writes 20 "smf" .nodeReportAck [.nodeReportReceived] [(.ownSmfId, [69])] [(.smfId, [69])] true,
   n4Writes 21 "upf" .driftReport [.driftAskedWithoutDomain] [(.connectedDomains, [73, 1073])] [(.timeDomain, [73, 1073])] true,
-  n4Writes 22 "v-smf" .chargingUpdate [.pausing, .homeRouted] [] [(.startPauseMark, [1])] true,
   n4Writes 23 "smf" .pfdRequest [.cachingTimerExpired, .noActiveRule] [(.appIdConcerned, [105])] [(.appId, [105])] true,
   n4Writes 24 "smf" .pfdRequest [.pfdUpdateReceived, .activeRuleInUpf] [(.appIdConcerned, [105]), (.pfdsKnown, [109])] [(.appId, [105]), (.pfds, [109])] true,
   n4Writes 25 "smf" .pfdRequest [.pccRuleForNewAppId] [(.appIdConcerned, [105]), (.pfdsKnown, [109])] [(.appId, [105]), (.pfds, [109])] true
@@ -34,7 +33,7 @@ def n4ValuesCourse1 : List Event := [
 
 def n4ValuesSubject1 : Subject where
   title := "23.502: contents of the N4 messages"
-  members := [⟨newSessionIdIsGiven.watch⟩, ⟨sliceIsInTheRequest.watch⟩, ⟨sessionIdIsKept.watch⟩, ⟨sessionRelationIsKept.watch⟩, ⟨sessionIsFoundByItsId.watch⟩, ⟨nwdafIsNamed.watch⟩, ⟨sessionReportSaysWhatWasSeen.watch⟩, ⟨nodeReportSaysWhatWasSeen.watch⟩, ⟨smfNamesItselfInTheAck.watch⟩, ⟨driftCoversEveryDomain.watch⟩, ⟨homeSmfLearnsOfThePause.watch⟩, ⟨pfdRequestNamesTheApplication.watch⟩]
+  members := [⟨newSessionIdIsGiven.watch⟩, ⟨sliceIsInTheRequest.watch⟩, ⟨sessionIdIsKept.watch⟩, ⟨sessionRelationIsKept.watch⟩, ⟨sessionIsFoundByItsId.watch⟩, ⟨nwdafIsNamed.watch⟩, ⟨sessionReportSaysWhatWasSeen.watch⟩, ⟨nodeReportSaysWhatWasSeen.watch⟩, ⟨smfNamesItselfInTheAck.watch⟩, ⟨driftCoversEveryDomain.watch⟩, ⟨pfdRequestNamesTheApplication.watch⟩]
   scenario := n4ValuesCourse1
   together := Or.inr (by decide +kernel)
 

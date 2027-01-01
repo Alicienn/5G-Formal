@@ -71,4 +71,8 @@ def sidelinkSubject : Subject where
   scenario := sidelinkScenario
   together := Or.inr (by decide +kernel)
 
+-- a PDU with RQI 1 of which NAS learns nothing, and a header configured for the MRB of a PDU session
+example : informsNasOfRqi.watch.judge (story 1 "e" [.configured { bearers := [headed 1], default := some 1 }, .receives 1 (dlPdu false true 9 [1]), .delivers [1]]) = [(2, false)] := by decide +kernel
+example : noHeaderForMrb.watch.judge (story 1 "e" [.configured { bearers := [headed 1, { id := 2, mrb := true, receiveHeader := true }] }]) = [(1, false)] := by decide +kernel
+
 end FiveG.Sdap

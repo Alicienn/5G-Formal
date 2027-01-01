@@ -33,7 +33,7 @@ def mayReportAlone.watch : Watch mayReportAlone where read := occasions [autonom
 
 /-- Available SNPNs are searched on NR cells only. -/
 abbrev snpnsOnlyOnNr : Rule (IdleDeed [snpnSearchOnOtherRat]) where
-  sources := [⟨"38.304", "5.1.2.1"⟩, ⟨"38.304", "4.2"⟩, ⟨"23.122", "1.2"⟩]
+  sources := [⟨"38.304", "5.1.2.1"⟩, ⟨"38.304", "4.2"⟩]
   strength := .must
   actors := ["AS"]
   applies _ := True

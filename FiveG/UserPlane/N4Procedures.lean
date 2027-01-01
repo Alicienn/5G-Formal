@@ -79,9 +79,9 @@ abbrev pfdsFollowNewPccRules : Rule (Conduct N4Deed N4Case [.givesPfdsForNewRule
 def pfdsFollowNewPccRules.watch : Watch pfdsFollowNewPccRules where read := n4Conducts [.givesPfdsForNewRule]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def chargingIsPausedAndResumed.table : List (Line N4Deed N4Case) := [(.pausesCharging, [.pauseTriggerMet], []), (.stopsChargingCollection, [.pausing, .usageReportingConfigured], []), (.stopsChargingOnStartPause, [.startPauseReceived], []), (.stopsChargingCollection, [.startPauseReceived, .usageReportingConfigured], []), (.resumesCharging, [.stopPauseReceived], []), (.triggersDataNotification, [.downlinkPacketsArrive], []), (.unpausesCharging, [.chargingPaused, .updateOrReachability], [])]
-/-- When the trigger is met under operator policies, the SMF pauses the charging, changing the URRs in the UPFs with Usage Reporting so that collection for charging stops. The H-SMF stops charging and usage monitoring on a Start Pause of Charging indication, has its UPF stop the collection too, and resumes on a Stop one. Downlink packets at the UPF without an N3 tunnel lead to Data Notifications in any case, and an SMF that paused takes the charging as unpaused on an UpdateSMContext request or a reachability notification. -/
-abbrev chargingIsPausedAndResumed : Rule (Conduct N4Deed N4Case [.pausesCharging, .stopsChargingCollection, .stopsChargingOnStartPause, .resumesCharging, .triggersDataNotification, .unpausesCharging]) where
+def chargingIsPausedAndResumed.table : List (Line N4Deed N4Case) := [(.pausesCharging, [.pauseTriggerMet], []), (.stopsChargingCollection, [.pausing, .usageReportingConfigured], []), (.stopsChargingOnStartPause, [.startPauseReceived], []), (.stopsChargingCollection, [.startPauseReceived, .usageReportingConfigured], []), (.resumesCharging, [.stopPauseReceived], []), (.unpausesCharging, [.chargingPaused, .updateOrReachability], [])]
+/-- When the trigger is met under operator policies, the SMF pauses the charging, changing the URRs in the UPFs with Usage Reporting so that collection for charging stops. The H-SMF stops charging and usage monitoring on a Start Pause of Charging indication, has its UPF stop the collection too, and resumes on a Stop one. An SMF or V-SMF that paused takes the charging as unpaused on an UpdateSMContext request or a reachability notification. The Data Notifications, due in any case, are in `pauseKeepsDataNotifications`. -/
+abbrev chargingIsPausedAndResumed : Rule (Conduct N4Deed N4Case [.pausesCharging, .stopsChargingCollection, .stopsChargingOnStartPause, .resumesCharging, .unpausesCharging]) where
   sources := [⟨"23.502", "4.4.4"⟩]
   strength := .must
   actors := ["SMF", "H-SMF", "V-SMF", "UPF", "V-UPF"]
@@ -91,7 +91,7 @@ abbrev chargingIsPausedAndResumed : Rule (Conduct N4Deed N4Case [.pausesCharging
   broken := ⟨.pausesCharging, [.pauseTriggerMet], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def chargingIsPausedAndResumed.watch : Watch chargingIsPausedAndResumed where read := n4Conducts [.pausesCharging, .stopsChargingCollection, .stopsChargingOnStartPause, .resumesCharging, .triggersDataNotification, .unpausesCharging]
+def chargingIsPausedAndResumed.watch : Watch chargingIsPausedAndResumed where read := n4Conducts [.pausesCharging, .stopsChargingCollection, .stopsChargingOnStartPause, .resumesCharging, .unpausesCharging]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def pauseOptions.table : List (Line N4Deed N4Case) := [(.limitsDownlinkRate, [.pausing], []), (.enablesPauseForVsmf, [.homeRouted], [])]

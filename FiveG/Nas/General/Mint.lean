@@ -120,10 +120,9 @@ abbrev pinSessions : Rule (Step pegcSetsUpPin) where
 def pinSessions.watch : Watch pinSessions where read := fun es => onlyAbout (pinSessionsCases.flatMap (·.2.2)) (ueSteps pegcSetsUpPin .whole es)
 
 def pinLimitsCases : List StepCase :=
-  [([pinHasSession], [], [pinSecondSession]),
-   ([], [], [pinRedundant])]
+  [([pinHasSession], [], [pinSecondSession])]
 
-/-- No second PDU session for a PIN, and no redundant PDU sessions for a PIN. -/
+/-- The UE that serves as gateway of a PIN establishes no second PDU session for the same PIN. -/
 abbrev pinLimits : Rule (Step pegcSetsUpPin) where
   sources := [⟨"24.501", "4.26"⟩]
   strength := .must

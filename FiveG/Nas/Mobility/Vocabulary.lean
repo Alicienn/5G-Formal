@@ -53,7 +53,7 @@ def viaUntrusted := fact "sending over untrusted non-3GPP access"
 def viaTrusted := fact "sending over trusted non-3GPP access"
 def viaWireline := fact "sending over wireline access"
 /-- The registration for mobility and periodic registration update was triggered by the last CONFIGURATION UPDATE COMMAND, whose Registration bit asks for a registration and which has besides nothing else, or the Allowed NSSAI IE or the Configured NSSAI IE or both, or the Network slicing indication IE saying that the network slicing subscription changed. -/
-def afterRegistrationRequested := fact "updating its registration because of a CONFIGURATION UPDATE COMMAND that asked for it"
+def afterRegistrationRequested := fact "updating its registration because its last CONFIGURATION UPDATE COMMAND asked for a registration and had no other parameter, or only the allowed or the configured NSSAI or both, or the network slicing subscription change indication"
 /-- The UE holds no 5G-GUTI that the PLMN with which it registers assigned before. -/
 def noGutiOfPlmn := fact "without a 5G-GUTI assigned by the PLMN of the registration"
 /-- The UE in single-registration mode performs a registration for mobility and periodic registration update, of type mobility registration updating, after an inter-system change from S1 mode to N1 mode. -/
@@ -198,6 +198,8 @@ def userPlaneSetUp := indication "user-plane resources for PDU sessions set up"
 def signallingForEmergency := fact "with uplink signalling for emergency services fallback or an emergency PDU session"
 def getsNetworkDeregistration := mmCause "DEREGISTRATION REQUEST of the network received"
 /-- Other than a CONFIGURATION UPDATE COMMAND without request of acknowledgement and a 5GMM STATUS. -/
+def commandWithoutAck := fact "receiving a CONFIGURATION UPDATE COMMAND that asks for no acknowledgement"
+def commonIsStatus := fact "receiving a 5GMM STATUS message"
 def getsCommonMessage := mmCause "message of a network-initiated 5GMM common procedure received"
 def getsDlTransport := mmCause "DL NAS TRANSPORT received"
 def getsNotificationA := mmCause "NOTIFICATION of case a) of 5.6.3.1 received"
@@ -515,7 +517,7 @@ def t3512 := "T3512"
 def t3324Given := fact "given an active time value in a successful registration procedure"
 def micoActivated := mmCause "activation of MICO mode"
 /-- The timers of 23.122 kept are T, TF, TG, TS, TSENSE, TNSU and the timer instances of the entries of the lists of PLMNs and LSP PLMNs not allowed at the present UE location. -/
-def stopsOtherNasTimers := mmDeed "stops every NAS timer except T3512, T3346, T3447, T3448, T3396, T3526, T3584, T3585, T3587, the back-off timers, T3245, T3247, the slice deregistration inactivity timers and the PLMN search timers of 23.122"
+def stopsOtherNasTimers := mmDeed "stops all NAS timers but T3512, T3346, T3447, T3448, T3396, T3526, T3584, T3585, T3587, back-off timers, T3245, T3247, slice deregistration inactivity timers, T, TF, TG, TS, TSENSE, TNSU and the entry timers of the two lists of PLMNs not allowed here"
 def abortsTheirProcedures := mmDeed "aborts the procedures of the NAS timers stopped"
 /-- Any moment while MICO mode is active. -/
 def micoMoment := mmCause "moment of MICO mode"
@@ -599,7 +601,7 @@ def usesDefaultT3502 := mmDeed "uses the default value of T3502"
 def t3502Moment := mmCause "T3502 value to use"
 def noStoredT3502 := fact "without a stored T3502 value"
 /-- The initial registration failed with no REGISTRATION REJECT from the new network, or the registration for mobility and periodic registration update failed. -/
-def newNetworkFiveFailures := fact "in a new PLMN outside the equivalent PLMNs, or a new SNPN, with the registration attempt counter at 5 after failed registrations"
+def newNetworkFiveFailures := fact "in a new PLMN that is not equivalent, or a new SNPN, its registration attempt counter at 5 after a failed update, or after a failed initial registration without a REGISTRATION REJECT from this network"
 def unprotectedT3502Reject := fact "given T3502 in a REGISTRATION REJECT of an initial registration that is not integrity protected"
 
 /-! ## NAS level mobility management congestion control, DNN and S-NSSAI based congestion control (24.501 5.3.9, 5.3.10, 5.3.11). -/

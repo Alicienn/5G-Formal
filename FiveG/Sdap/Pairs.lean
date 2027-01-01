@@ -6,7 +6,6 @@ namespace FiveG.Sdap
 theorem dcTellsData_or_downlinkPdu : Apart dcTellsData downlinkPdu := ⟨fun x h k => by simp_all⟩
 theorem dcTellsData_or_plainPdu : Apart dcTellsData plainPdu := ⟨fun x h k => by simp_all⟩
 theorem defaultHasUplinkHeader_or_mbsUsesMrbs : Apart defaultHasUplinkHeader mbsUsesMrbs := ⟨fun x h k => by simp_all⟩
-theorem defaultHasUplinkHeader_or_noHeaderForMrb : Apart defaultHasUplinkHeader noHeaderForMrb := ⟨fun x h k => by simp_all⟩
 theorem defaultHasUplinkHeader_or_noHeaderInGroupcast : Apart defaultHasUplinkHeader noHeaderInGroupcast := ⟨fun x h k => by simp_all⟩
 def defaultHasUplinkHeader_with_mayShareBearer : Agree defaultHasUplinkHeader mayShareBearer := ⟨{ scope := .pduSession, atUe := true, bearers := [{ id := 1, mrb := false, sendHeader := true, receiveHeader := true }, { id := 2, mrb := true, sendHeader := false, receiveHeader := false }], default := some 1, rules := [{ flow := 5, bearer := 1 }, { flow := 6, bearer := 1 }] }, by decide +kernel⟩
 theorem deliversFromDownlink_or_deliversFromMrb : Apart deliversFromDownlink deliversFromMrb := ⟨fun x h k => by simp_all⟩
@@ -57,7 +56,6 @@ theorem establishesSdapOnlyThen_or_releasesSdap : Apart establishesSdapOnlyThen 
 theorem establishesSdap_or_establishesSdapOnlyThen : Apart establishesSdap establishesSdapOnlyThen := ⟨fun x h k => by simp_all⟩
 theorem establishesSdap_or_releasesSdap : Apart establishesSdap releasesSdap := ⟨fun x h k => by simp_all⟩
 def establishesSdap_with_keepsSdapOtherwise : Agree establishesSdap keepsSdapOtherwise := ⟨{ sidelink := false, before := true, asked := true, released := false, after_ := true }, by decide +kernel⟩
-theorem informsNasOfRqi_or_informsNasOnlyThen : Apart informsNasOfRqi informsNasOnlyThen := ⟨fun x h k => by simp_all⟩
 theorem informsNasOfThatFlow_or_informsNasOnlyThen : Apart informsNasOfThatFlow informsNasOnlyThen := ⟨fun x h k => by simp_all⟩
 theorem keepsSdapOtherwise_or_releasesSdap : Apart keepsSdapOtherwise releasesSdap := ⟨fun x h k => by simp_all⟩
 theorem markerOnlyThen_or_markerReflectionOnDefault : Apart markerOnlyThen markerReflectionOnDefault := ⟨fun x h k => by simp_all [MarkerDue.expected]⟩
@@ -82,14 +80,10 @@ theorem markerSidelinkRuleOnOldBearer_or_markerUplinkRuleOnDefault : Apart marke
 theorem markerSidelinkRuleOnOldBearer_or_markerUplinkRuleOnOldBearer : Apart markerSidelinkRuleOnOldBearer markerUplinkRuleOnOldBearer := ⟨fun x h k => by simp_all⟩
 theorem markerUplinkRuleOnDefault_or_markerUplinkRuleOnOldBearer : Apart markerUplinkRuleOnDefault markerUplinkRuleOnOldBearer := ⟨fun x h k => by simp_all⟩
 def mayShareBearer_with_mbsUsesMrbs : Agree mayShareBearer mbsUsesMrbs := ⟨{ scope := .mbsSession, atUe := true, bearers := [{ id := 1, mrb := true, sendHeader := false, receiveHeader := false }], default := some 1, rules := [{ flow := 5, bearer := 1 }, { flow := 6, bearer := 1 }] }, by decide +kernel⟩
-def mayShareBearer_with_noHeaderForMrb : Agree mayShareBearer noHeaderForMrb := ⟨{ scope := .mbsSession, atUe := true, bearers := [{ id := 1, mrb := true, sendHeader := false, receiveHeader := false }], default := some 1, rules := [{ flow := 5, bearer := 1 }, { flow := 6, bearer := 1 }] }, by decide +kernel⟩
 def mayShareBearer_with_noHeaderInGroupcast : Agree mayShareBearer noHeaderInGroupcast := ⟨{ scope := .sidelinkGroupcast, atUe := true, bearers := [{ id := 1, mrb := true, sendHeader := false, receiveHeader := false }], default := some 1, rules := [{ flow := 5, bearer := 1 }, { flow := 6, bearer := 1 }] }, by decide +kernel⟩
 theorem mbsUsesMrbs_or_noHeaderInGroupcast : Apart mbsUsesMrbs noHeaderInGroupcast := ⟨fun x h k => by simp_all⟩
 theorem mbsUsesMrbs_or_oneBearerPerFlow : Apart mbsUsesMrbs oneBearerPerFlow := ⟨fun x h k => by simp_all⟩
 theorem mbsUsesMrbs_or_othersUseNoMrb : Apart mbsUsesMrbs othersUseNoMrb := ⟨fun x h k => by simp_all⟩
-theorem noHeaderForMrb_or_noHeaderInGroupcast : Apart noHeaderForMrb noHeaderInGroupcast := ⟨fun x h k => by simp_all⟩
-theorem noHeaderForMrb_or_oneBearerPerFlow : Apart noHeaderForMrb oneBearerPerFlow := ⟨fun x h k => by simp_all⟩
-theorem noHeaderForMrb_or_othersUseNoMrb : Apart noHeaderForMrb othersUseNoMrb := ⟨fun x h k => by simp_all⟩
 theorem noReflectionFromMrb_or_noReflectionInSidelink : Apart noReflectionFromMrb noReflectionInSidelink := ⟨fun x h k => by simp_all⟩
 theorem noReflectionFromMrb_or_noReflectionWithoutHeader : Apart noReflectionFromMrb noReflectionWithoutHeader := ⟨fun x h k => by simp_all⟩
 theorem noReflectionFromMrb_or_rdiZeroChangesNoRule : Apart noReflectionFromMrb rdiZeroChangesNoRule := ⟨fun x h k => by simp_all⟩

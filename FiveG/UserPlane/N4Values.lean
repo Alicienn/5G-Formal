@@ -154,21 +154,6 @@ abbrev driftCoversEveryDomain : Rule (Writing N4Message N4Item N4Case [.driftRep
 def driftCoversEveryDomain.watch : Watch driftCoversEveryDomain where read := n4Writings [.driftReport]
 
 /-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
-def homeSmfLearnsOfThePause.table : List (Entry N4Message N4Item N4Case) := [(.chargingUpdate, [.pausing, .homeRouted], [], [.has .startPauseMark])]
-/-- In home routed roaming, the V-SMF that triggers the pause of charging sends the H-SMF the Start Pause of Charging indication. -/
-abbrev homeSmfLearnsOfThePause : Rule (Writing N4Message N4Item N4Case [.chargingUpdate]) where
-  sources := [⟨"23.502", "4.4.4"⟩]
-  strength := .must
-  actors := ["V-SMF"]
-  applies x := x.called homeSmfLearnsOfThePause.table = true
-  demands x := x.sent = true ∧ x.fits homeSmfLearnsOfThePause.table = true
-  respected := ⟨.chargingUpdate, [.pausing, .homeRouted], [], [(.startPauseMark, [1])], true⟩
-  broken := ⟨.chargingUpdate, [.pausing, .homeRouted], [], [], true⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def homeSmfLearnsOfThePause.watch : Watch homeSmfLearnsOfThePause where read := n4Writings [.chargingUpdate]
-
-/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
 def pfdRequestNamesTheApplication.table : List (Entry N4Message N4Item N4Case) := [(.pfdRequest, [.cachingTimerExpired, .noActiveRule], [], [.copies .appId .appIdConcerned]), (.pfdRequest, [.pfdUpdateReceived, .activeRuleInUpf], [], [.copies .appId .appIdConcerned, .copies .pfds .pfdsKnown]), (.pfdRequest, [.pccRuleForNewAppId], [], [.copies .appId .appIdConcerned, .copies .pfds .pfdsKnown])]
 /-- The PFD management request has the Application Identifier concerned, with the PFDs that the SMF has for it when it provides them. -/
 abbrev pfdRequestNamesTheApplication : Rule (Writing N4Message N4Item N4Case [.pfdRequest]) where

@@ -66,7 +66,7 @@ def multicastSubject : Subject where
   members := [⟨versionIsOne.watch⟩, ⟨protocolTypeIsOne.watch⟩, ⟨spareBitIsZero.watch⟩, ⟨typeIsOfGtpu.watch⟩, ⟨lengthCountsTheRest.watch⟩, ⟨flagsAnnounceFields.watch⟩,
     ⟨unusedFieldsAreZero.watch⟩, ⟨headersFollowEachOther.watch⟩, ⟨noControlPlaneHeaders.watch⟩, ⟨portIs2152.watch⟩, ⟨udpIsThePath.watch⟩, ⟨sourceIsOwnAddress.watch⟩,
     ⟨teidTellsTheTunnel.watch⟩, ⟨goesToTheTunnelEnd.watch⟩, ⟨ownTeidIsNotZero.watch⟩, ⟨teidChosenByTheRightEnd.watch⟩, ⟨teidIsSignalled.watch⟩, ⟨teidFindsTheContext.watch⟩,
-    ⟨groupInRange.watch⟩, ⟨oneCteidPerSession.watch⟩, ⟨joinsGroup.watch⟩, ⟨multicastIsOneWay.watch⟩, ⟨noSignallingOnMulticast.watch⟩,
+    ⟨groupInRange.watch⟩, ⟨joinsGroup.watch⟩, ⟨multicastIsOneWay.watch⟩, ⟨noSignallingOnMulticast.watch⟩,
     ⟨mayUseMulticast.watch⟩, ⟨mayUseUnicastForMbs.watch⟩, ⟨individualDeliveryNotForBroadcast.watch⟩, ⟨gpduIsHeaderAndTpdu.watch⟩, ⟨gpduMayHaveHeaders.watch⟩, ⟨noGpduAfterMarker.watch⟩,
     ⟨sessionContainerPresent.watch⟩, ⟨frameTypeIsDefined.watch⟩, ⟨frameTypeForDirection.watch⟩, ⟨announcedFieldsPresent.watch⟩, ⟨framePadding.watch⟩, ⟨frameSpareIsZero.watch⟩]
   scenario := multicastScenario

@@ -272,9 +272,9 @@ def dlHasCause.watch : Watch dlHasCause where read := transportAbout (dlHasCause
 def dlMayHaveBackOffCases : List StepCase :=
   [([], [payloadIs multiplePayloads, dlCaseIs backE], [dlIncludes backOffIe]),
    ([dlCaseIs backE, dnnUnsupported], [payloadIs multiplePayloads, dlCaseIs fromSmf, dlCaseIs fromSmsf, dlCaseIs lppFromLmf, dlCaseIs slppFromLmf, dlCaseIs sorFromUdm, dlCaseIs policyFromPcf, dlCaseIs upuFromUdm, dlCaseIs lcsFromApplication, dlCaseIs lcsFromLmf, dlCaseIs ciotFromSmf, dlCaseIs uuaaFromUasNf, dlCaseIs eventForUpperLayers, dlCaseIs uppCmiFromLmf, dlCaseIs multipleForUe, dlCaseIs backF, dlCaseIs backH, dlCaseIs backH1, dlCaseIs backH2, dlCaseIs backH3, dlCaseIs backH4, dlCaseIs backH5, dlCaseIs backH6, dlCaseIs backI, dlCaseIs backI1, dlCaseIs backL1, dlCaseIs backL2, dlCaseIs backM3], [dlIncludes backOffIe])]
-/-- Except with multiple payloads, the AMF may include the Back-off timer value IE (for routing failure, only with #91 for a DNN not supported in the slice, as 5.4.5.3.2 says). -/
+/-- Except with multiple payloads, the DL NAS TRANSPORT may have the Back-off timer value IE, in the cases that 5.4.5.3.2 gives. -/
 abbrev dlMayHaveBackOff : Rule (Step dlAtAmf) where
-  sources := [⟨"24.501", "8.2.11.5"⟩, ⟨"24.501", "5.4.5.3.2"⟩]
+  sources := [⟨"24.501", "8.2.11.5"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase dlMayHaveBackOffCases

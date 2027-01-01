@@ -243,9 +243,9 @@ def noFallbackStatusHere.watch : Watch noFallbackStatusHere where read := fun es
 def reportsUnavailabilityCases : List StepCase :=
   [([forUpdate, unavailabilityToGive, unavailabilitySupported], [], [givesUnavailabilityInfo]),
    ([forUpdate, unavailabilityWithoutStart], [], [saysNoFollowOn]),
-   ([forUpdate, unavailabilityToGive, discontinuousCoverageGap], [], [saysCoverageGap])]
+   ([forUpdate, unavailabilityToGive, discontinuousCoverageGap, unavailabilitySupported], [], [saysCoverageGap])]
 
-/-- For case zm1), the UE includes the Unavailability information IE if the network supported the unavailability period at the last registration; without a start of the period, it sets no follow-on request pending; for a gap of satellite coverage, it says so in the Unavailability type bit. -/
+/-- For case zm1), the UE includes the Unavailability information IE if the network supported the unavailability period at the last registration; without a start of the period, it sets no follow-on request pending; if it gives this IE because of a gap of satellite coverage, it says so in the Unavailability type bit. -/
 abbrev reportsUnavailability : Rule (Step fillsInitialRest) where
   sources := [⟨"24.501", "5.5.1.3.2"⟩]
   strength := .must

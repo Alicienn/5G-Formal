@@ -78,7 +78,7 @@ def genSliceSessions3Scenario : List Event :=
   story 1000 "Sli3r0c0" (know [isUe] ++ on ueOutsideAosSessions [] [establishesTimedSession] ++ ends)
   ++ story 1100 "Sli3r0c1" (know [isUe, hasSessionOfSlice] ++ on ueOutsideAosSessions [] [asksSliceUserPlane] ++ ends)
   ++ story 1200 "Sli3r0c2" (know [isUe, hasSessionOfSlice] ++ on ueOutsideAosSessions [] [sendsSliceCiotData] ++ ends)
-  ++ story 1300 "Sli3r0c3" (know [isUe, hasSessionOfSlice] ++ on ueOutsideAosSessions [] [starts5gsmOther] ++ ends)
+  ++ story 1300 "Sli3r0c3" (know [isUe, hasSessionOfSlice] ++ on ueOutsideAosSessions [] [starts5gsmOutsideAos] ++ ends)
   ++ story 1400 "Sli3r1c0" (know [isNetwork, smfSeesOutsideAos] ++ on smfAosSessions [] [smfSetsUpUserPlane] ++ ends)
   ++ story 1500 "Sli3r1c1" (know [isNetwork, smfSeesOutsideAos] ++ on smfAosSessions [] [smfSendsCiotData] ++ ends)
   ++ story 1600 "Sli3r2c0" (know [isNetwork, smfSeesInsideAos, alwaysOnNoUserPlane] ++ lack [smfSeesOutsideAos] ++ on smfAosSessions [smfSetsUpUserPlane] ++ ends)

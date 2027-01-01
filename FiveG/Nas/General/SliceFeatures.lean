@@ -233,7 +233,7 @@ def handlesUnavailableSliceCases : List StepCase :=
 
 /-- For an S-NSSAI unavailable by its time validity: requested by a UE supporting time validity, the AMF gives a configured NSSAI with it and its time validity if it will come back, else without it; requested by another UE, it rejects it for the current registration area. Allowed to a UE supporting time validity, the AMF removes it locally with its alternative NSSAI entry; allowed to another UE, it removes it and rejects it for the registration area in a CONFIGURATION UPDATE COMMAND. -/
 abbrev handlesUnavailableSlice : Rule (Step nwMeetsUnavailableSlice) where
-  sources := [⟨"24.501", "4.6.2.8"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "4.6.2.8"⟩, ⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase handlesUnavailableSliceCases
@@ -378,7 +378,7 @@ def mayGiveInactivityValueCases : List StepCase :=
 
 /-- The AMF may give the updated value to the UE. -/
 abbrev mayGiveInactivityValue : Rule (Step nwInactivityValueChanges) where
-  sources := [⟨"24.501", "4.6.2.9"⟩, ⟨"24.501", "4.6.1"⟩]
+  sources := [⟨"24.501", "4.6.2.9"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayGiveInactivityValueCases

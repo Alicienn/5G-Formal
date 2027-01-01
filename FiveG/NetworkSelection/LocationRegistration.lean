@@ -197,12 +197,12 @@ abbrev gprsProceduresIndependent : Rule (IdleDeed [gprsAttachDetach]) where
   broken_ok := by decide +kernel
 def gprsProceduresIndependent.watch : Watch gprsProceduresIndependent where read := occasions [gprsAttachDetach]
 
-/-- When the combined routing area update or GPRS attach is accepted with the indication "MSC not reachable", or not answered, the phone performs also the corresponding location updating procedure or falls back to a GPRS only MS. -/
+/-- When the combined routing area update or GPRS attach is accepted with the indication "MSC not reachable", or not answered, the phone falls back to a GPRS only MS, unless it performs also the corresponding location updating procedure. -/
 abbrev updatingAfterCombined : Rule (IdleDeed [fallsBackToGprsOnly]) where
   sources := [⟨"23.122", "4.5.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is combinedRequest ∧ (x.is mscNotReachable ∨ x.is combinedUnanswered)
+  applies x := x.is combinedRequest ∧ (x.is mscNotReachable ∨ x.is combinedUnanswered) ∧ ¬ x.is updatesSeparately
   demands x := x.done = true
   respected := { deed := fallsBackToGprsOnly, known := [combinedRequest, mscNotReachable] }
   broken := { deed := fallsBackToGprsOnly, done := false, known := [combinedRequest, mscNotReachable] }

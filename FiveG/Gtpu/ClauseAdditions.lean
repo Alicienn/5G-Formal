@@ -52,7 +52,7 @@ def observeTunnelNotes {α : Type} (f : TunnelNote → List α) (es : List Event
 
 /-! ## The rules -/
 
-/-- An IP routing function that a tunnel endpoint could perform on an inner IP packet. `core`: the endpoint is one of the core network; the act `TunnelNote.meetsAnInnerPacket`, which has the two other fields, is said by such endpoints only.
+/-- An IP routing function that a tunnel endpoint could perform on an inner IP packet. `core`: the endpoint is one of the core network, by the kind of node that its configuration gives; the act `TunnelNote.meetsAnInnerPacket` has the two other fields.
 From: 29.281 4.2.3 -/
 structure InnerRouting where
   core : Bool
@@ -70,9 +70,16 @@ abbrev mayLeaveOutRouting : Rule InnerRouting where
   broken := ⟨true, false, true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def mayLeaveOutRouting.watch : Watch mayLeaveOutRouting where read := observeTunnelNotes fun
-  | .meetsAnInnerPacket s p => [(⟨true, s, p⟩ : InnerRouting)]
-  | _ => []
+/-- Each such function that a configured node met, with the last configuration that the node told before. -/
+def innerRoutings (es : List Event) : List (Nat × InnerRouting) := (es.foldl (fun (kinds, found) e => match e with
+  | .inside n _ node what data => match GtpuAct.ofWords what data, (Said.ofWords what data : Option TunnelNote) with
+    | some (.configured c), _ => ((node, c.kind) :: kinds, found)
+    | _, some (.meetsAnInnerPacket s p) => match kinds.lookup node with
+      | some k => (kinds, (n, (⟨k.inCore, s, p⟩ : InnerRouting)) :: found)
+      | none => (kinds, found)
+    | _, _ => (kinds, found)
+  | .packet _ => (kinds, found)) (([] : List (String × GtpNodeKind)), ([] : List (Nat × InnerRouting)))).2.reverse
+def mayLeaveOutRouting.watch : Watch mayLeaveOutRouting where read := innerRoutings
 
 /-- What a node sends in a UDP datagram to carry user plane data over NG-U towards the 5GC.
 From: 38.414 5.2 -/
@@ -171,7 +178,7 @@ From: 29.281 4.2.6.2 -/
 structure CteidsOfASession where
   cteids : List Nat
 deriving DecidableEq
-/-- An MBMS bearer service or MBS session has one C-TEID, neither none nor several. That this C-TEID is not for another session too is in `oneCteidPerSession`. -/
+/-- An MBMS bearer service or MBS session has one C-TEID, neither none nor several. The text counts the C-TEIDs of a session, and does not say that one C-TEID is for one session only. -/
 abbrev sessionHasOneCteid : Rule CteidsOfASession where
   sources := [⟨"29.281", "4.2.6.2"⟩]
   strength := .must
@@ -194,6 +201,7 @@ def tunnelNote (node : String) (a : TunnelNote) (n : Nat) : Event := say n n nod
 
 /-- Each rule meets each of its cases once, and is followed. -/
 def tunnelAdditionCourse : List Event := [
+  say 0 0 "upf" (GtpuAct.configured { kind := .upf }),
   tunnelNote "upf" (.meetsAnInnerPacket false false) 1, tunnelNote "gnb" (.carriesOverNgU [0x30, 255, 0, 2, 0, 0, 0, 5, 69, 0]) 2,
   tunnelNote "upf" (.hasPacketsOfASession false true) 3, tunnelNote "gnb" (.hasPacketsOfASession true true) 4,
   tunnelNote "upf" (.endsItsFrame [.futureExtension, .futureExtension, .padding]) 5, say 6 6 "mb-upf" (TunnelDetail.hasCteidsForASession [7])]
@@ -203,6 +211,9 @@ def tunnelAdditionSubject : Subject where
   members := [⟨mayLeaveOutRouting.watch⟩, ⟨ngUserPlaneIsGtpU.watch⟩, ⟨downlinkTransferMayBeInvoked.watch⟩, ⟨uplinkTransferMayBeInvoked.watch⟩, ⟨paddingShouldComeLast.watch⟩, ⟨sessionHasOneCteid.watch⟩]
   scenario := tunnelAdditionCourse
   together := Or.inr (by decide +kernel)
+
+-- a RAN node does not have the permission to leave these functions out
+example : mayLeaveOutRouting.watch.judge [say 0 0 "gnb" (GtpuAct.configured { kind := .gnb }), tunnelNote "gnb" (.meetsAnInnerPacket false true) 1] = [] := by decide +kernel
 
 /-! ## Pairs -/
 

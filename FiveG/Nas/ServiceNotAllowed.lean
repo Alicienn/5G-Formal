@@ -115,12 +115,12 @@ abbrev noSlicesState : Rule (Step (refused [62])) where
   broken_ok := by decide +kernel
 def noSlicesState.watch : Watch noSlicesState where read := ueSteps (refused [62])
 
-/-- #62 (No network slices available): if the allowed NSSAI or configured NSSAI contains S-NSSAIs that are not in the rejected NSSAI, the UE may remain where it is, reselect cells as usual, and register again asking for some of these slices. The same after a REGISTRATION REJECT. -/
+/-- #62 (No network slices available): if the allowed NSSAI or configured NSSAI contains S-NSSAIs that are not in the rejected NSSAI, the UE may remain where it is, reselect cells as usual, and register again asking for some of these slices. The same after a REGISTRATION REJECT; if this rejected a registration for mobility and periodic registration update, the UE asks by such a registration, not by an initial one. -/
 abbrev noSlicesOtherSlices : Rule (Step (refused [62])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
-  applies x := (x.is hasAllowedNssai ∨ x.is hasConfiguredNssai) ∧ x.is someSliceNotRejected ∧ x.concerns [performs staysInCell, performs cellReselection, performs registrationWithOtherSlices]
+  applies x := (x.is hasAllowedNssai ∨ x.is hasConfiguredNssai) ∧ x.is someSliceNotRejected ∧ x.exceptUpdate [performs registrationWithOtherSlices] ∧ x.concerns [performs staysInCell, performs cellReselection, performs registrationWithOtherSlices]
   demands x := x.done = true
   respected := { facts := [(hasAllowedNssai, true), (someSliceNotRejected, true)], deed := performs staysInCell, done := true }
   broken := { facts := [(hasAllowedNssai, true), (someSliceNotRejected, true)], deed := performs staysInCell, done := false }
@@ -167,12 +167,12 @@ abbrev noSlicesKeepsN1 : Rule (Step (refused [62])) where
   broken_ok := by decide +kernel
 def noSlicesKeepsN1.watch : Watch noSlicesKeepsN1 where read := fun es => onlyAbout [disablesN1ForPlmn] (ueSteps (refused [62]) .whole es ++ rejectedAs (refused [62]) [62] es)
 
-/-- #62 (No network slices available): without allowed and configured NSSAI, a UE whose default configured NSSAI still has a slice not rejected may remain where it is, reselect cells as usual, and register again with that default. The same after a REGISTRATION REJECT. -/
+/-- #62 (No network slices available): without allowed and configured NSSAI, a UE whose default configured NSSAI still has a slice not rejected may remain where it is, reselect cells as usual, and register again with that default. The same after a REGISTRATION REJECT; if this rejected a registration for mobility and periodic registration update, the UE asks by such a registration, not by an initial one. -/
 abbrev noSlicesDefaultSlices : Rule (Step (refused [62])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
-  applies x := x.isNot hasAllowedNssai ∧ x.isNot hasConfiguredNssai ∧ x.is someDefaultNotRejected ∧ x.concerns [performs staysInCell, performs cellReselection, performs registrationWithDefaultSlices]
+  applies x := x.isNot hasAllowedNssai ∧ x.isNot hasConfiguredNssai ∧ x.is someDefaultNotRejected ∧ x.exceptUpdate [performs registrationWithDefaultSlices] ∧ x.concerns [performs staysInCell, performs cellReselection, performs registrationWithDefaultSlices]
   demands x := x.done = true
   respected := { facts := [(hasAllowedNssai, false), (hasConfiguredNssai, false), (someDefaultNotRejected, true)], deed := performs staysInCell, done := true }
   broken := { facts := [(hasAllowedNssai, false), (hasConfiguredNssai, false), (someDefaultNotRejected, true)], deed := performs staysInCell, done := false }

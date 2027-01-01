@@ -65,12 +65,16 @@ def source (x : Reaction .harqGrant) : Option String :=
 def obtained (x : Reaction .harqGrant) : Bool := match x.source with
   | some s => s != mux || x.did.any fun a => a.verb == "obtains the MAC PDU" && a.name == mux
   | none => false
+/-- On a BWP with sTx-2Panel, the PUSCH duration of this process overlaps in time a grant received on the PDCCH, and the two are associated with different values of coresetPoolIndex: such an overlap has no effect. -/
+def otherPoolOnly (p : String) : Act := fact "overlapping on PDCCH only grants of another coresetPoolIndex" "" p
+/-- An overlap with a grant on the PDCCH counts: any one without sTx-2Panel, and with it only one where the two grants have the same coresetPoolIndex. -/
+def pdcchOverlapCounts (x : Reaction .harqGrant) : Bool := x.gFlag overlapsPdcch && !(hasAny x.m "sTx-2Panel" && x.m.is (otherPoolOnly x.proc))
 /-- A retransmission is ignored: for the CS-RNTI with an empty HARQ buffer; part of a bundle with no MAC PDU obtained for it; part of a bundle of a configured grant overlapping a grant of a Random Access Response or of the MSGA payload;
 without lch-basedPrioritization, part of a bundle of a configured grant overlapping a grant on the PDCCH (of the same coresetPoolIndex with sTx-2Panel); with it, a grant not prioritized. -/
 def ignored (x : Reaction .harqGrant) : Bool :=
   let k := x.kind; let cb := k == configuredGrant && x.gFlag inBundleGrant
   (k == csRnti && !x.m.holds (harqBuffer x.proc)) || (x.gFlag inBundleGrant && !x.gFlag bundleObtained) || (cb && (x.gFlag overlapsRar || x.gFlag overlapsMsgA))
-  || (!x.lch && cb && x.gFlag overlapsPdcch) || (x.lch && !x.isPrioritized)
+  || (!x.lch && cb && x.pdcchOverlapCounts) || (x.lch && !x.isPrioritized)
 end Reaction
 
 /-- For a grant that asks for a new transmission, the HARQ entity obtains the MAC PDU from the MSGA buffer when it holds one and the grant is for the MSGA payload or comes in a fallbackRAR that completed the procedure; else from the Msg3 buffer when it holds one and the grant comes in a fallbackRAR,
@@ -100,7 +104,8 @@ abbrev harqNewTransmission : Rule (Reaction .harqGrant) where
 def harqNewTransmission.watch : Watch harqNewTransmission where read := readHarqGrant
 
 /-- For a grant that asks for a retransmission, the HARQ entity ignores the grant: for the CS-RNTI with an empty HARQ buffer; part of a bundle with no MAC PDU obtained for it; part of a bundle of a configured grant whose PUSCH duration overlaps a grant of a Random Access Response or of the MSGA payload of the cell;
-without lch-basedPrioritization, part of a bundle of a configured grant overlapping a grant on the PDCCH (of the same coresetPoolIndex for a BWP with sTx-2Panel); with lch-basedPrioritization, a grant that is not prioritized.
+without lch-basedPrioritization, part of a bundle of a configured grant overlapping a grant on the PDCCH: any such grant when the BWP has no sTx-2Panel, and only one of the same coresetPoolIndex when it has it, so that a bundle overlapping a PDCCH grant of the other coresetPoolIndex is retransmitted;
+with lch-basedPrioritization, a grant that is not prioritized.
 Otherwise the grant and its redundancy version go to the HARQ process, which is told to trigger a retransmission. No MAC PDU is obtained and no new transmission triggered. -/
 abbrev harqRetransmission : Rule (Reaction .harqGrant) where
   sources := [⟨"38.321", "5.4.2.1"⟩]

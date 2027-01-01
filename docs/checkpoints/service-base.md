@@ -122,3 +122,13 @@ First reading of 29.511, the same day: 17 of 22 clauses without remark, **$1.30*
 # The table of a discovery request
 
 2027-01-01, by an author on Opus 5.6, for **$11.65**: the 39 remarks on 29.500 and 29.510 are settled, none turned down. 103 rules state 29.510 6.2.3.2.3.1, over a table of its 179 parameters; 7 more rules in 29.500, and 2 corrected. 8 readings of 29.500 lapse, none of 29.510. Five problems of the text are reported. Left open: the rules accuse nobody when a profile does not tell whether a parameter matches it.
+
+Its reading, the same day, by a new reader of Opus 5.5, **$3.52**: all 138 rules of the four clauses are accepted, the 103 of the table included; ten demands are missing.
+
+# The shared data types, 29.571, first half
+
+2027-01-01, clauses 5.1 to 5.4 by an author on Opus 5.6, for **$11.73**: 156 rules over tables of types in `FiveG/CommonData/`, 22 problems of the text, not checked yet. No capture announces a value of these types yet.
+
+# 29.500, the repaired clauses read again
+
+2027-01-01, a new reader of Opus 5.5, **$2.17**: 117 of 119 rules accepted, 5 of 14 clauses without remark. What is missing now is mostly the objection to a header used outside its occasions. These remarks wait for a common repair.

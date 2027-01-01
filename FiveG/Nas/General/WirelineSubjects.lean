@@ -10,7 +10,6 @@ def genWireline0Scenario : List Event :=
   ++ story 1200 "Wir0r0c2" (know [isNetwork, snpnMode] ++ on nwUpdatesUeParameters [updatesSnpnParameters] ++ ends)
   ++ story 1300 "Wir0r1c0" (know [isUe] ++ on ueAcksParameters [acksByUlTransport] ++ ends)
   ++ story 1400 "Wir0r2c0" (know [isUe] ++ on ueWantsMaSession [managesMaAs24193] ++ ends)
-  ++ story 1500 "Wir0r3c0" (know [isUe, usesCiot] ++ on ueWantsMaSession [] [asksMaSession] ++ ends)
   ++ story 1600 "Wir0r4c0" (know [isUe] ++ lack [rgOverWireline] ++ on rgOverAccess [rgAppliesUe3gpp] ++ ends)
   ++ story 1700 "Wir0r4c1" (know [isUe, rgOverWireline] ++ on rgOverAccess [rgAppliesUeNon3gpp] ++ ends)
   ++ story 1800 "Wir0r4c2" (know [isUe, rgOverWireline, rgSessionsGone] ++ on rgOverAccess [rgKeepsN1Wireline] ++ ends)
@@ -24,7 +23,7 @@ def genWireline0Scenario : List Event :=
 
 def genWireline0Subject : Subject where
   title := "UE parameters update, ATSSS and wireline access, part 1"
-  members := [⟨updatesParametersByNas.watch⟩, ⟨acksParameters.watch⟩, ⟨atsssByMaSession.watch⟩, ⟨noMaWithCiot.watch⟩, ⟨rgFollowsUeDemands.watch⟩, ⟨wagfFollowsUeDemands.watch⟩, ⟨wagfLimits.watch⟩, ⟨rgForDevices.watch⟩]
+  members := [⟨updatesParametersByNas.watch⟩, ⟨acksParameters.watch⟩, ⟨atsssByMaSession.watch⟩, ⟨rgFollowsUeDemands.watch⟩, ⟨wagfFollowsUeDemands.watch⟩, ⟨wagfLimits.watch⟩, ⟨rgForDevices.watch⟩]
   scenario := genWireline0Scenario
   together := Or.inr (by decide +kernel)
 

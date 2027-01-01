@@ -881,7 +881,7 @@ abbrev udcSaysReset : Rule UdcSent where
   broken_ok := by decide +kernel
 def udcSaysReset.watch : Watch udcSaysReset where read := observe (atOnce Moment.udcPackets)
 
-/-- The FR field of any other compressed PDU is 0. The first one after a re-establishment that reset the buffer is not judged. -/
+/-- The FR field of any other compressed PDU is 0. The first one after a re-establishment that reset the buffer has its own rule, `udcSaysResetOfReestablishment`. -/
 abbrev udcSaysNoReset : Rule UdcSent where
   sources := [⟨"38.323", "B.2.2.2"⟩, ⟨"38.323", "5.14.3"⟩, ⟨"38.323", "B.1"⟩]
   strength := .must

@@ -1,4 +1,4 @@
-import FiveG.Nas.Registration.Vocabulary
+import FiveG.Nas.Registration.UpdateVocabulary
 
 /-! The acceptance of the registration for mobility and periodic registration update in the network (24.501 5.5.1.3.4) -/
 namespace FiveG.Nas
@@ -494,18 +494,20 @@ abbrev mayGiveLadnInUpdate : Rule (Step givesLadnInAccept) where
 def mayGiveLadnInUpdate.watch : Watch mayGiveLadnInUpdate where read := fun es => onlyAbout (mayGiveLadnInUpdateCases.flatMap (·.2.2)) (networkSteps givesLadnInAccept .whole es)
 
 def holdsOldResourcesCases : List StepCase :=
-  [([forUpdate, keepsOldResourcesUp, registrationRequestHad "the NSONR bit"], [switchedUnlisted], [keepsOldResourcesNow]),
-   ([forUpdate, switchedUnlisted], [], [releasesOldResources])]
+  [([forUpdate, pathSwitchAsked, askedToKeepOld, keepsOldResourcesUp, sessionInUplinkStatus], [], [keepsOldResourcesNow]),
+   ([forUpdate, pathSwitchAsked], [askedToKeepOld], [releasesOldResources]),
+   ([forUpdate, pathSwitchAsked], [keepsOldResourcesUp], [releasesOldResources]),
+   ([forUpdate, pathSwitchAsked], [sessionInUplinkStatus], [releasesOldResources])]
 
-/-- If the UE asked by the NSONR bit to keep using the old non-3GPP resources and the AMF supports it, the AMF keeps those of the sessions that the Uplink data status IE lists until the new ones are established; otherwise it releases them before going on. -/
+/-- At an update for non-3GPP access path switching: if the UE asked by the NSONR bit to keep using the old non-3GPP resources and the AMF supports it, the AMF keeps the old resources of the PDU sessions that support the switching and that the Uplink data status IE lists until the new ones are established. Otherwise, without this request or this support, or for a session that is not listed, it releases the old resources before going on with the registration. -/
 abbrev holdsOldResources : Rule (Step acceptsInitial) where
   sources := [⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase holdsOldResourcesCases
   demands x := x.done = true
-  respected := { facts := [(forUpdate, true), (keepsOldResourcesUp, true), (registrationRequestHad "the NSONR bit", true), (switchedUnlisted, false)], deed := keepsOldResourcesNow, done := true }
-  broken := { facts := [(forUpdate, true), (keepsOldResourcesUp, true), (registrationRequestHad "the NSONR bit", true), (switchedUnlisted, false)], deed := keepsOldResourcesNow, done := false }
+  respected := { facts := [(forUpdate, true), (pathSwitchAsked, true), (askedToKeepOld, true), (keepsOldResourcesUp, true), (sessionInUplinkStatus, true)], deed := keepsOldResourcesNow, done := true }
+  broken := { facts := [(forUpdate, true), (pathSwitchAsked, true), (askedToKeepOld, true), (keepsOldResourcesUp, true), (sessionInUplinkStatus, true)], deed := keepsOldResourcesNow, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def holdsOldResources.watch : Watch holdsOldResources where read := fun es => onlyAbout (holdsOldResourcesCases.flatMap (·.2.2)) (networkSteps acceptsInitial .whole es)

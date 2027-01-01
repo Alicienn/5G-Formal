@@ -78,7 +78,7 @@ def searchesInLimitedService.watch : Watch searchesInLimitedService where read :
 /-- The registrations that a phone in limited service state may make: for emergencies, for access to RLOS if it has a SIM with normal use, and, unless it is in eCall only mode, all of them once it has a valid SIM, or for SNPNs a valid entry, and has found a suitable cell or performed a manual reselection. -/
 def limitedLrAllowed (known : List Act) : Bool :=
   let has := known.contains
-  has emergencyInitialRegistration || (!has snpnMode && (has emergencyAttach || (has rlosAttach && !has eCallOnly))) ||
+  has emergencyInitialRegistration || (!has snpnMode && ((has emergencyAttach && (!has eCallOnly || has attachIsEps)) || (has rlosAttach && !has eCallOnly))) ||
   ((has snpnMode || !has eCallOnly) && (if has snpnMode then !has noSubscriberEntry else has validSim) && (has onSuitableCell || has manualReselectionDone))
 
 /-- In limited service state, no location registration request is made until a valid SIM, or for a phone in SNPN access operation mode a valid entry of the "list of subscriber data", is present, with either a suitable cell found or a manual network reselection performed. The exceptions are an initial registration for emergency services and, outside SNPN access operation mode, GPRS or EPS attach for emergency bearer services and EPS attach for access to RLOS. A phone in eCall only mode makes no request except EPS attach for emergency bearer services or an initial registration for emergency services. The registration for onboarding services in SNPN, which 4.9.4 allows, is not judged. -/

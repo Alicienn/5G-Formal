@@ -173,7 +173,7 @@ def plmnSelectionProcess.watch : Watch plmnSelectionProcess where read := occasi
 
 /-- A phone that is capable of services which require registration registers on the PLMN; in eCall inactive state it does not. The same holds for the SNPN in SNPN access operation mode. -/
 abbrev registersOnPlmn : Rule (IdleDeed [locationRegistration]) where
-  sources := [⟨"23.122", "4.4.2"⟩, ⟨"23.122", "2"⟩, ⟨"23.122", "4.9.2"⟩]
+  sources := [⟨"23.122", "4.4.2"⟩, ⟨"23.122", "4.9.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is campsOnSelected ∧ ¬ x.is onlyServicesWithoutRegistration ∧ ¬ x.is eCallInactive

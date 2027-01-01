@@ -53,22 +53,6 @@ abbrev atsssByMaSession : Rule (Step ueWantsMaSession) where
   broken_ok := by decide +kernel
 def atsssByMaSession.watch : Watch atsssByMaSession where read := fun es => onlyAbout (atsssByMaSessionCases.flatMap (·.2.2)) (ueSteps ueWantsMaSession .whole es)
 
-def noMaWithCiotCases : List StepCase :=
-  [([usesCiot], [], [asksMaSession])]
-
-/-- No MA PDU session with CIoT 5GS optimizations. -/
-abbrev noMaWithCiot : Rule (Step ueWantsMaSession) where
-  sources := [⟨"24.501", "4.12"⟩]
-  strength := .must
-  actors := ["UE"]
-  applies x := x.inCase noMaWithCiotCases
-  demands x := x.done = false
-  respected := { facts := [(usesCiot, true)], deed := asksMaSession, done := false }
-  broken := { facts := [(usesCiot, true)], deed := asksMaSession, done := true }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def noMaWithCiot.watch : Watch noMaWithCiot where read := fun es => onlyAbout (noMaWithCiotCases.flatMap (·.2.2)) (ueSteps ueWantsMaSession .whole es)
-
 def rgFollowsUeDemandsCases : List StepCase :=
   [([], [rgOverWireline], [rgAppliesUe3gpp]),
    ([rgOverWireline], [], [rgAppliesUeNon3gpp]),

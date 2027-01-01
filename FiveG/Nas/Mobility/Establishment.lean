@@ -71,7 +71,7 @@ def noTemporaryIdentityAfterRequestedRegistrationCases : List StepCase :=
   [([holds5gGuti, afterRegistrationRequested], [], [givesSTmsi, givesRegisteredGuami]),
    ([holds4gGuti, afterRegistrationRequested], [], [givesSTmsi, givesRegisteredGuami])]
 
-/-- When the registration was triggered by a CONFIGURATION UPDATE COMMAND that asked for it as a) of the routing rules says, the UE holding a 5G-GUTI or a 4G-GUTI gives the lower layers neither the 5G-S-TMSI nor the registered GUAMI. -/
+/-- When the last CONFIGURATION UPDATE COMMAND asked for the registration update, with no other parameter, with the allowed or the configured NSSAI or both, or with the network slicing subscription change, the UE holding a 5G-GUTI or a 4G-GUTI gives the lower layers neither the 5G-S-TMSI nor the registered GUAMI. -/
 abbrev noTemporaryIdentityAfterRequestedRegistration : Rule (Step routesInitialMessage) where
   sources := [⟨"24.501", "5.3.1.1"⟩]
   strength := .must

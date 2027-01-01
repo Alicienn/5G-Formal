@@ -539,7 +539,7 @@ def forgetsForNewGatewayCases : List StepCase :=
 
 /-- If the UE has selected a new N3IWF or TNAN for another initial registration after #81 or #82, it deletes 5G-GUTI, last visited registered TAI, TAI list and ngKSI. -/
 abbrev forgetsForNewGateway : Rule (Step afterGatewayReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase forgetsForNewGatewayCases
@@ -555,7 +555,7 @@ def withoutUavIdAgainCases : List StepCase :=
 
 /-- After #79, until a CONFIGURATION UPDATE COMMAND says that UAS services are enabled, the UE does not include its CAA-level UAV ID when it tries again to register to the same PLMN. -/
 abbrev withoutUavIdAgain : Rule (Step afterUasReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase withoutUavIdAgainCases

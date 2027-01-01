@@ -411,7 +411,7 @@ def Moment.timerRestarts (b : Moment) : List TimerRestart := b.notes.filterMap f
 
 /-- A discard timer is started when the SDU comes from upper layers, at no other moment, and not again: SDUs submitted because of a re-establishment keep their discardTimer or discardTimerForLowImportance. -/
 abbrev timerNotRestarted : Rule TimerRestart where
-  sources := [⟨"38.323", "5.1.2"⟩, ⟨"38.323", "7.3"⟩]
+  sources := [⟨"38.323", "5.1.2"⟩, ⟨"38.323", "7.3"⟩, ⟨"38.323", "5.2.1"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies _ := True

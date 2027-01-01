@@ -149,7 +149,7 @@ def nullContextNotStoredCases : List StepCase :=
   [([currentIsNullEmergency], [], [updatesUsim, storesValid, storesBothValid])]
 /-- The UE does not put on the USIM or in the non-volatile memory a current context that the null algorithms created for emergency services. -/
 abbrev nullContextNotStored : Rule (Step entersDeregistered) where
-  sources := [⟨"24.501", "4.4.2.1.1"⟩, ⟨"24.501", "4.4.2.1.3"⟩]
+  sources := [⟨"24.501", "4.4.2.1.1"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase nullContextNotStoredCases

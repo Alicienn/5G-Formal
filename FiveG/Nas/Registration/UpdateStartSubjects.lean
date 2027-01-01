@@ -57,6 +57,7 @@ def updStart1Scenario : List Event :=
   ++ story 4800 "updSt1r0c38" (know [isUe, ranTimingInAttempting] ++ on updateCaseMet [startsUpdate] ++ ends)
   ++ story 4900 "updSt1r0c39" (know [isUe, pathSwitchNeeded] ++ on updateCaseMet [startsUpdate] ++ ends)
   ++ story 5000 "updSt1r0c40" (know [isUe, partialSliceMove] ++ on updateCaseMet [startsUpdate] ++ ends)
+  ++ story 5100 "updSt1r0c41" (know [isUe, needsCipheringKeys] ++ on updateCaseMet [startsUpdate] ++ ends)
 
 def updStart1Subject : Subject where
   title := "Start of the registration for mobility and periodic registration update, part 2"
@@ -66,7 +67,7 @@ def updStart1Subject : Subject where
 
 def updStart2Scenario : List Event :=
   story 1000 "updSt2r0c0" (know [isUe] ++ on updateCaseMet [] [startsPeriodicOverNon3gpp] ++ ends)
-  ++ story 1100 "updSt2r1c0" (know [isUe, unavailabilityToGive] ++ lack [enoughTimeBeforeUnavailability, taiNotInList, t3512ExpiredIdle, toldToRegister, reachedInAttempting, fromS1AfterAttachOrTau, rrcFailureNoSignalling, changedCapability, usageSettingChanged, changesSlices, changesDrx, emergencyInAttempting, smsNeedChanges, sessionsReleasedLocally, radioChangedIdle, fallbackNoSignalling, needsNewLadn, micoOrTimersChange, inactiveInEquivalentPlmn, restrictedByCause28, edrxChange, srvccDataChanged, newSlicesInAttempting, capabilityIdsDeleted, rejectedElsewhere, cagSelectionMismatch, assistanceChange, changesDrxNb, inactiveNewRatCell, backAfterNotification, needsDisasterUpdate, needsUasRegistration, needsNewGuti, liftsPagingRestriction, ciotPreferenceChanged, pendingFindsCell, disasterEmergencyRequest, endsUnavailability, ranTimingInAttempting, pathSwitchNeeded, partialSliceMove] ++ on updateCaseMet [] [startsUpdate] ++ ends)
+  ++ story 1100 "updSt2r1c0" (know [isUe, unavailabilityToGive] ++ lack [enoughTimeBeforeUnavailability, taiNotInList, t3512ExpiredIdle, toldToRegister, reachedInAttempting, fromS1AfterAttachOrTau, rrcFailureNoSignalling, changedCapability, usageSettingChanged, changesSlices, changesDrx, emergencyInAttempting, smsNeedChanges, sessionsReleasedLocally, radioChangedIdle, fallbackNoSignalling, needsNewLadn, micoOrTimersChange, inactiveInEquivalentPlmn, restrictedByCause28, edrxChange, srvccDataChanged, newSlicesInAttempting, capabilityIdsDeleted, rejectedElsewhere, cagSelectionMismatch, assistanceChange, changesDrxNb, inactiveNewRatCell, backAfterNotification, needsDisasterUpdate, needsUasRegistration, needsNewGuti, liftsPagingRestriction, ciotPreferenceChanged, pendingFindsCell, disasterEmergencyRequest, endsUnavailability, ranTimingInAttempting, pathSwitchNeeded, partialSliceMove, needsCipheringKeys] ++ on updateCaseMet [] [startsUpdate] ++ ends)
 
 def updStart2Subject : Subject where
   title := "Start of the registration for mobility and periodic registration update, part 3"

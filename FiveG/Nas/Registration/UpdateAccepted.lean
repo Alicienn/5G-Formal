@@ -1,4 +1,4 @@
-import FiveG.Nas.Registration.Vocabulary
+import FiveG.Nas.Registration.UpdateVocabulary
 
 /-! What the UE does with the REGISTRATION ACCEPT of a registration for mobility and periodic registration update (24.501 5.5.1.3.4) -/
 namespace FiveG.Nas
@@ -172,7 +172,7 @@ abbrev movesSessionSlices : Rule (Step takesAcceptSlices) where
 def movesSessionSlices.watch : Watch movesSessionSlices where read := fun es => onlyAbout (movesSessionSlicesCases.flatMap (·.2.2)) (ueSteps takesAcceptSlices .whole es)
 
 def mayDropSessionSlicesCases : List StepCase :=
-  [([forUpdate, allowedMissesSession], [sessionIsEmergency, onboardingSessionUp], [releasesSessionAlone]),
+  [([forUpdate, allowedMissesSession], [sessionItselfEmergency, sessionOfOnboarding], [releasesSessionAlone]),
    ([forUpdate, sessionSliceNotHere], [], [startsSessionRelease, startsDataOffChange])]
 
 /-- If the allowed NSSAI does not match it, the UE may release locally the session, if it is neither an emergency PDU session nor one set up for onboarding services; for a session whose S-NSSAI is partially allowed and not allowed in the current TA, the UE may start the PDU session release or a modification for the 3GPP PS data off status. -/
@@ -182,8 +182,8 @@ abbrev mayDropSessionSlices : Rule (Step takesAcceptSlices) where
   actors := ["UE"]
   applies x := x.inCase mayDropSessionSlicesCases
   demands x := x.done = true
-  respected := { facts := [(forUpdate, true), (allowedMissesSession, true), (sessionIsEmergency, false), (onboardingSessionUp, false)], deed := releasesSessionAlone, done := true }
-  broken := { facts := [(forUpdate, true), (allowedMissesSession, true), (sessionIsEmergency, false), (onboardingSessionUp, false)], deed := releasesSessionAlone, done := false }
+  respected := { facts := [(forUpdate, true), (allowedMissesSession, true), (sessionItselfEmergency, false), (sessionOfOnboarding, false)], deed := releasesSessionAlone, done := true }
+  broken := { facts := [(forUpdate, true), (allowedMissesSession, true), (sessionItselfEmergency, false), (sessionOfOnboarding, false)], deed := releasesSessionAlone, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayDropSessionSlices.watch : Watch mayDropSessionSlices where read := fun es => onlyAbout (mayDropSessionSlicesCases.flatMap (·.2.2)) (ueSteps takesAcceptSlices .whole es)
@@ -378,20 +378,22 @@ abbrev readsDisasterUpdate : Rule (Step takesAcceptDisaster) where
 def readsDisasterUpdate.watch : Watch readsDisasterUpdate where read := fun es => onlyAbout (readsDisasterUpdateCases.flatMap (·.2.2)) (ueSteps takesAcceptDisaster .whole es)
 
 def takesForbiddenTaisInUpdateCases : List StepCase :=
-  [([forUpdate, acceptHas "forbidden TAIs"], [taisAlreadyForbidden], [storesForbiddenTais])]
+  [([forUpdate, listedForRoaming, ofOwnPlmns], [alreadyForRoaming], [stores taiForRoaming, takesTaiOffAreaList]),
+   ([forUpdate, listedForRegional, ofOwnPlmns], [alreadyForRegional], [stores taiForRegional, takesTaiOffAreaList]),
+   ([forUpdate], [ofOwnPlmns], [ignores theTai])]
 
-/-- Given forbidden TAIs not yet in the matching list of forbidden tracking areas, the UE stores them there. -/
-abbrev takesForbiddenTaisInUpdate : Rule (Step takesAcceptFeatures) where
+/-- From a REGISTRATION ACCEPT of an update, the UE stores each forbidden TAI of the serving PLMN or of an equivalent one that is not yet in the list concerned, for roaming or for regional provision of service, in this list, and removes it from its TAI list; it ignores the TAIs of other PLMNs. -/
+abbrev takesForbiddenTaisInUpdate : Rule (Step acceptForbidsTai) where
   sources := [⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesForbiddenTaisInUpdateCases
   demands x := x.done = true
-  respected := { facts := [(forUpdate, true), (acceptHas "forbidden TAIs", true), (taisAlreadyForbidden, false)], deed := storesForbiddenTais, done := true }
-  broken := { facts := [(forUpdate, true), (acceptHas "forbidden TAIs", true), (taisAlreadyForbidden, false)], deed := storesForbiddenTais, done := false }
+  respected := { facts := [(forUpdate, true), (listedForRoaming, true), (ofOwnPlmns, true), (alreadyForRoaming, false)], deed := stores taiForRoaming, done := true }
+  broken := { facts := [(forUpdate, true), (listedForRoaming, true), (ofOwnPlmns, true), (alreadyForRoaming, false)], deed := stores taiForRoaming, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def takesForbiddenTaisInUpdate.watch : Watch takesForbiddenTaisInUpdate where read := fun es => onlyAbout (takesForbiddenTaisInUpdateCases.flatMap (·.2.2)) (ueSteps takesAcceptFeatures .whole es)
+def takesForbiddenTaisInUpdate.watch : Watch takesForbiddenTaisInUpdate where read := fun es => onlyAbout (takesForbiddenTaisInUpdateCases.flatMap (·.2.2)) (ueSteps acceptForbidsTai .whole es)
 
 def takesServingNidCases : List StepCase :=
   [([forUpdate, acceptWithNid], [], [derivesRsnpnUp])]

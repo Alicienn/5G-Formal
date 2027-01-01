@@ -10,7 +10,7 @@ def edrxWhenAcceptedCases : List StepCase :=
 /-- With eDRX requested and accepted, and no emergency PDU session, the UE uses eDRX in 5GMM-IDLE mode or in 5GMM-CONNECTED mode with RRC inactive indication, and in NB-N1 mode in 5GMM-IDLE mode only. -/
 abbrev edrxWhenAccepted : Rule (Step drxMoment) where
   sources := [⟨"24.501", "5.3.16"⟩]
-  strength := .may
+  strength := .must
   actors := ["UE"]
   applies x := x.inCase edrxWhenAcceptedCases
   demands x := x.done = true
@@ -423,7 +423,7 @@ def indicatesCeOutcomeCases : List StepCase :=
 
 /-- To a UE supporting restriction on use of enhanced coverage, the AMF indicates in the REGISTRATION ACCEPT, in WB-N1 mode, whether CE mode B, both CE modes or neither is restricted, and in NB-N1 mode whether enhanced coverage is restricted. -/
 abbrev indicatesCeOutcome : Rule (Step fillsMessage) where
-  sources := [⟨"24.501", "5.3.18"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.3.18"⟩, ⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase indicatesCeOutcomeCases
@@ -455,7 +455,7 @@ def ceTimersAs419Cases : List StepCase :=
 
 /-- For a UE supporting CE mode B, without restriction of enhanced coverage or of CE mode B, the network calculates the NAS timer values as 4.19 and 4.20 say. -/
 abbrev ceTimersAs419 : Rule (Step drxMoment) where
-  sources := [⟨"24.501", "5.3.18"⟩, ⟨"24.501", "4.19"⟩, ⟨"24.501", "4.20"⟩]
+  sources := [⟨"24.501", "5.3.18"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase ceTimersAs419Cases

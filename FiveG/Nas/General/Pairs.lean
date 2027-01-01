@@ -354,7 +354,6 @@ theorem disablesSatelliteProperly_or_satelliteOnlyInIdle : Apart disablesSatelli
 theorem disablesSatelliteProperly_or_mayWithSatellite : Apart disablesSatelliteProperly mayWithSatellite := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem satelliteOnlyInIdle_or_mayWithSatellite : Apart satelliteOnlyInIdle mayWithSatellite := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem epdgInterworking_or_noTransferToEpdg : Apart epdgInterworking noTransferToEpdg := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem atsssByMaSession_or_noMaWithCiot : Apart atsssByMaSession noMaWithCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem wagfFollowsUeDemands_or_wagfLimits : Apart wagfFollowsUeDemands wagfLimits := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem rgForDevices_or_rgDeviceLimits : Apart rgForDevices rgDeviceLimits := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem snpnUeDemands_or_notInSnpn : Apart snpnUeDemands notInSnpn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

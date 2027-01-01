@@ -40,7 +40,6 @@ def n4ProceduresCourse1 : List Event := [
   n4Says 33 "smf" .stopsChargingOnStartPause [.startPauseReceived] true,
   n4Says 34 "smf" .stopsChargingCollection [.startPauseReceived, .usageReportingConfigured] true,
   n4Says 35 "smf" .resumesCharging [.stopPauseReceived] true,
-  n4Says 36 "smf" .triggersDataNotification [.downlinkPacketsArrive] true,
   n4Says 37 "smf" .unpausesCharging [.chargingPaused, .updateOrReachability] true,
   n4Says 38 "smf" .limitsDownlinkRate [.pausing] true,
   n4Says 39 "smf" .enablesPauseForVsmf [.homeRouted] true,

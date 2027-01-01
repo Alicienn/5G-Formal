@@ -434,7 +434,7 @@ def timerOfTheAccessCases : List StepCase :=
 
 /-- The REGISTRATION ACCEPT of an initial registration has the T3512 value for a request sent over 3GPP access. The non-3GPP de-registration timer value is only allowed for a request over non-3GPP access, not required (8.2.7.17). -/
 abbrev timerOfTheAccess : Rule (Step givesTimersInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "8.2.7.16"⟩]
+  sources := [⟨"24.501", "8.2.7.16"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase timerOfTheAccessCases

@@ -275,11 +275,11 @@ def olderRegistrationDoesNotWin.watch : Watch olderRegistrationDoesNotWin where 
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def oneUeShouldBeRestoredAtOnce.table : List (Line RestoringDeed RestoringCase) := [(.restoresOneUeAtOnce, [.restorationNotified, .restorationForOneUe], [])]
-/-- When the data of an individual UE are asked for, the consumer starts the procedure immediately. -/
+/-- When the data of an individual UE are asked for, the consumer starts the procedure immediately: the UDM consumers and the UDR consumers, of which the UDM is one. -/
 abbrev oneUeShouldBeRestoredAtOnce : Rule (Conduct RestoringDeed RestoringCase [.restoresOneUeAtOnce]) where
   sources := [⟨"23.527", "6.7.2"⟩]
   strength := .should
-  actors := ["PCF", "NEF", "AMF", "SMF", "SMSF", "AUSF"]
+  actors := ["UDM", "PCF", "NEF", "AMF", "SMF", "SMSF", "AUSF"]
   applies x := x.called oneUeShouldBeRestoredAtOnce.table = true
   demands x := x.done = true
   respected := ⟨.restoresOneUeAtOnce, [.restorationNotified, .restorationForOneUe], true⟩

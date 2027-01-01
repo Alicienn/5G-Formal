@@ -17,7 +17,6 @@ def genMint0Scenario : List Event :=
   ++ story 1900 "Min0r5c0" (know [isUe] ++ on ueLeavesMusim [registersWithoutMusim] ++ ends)
   ++ story 2000 "Min0r6c0" (know [isUe, pinNeedsDifferentiation] ++ lack [pinHasSession] ++ on pegcSetsUpPin [pinSessionPerPin] ++ ends)
   ++ story 2100 "Min0r7c0" (know [isUe, pinHasSession] ++ on pegcSetsUpPin [] [pinSecondSession] ++ ends)
-  ++ story 2200 "Min0r7c1" (know [isUe] ++ on pegcSetsUpPin [] [pinRedundant] ++ ends)
 
 def genMint0Subject : Subject where
   title := "MUSIM, PIN, MBSR, MWAB, indirect network sharing and non-3GPP device identifiers, part 1"
