@@ -224670,6 +224670,62 @@
    ]
   }
  },
+ "FiveG.Security.acceptLeavesTheConnectedAccess": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"passes a REGISTRATION ACCEPT over 3GPP access after a move of a UE registered over both accesses\"",
+  "digest": "a55e3d8998dedc5bc2fd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.acceptServesTheIdleAccess": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"passes a REGISTRATION ACCEPT over 3GPP access after a move of a UE registered over both accesses\"",
+  "digest": "96641936b317fff5e6a4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.accessesAreAlignedAfterAMove": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a UE that moved over 3GPP access and is connected over non-3GPP access too\"",
+  "digest": "f19b1cc98384e6308a91",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.addedHeaderHasTheOnlyId": {
   "sources": [
    [
@@ -224683,6 +224739,35 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives from an NF or an SCP a message for another network\"",
   "digest": "7901caac755dc2d123d2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.algorithmHasItsAnnex": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.3"
+   ],
+   [
+    "33.501",
+    "6.6.4.2"
+   ],
+   [
+    "33.501",
+    "6.6.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an integrity or ciphering algorithm on user data\"",
+  "digest": "32b54f98f76353aec745",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -224736,6 +224821,31 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.algorithmListsAreConfigured": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.1.1"
+   ],
+   [
+    "33.501",
+    "6.7.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is configured with the algorithms that it may use\"",
+  "digest": "160c5bfea9eab7e9a794",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.algorithmsAreBuiltOnTheirCipher": {
   "sources": [
    [
@@ -224755,6 +224865,44 @@
   ],
   "on": "FiveG.Security.SecurityStep \"runs an algorithm of NAS or New Radio\"",
   "digest": "5e1ee010733dbfd659ba",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.algorithmsMayStayWithinANode": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an intra-gNB-CU or intra-ng-eNB handover\"",
+  "digest": "1b70c5bb82f71c1c185c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfActivatesInOrder": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs a NAS SMC procedure with a UE\"",
+  "digest": "2c8fe0c6db037edafe5c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -224798,6 +224946,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.amfCanCheckTheNeed": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a UE that goes to CM-CONNECTED\"",
+  "digest": "23008e49c5e023e1a79e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.amfChecksAuthentication": {
   "sources": [
    [
@@ -224811,6 +224977,104 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives a registration request over a second access\"",
   "digest": "f19d3e68ea9217803b53",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfChecksTheCapabilities": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.1"
+   ],
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the UE 5G security capabilities in a NGAP PATH SWITCH REQUEST\"",
+  "digest": "57a012ec20eb9862bab1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfChecksTheComplete": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMPLETE\"",
+  "digest": "4d4e4273edaaf466bbee",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfChoosesByPriority": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.1.1"
+   ],
+   [
+    "33.501",
+    "6.7.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"establishes a NAS security context with a UE\"",
+  "digest": "53b5bc74d3e07b5b462f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfChoosesNasAlgorithms": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"establishes a NAS security context with a UE\"",
+  "digest": "b3a716fc0ec4922d2c7b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfCorrectsTheEpsCapabilities": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"registers a UE after a handover from EPS\"",
+  "digest": "23dc7616925ba2d2469d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -224879,6 +225143,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.amfDoesNotCipherTooEarly": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs a NAS SMC procedure with a UE\"",
+  "digest": "b3afc4d2c0f08480d539",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.amfGivesACallback": {
   "sources": [
    [
@@ -224897,6 +225179,87 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.amfGivesKgnb": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has derived the initial KgNB or KeNB for a UE that leaves CM-IDLE\"",
+  "digest": "899d919d940bfc15e194",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfGivesTheCapabilities": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has an AS security context established for a UE in an NG-RAN node\"",
+  "digest": "bb772aaa65930d45da0e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    1,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    1,
+    []
+   ]
+  }
+ },
+ "FiveG.Security.amfMayRaiseAnAlarm": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the UE 5G security capabilities in a NGAP PATH SWITCH REQUEST\"",
+  "digest": "2056311256e11a8c99af",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfMayRefreshInTwoWays": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"determines that the NAS keys need a refresh\"",
+  "digest": "81695e00010044081e92",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.amfMaySkipAuthentication": {
   "sources": [
    [
@@ -224910,6 +225273,24 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives a registration request over a second access\"",
   "digest": "c8b1d51f9e7d82727a72",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfMayStartTheBearers": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a REGISTRATION REQUEST that asks for no PDU session to be re-activated\"",
+  "digest": "c2d6ccd1254ab90cc30a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -224966,6 +225347,24 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives a Nudm_UECM_Re-AuthenticationNotification\"",
   "digest": "1b3361086b36334f24d7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.amfStartsTheRekeying": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a security context to activate that differs from the currently active one\"",
+  "digest": "5be4f787f28f1b02afbe",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -225056,6 +225455,33 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.answerToTheInitialMessageIsProtected": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers an initial NAS message\"",
+  "digest": "05fbcd76623812bae0b9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    1,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    1,
+    []
+   ]
+  }
+ },
  "FiveG.Security.asAndNasAlgorithmsMayDiffer": {
   "sources": [
    [
@@ -225073,6 +225499,119 @@
   ],
   "on": "FiveG.Security.SecurityStep \"declares what it supports\"",
   "digest": "4cbdc7411eedd485232c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.asCommandIsComplete": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an AS SMC procedure with a UE\"",
+  "digest": "8084a8b0eba124e2273e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.asCommandIsForInitialSetup": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is about to start an AS SMC procedure\"",
+  "digest": "af6b3eabfb5fa07f4691",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.asCommandMayOpenSignalling": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a UE that registers or establishes a PDU session\"",
+  "digest": "b7a237ed237dd813357e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.asKeysChangeInTheCell": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.1"
+   ],
+   [
+    "33.501",
+    "6.9.4.4"
+   ],
+   [
+    "33.501",
+    "6.9.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"changes the AS keys of a UE on the fly\"",
+  "digest": "ce49c603b7a0c754fff6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.asSecurityEndsWithTheConnection": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.1"
+   ],
+   [
+    "33.501",
+    "6.8.1.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes from CM-CONNECTED to CM-IDLE\"",
+  "digest": "5d7d724eb80750cf8de6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -225508,6 +226047,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.authenticationMayComeAnyway": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a REGISTRATION REQUEST of a UE that leaves RM-DEREGISTERED\"",
+  "digest": "25ab2df9980075cdc664",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.authenticationRunsInTamperResistantHardware": {
   "sources": [
    [
@@ -225521,6 +226078,81 @@
   ],
   "on": "FiveG.Security.SecurityStep \"runs an authentication algorithm on the subscription credentials\"",
   "digest": "80fe72581171fc4f3e09",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.authenticationWaitsForTheOtherConnection": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SEAF",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is about to start a primary authentication\"",
+  "digest": "ee1497348b14bde26632",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.bearersAreAskedByNas": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"wants protected radio bearers over 3GPP access\"",
+  "digest": "da8b29f0f6fd72a34d96",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.bearersComeWithTheRegistration": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a REGISTRATION REQUEST of a registered UE over 3GPP access\"",
+  "digest": "28cd23461f7cec4be768",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.bearersWaitForRrcSecurity": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"adds DRBs for a UE by an RRC reconfiguration\"",
+  "digest": "681dbe8f6515d8ccd560",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -225577,6 +226209,48 @@
   ],
   "on": "FiveG.Security.SecurityStep \"tells the network its security capabilities\"",
   "digest": "3ab44b45fc6b396ac651",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.capabilityTransferWaitsForSecurity": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.3"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs the RRC UE capability transfer procedure\"",
+  "digest": "7902a32497126733bfcc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.chainStartsFromKamf": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has an initial AS security context established between a UE and an NG-RAN node\"",
+  "digest": "c3821b64c3a812c5a23e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -225649,6 +226323,105 @@
     []
    ]
   }
+ },
+ "FiveG.Security.changeIndicatorNeedsItsReason": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUEST as the target node\"",
+  "digest": "63637e40a340f608c9af",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.changedAlgorithmsNeedACommand": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes over a UE at its registration with other NAS algorithms than those of the source AMF\"",
+  "digest": "5653ac782affdb7928d1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.changedAlgorithmsNeedAContainer": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a Namf_Communication_CreateUEContext Request as the target AMF\"",
+  "digest": "a76eefc11b8900feb412",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.childSasMayBeOneOrMore": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "N3IWF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"protects the traffic of a UE over non-3GPP access\"",
+  "digest": "bd6fb64c1dc1bcc7278b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.chosenAlgorithmsServeBoth": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"protects RRC or user plane traffic with activated protection\"",
+  "digest": "87f258b43a26d32e3508",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
  },
  "FiveG.Security.cipheringAlgorithmsAreImplemented": {
   "sources": [
@@ -225803,11 +226576,192 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.commandFollowsAuthentication": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has run the authentication that an initial NAS message called for\"",
+  "digest": "f4a5d2399a3ac13ee06f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.commandIsComplete": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NAS SECURITY MODE COMMAND\"",
+  "digest": "a82691a32256b71680a0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    1,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    1,
+    []
+   ]
+  }
+ },
+ "FiveG.Security.commandIsNotCiphered": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NAS SECURITY MODE COMMAND\"",
+  "digest": "4166fda692a67c765984",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    1,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    1,
+    []
+   ]
+  }
+ },
+ "FiveG.Security.commandLeavesTheConnectedAccess": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"passes a NAS SECURITY MODE COMMAND over this access to renew the NAS keys\"",
+  "digest": "96d501dbbf382758dde9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.commandMayHoldMore": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NAS SECURITY MODE COMMAND\"",
+  "digest": "b4c8aef957ea05eea01a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.commandServesTheIdleAccess": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"passes a NAS SECURITY MODE COMMAND over this access to renew the NAS keys\"",
+  "digest": "fd1668a49d54db611bf1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.commandUsesTheNewKeys": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.1.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes new NAS keys into use by a NAS SMC procedure\"",
+  "digest": "a4c4e0a2f5d42608a74d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.commandWaitsForOtherProcedures": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.5.1"
+   ],
+   [
+    "33.501",
+    "6.9.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is about to start a NAS SMC procedure\"",
+  "digest": "8b85d7f0d11aa10207a0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.commonContextIsEstablished": {
   "sources": [
    [
     "33.501",
     "6.3.2.2"
+   ],
+   [
+    "33.501",
+    "6.4.2.2"
+   ],
+   [
+    "33.501",
+    "6.4.5"
    ]
   ],
   "strength": "must",
@@ -225816,7 +226770,7 @@
    "AMF"
   ],
   "on": "FiveG.Security.SecurityStep \"sets up NAS security at the first registration over any access\"",
-  "digest": "faa4780897817667fe9c",
+  "digest": "baaff584953b4c8157ee",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -225835,6 +226789,109 @@
   ],
   "on": "FiveG.Security.SecurityStep \"registers over non-3GPP access with the AMF that serves it over 3GPP access\"",
   "digest": "273a4fcb45d220a30a14",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.completeAnswersTheCommand": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ],
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"accepts a NAS SECURITY MODE COMMAND\"",
+  "digest": "0ede5f19e0816cb581d4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    1,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    1,
+    []
+   ]
+  }
+ },
+ "FiveG.Security.completeHoldsTheInitialMessage": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"accepts a NAS SECURITY MODE COMMAND\"",
+  "digest": "2ad7048a632ada61c524",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.completeMayHoldTheInitialMessage": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a NAS SECURITY MODE COMMAND\"",
+  "digest": "c3bc5c49010ca904a87a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.completeMessageIsRequested": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NAS SECURITY MODE COMMAND after an initial NAS message\"",
+  "digest": "02f4e442c13ea387a10c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.completeStartsTheCount": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes new NAS keys into use by a NAS SMC procedure\"",
+  "digest": "0ad7ad6b06b5e71f3fb6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -225883,6 +226940,242 @@
   ],
   "on": "FiveG.Security.SecurityStep \"has a UE in RRC_CONNECTED\"",
   "digest": "0894b9b86b1db41b4f17",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.connectionHasItsParameters": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ],
+   [
+    "33.501",
+    "6.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"holds the common NAS security context of a UE registered over two accesses in one PLMN\"",
+  "digest": "3b4e1954292f624a70ae",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.connectionIdentifierHasItsValue": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sets the identifier of a NAS connection\"",
+  "digest": "4bdf52b6d90e052b81b8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.connectionStateIsPerAccess": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"keeps the connection state of a UE\"",
+  "digest": "f748618aba5a65ee2db4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.containerIsAcceptedOnce": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a HO Command with a NASC\"",
+  "digest": "19f107e58ebf824c56c3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.containerIsComplete": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"creates a NASC\"",
+  "digest": "fec9fb254d536e7688f7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.containerIsTheMessageAtOnce": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an initial NAS message\"",
+  "digest": "4fde6bedd52a9782b5be",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.containerIsTheMessageToAnswer": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMPLETE with a NAS container\"",
+  "digest": "e9a81e3013b94bff43d6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.containerMacDoesNotCount": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"calculates the NAS MAC of a NASC\"",
+  "digest": "43147587e8116e834847",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.containerMacHasItsInputs": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"calculates the NAS MAC of a NASC\"",
+  "digest": "b222778e93aaabac72f0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.containerWithoutFlagKeepsTheKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a HO Command with a NASC\"",
+  "digest": "39c8cb89ceed859ee90a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.contextHoldsTheAlgorithms": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.4"
+   ],
+   [
+    "33.501",
+    "6.7.3.5"
+   ],
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a RETRIEVE UE CONTEXT REQUEST with the context of a UE\"",
+  "digest": "3eb83ce65feb7bcfd4b4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.contextIsStoredAfterAFailure": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"fails to leave RM-DEREGISTERED\"",
+  "digest": "e43c5ea8b35f9f1b907c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -225947,6 +227240,70 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.countsAreKeptWithoutTheFlag": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a HO Command with a NASC\"",
+  "digest": "9512f250245b00f44aa4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.countsAreUpdatedInMemory": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"protects a NAS message with a 5G NAS security context\"",
+  "digest": "0815e89324ee34cb14c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.countsRestartWithTheKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.3"
+   ],
+   [
+    "33.501",
+    "6.8.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has run a primary authentication with a registered or registering UE\"",
+  "digest": "8d668efe96092db26916",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.credentialsAreInTamperResistantHardware": {
   "sources": [
    [
@@ -225960,6 +227317,61 @@
   ],
   "on": "FiveG.Security.SecurityStep \"holds subscription credentials\"",
   "digest": "f3806e90d58cdfeca48f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.dataWaitsForTheResume": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has user data on a DRB while its connection is being resumed\"",
+  "digest": "3c2e4cac335d103920bd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.deregisteringMessageIsProtected": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NAS message that leads to RM-DEREGISTERED\"",
+  "digest": "e9f8e9803b8f9e4704c6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.derivedKeyIsTakenOver": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a Namf_Communication_CreateUEContext Request as the target AMF\"",
+  "digest": "dd2f682990599e95664e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -226015,6 +227427,24 @@
   ],
   "on": "FiveG.Security.SecurityStep \"sends traffic between its CU-CP and its CU-UP\"",
   "digest": "6726fcb1950725b6d170",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.eachContextIsComplete": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is registered in two PLMNs over two accesses\"",
+  "digest": "876b21cc19a5bf38dfb2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -226142,6 +227572,64 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.earlyCapabilitiesAreAskedAgain": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"obtained the UE capabilities by RRC before AS security was activated\"",
+  "digest": "f4194995574980cb8576",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.earlyCapabilitiesAreNotKept": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"obtained the UE capabilities by RRC before AS security was activated\"",
+  "digest": "9e3f8b04bc4ee00d76e2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.emergencyWithoutAuthenticationIsConfigurable": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is put into service\"",
+  "digest": "9c6bde82d73b50693081",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.entitledNetworkIsNotRefused": {
   "sources": [
    [
@@ -226155,6 +227643,24 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives an authentication request from a SEAF\"",
   "digest": "8540eda1b0c1164b5fdf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.epsAlgorithmsAreGiven": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NAS SECURITY MODE COMMAND\"",
+  "digest": "b0be265057c44b380ad1",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -226306,6 +227812,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.failedContainerStopsTheHandover": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a HO Command with a NASC\"",
+  "digest": "05f999d21cdc92cb1165",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.failedKausfIsNotStored": {
   "sources": [
    [
@@ -226319,6 +227843,89 @@
   ],
   "on": "FiveG.Security.SecurityStep \"ends a primary authentication with a new KAUSF\"",
   "digest": "c1ea972d92a6ae563916",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.failedNasMessageIsDiscarded": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"finds the NAS-MAC of a received message faulty or missing\"",
+  "digest": "c051e39364bf4eab5026",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.failedRekeyingNeedsANewCount": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"starts another re-keying of KgNB after one that failed\"",
+  "digest": "89b45dea0c9161f6c04f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.failedRrcMessageIsDiscarded": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE",
+   "gNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"finds the MAC-I of a received RRC message faulty or missing\"",
+  "digest": "811936cca053afd0bc98",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.failedUserPacketIsDiscarded": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.4.2"
+   ],
+   [
+    "33.501",
+    "6.6.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a PDCP PDU of user data whose MAC-I is faulty or missing\"",
+  "digest": "c42fccd05ecb4f137674",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -226425,6 +228032,96 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.flagAndCountsFollowTheIndication": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a Namf_Communication_CreateUEContext Request as the target AMF\"",
+  "digest": "270728e9425f9985e637",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.flagBringsANewKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMMAND\"",
+  "digest": "245fe041246ce6c33dd6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.flagInTheContainerBringsANewKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a HO Command with a NASC\"",
+  "digest": "e3956ac60403bbd2830e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.flagNeedsANewKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NAS SECURITY MODE COMMAND\"",
+  "digest": "5ad939d2152cd0e422c7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.flagTellsTheNewKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NAS SECURITY MODE COMMAND\"",
+  "digest": "3ef629e3155d328c8474",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.foreignHeaderIsDiscarded": {
   "sources": [
    [
@@ -226456,6 +228153,85 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives from an NF or an SCP a message for another network\"",
   "digest": "a68c19d81ecc2ca0e879",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.freshKgnbIsBoundToTheCell": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes a fresh KgNB from the AMF into use by a UE context modification\"",
+  "digest": "ee7c821eb6abfbdff374",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.freshKgnbReachesTheNode": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"calculates a fresh KgNB from KAMF for a UE whose AS security is established\"",
+  "digest": "45bc7e6aab1542437738",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.freshNhComesFromTheActiveKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"computes a fresh NH\"",
+  "digest": "c5804f361578ff2f22a4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.freshPairComesBeforeTheRelease": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has the context of a UE that resumes or updates its notification area, as the new node\"",
+  "digest": "15ff22f6addec34c24b3",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -226651,6 +228427,24 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives the security policy of the SMF for user data\"",
   "digest": "1381f9b1f95e12ff2f01",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.gnbHasAPolicyForItsKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an intra-gNB-CU handover\"",
+  "digest": "f1e89aa61ee501e6fc13",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -226860,6 +228654,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.handoverWaitsForSecurity": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is asked by the serving node for a handover\"",
+  "digest": "07a7b91fce3314e7b753",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.homeEnvironmentVectorIsMade": {
   "sources": [
    [
@@ -226977,6 +228789,62 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.horizontalRefreshIsCarriedThrough": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"refreshes the NAS keys by a horizontal derivation of KAMF\"",
+  "digest": "80f7fea2af06cf2c7976",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.horizontalRefreshNeedsAnInitialMessage": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"determines that the NAS keys need a refresh\"",
+  "digest": "073701bcfa0bff2e8528",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.horizontalRefreshReachesTheAccess": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"refreshes the NAS keys by a horizontal derivation of KAMF\"",
+  "digest": "111a53c2b833b40bea06",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.hubErrorNeedsThePolicy": {
   "sources": [
    [
@@ -227072,6 +228940,140 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.inactiveUeKeepsItsContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.1"
+   ],
+   [
+    "33.501",
+    "6.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is in RRC_INACTIVE, or is the last serving node of such a UE\"",
+  "digest": "6dd340f512f3fbd5e074",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.indicatorFollowsTheSource": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a Namf_Communication_CreateUEContext Request as the target AMF\"",
+  "digest": "07b6d6c74d0e0cd65355",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.indicatorsNeedTheirReason": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUIRED as the source AMF\"",
+  "digest": "276ed9cc59b5378ea706",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.initialAmfDoesNotMixTheContexts": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"hands a registration over to another AMF by direct NAS reroute\"",
+  "digest": "f8d679a556b90fe24001",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.initialAmfGivesTheClearRequest": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"hands a registration over to another AMF by direct NAS reroute\"",
+  "digest": "4f4b091bf725141935cd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.initialMessageIsProtected": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends an initial NAS message\"",
+  "digest": "baa0b423610b3b8aee06",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.initialMessageUsesTheContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "ME"
+  ],
+  "on": "FiveG.Security.SecurityStep \"leaves CM-IDLE for CM-CONNECTED\"",
+  "digest": "b03699e2bfc6b5cff679",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.integrityAlgorithmsAreImplemented": {
   "sources": [
    [
@@ -227131,6 +229133,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.invalidContextIsNotRetrieved": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"starts to leave RM-DEREGISTERED in order to register\"",
+  "digest": "66b6b24ffbc525557810",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.invalidMessageIsRefused": {
   "sources": [
    [
@@ -227144,6 +229165,25 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives a message\"",
   "digest": "53caee469c735775c387",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ipsecProtectsNonThreeGpp": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "N3IWF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"protects the traffic of a UE over non-3GPP access\"",
+  "digest": "97cc0cbee4cfb4626685",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -227388,6 +229428,87 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.keptContextNeedsACommand": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes into use the native context kept from non-3GPP access\"",
+  "digest": "50897c75a3871c09fc2e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.keyAfterAnInternalHandover": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes through an intra-gNB-CU or intra-ng-eNB handover\"",
+  "digest": "d2a051c68549cb1064a8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.keyChangesArePossible": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"declares what it supports\"",
+  "digest": "8245251a70a0227e4ce0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.keyIsRetainedWithinTheCuOnly": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs a handover\"",
+  "digest": "05e95eeb98c497ace5d0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.keyLengthsAreSupported": {
   "sources": [
    [
@@ -227484,6 +229605,114 @@
   ],
   "on": "FiveG.Security.SecurityStep \"has an active NAS connection with a UE that it can identify\"",
   "digest": "baadec9e955765c60096",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.kgnbComesFromTheRightCount": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.1.2.3"
+   ],
+   [
+    "33.501",
+    "6.8.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives the initial KgNB or KeNB for a UE\"",
+  "digest": "534be9d07fe34bb4e949",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.kgnbHasTheNccOfItsNh": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives a KgNB from an NH\"",
+  "digest": "ac86316b3756f187bece",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.kn3iwfComesFromItsCount": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives KN3IWF for a registration over non-3GPP access\"",
+  "digest": "081d56fff0969c96c379",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.kn3iwfServesTheSa": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "N3IWF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"establishes the IPsec SA of a registration over non-3GPP access\"",
+  "digest": "ce6215510ca54e447881",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.knownContextMaySufficeAlone": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an initial NAS message\"",
+  "digest": "6e5cb956b5d734099cc5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -227694,6 +229923,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.mainSaCarriesNasOnly": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "N3IWF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"protects the traffic of a UE over non-3GPP access\"",
+  "digest": "a9fb8246acbaf8f795ac",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.malformedN32IsDiscarded": {
   "sources": [
    [
@@ -227865,6 +230113,60 @@
     []
    ]
   }
+ },
+ "FiveG.Security.mechanismsApplyOnEachAccess": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is registered in two PLMNs over two accesses\"",
+  "digest": "b27453bcf6d558bf941c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.mismatchMayBeRepaired": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"finds the accesses of a UE with different NAS security contexts after a state mismatch\"",
+  "digest": "0a21c5d492c442586a40",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.missingContextBringsAuthentication": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a REGISTRATION REQUEST of a UE that leaves RM-DEREGISTERED\"",
+  "digest": "7ca3abd304b0751825d8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
  },
  "FiveG.Security.missingHeaderIsAdded": {
   "sources": [
@@ -228104,6 +230406,162 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.nasAlgorithmInputsAreSet": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.1"
+   ],
+   [
+    "33.501",
+    "6.4.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an integrity or ciphering algorithm on a NAS message\"",
+  "digest": "6ee4c2257d448f791416",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasContextSurvives": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes from CM-CONNECTED to CM-IDLE\"",
+  "digest": "c95d9dddb0feb1aca723",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasCountDoesNotWrap": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a NAS COUNT that is about to wrap around in the current security context\"",
+  "digest": "b8256d6db419a66da36d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasCountIsAcceptedOnce": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS message whose NAS COUNT it accepted before with the same NAS security context\"",
+  "digest": "d1804805742de33023ad",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasCountIsBuilt": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"counts a NAS message\"",
+  "digest": "4b0097f7f4c52b974092",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasCountStartsAtZero": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"gives a NAS COUNT its start value\"",
+  "digest": "64cb7d246274156fc737",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasCountsStartOnlyWithANewKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sets the NAS COUNTs of a 5G NAS security context to the start value\"",
+  "digest": "5a07267a5f695e83ce1d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasIntegrityIsChecked": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS message after the start of NAS integrity protection\"",
+  "digest": "26f911b6dd01d06d70c0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.nasKeysComeWithSecurityMode": {
   "sources": [
    [
@@ -228124,6 +230582,98 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.nasProtectionStartsByItsProcedures": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.2"
+   ],
+   [
+    "33.501",
+    "6.4.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"activates a protection of NAS\"",
+  "digest": "f1651921668da776dc33",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasProtectionStaysOn": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.2"
+   ],
+   [
+    "33.501",
+    "6.4.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"keeps a 5G security context with which NAS is protected\"",
+  "digest": "10abdc7deeff823e91ea",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasProtectsItself": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.1"
+   ],
+   [
+    "33.501",
+    "6.4.3.0"
+   ],
+   [
+    "33.501",
+    "6.4.4.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"protects NAS signalling\"",
+  "digest": "6c9017325947144db28d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nasSecurityComesWithTheProcedure": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"establishes the NAS security context between the UE and the AMF\"",
+  "digest": "afbf7e8e6fca27da5e6a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.nasSignallingHasIntegrity": {
   "sources": [
    [
@@ -228138,6 +230688,100 @@
   ],
   "on": "FiveG.Security.SecurityStep \"sends user data or signalling\"",
   "digest": "f196d1520fca9a0867ee",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nativeContextBecomesCurrent": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes to RM-DEREGISTERED\"",
+  "digest": "3a0914fb6924d8aba936",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nativeContextComesBack": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"re-activates a non-current full native 5G security context after a handover from E-UTRAN\"",
+  "digest": "40decd65d4ee70ee12d2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nativeContextIsKept": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"passes a REGISTRATION ACCEPT over 3GPP access after a move of a UE registered over both accesses\"",
+  "digest": "48f417ef0fef2c1a6324",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nativeContextIsNotReplacedByMapped": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a UE that moved over 3GPP access and is connected over non-3GPP access too\"",
+  "digest": "5d58ce359a097e8ddca5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nativeContextOutlivesSwitchOff": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes to RM-DEREGISTERED\"",
+  "digest": "00e02a953ee4a9b2128c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228219,6 +230863,223 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.newAmfAsksForTheContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a REGISTRATION REQUEST for mobility with the 5G-GUTI that another AMF gave\"",
+  "digest": "5225043718eb85d1d375",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newAmfDerivesNasKeys": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.1.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes over a UE from another AMF\"",
+  "digest": "01836817217dcac52972",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newAmfMayAuthenticate": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the answer of the source AMF in a mobility registration update\"",
+  "digest": "48d9843a18ebe091886b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newAmfTakesTheAnswer": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the answer of the source AMF in a mobility registration update\"",
+  "digest": "7358ff95d6771d90aaed",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newAmfTellsTheUe": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.1.2"
+   ],
+   [
+    "33.501",
+    "6.9.2.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes over a UE from another AMF\"",
+  "digest": "39e2b9e19b8516f9ff50",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newAmfUsesTheDerivedKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the answer of the source AMF in a mobility registration update\"",
+  "digest": "301bc76c368e5749e444",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newContextIndicatorNeedsOne": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a NGAP PATH SWITCH REQUEST\"",
+  "digest": "930d4dfd689789514cdc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newContextIsForThisAccess": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes a new NAS security context into use over this access, after a re-keying or a refresh of the NAS keys\"",
+  "digest": "b0f793d7beb158c44d3d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newContextIsUsedAtOnce": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP PATH SWITCH REQUEST ACKNOWLEDGE\"",
+  "digest": "b7839b9c26235ebd799f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newContextReachesBothAccesses": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.4"
+   ],
+   [
+    "33.501",
+    "6.8.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has run a primary authentication with a UE registered over both accesses\"",
+  "digest": "be36b7e4694e5fd8ab35",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newContextsComeOneAtATime": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes a new 5G security context into use for a UE with two NAS connections\"",
+  "digest": "f3902dd6128e640816f2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.newCountsAreZero": {
   "sources": [
    [
@@ -228232,6 +231093,25 @@
   ],
   "on": "FiveG.Security.SecurityStep \"registers over non-3GPP access with the AMF that serves it over 3GPP access\"",
   "digest": "3789af24e89053192643",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newKamfGivesNewNasKeys": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a new KAMF from a primary authentication\"",
+  "digest": "9b3b8afaec60ffdecc6b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228251,6 +231131,270 @@
   ],
   "on": "FiveG.Security.SecurityStep \"ends a 5G AKA or EAP-AKA' with success\"",
   "digest": "6cf99f31c031bccf5fd2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newKeyIsStoredAtTheEnd": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"ends a mobility registration update in which KAMF changed\"",
+  "digest": "59f431e0d3e2a3115cce",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newKeyWaitsForTheCommand": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is about to start an N2 procedure that includes a new key\"",
+  "digest": "024bce21b55ea6913fd1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newKeysNeedACommand": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has run a primary authentication with a registered or registering UE\"",
+  "digest": "162c893e950928e2e49f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newNodeAsksTheSource": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an RRCResumeRequest\"",
+  "digest": "e5612f41631acc3849c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newNodeChecksTheAlgorithms": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.4"
+   ],
+   [
+    "33.501",
+    "6.7.3.5"
+   ],
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ],
+   [
+    "33.501",
+    "6.8.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has the context of a UE that resumes or updates its notification area, as the new node\"",
+  "digest": "bce7c912f494ef460ed9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newNodeDoesNotResumeThen": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.4"
+   ],
+   [
+    "33.501",
+    "6.7.3.5"
+   ],
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ],
+   [
+    "33.501",
+    "6.8.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has the context of a UE that resumes or updates its notification area, as the new node\"",
+  "digest": "2dab687e44a3388b7079",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newNodeDoesNotSetUpWithoutCause": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ],
+   [
+    "33.501",
+    "6.7.3.4"
+   ],
+   [
+    "33.501",
+    "6.8.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has the context of a UE that resumes or updates its notification area, as the new node\"",
+  "digest": "27ae493c7efcf6839400",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newNodeFallsBack": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.4"
+   ],
+   [
+    "33.501",
+    "6.7.3.5"
+   ],
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ],
+   [
+    "33.501",
+    "6.8.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has the context of a UE that resumes or updates its notification area, as the new node\"",
+  "digest": "a0e8089abe019e527004",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newNodeFallsBackForUserPlane": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has the context of a UE that resumes or updates its notification area, as the new node\"",
+  "digest": "3fb1297e51ae86c61f18",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newNodeResumesTheUe": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ],
+   [
+    "33.501",
+    "6.7.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has the context of a UE that resumes or updates its notification area, as the new node\"",
+  "digest": "6a08df0eccbd8adf0111",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.newUserKeysAreUsed": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes through the intra-cell handover that follows a path switch with a policy and UE security capabilities\"",
+  "digest": "28fbbdee513b2ee3b04e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228328,6 +231472,82 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.ngEnbMayProtectIntegrity": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"decides on UP integrity protection with a UE that it serves or is to serve after a handover\"",
+  "digest": "0bf42999fd1a0277d5ac",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ngEnbNeedsTheIndication": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"decides on UP integrity protection with a UE that it serves or is to serve after a handover\"",
+  "digest": "ea423598070f2cb4e31f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ngEnbReadsTheEpsCapabilities": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is the target of a handover and has the UP security policy of a PDU session\"",
+  "digest": "434f98043cabfd4861ad",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ngEnbSupportsInactive": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.1"
+   ],
+   [
+    "33.501",
+    "6.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"declares what it supports\"",
+  "digest": "8a07e1edad5aaeac0362",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.ngEnbSupportsIntegrity": {
   "sources": [
    [
@@ -228341,6 +231561,43 @@
   ],
   "on": "FiveG.Security.SecurityStep \"declares what it supports\"",
   "digest": "57c4458cc8f05626d680",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ngEnbTakesTheCorrection": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives corrected UE EPS security capabilities from the AMF\"",
+  "digest": "674c595acc1024d87c13",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ngEnbUserKeyComesFromKgnb": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives the UP integrity key between a UE and an ng-eNB\"",
+  "digest": "18706abf9a714282f9a5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228365,6 +231622,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.nhIsNotGivenAtSetup": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has an initial AS security context established between a UE and an NG-RAN node\"",
+  "digest": "799b530741a100992b64",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.nhMayGoToAnotherAmf": {
   "sources": [
    [
@@ -228378,6 +231653,42 @@
   ],
   "on": "FiveG.Security.SecurityStep \"transfers the context of a UE to another AMF\"",
   "digest": "ad473d5b7e7e78aae044",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.noCommandAfterAFailure": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has run the authentication that an initial NAS message called for\"",
+  "digest": "16df23e109213c99045e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.noFlagNoHorizontalKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMMAND\"",
+  "digest": "2e062a4e011c132ef5fd",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228405,6 +231716,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.noKeyIsSaidOnlyWithoutOne": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"leaves CM-IDLE for CM-CONNECTED\"",
+  "digest": "e3247b809874479ce8eb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.noServiceBeforeTheSupi": {
   "sources": [
    [
@@ -228423,6 +231753,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.noShortcutWithoutTheContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an initial NAS message\"",
+  "digest": "ae13b630208e4a1f433f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.noThirdIntermediary": {
   "sources": [
    [
@@ -228436,6 +231784,65 @@
   ],
   "on": "FiveG.Security.SecurityStep \"sends a message over N32\"",
   "digest": "9d79bf4a6efe48f9c954",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nodeRunsTheKeyChange": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a new KgNB in a NGAP UE CONTEXT MODIFICATION REQUEST\"",
+  "digest": "eb91117bb313339cbaef",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nodeStartsTheRefresh": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has PDCP COUNTs about to be used again with the same radio bearer identity and the same KgNB\"",
+  "digest": "f57214b9157acc76336e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nothingBelowPdcpHasIntegrity": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "gNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"protects RRC messages\"",
+  "digest": "64a488fffd401c51ef85",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228605,6 +232012,96 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.nullAlgorithmsAreSelected": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an emergency registration from a UE in limited service mode that cannot be authenticated\"",
+  "digest": "7002628526f909011491",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nullAsIntegrityIsAccepted": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is told by an AS SECURITY MODE COMMAND or a HANDOVER COMMAND to use NIA0 or EIA0\"",
+  "digest": "32b02ad2417c7c396e8e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nullAsIntegrityIsRefused": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is told by an AS SECURITY MODE COMMAND or a HANDOVER COMMAND to use NIA0 or EIA0\"",
+  "digest": "1fee0a7d946d62abf346",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nullCapabilitiesAreSent": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends an NG-RAN node the capabilities of a UE that it let in without authentication\"",
+  "digest": "e0e604eec28b4bbd5afb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.nullCipheringContextIsDiscarded": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"selects a PLMN in 5GMM-IDLE\"",
+  "digest": "9a0eaf1630e6490e0d5a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.nullIntegrityIsAllowedInEmergency": {
   "sources": [
    [
@@ -228668,6 +232165,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.nullNasIntegrityFollowsClause10": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has to do with NIA0 as the NAS integrity algorithm\"",
+  "digest": "451a9d3035c1a4c7fde8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.nullSchemeWithoutKey": {
   "sources": [
    [
@@ -228682,6 +232198,152 @@
   ],
   "on": "FiveG.Security.SecurityStep \"calculates a SUCI\"",
   "digest": "2e8e63d21867e3210b66",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldAmfAnswersWithTheSupi": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a context transfer request for a mobility registration update\"",
+  "digest": "a88c6ed81272a6d43e8b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldAmfChecksTheRequest": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a context transfer request for a mobility registration update\"",
+  "digest": "7d82bd993a38eb39cb25",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldAmfDeletesTheContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has transferred the context of a UE in a mobility registration update\"",
+  "digest": "9de00ced1c7e4f53d4a1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldAmfDerivesANewKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a context transfer request for a mobility registration update\"",
+  "digest": "b44766c04ad69892cf20",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldAmfMayGiveTheContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a context transfer request for a mobility registration update\"",
+  "digest": "b66471094993e9d506fb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldContextIsDeleted": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"ends the second NAS SMC procedure, over the other access, for one new context\"",
+  "digest": "af5da38960eb1e7bf8ca",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldContextIsKeptUntilThen": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"ends the second NAS SMC procedure, over the other access, for one new context\"",
+  "digest": "6aaabc10fd9bbd706023",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldContextIsNotForwarded": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUIRED as the source AMF\"",
+  "digest": "011aa432d2c64219289c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228706,6 +232368,65 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.oldKeyStaysBehind": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a context transfer request for a mobility registration update\"",
+  "digest": "a7e884793a237e056c50",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldKeyStaysUntilTheEnd": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"ends a mobility registration update in which KAMF changed\"",
+  "digest": "afa8d33d829827dc1aba",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.oldNhIsDeleted": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"completes a UE context modification with a new KgNB\"",
+  "digest": "f884f5f566787303b6a1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.oldUsimKeysMayBeDeleted": {
   "sources": [
    [
@@ -228719,6 +232440,33 @@
   ],
   "on": "FiveG.Security.SecurityStep \"is powered up\"",
   "digest": "900ce824dd872eabf32d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.olderCountIsNotUsed": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives the initial KgNB or KeNB for a UE\"",
+  "digest": "cdb141d4cfe2c3c4d68f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228798,6 +232546,48 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.oneNodeCanBeBoth": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.4"
+   ],
+   [
+    "33.501",
+    "6.8.2.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is both the last serving node and the node that the UE comes back to\"",
+  "digest": "cbc48f597971b4fefb7c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.onlyCleartextIesAreClear": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends an initial NAS message\"",
+  "digest": "31b058640ea869a020dd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.onlyTheUdmUpdatesSecurityData": {
   "sources": [
    [
@@ -228811,6 +232601,44 @@
   ],
   "on": "FiveG.Security.SecurityStep \"is asked to update security information\"",
   "digest": "92a7bfc03f6a538012c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.otherAccessKeepsItsContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes a new NAS security context into use over this access, after a re-keying or a refresh of the NAS keys\"",
+  "digest": "351fd4863225a613543c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.otherCasesFollowNas": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes to RM-DEREGISTERED\"",
+  "digest": "ae300bf166f6e3e94819",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228835,6 +232663,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.overflowCountsOnlyWraps": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"counts a NAS message\"",
+  "digest": "3348d6c264d548d78fb9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.ownHeaderIsForwarded": {
   "sources": [
    [
@@ -228848,6 +232695,64 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives from an NF or an SCP a message for another network\"",
   "digest": "c34236ca5250b02281cf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.pathSwitchBringsAFreshNh": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a NGAP PATH SWITCH REQUEST\"",
+  "digest": "2648ddef6efcf611afd3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.pathSwitchCarriesTheNewContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a NGAP PATH SWITCH REQUEST\"",
+  "digest": "eb6cfff0bbc72a8205ef",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.pathSwitchFollowsTheResume": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB",
+   "AMF",
+   "SMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a UE that went from RRC_INACTIVE to RRC_CONNECTED with success\"",
+  "digest": "a2fb591e581090e12648",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -228981,6 +232886,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.policySaysBothProtections": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"writes the UP security policy of a PDU session\"",
+  "digest": "4e0ddb933c884deb5df3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.privacyAlgorithmRunsSafely": {
   "sources": [
    [
@@ -229055,6 +232978,31 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.protectionIsActivatedByItsClause": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.0"
+   ],
+   [
+    "33.501",
+    "6.7.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"activates ciphering or integrity protection of the access stratum\"",
+  "digest": "aff08a6847232d0abd88",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.protectionKeysDependOnTheAlgorithm": {
   "sources": [
    [
@@ -229073,6 +233021,54 @@
   ],
   "on": "FiveG.Security.SecurityStep \"derives a key that protects user data, NAS or AS signalling\"",
   "digest": "599527d64658fca995c6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.protectionStartsWithTheBearers": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"adds DRBs for a UE by an RRC reconfiguration\"",
+  "digest": "ec85b6b72b9710ef3109",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ranChoosesByPriority": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.0"
+   ],
+   [
+    "33.501",
+    "6.7.3.1"
+   ],
+   [
+    "33.501",
+    "6.7.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"chooses the AS algorithms for a UE\"",
+  "digest": "5b5b677b1a6fe00978ca",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -229102,6 +233098,66 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.ranDoesNotDecipherTooEarly": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an AS SMC procedure with a UE\"",
+  "digest": "96d42f8f5a0d2bebf600",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ranDoesNotOverruleThePolicy": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the UP security policy of a PDU session to set up\"",
+  "digest": "5221098f612634ebe177",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ranFollowsThePolicy": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the UP security policy of a PDU session to set up\"",
+  "digest": "fab15c20c3fa270753bf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.ranKeysAreRenewed": {
   "sources": [
    [
@@ -229120,6 +233176,78 @@
   ],
   "on": "FiveG.Security.SecurityStep \"goes through an event that renews KgNB or NH\"",
   "digest": "7073dbfbc7a218a01c98",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ranSendsTheAsCommand": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sets up radio bearers after a SERVICE REQUEST, or a REGISTRATION REQUEST that asked for PDU sessions to be re-activated\"",
+  "digest": "013bdde5a1b87143782d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ranStartsTheProtection": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has DRBs for which an RRC reconfiguration tells the protection\"",
+  "digest": "8f1fa4771abb69e77783",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ranTellsTheAlgorithms": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.0"
+   ],
+   [
+    "33.501",
+    "6.7.3.1"
+   ],
+   [
+    "33.501",
+    "6.7.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"chooses the AS algorithms for a UE\"",
+  "digest": "7997fb4f1b9a0f67930e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -229199,6 +233327,147 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.registeredUeUsesItsContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a REGISTRATION REQUEST while it is registered\"",
+  "digest": "1d964a2a57673f688896",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.registrationRequestIsNotCiphered": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a REGISTRATION REQUEST\"",
+  "digest": "7128072eb34b2836513d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    1,
+    []
+   ],
+   "ueransim_wrong_key.tsv": [
+    1,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    1,
+    []
+   ]
+  }
+ },
+ "FiveG.Security.registrationStateIsPerAccess": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF",
+   "UDM"
+  ],
+  "on": "FiveG.Security.SecurityStep \"keeps the registration state of a UE\"",
+  "digest": "02317f51073fe3f43566",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.registrationUsesTheContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"registers with a full native 5G NAS security context\"",
+  "digest": "460b95d1c22eeb4f1acd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rejectStaysUnprotectedWithoutOne": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a NAS SECURITY MODE COMMAND\"",
+  "digest": "61873c5e87c5c16359a8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rejectUsesThePreviousContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a NAS SECURITY MODE COMMAND\"",
+  "digest": "711057ffdef2c9a1d4a8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rejectedUeGoesBack": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an RRCReject in answer to its RRCResumeRequest\"",
+  "digest": "7a3f2957838fe3327db8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.rejectionNeedsAFailure": {
   "sources": [
    [
@@ -229213,6 +233482,155 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives the result of an authentication from the AUSF\"",
   "digest": "f85336cc8710421d4d08",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rekeyingHasFourOccasions": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"considers a re-keying of KgNB\"",
+  "digest": "961df8e0d20cb3c3acf8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rekeyingHasNoOtherOccasion": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"considers a re-keying of KgNB\"",
+  "digest": "eb430a76acadc4fde298",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rekeyingUsesAFreshCount": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"re-keys KgNB for a UE outside a handover\"",
+  "digest": "7a85b88eb8beb238d8e2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.releaseIsProtectedAndComplete": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"suspends a UE to RRC_INACTIVE\"",
+  "digest": "cddeb4cde38fc0d03a03",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.remainingParametersAreKept": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes to RM-DEREGISTERED\"",
+  "digest": "9c9a44960fa779bb2e2e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.remainingParametersAreRemoved": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes to RM-DEREGISTERED\"",
+  "digest": "d95805af26ce41fd7fbf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.replayProtectionComesWithIntegrity": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"activates a protection of NAS\"",
+  "digest": "8272e869543483561681",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rerouteTargetUsesTheContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes over a registration by direct NAS reroute\"",
+  "digest": "c274307dc681e39219b0",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -229317,6 +233735,172 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.resumeNeedsTheVerification": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an RRCResume\"",
+  "digest": "c477439e54a3e59734e2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.resumeRequestHasNoMac": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends an RRCResumeRequest\"",
+  "digest": "5c08f281a43b42d97c6a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.resumeRequestNamesAndProves": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends an RRCResumeRequest\"",
+  "digest": "54ffe5b707eaa385b3f0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.resumeTokenHasItsInputs": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"calculates a ResumeMAC-I or shortResumeMAC-I\"",
+  "digest": "d2684228f0959c05a86a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.resumedUeMayExchangeData": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has user data on a DRB while its connection is being resumed\"",
+  "digest": "c75e1382c1a1c8fa047d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.resumedUeUsesTheNewKeys": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an RRCResume\"",
+  "digest": "867e5b684cee8735d9c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.resumingUeDerivesKeys": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"prepares the keys for what follows its RRCResumeRequest\"",
+  "digest": "17e0ae60f480c7da9b49",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.resumingUeMayDeriveUserKeys": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"prepares the keys for what follows its RRCResumeRequest\"",
+  "digest": "8a22b62b5de723f4433b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.retrievedContextIsCompleted": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has retrieved its stored native 5G NAS security context\"",
+  "digest": "b8c34a6ca586efb53401",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.rightHeaderIsForwarded": {
   "sources": [
    [
@@ -229368,6 +233952,110 @@
   ],
   "on": "FiveG.Security.SecurityStep \"calculates a SUCI\"",
   "digest": "159f67d664479c844e9a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rrcAlgorithmInputsAreSet": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.1"
+   ],
+   [
+    "33.501",
+    "6.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "gNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an integrity or ciphering algorithm on an RRC message\"",
+  "digest": "733941e1fb672cfd35e0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rrcCountIsAcceptedOnce": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "gNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an RRC message whose PDCP COUNT it accepted before with the same AS security context\"",
+  "digest": "82584da8f5b540f2182f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rrcIntegrityIsChecked": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE",
+   "gNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an RRC message after the start of integrity protection\"",
+  "digest": "e4fdbfc311e3c213e282",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rrcProtectionIsInPdcp": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.1"
+   ],
+   [
+    "33.501",
+    "6.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "gNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"protects RRC messages\"",
+  "digest": "81dc5b6ad9927d18e826",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.rrcReplayProtectionComesWithIntegrity": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "gNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"activates the integrity protection of RRC\"",
+  "digest": "15386c20167c6392f61f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -229709,6 +234397,78 @@
   ],
   "on": "FiveG.Security.SecurityStep \"has told the AUSF of a synchronisation failure\"",
   "digest": "3e1d517678f8a14a6994",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.secondAccessMayAuthenticate": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a UE that registers over a second access\"",
+  "digest": "5db036fa860e4abe3609",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.secondAccessUsesTheContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"registers over a second access with the AMF that serves it over the first\"",
+  "digest": "b04f3c3a146e00c08675",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.secondCommandRepeatsTheFirst": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs the second NAS SMC procedure, over the other access, for one new context\"",
+  "digest": "3c18066ec7e6d288d3a7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.secondRegistrationWaits": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is about to register over a second NAS connection with an AMF of the same network\"",
+  "digest": "0afd81b3df253c4bb485",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -230268,6 +235028,24 @@
    ]
   }
  },
+ "FiveG.Security.sessionWithNullIntegrityIsRejected": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives UE 5G security capabilities whose only integrity algorithm is NIA0\"",
+  "digest": "8c2e6989b8c3595a295d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.sidfIsInTheUdm": {
   "sources": [
    [
@@ -230324,6 +235102,102 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.smfChecksThePolicy": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the UP security policy of a UE from the target node of an Xn handover\"",
+  "digest": "61db0223593b7ca001be",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.smfGivesThePolicy": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ],
+   [
+    "33.501",
+    "6.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"takes part in giving the user plane of a PDU session to an NG-RAN node\"",
+  "digest": "85979882492ca9833a4c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.smfMayRaiseAnAlarm": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the UP security policy of a UE from the target node of an Xn handover\"",
+  "digest": "6a9d373df047d4452dda",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.smsIsProtected": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends an SMS in a NAS TRANSPORT message\"",
+  "digest": "eba89077e82ccc0effc2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.smsRegistrationMayBeProtected": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.7"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"registers or de-registers a UE for SMS over NAS\"",
+  "digest": "623e73b16dd10b6bfd7e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.snIdHasItsFormat": {
   "sources": [
    [
@@ -230339,6 +235213,392 @@
   ],
   "on": "FiveG.Security.SecurityStep \"builds the serving network name\"",
   "digest": "dbc46f5f799a299e799f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceAmfAsksItsPolicy": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUIRED as the source AMF\"",
+  "digest": "bce3ef3949f505eeeb10",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceAmfCountsTheRequest": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUIRED as the source AMF\"",
+  "digest": "0fa50a967b99c99b004f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceAmfFallsSilent": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has started a handover to another AMF or to an MME\"",
+  "digest": "9ed6d832b84ac70b688c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceAmfGivesItsContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUIRED as the source AMF\"",
+  "digest": "3986d5b07b0b7be3c2c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceAmfMakesAFreshPair": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUIRED as the source AMF\"",
+  "digest": "07bb48846ff2767c166c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceAmfTellsADerivedKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUIRED as the source AMF\"",
+  "digest": "8188657a12cfc104d453",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceAmfTellsAPendingContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUIRED as the source AMF\"",
+  "digest": "a6ea44769d59aa80cf0e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceForwardsTheKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an Xn handover as the source node\"",
+  "digest": "8e9f4a9d539d1e8917c3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceGivesItsAlgorithmsOverN2": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"prepares an N2 handover as the source node\"",
+  "digest": "3e9c0a076174849f9e9b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceGivesItsSecurity": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.1"
+   ],
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends an Xn HANDOVER REQUEST\"",
+  "digest": "e3d3c14a07db428c6e73",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceGivesNothingUnverified": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a RETRIEVE UE CONTEXT REQUEST\"",
+  "digest": "55db9723c6f0bf3e048d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceGivesTheKeyAndItsContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a RETRIEVE UE CONTEXT REQUEST with the context of a UE\"",
+  "digest": "9da594f1b163a775487e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceMayKeepTheContext": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has validated the token in a RETRIEVE UE CONTEXT REQUEST for a notification area update\"",
+  "digest": "764c26306d40fdc9e01b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceMayLookUpTheCell": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a RETRIEVE UE CONTEXT REQUEST\"",
+  "digest": "04421a74cf58376de704",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceReleasesThroughTheNewNode": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has validated the token in a RETRIEVE UE CONTEXT REQUEST for a notification area update\"",
+  "digest": "f9f5d24a4e05cdefa5e1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.sourceVerifiesTheToken": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a RETRIEVE UE CONTEXT REQUEST\"",
+  "digest": "96088b44cf400162c74a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.storedContextBecomesInvalid": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"starts to leave RM-DEREGISTERED in order to register\"",
+  "digest": "b364e43acfaeab4449a4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.storedContextFollowsTheUsim": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"stores its native 5G NAS security context when it goes to RM-DEREGISTERED\"",
+  "digest": "1eadf04f65b879453631",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.storedContextIsRetrieved": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"starts to leave RM-DEREGISTERED in order to register\"",
+  "digest": "efe294b9cff6e0960e67",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.storedContextLeavesThingsOut": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"stores its native 5G NAS security context when it goes to RM-DEREGISTERED\"",
+  "digest": "089d71982e33d497c1af",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -230601,6 +235861,82 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.suspendedUeKeepsWhatItNeeds": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an RRCRelease with suspendConfig\"",
+  "digest": "776463d10d8c5f112877",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.suspendedUeSortsItsKeys": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an RRCRelease with suspendConfig\"",
+  "digest": "ae4a085812d7dd8fb224",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.suspendingNodeKeepsWhatItNeeds": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"suspends a UE to RRC_INACTIVE\"",
+  "digest": "d624d145e05f0df9536f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.suspendingNodeSortsItsKeys": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"suspends a UE to RRC_INACTIVE\"",
+  "digest": "9e22fb13c7d7ca9d5665",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.synchronisationFailureGoesToTheAusf": {
   "sources": [
    [
@@ -230615,6 +235951,293 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives an authentication failure from the UE\"",
   "digest": "a761290ec769bdf85f21",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetAmfGivesTheCapabilities": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NGAP HANDOVER REQUEST\"",
+  "digest": "9141e882cd0e119f3a66",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetAmfGivesThePair": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a Namf_Communication_CreateUEContext Request as the target AMF\"",
+  "digest": "5ee8f3e0c7af52dfb18c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetFollowsThePolicy": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is the target of a handover and has the UP security policy of a PDU session\"",
+  "digest": "73f0a425d87cd1cb49d1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetKeepsTheLatestPair": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP PATH SWITCH REQUEST ACKNOWLEDGE\"",
+  "digest": "06b78f1e3b87fb68b4a6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetNodeDerivesItsKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUEST as the target node\"",
+  "digest": "f589f7a667810acb7005",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetNodeTellsTheUe": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP HANDOVER REQUEST as the target node\"",
+  "digest": "4987d7ac25f1719fb43d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetRejectsWhatItCannotProtect": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is the target of a handover and has the UP security policy of a PDU session\"",
+  "digest": "e30b2341cf961b9a7206",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetReturnsTheCapabilities": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NGAP PATH SWITCH REQUEST\"",
+  "digest": "4b04e59c610de2f51973",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetReturnsThePolicy": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends a NGAP PATH SWITCH REQUEST\"",
+  "digest": "26b6a3bd35298dbda2ad",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetTakesTheStoredCapabilities": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives UE 5G security capabilities in the Path-Switch Acknowledge message\"",
+  "digest": "e7e9823683866b031c45",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetTakesTheStoredPolicy": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a UP security policy in the Path-Switch Acknowledge message\"",
+  "digest": "248d2d6bdeb362c6dd47",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.targetUsesTheKeyAsItCame": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an Xn handover as the target node\"",
+  "digest": "983628520d333ea49c9b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.trafficKeysComeFromKgnb": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.2.1"
+   ],
+   [
+    "33.501",
+    "6.8.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has a new initial KgNB or KeNB\"",
+  "digest": "6c2a435f5b8f91d1caf8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.transferWaitsForTheCommand": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is asked by another AMF for the context of a UE\"",
+  "digest": "bc3c62f6337daa030b5b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -230686,6 +236309,10 @@
    [
     "33.501",
     "6.3.2.1"
+   ],
+   [
+    "33.501",
+    "6.4.2.1"
    ]
   ],
   "strength": "must",
@@ -230693,7 +236320,7 @@
    "UE"
   ],
   "on": "FiveG.Security.SecurityStep \"is registered in two PLMNs over two accesses\"",
-  "digest": "74e54df98a2ff0e5ff74",
+  "digest": "1716a76b35b8995a22a3",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -231287,6 +236914,122 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.ueActivatesWhatTheCommandEnables": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a HANDOVER COMMAND that tells the protection of a PDU session at the target\"",
+  "digest": "9d07b404e11085c6a879",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueAnswersByTheVerification": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a NAS SECURITY MODE COMMAND\"",
+  "digest": "5d84b10a560a7a651174",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueBindsTheKeyToTheCell": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.1.1"
+   ],
+   [
+    "33.501",
+    "6.9.2.3.1"
+   ],
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives its keys for a handover\"",
+  "digest": "b1aa484a6b67fde971eb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueCompletesTheAsProcedure": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an AS SECURITY MODE COMMAND\"",
+  "digest": "a287119096b8d1d5711c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueDerivesATemporaryKgnb": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"is told that the procedure is a key change on-the-fly\"",
+  "digest": "b218360c4ef69a3501df",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueDerivesItsKgnbAgain": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMMAND with the K_AMF_change_flag set to 1\"",
+  "digest": "c6a18de22050d59a69bb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.ueDerivesOnEapSuccess": {
   "sources": [
    [
@@ -231301,6 +237044,122 @@
   ],
   "on": "FiveG.Security.SecurityStep \"receives an EAP-Success\"",
   "digest": "efbd02bd07f4ca289657",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueDoesNotMixItsAnswers": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"answers a NAS SECURITY MODE COMMAND\"",
+  "digest": "bdce78be51ea5af93e2c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueDoesNotStartUnverified": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMMAND\"",
+  "digest": "2d773b5d36d75cc6d915",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueDoesNotTakeTheOtherKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives its keys for a handover\"",
+  "digest": "649253061e30462e22fe",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueFollowsTheChangeIndicator": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives its keys for a handover\"",
+  "digest": "027a3d1a77f43998b7e4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueFollowsTheDerivedKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ],
+   [
+    "33.501",
+    "6.9.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMMAND with the K_AMF_change_flag set to 1\"",
+  "digest": "c8ebe9452ce9734caa60",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueFollowsTheNcc": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.1.1"
+   ],
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives its keys for a handover\"",
+  "digest": "5e98db024c4486e426e7",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -231341,6 +237200,108 @@
   ],
   "on": "FiveG.Security.SecurityStep \"gives service to a UE\"",
   "digest": "ecba1c7d6799d4b7f8f6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueKeepsItsAlgorithms": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.1"
+   ],
+   [
+    "33.501",
+    "6.7.3.2"
+   ],
+   [
+    "33.501",
+    "6.7.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"goes through a handover\"",
+  "digest": "bc571ca03ce69b19d047",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueMayComeBackAnywhere": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.2.1.1"
+   ],
+   [
+    "33.501",
+    "6.8.2.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"wants to resume or to update its notification area\"",
+  "digest": "439aa892c17719f39bd8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueMayRecoverFromAFailure": {
+  "sources": [
+   [
+    "33.501",
+    "6.5.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"finds the MAC-I of a received RRC message faulty or missing\"",
+  "digest": "4237803d2417f9f461e2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueMayRetainItsKey": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives its keys for a handover\"",
+  "digest": "524d013bf0d828dd3dcb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueNegotiatesAfterAFallback": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an RRCSetup in answer to its RRCResumeRequest\"",
+  "digest": "8f58fb147a2a4fd36d06",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -231396,6 +237357,42 @@
    ]
   }
  },
+ "FiveG.Security.ueReportsAFailedCheck": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an AS SECURITY MODE COMMAND\"",
+  "digest": "a00725b9fc07b8031e49",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueRetainsNoKeyByItself": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives its keys for a handover\"",
+  "digest": "0882e52ab489b240a3d0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.ueReturnsResStar": {
   "sources": [
    [
@@ -231436,6 +237433,114 @@
   ],
   "on": "FiveG.Security.SecurityStep \"answers a challenge that its USIM accepted\"",
   "digest": "31c939a21b6de466515a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueSetsEia7": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"tells the network its security capabilities\"",
+  "digest": "1cffabc0359f4c04606a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueStartsNasProtection": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMMAND\"",
+  "digest": "74cebb7e2cd9d75971db",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueStartsNothingAfterAFailedCheck": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an AS SECURITY MODE COMMAND\"",
+  "digest": "c122c0b7a0e08756368a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueStartsNothingUnverified": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has DRBs for which an RRC reconfiguration tells the protection\"",
+  "digest": "78a75ab74d2fd8e401ed",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueStartsTheProtection": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has DRBs for which an RRC reconfiguration tells the protection\"",
+  "digest": "c280bfed35b9f5053319",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueStoresEpsAlgorithms": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMMAND\"",
+  "digest": "9a452adf0c98e96f88b3",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -231531,6 +237636,50 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.ueVerifiesTheCommand": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS SECURITY MODE COMMAND\"",
+  "digest": "1b3cfe7ebdcba1446833",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ueVerifiesTheContainer": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a HO Command with a NASC\"",
+  "digest": "0c9a5ea78f5a26e1c12d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.uiccMayBeRemovable": {
   "sources": [
    [
@@ -231582,6 +237731,42 @@
   ],
   "on": "FiveG.Security.SecurityStep \"declares what it supports\"",
   "digest": "6545a34fb382f456a7b8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.unauthenticatedUeIsKeptOut": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an emergency registration from a UE in limited service mode that cannot be authenticated\"",
+  "digest": "d7b5468df0282aa9517a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.unauthenticatedUeMayBeLetIn": {
+  "sources": [
+   [
+    "33.501",
+    "6.7.3.6"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an emergency registration from a UE in limited service mode that cannot be authenticated\"",
+  "digest": "c7aae0635901f8c0162c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -231663,6 +237848,127 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.unknownContextBringsAuthentication": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives an initial NAS message\"",
+  "digest": "18869a129f8b80f9ad48",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.unknownUeGetsNothing": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a context transfer request for a mobility registration update\"",
+  "digest": "eb92687ba4f15cc01195",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.unknownUeIsReported": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a context transfer request for a mobility registration update\"",
+  "digest": "7f9981b451d306ad4cab",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.unprotectedBearersStayPlain": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"sends user data on a DRB\"",
+  "digest": "9d3390404e4ac279ffa8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.unprotectedNasIsRefused": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.2"
+   ],
+   [
+    "33.501",
+    "6.4.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS message that lacks a protection\"",
+  "digest": "060deb13a90c291fe8f8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.unprotectedNasMayBeAcceptedBefore": {
+  "sources": [
+   [
+    "33.501",
+    "6.4.3.2"
+   ],
+   [
+    "33.501",
+    "6.4.4.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NAS message that lacks a protection\"",
+  "digest": "9880d437d567a5f30686",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.unsolicitedFailureIsIgnored": {
   "sources": [
    [
@@ -231682,6 +237988,58 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.unusedPairIsDerivedFrom": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.1.1"
+   ],
+   [
+    "33.501",
+    "6.9.2.3.1"
+   ],
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives KNG-RAN* for the target cell of a handover that it decided\"",
+  "digest": "ec8557b19f7da873cfe2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.unusedPairIsNotPassedOver": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.1"
+   ],
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"derives KNG-RAN* for the target cell of a handover that it decided\"",
+  "digest": "5cd3aeea2e1295bc7aed",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.upToTwoIntermediaries": {
   "sources": [
    [
@@ -231695,6 +238053,57 @@
   ],
   "on": "FiveG.Security.SecurityStep \"sends a message over N32\"",
   "digest": "9246b53ad231fbd3ea00",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.usedContextBecomesCurrent": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.2"
+   ],
+   [
+    "33.501",
+    "6.8.1.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a REGISTRATION REQUEST protected with a 5G NAS security context that is not its current one\"",
+  "digest": "83553d0d0ed551951693",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.userDataAlgorithmInputsAreSet": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.3"
+   ],
+   [
+    "33.501",
+    "6.6.4.2"
+   ],
+   [
+    "33.501",
+    "6.6.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"runs an integrity or ciphering algorithm on user data\"",
+  "digest": "715793bc1f0312313bf4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -231737,6 +238146,31 @@
   ],
   "on": "FiveG.Security.SecurityStep \"sends user data or signalling\"",
   "digest": "d8bae7e60b167caf4f6b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.userDataIsProtectedInPdcp": {
+  "sources": [
+   [
+    "33.501",
+    "6.6.3"
+   ],
+   [
+    "33.501",
+    "6.6.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"protects user data between the UE and the NG-RAN\"",
+  "digest": "872f77283008bec7f24f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -231993,6 +238427,24 @@
   ],
   "on": "FiveG.Security.SecurityStep \"is told which security features the other side supports\"",
   "digest": "7cd3017201c34a5c7457",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.wholeHierarchyGoesDownwards": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"changes the whole key hierarchy on the fly\"",
+  "digest": "92b5545b1dcfe1acd692",
   "proved": true,
   "unobservable": "",
   "watched": true,

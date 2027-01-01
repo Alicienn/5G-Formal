@@ -21403,7 +21403,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 24,
+   "pairs": 27,
    "open": [],
    "conflicts": []
   },
@@ -21447,7 +21447,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 10,
+   "pairs": 14,
    "open": [],
    "conflicts": []
   },
@@ -21469,7 +21469,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 18,
+   "pairs": 19,
    "open": [],
    "conflicts": []
   },
@@ -21497,7 +21497,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 56,
+   "pairs": 63,
    "open": [],
    "conflicts": []
   },
@@ -21594,7 +21594,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 35,
+   "pairs": 36,
    "open": [],
    "conflicts": []
   },
@@ -21622,6 +21622,589 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject1": {
+   "title": "5G security: one UE with two NAS connections (33.501 6.4.2)",
+   "rules": [
+    "FiveG.Security.eachContextIsComplete",
+    "FiveG.Security.mechanismsApplyOnEachAccess",
+    "FiveG.Security.connectionHasItsParameters",
+    "FiveG.Security.connectionIdentifierHasItsValue",
+    "FiveG.Security.newContextIsForThisAccess",
+    "FiveG.Security.otherAccessKeepsItsContext",
+    "FiveG.Security.secondCommandRepeatsTheFirst",
+    "FiveG.Security.oldContextIsDeleted",
+    "FiveG.Security.oldContextIsKeptUntilThen",
+    "FiveG.Security.commandServesTheIdleAccess",
+    "FiveG.Security.commandLeavesTheConnectedAccess",
+    "FiveG.Security.accessesAreAlignedAfterAMove",
+    "FiveG.Security.nativeContextIsNotReplacedByMapped",
+    "FiveG.Security.acceptServesTheIdleAccess",
+    "FiveG.Security.acceptLeavesTheConnectedAccess",
+    "FiveG.Security.nativeContextIsKept",
+    "FiveG.Security.keptContextNeedsACommand",
+    "FiveG.Security.mismatchMayBeRepaired"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 12,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject10": {
+   "title": "5G security: the NAS security mode command procedure (33.501 6.7.2)",
+   "rules": [
+    "FiveG.Security.nasSecurityComesWithTheProcedure",
+    "FiveG.Security.amfActivatesInOrder",
+    "FiveG.Security.amfDoesNotCipherTooEarly",
+    "FiveG.Security.commandIsComplete",
+    "FiveG.Security.commandIsNotCiphered",
+    "FiveG.Security.commandMayHoldMore",
+    "FiveG.Security.flagTellsTheNewKey",
+    "FiveG.Security.flagNeedsANewKey",
+    "FiveG.Security.epsAlgorithmsAreGiven",
+    "FiveG.Security.ueVerifiesTheCommand",
+    "FiveG.Security.flagBringsANewKey",
+    "FiveG.Security.noFlagNoHorizontalKey",
+    "FiveG.Security.ueStartsNasProtection",
+    "FiveG.Security.ueDoesNotStartUnverified",
+    "FiveG.Security.ueStoresEpsAlgorithms"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 31,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject11": {
+   "title": "5G security: the answer to the NAS security mode command (33.501 6.7.2)",
+   "rules": [
+    "FiveG.Security.ueAnswersByTheVerification",
+    "FiveG.Security.ueDoesNotMixItsAnswers",
+    "FiveG.Security.completeMayHoldTheInitialMessage",
+    "FiveG.Security.rejectUsesThePreviousContext",
+    "FiveG.Security.rejectStaysUnprotectedWithoutOne",
+    "FiveG.Security.amfChecksTheComplete"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 10,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject12": {
+   "title": "5G security: the AS security mode command procedure (33.501 6.7.4)",
+   "rules": [
+    "FiveG.Security.asCommandMayOpenSignalling",
+    "FiveG.Security.asCommandIsComplete",
+    "FiveG.Security.ranDoesNotDecipherTooEarly",
+    "FiveG.Security.asCommandIsForInitialSetup",
+    "FiveG.Security.ueCompletesTheAsProcedure",
+    "FiveG.Security.ueReportsAFailedCheck",
+    "FiveG.Security.ueStartsNothingAfterAFailedCheck"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject13": {
+   "title": "5G security: leaving the registered state (33.501 6.8.1.1.0 and 6.8.1.1.1)",
+   "rules": [
+    "FiveG.Security.registrationStateIsPerAccess",
+    "FiveG.Security.connectionStateIsPerAccess",
+    "FiveG.Security.deregisteringMessageIsProtected",
+    "FiveG.Security.nativeContextBecomesCurrent",
+    "FiveG.Security.remainingParametersAreRemoved",
+    "FiveG.Security.nativeContextOutlivesSwitchOff",
+    "FiveG.Security.remainingParametersAreKept",
+    "FiveG.Security.otherCasesFollowNas",
+    "FiveG.Security.storedContextFollowsTheUsim",
+    "FiveG.Security.storedContextLeavesThingsOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 11,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject14": {
+   "title": "5G security: entering the registered state (33.501 6.8.1.1.2)",
+   "rules": [
+    "FiveG.Security.storedContextIsRetrieved",
+    "FiveG.Security.invalidContextIsNotRetrieved",
+    "FiveG.Security.storedContextBecomesInvalid",
+    "FiveG.Security.retrievedContextIsCompleted",
+    "FiveG.Security.countsAreUpdatedInMemory",
+    "FiveG.Security.contextIsStoredAfterAFailure",
+    "FiveG.Security.registrationUsesTheContext",
+    "FiveG.Security.usedContextBecomesCurrent",
+    "FiveG.Security.missingContextBringsAuthentication",
+    "FiveG.Security.authenticationMayComeAnyway",
+    "FiveG.Security.newKeysNeedACommand",
+    "FiveG.Security.countsRestartWithTheKey",
+    "FiveG.Security.commandUsesTheNewKeys",
+    "FiveG.Security.completeStartsTheCount",
+    "FiveG.Security.changedAlgorithmsNeedACommand",
+    "FiveG.Security.secondAccessUsesTheContext",
+    "FiveG.Security.secondAccessMayAuthenticate",
+    "FiveG.Security.newContextReachesBothAccesses"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject15": {
+   "title": "5G security: connecting and the keys of the access (33.501 6.8.1.2 and 6.8.1.3)",
+   "rules": [
+    "FiveG.Security.initialMessageUsesTheContext",
+    "FiveG.Security.noKeyIsSaidOnlyWithoutOne",
+    "FiveG.Security.amfCanCheckTheNeed",
+    "FiveG.Security.bearersAreAskedByNas",
+    "FiveG.Security.amfMayStartTheBearers",
+    "FiveG.Security.kgnbComesFromTheRightCount",
+    "FiveG.Security.olderCountIsNotUsed",
+    "FiveG.Security.amfGivesKgnb",
+    "FiveG.Security.ranSendsTheAsCommand",
+    "FiveG.Security.trafficKeysComeFromKgnb",
+    "FiveG.Security.asSecurityEndsWithTheConnection",
+    "FiveG.Security.nasContextSurvives",
+    "FiveG.Security.ipsecProtectsNonThreeGpp",
+    "FiveG.Security.mainSaCarriesNasOnly",
+    "FiveG.Security.childSasMayBeOneOrMore",
+    "FiveG.Security.registeredUeUsesItsContext",
+    "FiveG.Security.registrationRequestIsNotCiphered",
+    "FiveG.Security.bearersComeWithTheRegistration",
+    "FiveG.Security.kn3iwfComesFromItsCount",
+    "FiveG.Security.kn3iwfServesTheSa"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject16": {
+   "title": "5G security: suspending a UE to RRC_INACTIVE (33.501 6.8.2.1.1, 6.8.2.1.2 and 6.8.2.2.1)",
+   "rules": [
+    "FiveG.Security.inactiveUeKeepsItsContext",
+    "FiveG.Security.ngEnbSupportsInactive",
+    "FiveG.Security.ueMayComeBackAnywhere",
+    "FiveG.Security.releaseIsProtectedAndComplete",
+    "FiveG.Security.suspendingNodeSortsItsKeys",
+    "FiveG.Security.suspendingNodeKeepsWhatItNeeds",
+    "FiveG.Security.suspendedUeSortsItsKeys",
+    "FiveG.Security.suspendedUeKeepsWhatItNeeds"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 8,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject17": {
+   "title": "5G security: resuming a UE, the request and the source (33.501 6.8.2.1.3)",
+   "rules": [
+    "FiveG.Security.resumeRequestNamesAndProves",
+    "FiveG.Security.resumeRequestHasNoMac",
+    "FiveG.Security.resumeTokenHasItsInputs",
+    "FiveG.Security.resumingUeDerivesKeys",
+    "FiveG.Security.resumingUeMayDeriveUserKeys",
+    "FiveG.Security.newNodeAsksTheSource",
+    "FiveG.Security.oneNodeCanBeBoth",
+    "FiveG.Security.sourceVerifiesTheToken",
+    "FiveG.Security.sourceGivesNothingUnverified",
+    "FiveG.Security.sourceMayLookUpTheCell",
+    "FiveG.Security.sourceGivesTheKeyAndItsContext"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject18": {
+   "title": "5G security: resuming a UE, the new node and the end (33.501 6.8.2.1.3)",
+   "rules": [
+    "FiveG.Security.newNodeResumesTheUe",
+    "FiveG.Security.newNodeFallsBackForUserPlane",
+    "FiveG.Security.newNodeDoesNotSetUpWithoutCause",
+    "FiveG.Security.resumedUeUsesTheNewKeys",
+    "FiveG.Security.resumeNeedsTheVerification",
+    "FiveG.Security.rejectedUeGoesBack",
+    "FiveG.Security.resumedUeMayExchangeData",
+    "FiveG.Security.dataWaitsForTheResume",
+    "FiveG.Security.pathSwitchFollowsTheResume",
+    "FiveG.Security.freshPairComesBeforeTheRelease",
+    "FiveG.Security.sourceMayKeepTheContext",
+    "FiveG.Security.sourceReleasesThroughTheNewNode"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 21,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject19": {
+   "title": "5G security: the chain of keys and the handovers of the NG-RAN (33.501 6.9.2.1 to 6.9.2.3.2)",
+   "rules": [
+    "FiveG.Security.chainStartsFromKamf",
+    "FiveG.Security.nhIsNotGivenAtSetup",
+    "FiveG.Security.kgnbHasTheNccOfItsNh",
+    "FiveG.Security.freshKgnbReachesTheNode",
+    "FiveG.Security.freshKgnbIsBoundToTheCell",
+    "FiveG.Security.gnbHasAPolicyForItsKey",
+    "FiveG.Security.keyIsRetainedWithinTheCuOnly",
+    "FiveG.Security.keyAfterAnInternalHandover",
+    "FiveG.Security.unusedPairIsDerivedFrom",
+    "FiveG.Security.unusedPairIsNotPassedOver",
+    "FiveG.Security.sourceForwardsTheKey",
+    "FiveG.Security.targetUsesTheKeyAsItCame"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject2": {
+   "title": "5G security: integrity, ciphering and NAS COUNTs (33.501 6.4.3 to 6.4.5)",
+   "rules": [
+    "FiveG.Security.nasProtectsItself",
+    "FiveG.Security.nasAlgorithmInputsAreSet",
+    "FiveG.Security.nasCountIsBuilt",
+    "FiveG.Security.overflowCountsOnlyWraps",
+    "FiveG.Security.nasProtectionStartsByItsProcedures",
+    "FiveG.Security.replayProtectionComesWithIntegrity",
+    "FiveG.Security.nasCountIsAcceptedOnce",
+    "FiveG.Security.unprotectedNasIsRefused",
+    "FiveG.Security.unprotectedNasMayBeAcceptedBefore",
+    "FiveG.Security.nasProtectionStaysOn",
+    "FiveG.Security.nasIntegrityIsChecked",
+    "FiveG.Security.failedNasMessageIsDiscarded",
+    "FiveG.Security.nasCountsStartOnlyWithANewKey",
+    "FiveG.Security.nasCountStartsAtZero"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject20": {
+   "title": "5G security: the path switch, and the source AMF of an N2 handover (33.501 6.9.2.3.2 and 6.9.2.3.3)",
+   "rules": [
+    "FiveG.Security.pathSwitchBringsAFreshNh",
+    "FiveG.Security.pathSwitchCarriesTheNewContext",
+    "FiveG.Security.newContextIndicatorNeedsOne",
+    "FiveG.Security.targetKeepsTheLatestPair",
+    "FiveG.Security.newContextIsUsedAtOnce",
+    "FiveG.Security.sourceAmfAsksItsPolicy",
+    "FiveG.Security.sourceAmfMakesAFreshPair",
+    "FiveG.Security.sourceAmfGivesItsContext",
+    "FiveG.Security.sourceAmfTellsAPendingContext",
+    "FiveG.Security.sourceAmfTellsADerivedKey",
+    "FiveG.Security.indicatorsNeedTheirReason",
+    "FiveG.Security.sourceAmfCountsTheRequest",
+    "FiveG.Security.oldContextIsNotForwarded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 32,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject21": {
+   "title": "5G security: the target of an N2 handover (33.501 6.9.2.3.3)",
+   "rules": [
+    "FiveG.Security.derivedKeyIsTakenOver",
+    "FiveG.Security.changedAlgorithmsNeedAContainer",
+    "FiveG.Security.flagAndCountsFollowTheIndication",
+    "FiveG.Security.containerIsComplete",
+    "FiveG.Security.containerMacHasItsInputs",
+    "FiveG.Security.containerMacDoesNotCount",
+    "FiveG.Security.targetAmfGivesThePair",
+    "FiveG.Security.indicatorFollowsTheSource",
+    "FiveG.Security.targetNodeDerivesItsKey",
+    "FiveG.Security.targetNodeTellsTheUe",
+    "FiveG.Security.changeIndicatorNeedsItsReason"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 14,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject22": {
+   "title": "5G security: the UE in a handover (33.501 6.9.2.3.3 and 6.9.2.3.4)",
+   "rules": [
+    "FiveG.Security.ueVerifiesTheContainer",
+    "FiveG.Security.containerIsAcceptedOnce",
+    "FiveG.Security.flagInTheContainerBringsANewKey",
+    "FiveG.Security.containerWithoutFlagKeepsTheKey",
+    "FiveG.Security.countsAreKeptWithoutTheFlag",
+    "FiveG.Security.failedContainerStopsTheHandover",
+    "FiveG.Security.ueFollowsTheChangeIndicator",
+    "FiveG.Security.ueFollowsTheNcc",
+    "FiveG.Security.ueDoesNotTakeTheOtherKey",
+    "FiveG.Security.ueBindsTheKeyToTheCell",
+    "FiveG.Security.ueMayRetainItsKey",
+    "FiveG.Security.ueRetainsNoKeyByItself"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 30,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject23": {
+   "title": "5G security: context transfer in a mobility registration update (33.501 6.9.3)",
+   "rules": [
+    "FiveG.Security.newAmfAsksForTheContext",
+    "FiveG.Security.oldAmfChecksTheRequest",
+    "FiveG.Security.oldAmfAnswersWithTheSupi",
+    "FiveG.Security.oldAmfDerivesANewKey",
+    "FiveG.Security.oldAmfMayGiveTheContext",
+    "FiveG.Security.oldKeyStaysBehind",
+    "FiveG.Security.unknownUeIsReported",
+    "FiveG.Security.unknownUeGetsNothing",
+    "FiveG.Security.oldAmfDeletesTheContext",
+    "FiveG.Security.newAmfTakesTheAnswer",
+    "FiveG.Security.newAmfMayAuthenticate",
+    "FiveG.Security.newAmfUsesTheDerivedKey",
+    "FiveG.Security.ueFollowsTheDerivedKey",
+    "FiveG.Security.ueDerivesItsKgnbAgain",
+    "FiveG.Security.newKeyIsStoredAtTheEnd",
+    "FiveG.Security.oldKeyStaysUntilTheEnd"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 26,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject24": {
+   "title": "5G security: security procedures at the same time, and the reroute of a registration (33.501 6.9.5 and 6.9.6)",
+   "rules": [
+    "FiveG.Security.newKeyWaitsForTheCommand",
+    "FiveG.Security.commandWaitsForOtherProcedures",
+    "FiveG.Security.authenticationWaitsForTheOtherConnection",
+    "FiveG.Security.newContextsComeOneAtATime",
+    "FiveG.Security.handoverWaitsForSecurity",
+    "FiveG.Security.sourceAmfFallsSilent",
+    "FiveG.Security.transferWaitsForTheCommand",
+    "FiveG.Security.secondRegistrationWaits",
+    "FiveG.Security.initialAmfGivesTheClearRequest",
+    "FiveG.Security.initialAmfDoesNotMixTheContexts",
+    "FiveG.Security.rerouteTargetUsesTheContext"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject25": {
+   "title": "5G security: keys changed in use (33.501 6.9.4)",
+   "rules": [
+    "FiveG.Security.keyChangesArePossible",
+    "FiveG.Security.nodeStartsTheRefresh",
+    "FiveG.Security.amfStartsTheRekeying",
+    "FiveG.Security.wholeHierarchyGoesDownwards",
+    "FiveG.Security.asKeysChangeInTheCell",
+    "FiveG.Security.newKamfGivesNewNasKeys",
+    "FiveG.Security.nativeContextComesBack",
+    "FiveG.Security.nasCountDoesNotWrap",
+    "FiveG.Security.amfMayRefreshInTwoWays",
+    "FiveG.Security.horizontalRefreshNeedsAnInitialMessage",
+    "FiveG.Security.horizontalRefreshIsCarriedThrough",
+    "FiveG.Security.horizontalRefreshReachesTheAccess"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 25,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject26": {
+   "title": "5G security: re-keying of the access stratum (33.501 6.9.4.4)",
+   "rules": [
+    "FiveG.Security.rekeyingHasFourOccasions",
+    "FiveG.Security.rekeyingHasNoOtherOccasion",
+    "FiveG.Security.rekeyingUsesAFreshCount",
+    "FiveG.Security.nodeRunsTheKeyChange",
+    "FiveG.Security.ueDerivesATemporaryKgnb",
+    "FiveG.Security.failedRekeyingNeedsANewCount",
+    "FiveG.Security.oldNhIsDeleted",
+    "FiveG.Security.freshNhComesFromTheActiveKey"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject3": {
+   "title": "5G security: the initial NAS message, and SMS (33.501 6.4.6 and 6.4.7)",
+   "rules": [
+    "FiveG.Security.initialMessageIsProtected",
+    "FiveG.Security.onlyCleartextIesAreClear",
+    "FiveG.Security.nullCipheringContextIsDiscarded",
+    "FiveG.Security.unknownContextBringsAuthentication",
+    "FiveG.Security.knownContextMaySufficeAlone",
+    "FiveG.Security.noShortcutWithoutTheContext",
+    "FiveG.Security.containerIsTheMessageAtOnce",
+    "FiveG.Security.commandFollowsAuthentication",
+    "FiveG.Security.noCommandAfterAFailure",
+    "FiveG.Security.completeMessageIsRequested",
+    "FiveG.Security.completeAnswersTheCommand",
+    "FiveG.Security.completeHoldsTheInitialMessage",
+    "FiveG.Security.containerIsTheMessageToAnswer",
+    "FiveG.Security.answerToTheInitialMessageIsProtected",
+    "FiveG.Security.smsRegistrationMayBeProtected",
+    "FiveG.Security.smsIsProtected"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 9,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject4": {
+   "title": "5G security: protection of RRC (33.501 6.5)",
+   "rules": [
+    "FiveG.Security.rrcProtectionIsInPdcp",
+    "FiveG.Security.nothingBelowPdcpHasIntegrity",
+    "FiveG.Security.rrcReplayProtectionComesWithIntegrity",
+    "FiveG.Security.rrcCountIsAcceptedOnce",
+    "FiveG.Security.rrcAlgorithmInputsAreSet",
+    "FiveG.Security.rrcIntegrityIsChecked",
+    "FiveG.Security.failedRrcMessageIsDiscarded",
+    "FiveG.Security.ueMayRecoverFromAFailure",
+    "FiveG.Security.capabilityTransferWaitsForSecurity",
+    "FiveG.Security.earlyCapabilitiesAreNotKept",
+    "FiveG.Security.earlyCapabilitiesAreAskedAgain"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject5": {
+   "title": "5G security: the UP security policy (33.501 6.6.1)",
+   "rules": [
+    "FiveG.Security.smfGivesThePolicy",
+    "FiveG.Security.policySaysBothProtections",
+    "FiveG.Security.ranFollowsThePolicy",
+    "FiveG.Security.ranDoesNotOverruleThePolicy",
+    "FiveG.Security.ngEnbMayProtectIntegrity",
+    "FiveG.Security.ngEnbNeedsTheIndication"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject6": {
+   "title": "5G security: the UP security policy in handovers (33.501 6.6.1)",
+   "rules": [
+    "FiveG.Security.targetRejectsWhatItCannotProtect",
+    "FiveG.Security.targetFollowsThePolicy",
+    "FiveG.Security.ngEnbReadsTheEpsCapabilities",
+    "FiveG.Security.ueActivatesWhatTheCommandEnables",
+    "FiveG.Security.targetReturnsThePolicy",
+    "FiveG.Security.smfChecksThePolicy",
+    "FiveG.Security.smfMayRaiseAnAlarm",
+    "FiveG.Security.targetTakesTheStoredPolicy",
+    "FiveG.Security.newUserKeysAreUsed",
+    "FiveG.Security.amfCorrectsTheEpsCapabilities",
+    "FiveG.Security.ngEnbTakesTheCorrection"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject7": {
+   "title": "5G security: activation and mechanisms of user plane protection (33.501 6.6.2 to 6.6.4)",
+   "rules": [
+    "FiveG.Security.protectionStartsWithTheBearers",
+    "FiveG.Security.bearersWaitForRrcSecurity",
+    "FiveG.Security.ranStartsTheProtection",
+    "FiveG.Security.ueStartsTheProtection",
+    "FiveG.Security.ueStartsNothingUnverified",
+    "FiveG.Security.unprotectedBearersStayPlain",
+    "FiveG.Security.userDataIsProtectedInPdcp",
+    "FiveG.Security.userDataAlgorithmInputsAreSet",
+    "FiveG.Security.algorithmHasItsAnnex",
+    "FiveG.Security.failedUserPacketIsDiscarded",
+    "FiveG.Security.ueSetsEia7",
+    "FiveG.Security.ngEnbUserKeyComesFromKgnb"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject8": {
+   "title": "5G security: choice of the algorithms (33.501 6.7.1, 6.7.3.0 to 6.7.3.3)",
+   "rules": [
+    "FiveG.Security.algorithmListsAreConfigured",
+    "FiveG.Security.amfChoosesNasAlgorithms",
+    "FiveG.Security.amfChoosesByPriority",
+    "FiveG.Security.newAmfTellsTheUe",
+    "FiveG.Security.newAmfDerivesNasKeys",
+    "FiveG.Security.amfGivesTheCapabilities",
+    "FiveG.Security.ranChoosesByPriority",
+    "FiveG.Security.ranTellsTheAlgorithms",
+    "FiveG.Security.chosenAlgorithmsServeBoth",
+    "FiveG.Security.protectionIsActivatedByItsClause",
+    "FiveG.Security.sourceGivesItsSecurity",
+    "FiveG.Security.sourceGivesItsAlgorithmsOverN2",
+    "FiveG.Security.targetAmfGivesTheCapabilities",
+    "FiveG.Security.ueKeepsItsAlgorithms",
+    "FiveG.Security.algorithmsMayStayWithinANode"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.mobileSecuritySubject9": {
+   "title": "5G security: capabilities and algorithms after a path switch, in a resume and in an emergency (33.501 6.7.3.1 to 6.7.3.6)",
+   "rules": [
+    "FiveG.Security.targetReturnsTheCapabilities",
+    "FiveG.Security.amfChecksTheCapabilities",
+    "FiveG.Security.amfMayRaiseAnAlarm",
+    "FiveG.Security.targetTakesTheStoredCapabilities",
+    "FiveG.Security.contextHoldsTheAlgorithms",
+    "FiveG.Security.newNodeChecksTheAlgorithms",
+    "FiveG.Security.newNodeFallsBack",
+    "FiveG.Security.newNodeDoesNotResumeThen",
+    "FiveG.Security.ueNegotiatesAfterAFallback",
+    "FiveG.Security.emergencyWithoutAuthenticationIsConfigurable",
+    "FiveG.Security.unauthenticatedUeMayBeLetIn",
+    "FiveG.Security.unauthenticatedUeIsKeptOut",
+    "FiveG.Security.nullAlgorithmsAreSelected",
+    "FiveG.Security.nullCapabilitiesAreSent",
+    "FiveG.Security.sessionWithNullIntegrityIsRejected",
+    "FiveG.Security.nullNasIntegrityFollowsClause10",
+    "FiveG.Security.nullAsIntegrityIsAccepted",
+    "FiveG.Security.nullAsIntegrityIsRefused"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 22,
    "open": [],
    "conflicts": []
   },
@@ -21672,7 +22255,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 32,
+   "pairs": 40,
    "open": [],
    "conflicts": []
   },
@@ -21885,7 +22468,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 23,
+   "pairs": 25,
    "open": [],
    "conflicts": []
   },
@@ -21916,7 +22499,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 70,
+   "pairs": 75,
    "open": [],
    "conflicts": []
   },
@@ -23192,12 +23775,12 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 32304,
+ "pairs": 32587,
  "skipped": [
   [
    "5G-RG",
    "AMF",
-   3,
+   4,
    "FiveG.Security.amfSupportsNasProtection",
    "FiveG.Security.residentialGatewayIsAUe"
   ],
@@ -23218,7 +23801,7 @@
   [
    "5G-RG",
    "AMF, NG-RAN, UE, gNB, ng-eNB",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.residentialGatewayIsAUe"
   ],
@@ -23365,8 +23948,8 @@
   [
    "5G-RG",
    "ng-eNB",
-   1,
-   "FiveG.Security.ngEnbSupportsIntegrity",
+   2,
+   "FiveG.Security.ngEnbSupportsInactive",
    "FiveG.Security.residentialGatewayIsAUe"
   ],
   [
@@ -23561,7 +24144,7 @@
   [
    "AMF",
    "SEPP",
-   18,
+   19,
    "FiveG.Security.amfSupportsNasProtection",
    "FiveG.Security.interconnectionIsCovered"
   ],
@@ -23596,7 +24179,7 @@
   [
    "AMF",
    "UE",
-   173,
+   175,
    "FiveG.Nas.amfProcessesDespiteMac",
    "FiveG.Nas.failedCommandAsIn"
   ],
@@ -23617,9 +24200,9 @@
   [
    "AMF",
    "ng-eNB",
-   3,
+   6,
    "FiveG.Security.amfSupportsNasProtection",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "AMF, ME, UE",
@@ -23715,8 +24298,8 @@
   [
    "AMF, ME, UE",
    "ng-eNB",
-   1,
-   "FiveG.Security.ngEnbSupportsIntegrity",
+   2,
+   "FiveG.Security.ngEnbSupportsInactive",
    "FiveG.Security.unauthenticatedEmergencyIsSupported"
   ],
   [
@@ -23827,84 +24410,84 @@
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "AUSF",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.ausfHandlesBothAccesses"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "NEF",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.nefProtectsItsInterface"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "NF",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.directCommunicationIsMutual"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "NF, NRF",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.discoveryIsProtected"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "NRF",
-   3,
+   6,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.nrfControlsItsRequests"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "NSSAAF",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.nssaafSupports"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "Roaming Hub",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.hubMayReject"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "Roaming Hub, SEPP",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.hubErrorsAreSupported"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "SEPP",
-   6,
+   12,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.interconnectionIsCovered"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "STM Data Producer",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.monitoringStreamIsProtected"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "STM Management Consumer, STM Management Producer",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.monitoringConfigurationIsProtected"
   ],
   [
    "AMF, NG-RAN, UE, gNB, ng-eNB",
    "UDM",
-   1,
+   2,
    "FiveG.Security.asAndNasAlgorithmsMayDiffer",
    "FiveG.Security.sidfIsInTheUdm"
   ],
@@ -24016,8 +24599,8 @@
   [
    "AMF, SEAF",
    "ng-eNB",
-   1,
-   "FiveG.Security.ngEnbSupportsIntegrity",
+   2,
+   "FiveG.Security.ngEnbSupportsInactive",
    "FiveG.Security.seafSupportsSuci"
   ],
   [
@@ -24114,9 +24697,9 @@
   [
    "AMF, SEAF, UE",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.bothMethodsAreSupported",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "AMF, SMF",
@@ -24226,9 +24809,9 @@
   [
    "AMF, UDM",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.homeTriggerIsOptional",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "AMF, network",
@@ -24366,9 +24949,9 @@
   [
    "AUSF",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.ausfHandlesBothAccesses",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "CP function",
@@ -24576,8 +25159,8 @@
   [
    "ME, UE",
    "ng-eNB",
-   1,
-   "FiveG.Security.ngEnbSupportsIntegrity",
+   2,
+   "FiveG.Security.ngEnbSupportsInactive",
    "FiveG.Security.uePrivacyIsSupported"
   ],
   [
@@ -24688,9 +25271,9 @@
   [
    "NEF",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.nefProtectsItsInterface",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "NF",
@@ -24765,9 +25348,9 @@
   [
    "NF",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.directCommunicationIsMutual",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "NF service consumer",
@@ -24912,9 +25495,9 @@
   [
    "NF, NRF",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.discoveryIsProtected",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "NG-RAN node",
@@ -24922,6 +25505,13 @@
    36,
    "FiveG.Ngap.commonNetworkInstancePrevails",
    "FiveG.Ngap.smfMayUseIes"
+  ],
+  [
+   "NG-RAN, gNB, ng-eNB",
+   "UE",
+   2,
+   "FiveG.Security.ranStartsTheProtection",
+   "FiveG.Security.ueStartsNothingUnverified"
   ],
   [
    "NRF",
@@ -24989,8 +25579,8 @@
   [
    "NRF",
    "ng-eNB",
-   3,
-   "FiveG.Security.ngEnbSupportsIntegrity",
+   6,
+   "FiveG.Security.ngEnbSupportsInactive",
    "FiveG.Security.nrfControlsItsRequests"
   ],
   [
@@ -25052,8 +25642,8 @@
   [
    "NSSAAF",
    "ng-eNB",
-   1,
-   "FiveG.Security.ngEnbSupportsIntegrity",
+   2,
+   "FiveG.Security.ngEnbSupportsInactive",
    "FiveG.Security.nssaafSupports"
   ],
   [
@@ -25150,9 +25740,9 @@
   [
    "Roaming Hub",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.hubMayReject",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "Roaming Hub, SEPP",
@@ -25192,9 +25782,9 @@
   [
    "Roaming Hub, SEPP",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.hubErrorsAreSupported",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "SEPP",
@@ -25234,9 +25824,9 @@
   [
    "SEPP",
    "ng-eNB",
-   6,
+   12,
    "FiveG.Security.interconnectionIsCovered",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "SMF",
@@ -25297,9 +25887,9 @@
   [
    "STM Data Producer",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.monitoringStreamIsProtected",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "STM Management Consumer, STM Management Producer",
@@ -25325,9 +25915,9 @@
   [
    "STM Management Consumer, STM Management Producer",
    "ng-eNB",
-   1,
+   2,
    "FiveG.Security.monitoringConfigurationIsProtected",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "TM RLC entity",
@@ -25374,8 +25964,8 @@
   [
    "UDM",
    "ng-eNB",
-   1,
-   "FiveG.Security.ngEnbSupportsIntegrity",
+   2,
+   "FiveG.Security.ngEnbSupportsInactive",
    "FiveG.Security.sidfIsInTheUdm"
   ],
   [
@@ -25409,8 +25999,8 @@
   [
    "UE",
    "ng-eNB",
-   5,
-   "FiveG.Security.ngEnbSupportsIntegrity",
+   10,
+   "FiveG.Security.ngEnbSupportsInactive",
    "FiveG.Security.ueImplementsLteAlgorithms"
   ],
   [
@@ -25423,9 +26013,9 @@
   [
    "gNB",
    "ng-eNB",
-   6,
+   12,
    "FiveG.Security.f1SupportsProtection",
-   "FiveG.Security.ngEnbSupportsIntegrity"
+   "FiveG.Security.ngEnbSupportsInactive"
   ],
   [
    "gNB-CU-CP",

@@ -192,7 +192,7 @@ def twoNetworksHaveTwoContextsCases : List SecurityCase :=
 
 /-- The UE has one 5G security context for each of the two serving networks; it maintains and uses them independently; both are current; each comes from its own successful primary authentication with the home network. -/
 abbrev twoNetworksHaveTwoContexts : Rule (SecurityStep "is registered in two PLMNs over two accesses") where
-  sources := [⟨"33.501", "6.3.2.1"⟩]
+  sources := [⟨"33.501", "6.3.2.1"⟩, ⟨"33.501", "6.4.2.1"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase twoNetworksHaveTwoContextsCases
@@ -385,7 +385,7 @@ def commonContextIsEstablishedCases : List SecurityCase :=
 
 /-- The AMF and the UE set up one common NAS security context, with a single set of NAS keys and algorithms. It also holds what belongs to each NAS connection, such as a pair of NAS COUNTs for each access. -/
 abbrev commonContextIsEstablished : Rule (SecurityStep "sets up NAS security at the first registration over any access") where
-  sources := [⟨"33.501", "6.3.2.2"⟩]
+  sources := [⟨"33.501", "6.3.2.2"⟩, ⟨"33.501", "6.4.2.2"⟩, ⟨"33.501", "6.4.5"⟩]
   strength := .must
   actors := ["UE", "AMF"]
   applies x := x.inCase commonContextIsEstablishedCases

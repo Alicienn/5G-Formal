@@ -16340,6 +16340,238 @@
   "why": ""
  },
  {
+  "id": "33.501/14",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 6.4.5",
+   "33.501 6.9.4.3"
+  ],
+  "problem": "The list of the only cases in which the NAS COUNTs go back to their start value has a new KAMF in a target AMF, but not the refresh of the NAS keys by a horizontal derivation in the same AMF, for which 6.9.4.3 resets them.",
+  "quotes": [
+   [
+    "33.501 6.4.5",
+    "for a new KAMF taken into use in a target AMF"
+   ],
+   [
+    "33.501 6.9.4.3",
+    "The AMF resets the corresponding uplink and downlink NAS counters"
+   ]
+  ],
+  "reading": "Each list is followed in its own clause; the reset with a horizontal derivation is accepted.",
+  "rules": [
+   "FiveG.Security.nasCountsStartOnlyWithANewKey",
+   "FiveG.Security.horizontalRefreshIsCarriedThrough"
+  ],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/15",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 6.4.4.2",
+   "33.501 6.7.2",
+   "33.501 6.8.1.3"
+  ],
+  "problem": "Once ciphering is active, no NAS message without it is accepted, yet the security mode command is never ciphered and the REGISTRATION REQUEST is not either.",
+  "quotes": [
+   [
+    "33.501 6.4.4.2",
+    "NAS messages without confidentiality protection shall not be accepted by the UE or the AMF"
+   ],
+   [
+    "33.501 6.8.1.3",
+    "integrity-protected, but not confidentiality-protected"
+   ]
+  ],
+  "reading": "These two messages are an exception to the refusal.",
+  "rules": [
+   "FiveG.Security.unprotectedNasIsRefused",
+   "FiveG.Security.registrationRequestIsNotCiphered"
+  ],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/16",
+  "kind": "wording",
+  "clauses": [
+   "33.501 6.4.2.2"
+  ],
+  "problem": "When the other access is idle, the AMF is told to activate the context that is active on the other accesses, which is the one already there. What is meant is the context that the command takes into use.",
+  "quotes": [
+   [
+    "33.501 6.4.2.2",
+    "the security context that is active on the other accesses"
+   ]
+  ],
+  "reading": "The context of the command is activated on the idle access.",
+  "rules": [
+   "FiveG.Security.commandServesTheIdleAccess"
+  ],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/17",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 6.8.1.1.1"
+  ],
+  "problem": "After a registration reject, item 1 removes all the remaining security parameters in every case, and item 3 leaves what is done to 24.501, by the cause of the reject.",
+  "quotes": [
+   [
+    "33.501 6.8.1.1.1",
+    "All remaining security parameters shall be removed from the UE and AMF"
+   ],
+   [
+    "33.501 6.8.1.1.1",
+    "There are various reasons for Registration reject"
+   ]
+  ],
+  "reading": "They are removed unless 24.501 gives another handling for this reject.",
+  "rules": [
+   "FiveG.Security.remainingParametersAreRemoved",
+   "FiveG.Security.otherCasesFollowNas"
+  ],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/18",
+  "kind": "gap",
+  "clauses": [
+   "33.501 6.8.1.1.1"
+  ],
+  "problem": "Nothing says what becomes of the remaining parameters when the AMF de-registers the UE explicitly without asking for a new registration, nor when the home network does so for another reason than the withdrawal of the subscription.",
+  "quotes": [
+   [
+    "33.501 6.8.1.1.1",
+    "if the de-registration type is \"re-registration required\""
+   ]
+  ],
+  "reading": "No rule is stated for these two cases.",
+  "rules": [
+   "FiveG.Security.remainingParametersAreKept",
+   "FiveG.Security.remainingParametersAreRemoved"
+  ],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/19",
+  "kind": "reference",
+  "clauses": [
+   "33.501 6.9.2.2",
+   "33.501 6.9.4.4"
+  ],
+  "problem": "The rules for a fresh KgNB are said to be in 6.9.6.4, which does not exist. They are in 6.9.4.4.",
+  "quotes": [
+   [
+    "33.501 6.9.2.2",
+    "according to the rules in clause 6.9.6.4"
+   ]
+  ],
+  "reading": "The rules of 6.9.4.4 are used.",
+  "rules": [
+   "FiveG.Security.freshKgnbReachesTheNode"
+  ],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/20",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 6.9.3"
+  ],
+  "problem": "In the steps the source AMF may put a security context in its answer; further down it shall transfer the current context, or the new KAMF after a horizontal derivation.",
+  "quotes": [
+   [
+    "33.501 6.9.3",
+    "may include any current 5G security context it holds"
+   ],
+   [
+    "33.501 6.9.3",
+    "the source AMF shall transfer current security context to the target AMF"
+   ]
+  ],
+  "reading": "Both are stated, the obligation and the option; the obligation decides.",
+  "rules": [
+   "FiveG.Security.oldAmfAnswersWithTheSupi",
+   "FiveG.Security.oldAmfDerivesANewKey",
+   "FiveG.Security.oldAmfMayGiveTheContext"
+  ],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/21",
+  "kind": "wording",
+  "clauses": [
+   "33.501 6.9.4.4"
+  ],
+  "problem": "The NAS security context of the 5GS is called an EPS one.",
+  "quotes": [
+   [
+    "33.501 6.9.4.4",
+    "other parameters in the current EPS NAS security context"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/22",
+  "kind": "reference",
+  "clauses": [
+   "33.501 6.7.3.2"
+  ],
+  "problem": "The NGAP HANDOVER REQUEST is said to be in TS 33.413; NGAP is TS 38.413.",
+  "quotes": [
+   [
+    "33.501 6.7.3.2",
+    "NGAP HANDOVER REQUEST message (see TS 33.413"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/23",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 6.9.2.3.4"
+  ],
+  "problem": "With the flag at zero, the first step depends on a check that only the second one asks for, and the third, which sets the downlink NAS COUNT, does not say whether it needs the check to succeed.",
+  "quotes": [
+   [
+    "33.501 6.9.2.3.4",
+    "If KAMF change is not indicated"
+   ]
+  ],
+  "reading": "The check comes first, and the NAS COUNT is set only if it succeeds.",
+  "rules": [
+   "FiveG.Security.containerWithoutFlagKeepsTheKey"
+  ],
+  "found_by": "author, 33.501 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "36.322/1",
   "kind": "ambiguity",
   "clauses": [

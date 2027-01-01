@@ -10,11 +10,12 @@ Lean has shown that the error changes the verdict on one of its two examples.
 If the reader accepts it, the whole reading of that clause is thrown away: only the failure is recorded, and another reader must do the work.
 The reader must not be who wrote the rules. The program cannot see that: give the packet to a new agent, with nothing else.
 --out asks the reader to agree that a clause has nothing to formalize.
+The reader may also report problems of the text itself. They change nothing in the reading, not even one thrown away: each goes to problems/problems.json as `reported`, for someone else to check.
 """
 import argparse, datetime, functools, json, random, re, secrets, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import spec, status, verify
+import problems, spec, status, verify
 
 DIR, KEYS = verify.ROOT / ".cache/review", verify.ROOT / ".cache/keys"  # apart: a reader who lists the folder of its packet must not come across the answers
 SUBTLE = [(r"(?<![\w.⟨\"])\d+(?![\w.\"])", lambda t: str(int(t) + 1)), (r"(?<= )<(?= )", lambda t: "≤"), (r"(?<= )≤(?= )", lambda t: "<"), 
@@ -31,7 +32,11 @@ Then compare each clause with all the items you accept, whatever clause they are
 Write your answers as JSON in `{answers}`:
 {{"items": {{"1": {{"match": true or false, "observable": true or false, "why": "one sentence"}}, ...}}, "missing": {{"<clause>": ["one sentence for each demand left out"], ...}}}}
 `items` has the number of every item, `missing` every clause of this file, with an empty list when nothing is left out.
-`observable` is false only if no captured traffic could ever show the rule at work."""
+`observable` is false only if no captured traffic could ever show the rule at work.
+
+Last, and only from what you read anyway: if the text itself is at fault, add to the same JSON {text_ask}
+This says nothing of the items, and changes none of your answers on them. Report what you can show in the text, not a doubt of yours about an item; most clauses have nothing of the kind, and then leave `problems` out."""
+TEXT_ASK = """`"problems": [{"kind": "...", "clauses": ["<spec> <clause>", ...], "problem": "one or two sentences, in your own words", "quote": "at most 15 words, letter for letter, from the first of these clauses"}, ...]`. `kind` is `contradiction` (two places cannot both be respected), `reference` (a wrong clause, table, name or number), `gap` (a case that can happen and for which nothing is said), `ambiguity` (two readings that lead to different behaviour) or `wording` (a slip that misleads nobody)."""
 ASK_OUT = """You check a decision about a specification. Read this whole file. You may also run, from the repository, `python tools/spec.py read <spec> <clause>` for any clause of any specification: read the ones that the text or an item relies on, rather than judge a value from memory. Open nothing else.
 
 Someone says there is nothing to formalize in the clause below, because: {why}
@@ -121,7 +126,7 @@ def packet(ts, cids, why=None, ev=None):
     for c in cids:
         if bool(why) == bool(by.get(c)): raise verify.Fail(f"{c} has rules: --out does not apply" if why else f"no rule cites {c}")
     key = {"ts": ts, "clauses": {c: status.digest(t[c]) for c in cids}, "out": why, "items": {}}
-    body = [(ASK_OUT if why else ASK).format(answers=(DIR / f"{pid}.answers.json").as_posix(), why=why)]
+    body = [(ASK_OUT if why else ASK).format(answers=(DIR / f"{pid}.answers.json").as_posix(), why=why, text_ask=TEXT_ASK)]
     if why: body.append(shown(ts, cids[0]))
     else:
         rules = {r: e for c in cids for r, e in by[c].items()}; shared = verify.dossier(verify.ROOT, {tuple(x) for e in rules.values() for x in e["base"]})
@@ -132,6 +137,23 @@ def packet(ts, cids, why=None, ev=None):
             for r, own, d in items: n = str(len(key["items"]) + 1); key["items"][n] = [r, d, c]; body.append(f"## Item {n}, for clause {c}\n\n```lean\n{here(own, ts, c)}\n```")
     DIR.mkdir(parents=True, exist_ok=True); KEYS.mkdir(parents=True, exist_ok=True); (DIR / f"{pid}.md").write_text("\n\n".join(body) + "\n", encoding="utf-8", newline="\n"); status.save(KEYS / f"{pid}.json", key)
     return pid
+
+
+def report(found, ts, reader):
+    """Adds to the list what a reader says of the text. An entry that is badly formed, or quotes words of one that is there already, is left out: the reading must not fail for it. One line for each."""
+    rows = status.load(problems.FILE, []); said = []; known = {(c, problems.plain(q)) for e in rows for c, q in e["quotes"]}
+    for x in found if isinstance(found, list) else [found]:
+        try:
+            first, quote = x["clauses"][0], x["quote"]; of = first.split()[0]
+            n = 1 + max((int(e["id"].split("/")[1]) for e in rows if e["id"].split("/")[0] == of), default=0)
+            e = {"id": f"{of}/{n}", "kind": x["kind"], "clauses": x["clauses"], "problem": x["problem"], "quotes": [[first, quote]], "reading": "", "rules": [], "found_by": f"reader of {ts}, {reader}", "check": "reported", "why": ""}
+            if x["kind"] == "test" or len(quote.split()) < 3: raise ValueError("no quote of three words or more, or a kind that is not for the text of a specification")
+            if same := next((q for c, q in known if c == first and (problems.plain(quote) in q or q in problems.plain(quote))), None): said.append(f"problem left out, already there: {first}, {same}"); continue
+            if bad := list(problems.wrong([e], {})): raise ValueError("; ".join(bad))
+        except Exception as err: said.append(f"problem left out, badly formed ({err}): {json.dumps(x, ensure_ascii=False)}"); continue
+        near = [o["id"] for o in rows if o["clauses"][0] == first]; rows.append(e); known.add((first, problems.plain(quote))); said.append(f"problem {e['id']} added: {e['problem']}" + (f" Look whether it is one of {', '.join(near)}." if near else ""))
+    if any(" added: " in l for l in said): status.save(problems.FILE, rows)
+    return said
 
 
 def submit(pid, reader, today=None):
@@ -155,6 +177,7 @@ def submit(pid, reader, today=None):
             new["rules"] = {r: {"digest": dg, "match": it[n]["match"], "observable": it[n]["observable"], "why": it[n]["why"]} for n, (r, dg) in sorted(mine.items(), key=lambda x: str(x[1][0])) if r}
             new["missing"] = missing[c]; d[c] = new; said.append(f"{c}: {sum(x['match'] for x in new['rules'].values())} of {len(new['rules'])} rules accepted, {len(missing[c])} demands missing")
     status.save(f, d); status.save(KEYS / f"{pid}.json", {**k, "used": True}); file.replace(KEYS / file.name)      # a later reader must not find what this one said: one once did, and its reading was thrown away
+    said += report(a["problems"], k["ts"], reader) if a.get("problems") else []
     if bad: raise verify.Fail("\n".join(bad + said))
     return "\n".join(said)
 

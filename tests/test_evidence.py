@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import review, status, verify
+import problems, review, status, verify
 
 GOOD = (ROOT / "tests/fixtures/Trial.lean").read_text(encoding="utf-8")
 R = "FiveG.Trial.lengthMultiple"
@@ -157,8 +157,8 @@ class Reading(unittest.TestCase):
     own = 'abbrev r : Rule Msg where\n  sources := [⟨"29.244", "7.2.2.1"⟩]\n  applies m := 8 ≤ m.bytes.length\n  demands m := m.bytes.length = m.length + 4\n  respected := ⟨[4]⟩\n  broken := ⟨[9]⟩\n  respected_ok := by decide\n  broken_ok := by decide\n\ndef r.watch : Watch r where read := pfcp'
     ev = {"T.r": {"sources": [["29.244", "7.2.2.1"]], "digest": "d", "proved": True, "unobservable": "", "strength": "must", "watched": True, "captures": {}, "own": own, "base": []}}
     def setUp(self):
-        self.t = tempfile.TemporaryDirectory(); d = Path(self.t.name); self.keep = review.DIR, review.KEYS, status.STATUS; review.DIR, review.KEYS, status.STATUS = d / "p", d / "k", d / "s"; self.bites, review.bites = review.bites, lambda own, bad: True
-    def tearDown(self): review.DIR, review.KEYS, status.STATUS = self.keep; review.bites = self.bites; self.t.cleanup()
+        self.t = tempfile.TemporaryDirectory(); d = Path(self.t.name); self.keep = review.DIR, review.KEYS, status.STATUS, problems.FILE; review.DIR, review.KEYS, status.STATUS, problems.FILE = d / "p", d / "k", d / "s", d / "problems.json"; self.bites, review.bites = review.bites, lambda own, bad: True
+    def tearDown(self): review.DIR, review.KEYS, status.STATUS, problems.FILE = self.keep; review.bites = self.bites; self.t.cleanup()
     def answer(self, accept_trap=False, missing=(), **more):
         pid = review.packet("29.244", "7.2.2.1", ev=self.ev); k = status.load(review.KEYS / f"{pid}.json")
         status.save(review.DIR / f"{pid}.answers.json", {"items": {n: {"match": r is not None or accept_trap, "observable": True, "why": "w"} for n, (r, _, _) in k["items"].items()}, "missing": {c: list(missing) for c in k["clauses"]}, **more}); return pid
@@ -200,6 +200,14 @@ class Reading(unittest.TestCase):
         status.save(review.DIR / f"{pid}.answers.json", {"items": {n: {"match": careless(r, c), "observable": True, "why": "w"} for n, (r, _, c) in k["items"].items()}, "missing": {"7.2.2.1": [], "7.2.2.2": []}})
         with self.assertRaisesRegex(verify.Fail, "7.2.2.2: the reader accepted the planted error"): review.submit(pid, "x")
         d = status.load(status.STATUS / "reviews/29.244.json"); self.assertTrue(d["7.2.2.1"]["rules"]["T.r"]["match"]); self.assertEqual((d["7.2.2.2"]["rules"], d["7.2.2.2"]["failed"]), ({}, 1))
+    def test_problems_of_the_text(self):
+        words = " ".join(problems.plain(" ".join(problems.strings(status.tree("29.244")["7.2.2.1"]["blocks"]))).split()[:6]); self.assertGreater(len(words), 10)
+        one = {"kind": "gap", "clauses": ["29.244 7.2.2.1"], "problem": "Nothing is said.", "quote": words}
+        said = review.submit(self.answer(problems=[one, {**one, "problem": "again"}, {**one, "quote": "these words are not there"}, {**one, "kind": "test"}, "odd"]), "x")
+        self.assertIn("1 of 1", said); self.assertIn("problem 29.244/1 added", said); self.assertEqual((said.count("already there"), said.count("badly formed")), (1, 3))
+        e, = status.load(problems.FILE); self.assertEqual((e["check"], e["found_by"], e["quotes"]), ("reported", "reader of 29.244, x", [["29.244 7.2.2.1", words]])); self.assertEqual(list(problems.wrong([e], {})), [])
+        with self.assertRaisesRegex(verify.Fail, "(?s)planted error.*29.244/2 added"): review.submit(self.answer(accept_trap=True, problems=[{**one, "quote": " ".join(words.split()[:2]) + " nowhere"}, {**one, "clauses": ["29.244 7.2.2.2"], "quote": " ".join(problems.plain(" ".join(problems.strings(status.tree("29.244")["7.2.2.2"]["blocks"]))).split()[:6])}]), "x")
+        self.assertEqual(len(status.load(problems.FILE)), 2)
     def test_incomplete_answer(self):
         with self.assertRaisesRegex(verify.Fail, "incomplete"): review.submit(self.answer(items={}), "x")
     def test_out(self):
