@@ -1,8 +1,8 @@
 import FiveG.Sbi.Headers
 
-/-! How the common data types of the services of the 5G core are written down (29.571 5): the form of a value, the attributes of a structured type, and the patterns of the strings. The types themselves are in the tables of `SimpleTypes.lean`, `Enumerations.lean`, `GenericTypes.lean` and `NetworkTypes.lean`.
+/-! How the common data types of the services of the 5G core are written down (29.571 5): the form of a value, the attributes of a structured type, and the patterns of the strings. The types themselves are in the tables of `SimpleTypes.lean`, `Enumerations.lean`, `GenericTypes.lean`, `NetworkTypes.lean`, and for 29.571 5.5 to 5.12 in `QosTypes.lean`, `TraceTypes.lean`, `ServiceTypes.lean`, `MbsTypes.lean` and `ImsTypes.lean`.
 
-To add types, for 29.571 5.5 to 5.12 or for another specification: write new tables with the same structures, and append them to the lists at the end of `Tables.lean`. -/
+To add types for another specification: write new tables with the same structures, and append them to the lists at the end of `Tables.lean`. -/
 namespace FiveG.CommonData
 open FiveG.Sbi
 

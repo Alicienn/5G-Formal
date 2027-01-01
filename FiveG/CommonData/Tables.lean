@@ -2,6 +2,10 @@ import FiveG.CommonData.SimpleTypes
 import FiveG.CommonData.Enumerations
 import FiveG.CommonData.GenericTypes
 import FiveG.CommonData.NetworkTypes
+import FiveG.CommonData.ServiceTypes
+import FiveG.CommonData.TraceTypes
+import FiveG.CommonData.MbsTypes
+import FiveG.CommonData.ImsTypes
 
 /-! All the common data types together, and how a JSON value is held against them (29.571 5). -/
 namespace FiveG.CommonData
@@ -10,10 +14,13 @@ namespace FiveG.CommonData
 
 More types are added here, at the end of each list. -/
 
-def allSimpleTypes : List (String × CommonForm) := genericSimpleTypes ++ nullAndLinks ++ identitySimpleTypes ++ networkSimpleTypes ++ objectsAsText ++ typesFromElsewhere
-def allEnumerations : List CommonEnumeration := genericEnumerations ++ accessEnumerations ++ serviceEnumerations
-def allObjects : List CommonType := genericTypes ++ identityTypes ++ sliceTypes ++ locationTypes ++ areaTypes ++ authorizationTypes ++ trafficTypes ++ sessionTypes
-def allNullables : List (String × String) := nullableSimpleTypes ++ nullableEnumerations ++ nullableObjects
+def allSimpleTypes : List (String × CommonForm) := genericSimpleTypes ++ nullAndLinks ++ identitySimpleTypes ++ networkSimpleTypes ++ objectsAsText ++ typesFromElsewhere ++
+  qosSimpleTypes ++ serviceSimpleTypes ++ traceSimpleTypes ++ mbsSimpleTypes ++ mbsTypesFromElsewhere ++ imsSimpleTypes
+def allEnumerations : List CommonEnumeration := genericEnumerations ++ accessEnumerations ++ serviceEnumerations ++ qosEnumerations ++ barringEnumerations ++ traceEnumerations ++ traceCountEnumerations ++ mbsEnumerations ++ imsEnumerations
+def allObjects : List CommonType := genericTypes ++ identityTypes ++ sliceTypes ++ locationTypes ++ areaTypes ++ authorizationTypes ++ trafficTypes ++ sessionTypes ++
+  qosTypes ++ serviceTypes ++ traceTypes ++ mbsTypes ++ channelTypes ++ imsEventTypes ++ callerTypes
+def allNullables : List (String × String) := nullableSimpleTypes ++ nullableEnumerations ++ nullableObjects ++ nullableQosTypes ++ nullableQosEnumerations ++ nullableQosObjects ++ nullableServiceTypes ++
+  nullableTraceTypes ++ nullableMbsObjects ++ nullableImsTypes
 
 def nullableBase (type : String) : Option String := (allNullables.find? (·.1 == type)).map (·.2)
 /-- The form of a type that is no object, `none` for the others. -/
@@ -125,6 +132,7 @@ def namesIn : CommonForm → List String
   | .mapFrom a b => namesIn a ++ namesIn b
   | _ => []
 example : ((allObjects.flatMap fun t => t.attributes.flatMap fun a => namesIn a.form) ++ allSimpleTypes.flatMap (fun p => namesIn p.2) ++ allNullables.map (·.2)).all typeNames.contains = true := by decide +kernel
+example : typeNames.Nodup := by decide +kernel
 example : fitsType "Tai" (readJson "{\"plmnId\":{\"mcc\":\"123\",\"mnc\":\"45\"},\"tac\":\"0000a1\"}") = true ∧ fitsType "TaiRm" .null = true ∧ fitsType "Tai" .null = false := by decide +kernel
 
 end FiveG.CommonData

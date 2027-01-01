@@ -60,9 +60,9 @@ def nullableObjects : List (String × String) := [
   ("BatteryIndicationRm", "BatteryIndication"), ("AcsInfoRm", "AcsInfo"), ("NssaaStatusRm", "NssaaStatus"), ("TnapIdRm", "TnapId"), ("TwapIdRm", "TwapId"), ("EcsServerAddrRm", "EcsServerAddr"),
   ("SpatialValidityCondRm", "SpatialValidityCond")]
 
-/-- What is needed to recognize a value of the types that the tables use and that are defined elsewhere: in 29.571 5.5, 29.510, 29.572, 29.503 and 29.122. -/
+/-- What is needed to recognize a value of the types that the tables use and that are defined elsewhere: in 29.510, 29.572, 29.503 and 29.122. -/
 def typesFromElsewhere : List (String × CommonForm) := [
-  ("5Qi", .whole (some 0) (some 255)), ("5QiPriorityLevel", .whole (some 1) (some 127)), ("Arp", .anyObject), ("BitRate", words), ("AccessTokenErr", .anyObject), ("AccessTokenReq", .anyObject), ("NoProfileMatchInfo", .anyObject),
+  ("AccessTokenErr", .anyObject), ("AccessTokenReq", .anyObject), ("NoProfileMatchInfo", .anyObject),
   ("NFType", words), ("ServiceName", words), ("DataSetId", words), ("PlmnSnssai", .anyObject), ("GeographicArea", .anyObject), ("CivicAddress", .anyObject), ("ValidTimePeriod", .anyObject), ("ReferenceId", .whole none none),
   ("TimeWindow", .anyObject)]
 /-- The types that 5.2.1A takes from other specifications, each with the one that defines it. -/
