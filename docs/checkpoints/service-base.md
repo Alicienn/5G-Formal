@@ -118,3 +118,7 @@ Protocol, written on 2026-12-30 before any rule: 6.1 without its data model, 6.3
 First reading of 29.509, the same day, by a new reader of Opus 5.5: 111 of 119 clauses without remark, **$4.94**. One rule is refused: `scpNamesTheNewAusf` also demands the instance of the service, which 29.500 only recommends. Missing: that the authentication result is removed in the named cases only, and that no key is given after a failed authentication.
 
 First reading of 29.511, the same day: 17 of 22 clauses without remark, **$1.30**. `answerGivesTheStatus` is refused: it lets the answer carry nothing but the status, where 29.500 allows attributes of a vendor.
+
+# The table of a discovery request
+
+2027-01-01, by an author on Opus 5.6, for **$11.65**: the 39 remarks on 29.500 and 29.510 are settled, none turned down. 103 rules state 29.510 6.2.3.2.3.1, over a table of its 179 parameters; 7 more rules in 29.500, and 2 corrected. 8 readings of 29.500 lapse, none of 29.510. Five problems of the text are reported. Left open: the rules accuse nobody when a profile does not tell whether a parameter matches it.

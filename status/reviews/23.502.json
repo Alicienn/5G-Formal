@@ -358,67 +358,80 @@
  "4.4.3.5": {
   "text": "28556009939b4374",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Pfcp.eachPurposeHasItsProcedure": {
     "digest": "d70665fe1715b16b7d97",
     "match": true,
     "observable": true,
-    "why": "Step 2 has the SMF provision or remove PFDs with a PFD management request, the request the purpose mapping names."
+    "why": "For this clause the merged rule says provisioning or removing PFDs uses the PFD management request (step 2), which is what the text says."
    },
    "FiveG.Pfcp.pfdsAreReplaced": {
     "digest": "50bd2bb35c1fe1228e5c",
     "match": true,
     "observable": true,
-    "why": "Step 3 has the UPF update its PFDs according to the request; the replacement detail per Application Identifier comes from the other sources."
+    "why": "For every application the stored PFDs become those in the request, stay unchanged if the application is not named, and are all deleted by an empty request, which is the update 'according to the request' of step 3 as TS 29.244 clause 6.2.5.3 defines it."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
     "digest": "0c667f2518f0c0d3a1c5",
     "match": true,
     "observable": true,
-    "why": "Step 3 has the UPF acknowledge with a PFD management response; the other requests come from the other sources."
+    "why": "Its part for this clause has the UPF answer the PFD management request with a PFD management response (step 3)."
    },
    "FiveG.UserPlane.associationOptions": {
     "digest": "0f52eb364b09c35a261c",
     "match": true,
     "observable": true,
-    "why": "For this clause the rule allows managing PFD sets of several Application Identifiers in one PFD management request ('can be managed'); the other options come from the other sources."
+    "why": "Its line for this clause allows PFD sets of different Application Identifiers to be managed in one PFD management request ('can'), matching the text as a may for SMF and UPF."
    },
    "FiveG.UserPlane.expiredPfdsAreRemoved": {
     "digest": "3e72cadf4a795e0c7b30",
     "match": true,
     "observable": true,
-    "why": "When the caching timer expires and no active PCC rule refers to the Application Identifier, the SMF informs the UPF to remove its PFDs."
+    "why": "When the caching timer expires and no active PCC rule refers to the Application Identifier, the SMF has the UPF remove its PFDs, as the item says."
    },
    "FiveG.UserPlane.neededPfdsStay": {
     "digest": "f3f7a7dd560ec6dc5b98",
     "match": true,
     "observable": true,
-    "why": "Removal is tied to there being no active PCC rule (or to an update from the NEF), so removing PFDs still needed by an active rule is excluded."
+    "why": "Removal is tied to there being no active PCC rule (or to an NEF update), so removing PFDs while a rule is still active and no update arrived is excluded, as the item says."
    },
    "FiveG.UserPlane.pfdRequestNamesTheApplication": {
     "digest": "ac13f92fb92953ebb7ec",
     "match": true,
     "observable": true,
-    "why": "In each trigger the SMF sends a PFD management request naming the Application Identifier and, when provisioning, the PFDs it has."
+    "why": "In each of the three trigger cases the SMF sends a PFD management request naming the Application Identifier, with the PFDs when it provisions them, as steps 1 and 2 say."
+   },
+   "FiveG.UserPlane.pfdUpdateNeedsAnActiveRule": {
+    "digest": "9cf54380aac29c480cbd",
+    "match": true,
+    "observable": true,
+    "why": "An NEF update triggers the SMF only when there are still active PCC rules in the UPF for the Application Identifier, so passing it on without one is excluded."
    },
    "FiveG.UserPlane.pfdsFollowNewPccRules": {
     "digest": "97179d8b69e65dd6e890",
     "match": true,
     "observable": true,
-    "why": "When a PCC rule is provided for an Application Identifier whose PFDs are not already provided to the UPF, the SMF shall provide them."
+    "why": "When a PCC rule is provided for an Application Identifier whose PFDs are not yet in the UPF, the SMF shall provide them, as the item says."
+   },
+   "FiveG.UserPlane.pfdsStayUntilTheirTimerExpires": {
+    "digest": "3050c67b69da60902437",
+    "match": true,
+    "observable": true,
+    "why": "The SMF removes the PFDs of an Application Identifier with no active PCC rule only when the caching timer expires, so removal before expiry is excluded; the item objects to it, though it leaves out the case where an NEF update was received (see missing)."
    },
    "FiveG.UserPlane.smfActsOnTheN4Session": {
     "digest": "ec1e7be8614035936cc2",
     "match": true,
     "observable": true,
-    "why": "The third trigger has the SMF pass on a PFD update from the NEF (PFDF) while active PCC rules remain in the UPF for the Application Identifier."
+    "why": "Its line for this clause has the SMF pass an NEF PFD update to the UPF when active PCC rules remain in the UPF, as case 3 of step 1 says."
    }
   },
   "missing": [
-   "No item states that the SMF retrieves the PFDs from the NEF (PFDF) when none are cached before providing them for a new PCC rule.",
-   "No item objects to the SMF removing PFDs before the caching timer has expired, although the text ties removal to the timer's expiry with no active PCC rule.",
-   "No item objects to the SMF pushing a PFD update from the NEF (PFDF) to the UPF when no active PCC rule for the Application Identifier remains in the UPF."
+   "No item objects to the SMF removing the PFDs of an Application Identifier with no active PCC rule before the caching timer expires when an NEF update has been received (item 1 excludes that case, and the update case only applies while active PCC rules remain).",
+   "When a PCC rule is provided and no PFDs are cached for the Application Identifier, the SMF retrieves them from the NEF (PFDF) before providing them to the UPF.",
+   "The PFD management procedure is node level, independent of any PDU Session: the request is not bound to an N4 session.",
+   "The SMF provides PFDs to the UPF for a new PCC rule only when they are not already provided, so it does not provision them again when the UPF already holds them."
   ],
   "out": null,
   "failed": 0
@@ -426,35 +439,50 @@
  "4.4.4": {
   "text": "1d3d34dfe070da52",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.UserPlane.chargingIsPausedAndResumed": {
     "digest": "d421422a4cd7454becfb",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "Each line is one obligation of the clause: pause when the trigger is met, stop usage collection in the UPF with usage reporting, H-SMF stop and resume on Start and Stop Pause, data notifications for downlink packets, and unpausing on UpdateSMContext or reachability."
+    "why": "Its triggersDataNotification line asks for a Data Notification on any downlink packet, but the text defers to clause 4.2.3.3, where a notification is due only when there is no AN tunnel, for the first packet of a QoS Flow, and unless the SMF said not to send one; the other lines are right."
    },
    "FiveG.UserPlane.homePauseNeedsToBeEnabled": {
     "digest": "8a8ac8470b584cdf097d",
     "match": true,
     "observable": true,
-    "why": "The PDU Session Charging Pause Enabled indication is what tells the V-SMF that charging at the H-SMF can be paused, so asking the H-SMF to pause without it is excluded."
+    "why": "The V-SMF may have charging at the H-SMF paused only for a PDU Session where the H-SMF indicated the feature as enabled, as the item says."
    },
    "FiveG.UserPlane.homeSmfLearnsOfThePause": {
     "digest": "e6775ccc6807fa746403",
+    "match": false,
+    "observable": true,
+    "why": "It asks the V-SMF to send Start Pause of Charging in every home routed pause, without the condition that the H-SMF enabled the feature for the PDU Session, so it is stronger than the text and clashes with item 18."
+   },
+   "FiveG.UserPlane.pauseNeedsItsTrigger": {
+    "digest": "27f4612d9c0f3343c371",
     "match": true,
     "observable": true,
-    "why": "Step 3 has the V-SMF send a Nsmf_PDUSession_Update request with the Start Pause of Charging indication to the H-SMF in home routed roaming."
+    "why": "The SMF pauses charging when the trigger set by operator policy is met, so pausing without it is excluded, as the item says."
    },
    "FiveG.UserPlane.pauseOptions": {
     "digest": "12613d544ce9697227dc",
     "match": true,
     "observable": true,
-    "why": "The SMF may ask the UPF to limit downlink rate while pausing, and in home routed roaming the H-SMF may indicate to the V-SMF that the feature is enabled."
+    "why": "When pausing, the SMF may ask the UPF to limit the downlink rate, and in home routed roaming the H-SMF may enable the feature for the V-SMF; both are may, as the item has them."
    }
   },
   "missing": [
-   "No item objects to the SMF pausing charging when the operator-policy trigger for pause of charging is not met."
+   "When the SMF pauses charging, towards the UPFs where Usage Reporting is configured it shall modify the Usage Reporting Rules of the PDU Session so that usage collection for charging stops (item 17 rejected).",
+   "The SMF shall pause the charging when the trigger set by operator policy is met (item 17 rejected).",
+   "The H-SMF shall stop any charging and usage monitoring for the PDU Session when it receives 'Start Pause of Charging' in an Nsmf_PDUSession_Update request, and have the H-UPF stop usage collection (item 17 rejected).",
+   "The H-SMF shall resume charging for the PDU Session when it receives 'Stop Pause of Charging' in an Nsmf_PDUSession_Update request (item 17 rejected).",
+   "Whatever the operator policy, downlink packets received at the (V-)UPF shall trigger Data Notifications as described in clause 4.2.3.3, i.e. with its conditions (item 17 rejected).",
+   "The (V-)SMF shall consider a paused PDU Session charging as unpaused when it receives an Nsmf_PDUSession_UpdateSMContext request or a Namf_EventExposure_Notify about UE reachability (item 17 rejected).",
+   "In home routed roaming, when it pauses charging for a PDU Session that the H-SMF enabled, the V-SMF sends an Nsmf_PDUSession_Update request with 'Start Pause of Charging' to the H-SMF (item 15 rejected).",
+   "The H-SMF indicates that the feature is enabled with the 'PDU Session Charging Pause Enabled' indication in the Nsmf_PDUSession_Create Response during PDU Session Establishment.",
+   "No item objects to the H-SMF stopping charging and usage monitoring for a PDU Session without having received 'Start Pause of Charging'.",
+   "No item objects to the H-SMF resuming charging for a paused PDU Session without having received 'Stop Pause of Charging'."
   ],
   "out": null,
   "failed": 0

@@ -1,0 +1,108 @@
+{
+ "5.3.3.1.5.1": {
+  "text": "c367a3ddebfc4458",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.NrPdcp.securityCommandNotCiphered": {
+    "digest": "793e67639af605e8a015",
+    "match": true,
+    "observable": true,
+    "why": "The Direct Security Mode Command is sent integrity protected only, so the sidelink PDCP entity must not cipher the PDU that carries it, which is what use = none for the ciphering step demands."
+   }
+  },
+  "missing": [
+   "Signalling messages that need to be sent before security is established for a connection may be sent with no protection; no item states this permission.",
+   "Once security is established, all signalling messages for that connection are sent integrity protected; no item objects to a signalling message sent without integrity protection after that point.",
+   "Once security is established, all signalling messages other than the Direct Security Mode Command are sent confidentiality protected; no item objects to one sent unciphered after that point.",
+   "The Direct Security Mode Command is sent integrity protected; no item demands integrity protection for it (item 1 only forbids ciphering)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.3.1.5.2": {
+  "text": "22b00f5cae7cc84d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.NrPdcp.sidelinkBearerInput": {
+    "digest": "ee4311f81b4cbd15706c",
+    "match": true,
+    "observable": true,
+    "why": "Bearer[0] to Bearer[4] are the 5 LSB of the LCID, i.e. the LCID modulo 32, with the L2 U2U case left to its own rule in TS 38.323 5.8."
+   },
+   "FiveG.NrPdcp.sidelinkDirection": {
+    "digest": "b98c5e73fdca41f0f137",
+    "match": true,
+    "observable": true,
+    "why": "Direction is 1 for signalling transmitted by the UE that sent the Direct Security Mode Command (sending when it sent it, receiving when the peer sent it) and 0 otherwise, including all user plane data."
+   },
+   "FiveG.NrPdcp.sidelinkKeys": {
+    "digest": "859fb9640fccf951b2db",
+    "match": true,
+    "observable": true,
+    "why": "The key is NRPIK for integrity (this clause) and NRPEK for ciphering (clause 5.3.3.1.5.3, among its sources), as the item demands for sidelink bearers under protection."
+   }
+  },
+  "missing": [
+   "UEs shall implement NIA0, 128-NIA1 and 128-NIA2 and may implement 128-NIA3 for integrity protection of the unicast link.",
+   "The algorithm identifiers of TS 33.501 clause 5.11.1.2 are reused for PC5-S, PC5-RRC and PC5-U, so the configured algorithm number must name the algorithm actually used.",
+   "COUNT[0] to COUNT[31] of the integrity input are filled with the counter value of the PDU; no item checks the COUNT input.",
+   "The receiving UE ensures that received integrity protected signalling and user plane data are not replayed; no item objects to accepting a replayed protected PDU."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.3.1.5.3": {
+  "text": "b1142fdfe2e7ed06",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.NrPdcp.sidelinkBearerInput": {
+    "digest": "ee4311f81b4cbd15706c",
+    "match": true,
+    "observable": true,
+    "why": "Bearer[0] to Bearer[4] for ciphering are the 5 LSB of the LCID, i.e. the LCID modulo 32, outside the L2 U2U case."
+   },
+   "FiveG.NrPdcp.sidelinkDirection": {
+    "digest": "b98c5e73fdca41f0f137",
+    "match": true,
+    "observable": true,
+    "why": "Direction for ciphering is set as for integrity protection: 1 for signalling transmitted by the UE that sent the Direct Security Mode Command, 0 otherwise."
+   },
+   "FiveG.NrPdcp.sidelinkKeys": {
+    "digest": "859fb9640fccf951b2db",
+    "match": true,
+    "observable": true,
+    "why": "The ciphering key is NRPEK, and the integrity key NRPIK as clause 5.3.3.1.5.2 says, which is what the item demands."
+   }
+  },
+  "missing": [
+   "UEs shall implement NEA0, 128-NEA1 and 128-NEA2 and may implement 128-NEA3 for ciphering of the unicast link.",
+   "The algorithm identifiers of TS 33.501 clause 5.11.1.1 are reused for PC5-S, PC5-RRC and PC5-U, so the configured algorithm number must name the algorithm actually used.",
+   "COUNT[0] to COUNT[31] of the ciphering input are filled with the counter value of the PDU; no item checks the COUNT input."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.3.1.5.4": {
+  "text": "d1f2a158eff9a8f0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.NrPdcp.protectedHasSession": {
+    "digest": "38b970ce26ecdd553b12",
+    "match": true,
+    "observable": true,
+    "why": "The Key ID in the header of a protected sidelink PDCP PDU shall be set to the KNRP-sess ID in use, which is what written = expected demands."
+   }
+  },
+  "missing": [
+   "The PDCP header carries the least significant bits of the counter as the SN; no item checks that the SN matches the COUNT used.",
+   "A MAC is carried when integrity protection is activated, and none when it is not; no item checks its presence or absence.",
+   "The payload and the MAC are ciphered when confidentiality protection is activated; no item checks that the ciphering covers these fields and not the header."
+  ],
+  "out": null,
+  "failed": 0
+ }
+}

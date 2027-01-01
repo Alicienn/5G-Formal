@@ -1,11 +1,11 @@
 {
  "rules": {
-  "written": 8823,
-  "proved": 8823,
-  "seen": 275,
+  "written": 8933,
+  "proved": 8933,
+  "seen": 278,
   "contradicted": 11,
-  "reader": 6916,
-  "confirmed": 236
+  "reader": 6992,
+  "confirmed": 239
  },
  "later": {
   "Conformance tests": "They test rules stated elsewhere. Kept to cross-check our rules.",
@@ -5608,7 +5608,7 @@
       ]
      ],
      [
-      "When the SMF allocates the address from its own pool, the pool must be the one that corresponds to the selected PDU Session Anchor UPF; no item checks the pool against the anchor."
+      "No item objects when the UPF gives DNS server information outside the allocation of a UE IP address, which is the only time the text allows it."
      ]
     ],
     [
@@ -6839,9 +6839,9 @@
       ]
      ],
      [
-      "For a buffering action the FAR may also ask for a notification of the first buffered and/or first discarded packet, and for a drop action a notification of the discarded packet may be requested; no item allows this.",
-      "A list of transport level marking values per PDU Set Importance is given only in the downlink direction; no item objects to such a list in an uplink FAR.",
-      "Header Handling Reporting may include Reporting suggestion information and a One time Report indication; no item allows this."
+      "No item requires the UPF to construct and send end marker packets as in clause 5.8.1 when the FAR instructs it to.",
+      "No item requires the UPF to mark outgoing packets with the transport level marking as the FAR provides it: an explicit value, a value derived from the incoming packet, or a value by PDU Set Importance.",
+      "No item restricts the destination interface to access side, core side, SMF, N6-LAN or 5G VN internal, the Header Handling Action to Detect, Remove, Replace or Insert, or the Header Handling Condition to first match or every match."
      ]
     ],
     [
@@ -7298,9 +7298,10 @@
       ]
      ],
      [
-      "No item states that the SMF retrieves the PFDs from the NEF (PFDF) when none are cached before providing them for a new PCC rule.",
-      "No item objects to the SMF removing PFDs before the caching timer has expired, although the text ties removal to the timer's expiry with no active PCC rule.",
-      "No item objects to the SMF pushing a PFD update from the NEF (PFDF) to the UPF when no active PCC rule for the Application Identifier remains in the UPF."
+      "No item objects to the SMF removing the PFDs of an Application Identifier with no active PCC rule before the caching timer expires when an NEF update has been received (item 1 excludes that case, and the update case only applies while active PCC rules remain).",
+      "When a PCC rule is provided and no PFDs are cached for the Application Identifier, the SMF retrieves them from the NEF (PFDF) before providing them to the UPF.",
+      "The PFD management procedure is node level, independent of any PDU Session: the request is not bound to an N4 session.",
+      "The SMF provides PFDs to the UPF for a new PCC rule only when they are not already provided, so it does not provision them again when the UPF already holds them."
      ]
     ],
     [
@@ -7329,7 +7330,16 @@
       ]
      ],
      [
-      "No item objects to the SMF pausing charging when the operator-policy trigger for pause of charging is not met."
+      "When the SMF pauses charging, towards the UPFs where Usage Reporting is configured it shall modify the Usage Reporting Rules of the PDU Session so that usage collection for charging stops (item 17 rejected).",
+      "The SMF shall pause the charging when the trigger set by operator policy is met (item 17 rejected).",
+      "The H-SMF shall stop any charging and usage monitoring for the PDU Session when it receives 'Start Pause of Charging' in an Nsmf_PDUSession_Update request, and have the H-UPF stop usage collection (item 17 rejected).",
+      "The H-SMF shall resume charging for the PDU Session when it receives 'Stop Pause of Charging' in an Nsmf_PDUSession_Update request (item 17 rejected).",
+      "Whatever the operator policy, downlink packets received at the (V-)UPF shall trigger Data Notifications as described in clause 4.2.3.3, i.e. with its conditions (item 17 rejected).",
+      "The (V-)SMF shall consider a paused PDU Session charging as unpaused when it receives an Nsmf_PDUSession_UpdateSMContext request or a Namf_EventExposure_Notify about UE reachability (item 17 rejected).",
+      "In home routed roaming, when it pauses charging for a PDU Session that the H-SMF enabled, the V-SMF sends an Nsmf_PDUSession_Update request with 'Start Pause of Charging' to the H-SMF (item 15 rejected).",
+      "The H-SMF indicates that the feature is enabled with the 'PDU Session Charging Pause Enabled' indication in the Nsmf_PDUSession_Create Response during PDU Session Establishment.",
+      "No item objects to the H-SMF stopping charging and usage monitoring for a PDU Session without having received 'Start Pause of Charging'.",
+      "No item objects to the H-SMF resuming charging for a paused PDU Session without having received 'Stop Pause of Charging'."
      ]
     ]
    ]
@@ -59513,7 +59523,7 @@
       ]
      ],
      [
-      "Core network GTPv1-U endpoints need not perform IP routing functions on the inner IP packet beyond those stated (a permission); no accepted item gives it, since item 6 lacks the core-only scope."
+      "No accepted item states the permission that core GTPv1-U tunnel endpoints need not perform IP routing functions on the inner IP packet beyond those stated in the text (item 10 would, but its watch treats every node as core)."
      ]
     ],
     [
@@ -59626,9 +59636,7 @@
        "checked"
       ]
      ],
-     [
-      "Only one C-TEID shall be allocated per MBMS bearer service or MBS session, so a session must not have several C-TEIDs; item 23 only checks the converse, one session per C-TEID."
-     ]
+     []
     ],
     [
      "4.3.0",
@@ -61618,8 +61626,8 @@
    "status": "in progress",
    "clauses": 196,
    "todo": 2,
-   "written": 9,
-   "checked": 183,
+   "written": 14,
+   "checked": 178,
    "confirmed": 2,
    "out": 0,
    "words": 80321,
@@ -61757,6 +61765,10 @@
        "checked"
       ],
       [
+       "FiveG.Sbi.conditionalHeadersFitTheMethod",
+       "checked"
+      ],
+      [
        "FiveG.Sbi.mandatoryHeadersAreProcessed",
        "checked"
       ],
@@ -61818,6 +61830,10 @@
        "checked"
       ],
       [
+       "FiveG.Sbi.hexadecimalLettersHaveNoCase",
+       "checked"
+      ],
+      [
        "FiveG.Sbi.percentEncodingIsForOthers",
        "checked"
       ],
@@ -61836,6 +61852,10 @@
      [
       [
        "FiveG.Sbi.configuredNetworkIsSaid",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.confinedHeadersStayInPlace",
        "checked"
       ],
       [
@@ -61943,6 +61963,10 @@
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.newApiRootComesFromTheSelectingScp",
        "checked"
       ]
      ],
@@ -62503,6 +62527,10 @@
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
        "confirmed"
+      ],
+      [
+       "FiveG.Sbi.consumerHeadersStayInPlace",
+       "checked"
       ],
       [
        "FiveG.Sbi.idempotencyKeyIsForNonIdempotent",
@@ -65673,7 +65701,7 @@
     ],
     [
      "6.10.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.consumerGivesTheFactors",
@@ -65812,6 +65840,10 @@
      "6.10.3.5",
      "written",
      [
+      [
+       "FiveG.Sbi.alternateChfIsTheOtherOne",
+       "checked"
+      ],
       [
        "FiveG.Sbi.alternateChfMayBeNamed",
        "checked"
@@ -65960,7 +65992,7 @@
     ],
     [
      "6.10.6",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.consumerGivesTheFactors",
@@ -66059,6 +66091,10 @@
      "6.10.8.2",
      "written",
      [
+      [
+       "FiveG.Sbi.failingServerNamesItself",
+       "checked"
+      ],
       [
        "FiveG.Sbi.failureGetsItsRejection",
        "checked"
@@ -66179,7 +66215,7 @@
     ],
     [
      "6.10.10.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.failureGetsItsRejection",
@@ -66333,7 +66369,7 @@
     ],
     [
      "6.10.11.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.failureGetsItsRejection",
@@ -66356,7 +66392,7 @@
     ],
     [
      "6.10.11.2.2A",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.failureGetsItsRejection",
@@ -70269,6 +70305,10 @@
        "checked"
       ],
       [
+       "FiveG.Nrf.seppHasNoOtherServices",
+       "checked"
+      ],
+      [
        "FiveG.Nrf.setIdentityMayBeLearned",
        "checked"
       ],
@@ -71795,6 +71835,10 @@
       ],
       [
        "FiveG.Nrf.scpStatusStaysInThePlmn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.seppHasNoOtherServices",
        "checked"
       ],
       [
@@ -73688,6 +73732,410 @@
      "written",
      [
       [
+       "FiveG.Nrf.allDefaultSubscriptionsAreReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.allVendorFeaturesAreReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.asManyTaisAsPossibleAreServed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.ausfAndUdmAreFoundByUser",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.backupAmfsReplaceAnAmf",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.bestLocalityIsPreferred",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.centralNsacfIsForTheWholePlmn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.companionsHaveTheRightContent",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.completeResultIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.completeResultMayBeStoredOrShortened",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.complexQueryMayBeSupported",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.complexQueryRelatesTheParameters",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryErrorsGiveTheReason",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryFeaturesAreTold",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryHeadersAreUsable",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryNamesBothTypes",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryParametersAreTrue",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryParametersHaveTheirCompanions",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryParametersHaveTheirForm",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryParametersSuitTheTarget",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryRequestHasNoBody",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryRequestMayHaveHeaders",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryResultIsASearchResult",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryResultMayBeEncoded",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryResultMayBeRedirected",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.equivalentServiceSetsAreAdded",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.everyListedInstanceIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.everyNamedServiceIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.excludedInstancesAreLeftOut",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.falseRequesterIsAnInvalidClient",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.featureIsRequiredOrPreferred",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.firstChoicesComeFirst",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.forbiddenDiscoveryGets403",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.holderOfTheProfileIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.homeKeyIsForTheOwnPlmn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.homeNrfUriIsPassedOn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.ignoredParametersExcludeNothing",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.intermediaryMayAskForMore",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.intermediateSmfIsInserted",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.limitIsKept",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.localityMayComeFromTheUpf",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.localityRanksAreCounted",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.matchingProfilesAreFound",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.mbSmfOfTheSessionIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.missingParameterIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.namedServicesAreDistinct",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.notesLetParametersBeUsed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.onlyAdmittedRequestersFindAnNf",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.onlyNamedServicesAreReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.onlyTheFirstPlmnCounts",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherClientTypesMayBeServed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherFeaturesMayBeTold",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherLocalitiesHaveLowerPriority",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherPlmnIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherProfilesMayBeReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.ownNetworkMayBeNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.ownSnpnServesAnExternalHolder",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.packetInspectionShouldBePreferred",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.partOfTheTaisMayBeServed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.partnerNrfMayGetTheDiscovery",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.payloadStaysWithinTheLimit",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.pcscfByUserNeedsTheFeature",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.pfcpFeatureHasItsParameter",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.precedenceGivesThePriority",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.precedenceOfPreferencesIsUsed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.precedenceOrdersThePreferences",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.preferredProfilesAreReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.prioritiesMayFollowTheLocality",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.redirectionNamesTheResource",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.requesterDomainStaysInThePlmn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.requesterSlicesAreThoseOfTheTarget",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.requesterTellsWhoItIs",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.returnedPlmnSlicesAreThoseAskedFor",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.returnedProfilesMatchTheQuery",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.returnedSlicesAreThoseAskedFor",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.roamingProducersAreInOrder",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.serviceSetIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.sharedSmfMayBeFoundByPlace",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.sharingValuesAreConfigured",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.silentRequesterFindsOpenNfs",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.silentRequesterMayBeRejected",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.silentUpfsMayBeReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.snpnRequesterIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.snpnTargetIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.someParametersAreForIntermediaries",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.someParametersExcludeEachOther",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.targetParametersMayBeGiven",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.targetPlmnIsInTheDnn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.targetPlmnIsResolved",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.targetPlmnMayBeLeftOutBetweenNrfs",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.typeInformationKeepsAllSlices",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unknownSearchGets404",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unneededFeaturesAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unroutableDiscoveryMayGet404",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unservedTaisAreListed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unsupportedComplexQueryIsRejected",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unsupportedParameterIsNoError",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.vendorFeaturesArePreferred",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.vflClientsTogetherHaveTheFeatures",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.visitedSmfNeedsOtherCriteria",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.wantedPlmnIsNamed",
+       "checked"
+      ],
+      [
        "FiveG.Sbi.crossPlmnFactorsAreThere",
        "checked"
       ],
@@ -74422,6 +74870,10 @@
       ],
       [
        "FiveG.Nrf.bootstrapMayTellStatusAndFeatures",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.oauth2RequirementIsTrue",
        "checked"
       ]
      ],
@@ -80174,7 +80626,12 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Signalling messages that need to be sent before security is established for a connection may be sent with no protection; no item states this permission.",
+      "Once security is established, all signalling messages for that connection are sent integrity protected; no item objects to a signalling message sent without integrity protection after that point.",
+      "Once security is established, all signalling messages other than the Direct Security Mode Command are sent confidentiality protected; no item objects to one sent unciphered after that point.",
+      "The Direct Security Mode Command is sent integrity protected; no item demands integrity protection for it (item 1 only forbids ciphering)."
+     ]
     ],
     [
      "5.3.3.1.5.2",
@@ -80193,7 +80650,12 @@
        "checked"
       ]
      ],
-     []
+     [
+      "UEs shall implement NIA0, 128-NIA1 and 128-NIA2 and may implement 128-NIA3 for integrity protection of the unicast link.",
+      "The algorithm identifiers of TS 33.501 clause 5.11.1.2 are reused for PC5-S, PC5-RRC and PC5-U, so the configured algorithm number must name the algorithm actually used.",
+      "COUNT[0] to COUNT[31] of the integrity input are filled with the counter value of the PDU; no item checks the COUNT input.",
+      "The receiving UE ensures that received integrity protected signalling and user plane data are not replayed; no item objects to accepting a replayed protected PDU."
+     ]
     ],
     [
      "5.3.3.1.5.3",
@@ -80212,7 +80674,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "UEs shall implement NEA0, 128-NEA1 and 128-NEA2 and may implement 128-NEA3 for ciphering of the unicast link.",
+      "The algorithm identifiers of TS 33.501 clause 5.11.1.1 are reused for PC5-S, PC5-RRC and PC5-U, so the configured algorithm number must name the algorithm actually used.",
+      "COUNT[0] to COUNT[31] of the ciphering input are filled with the counter value of the PDU; no item checks the COUNT input."
+     ]
     ],
     [
      "5.3.3.1.5.4",
@@ -80223,7 +80689,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The PDCP header carries the least significant bits of the counter as the SN; no item checks that the SN matches the COUNT used.",
+      "A MAC is carried when integrity protection is activated, and none when it is not; no item checks its presence or absence.",
+      "The payload and the MAC are ciphered when confidentiality protection is activated; no item checks that the ciphering covers these fields and not the header."
+     ]
     ]
    ]
   },
@@ -81608,8 +82078,8 @@
    "status": "in progress",
    "clauses": 33,
    "todo": 0,
-   "written": 7,
-   "checked": 26,
+   "written": 2,
+   "checked": 31,
    "confirmed": 0,
    "out": 0,
    "words": 3978,
@@ -81764,9 +82234,7 @@
       ]
      ],
      [
-      "Several SDAP entities may be defined for a UE.",
-      "Reflective QoS flow to DRB mapping is performed only if the DL SDAP header is configured: no item objects when a PDU from a DRB without DL header changes a stored rule.",
-      "The transmitting side constructs the data PDU that corresponds to the SDU: no item says this for a DL PDU with SDAP header (one header octet, then the SDU)."
+      "No accepted item enforces 'there is no SDAP header for MRB' for an MRB outside an MBS-session entity (for example a multicast MRB of a PDU-session entity): RRC may configure it with an SDAP header unchallenged."
      ]
     ],
     [
@@ -81950,8 +82418,7 @@
       ]
      ],
      [
-      "Reflective mapping is performed only for a PDU from a DRB configured with the SDAP header: no item objects when a PDU from a DRB without it changes a stored rule or triggers an end marker.",
-      "RQI handling is performed only for a PDU from a DRB configured with the SDAP header: no item objects when NAS is informed without such a PDU with RQI set to 1."
+      "No accepted item catches a receiving entity that gets a DL PDU with RQI set to 1 on a DRB with header and never informs NAS of the RQI and QFI (RQI handling per clause 5.4)."
      ]
     ],
     [
@@ -81998,7 +82465,7 @@
     ],
     [
      "5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.markerOnlyThen",
@@ -82025,13 +82492,11 @@
        "checked"
       ]
      ],
-     [
-      "The end-marker on the default DRB is due only if the SDAP entity was already established; no item objects to one sent when the rule comes with the entity's first configuration, since the marker items read nothing before the entity exists."
-     ]
+     []
     ],
     [
      "5.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.markerOnlyThen",
@@ -82096,7 +82561,7 @@
     ],
     [
      "5.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.markerOnlyThen",
@@ -82123,9 +82588,7 @@
        "checked"
       ]
      ],
-     [
-      "The same holds for sidelink unicast: no item objects to an end-marker on the default SL-DRB sent when the rule comes with the entity's first configuration."
-     ]
+     []
     ],
     [
      "5.5.2",
@@ -82159,7 +82622,7 @@
     ],
     [
      "6.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.deliversOnlyData",
@@ -82229,7 +82692,7 @@
     ],
     [
      "6.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.deliversFromMrb",
@@ -82697,8 +83160,8 @@
    "status": "in progress",
    "clauses": 349,
    "todo": 344,
-   "written": 4,
-   "checked": 1,
+   "written": 2,
+   "checked": 3,
    "confirmed": 0,
    "out": 0,
    "words": 93983,
@@ -82711,14 +83174,27 @@
      [
       [
        "FiveG.E1ap.collectionStartsReporting",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "No item requires the gNB-CU-CP to send a request with registration stop in order to stop reporting, nor objects to sending it for any purpose other than starting or stopping reporting.",
+      "On registration start the gNB-CU-UP shall initiate the requested information reporting according to the parameters given in the request.",
+      "On registration stop the gNB-CU-UP shall stop all measurements and terminate the reporting (no further DATA COLLECTION UPDATE for that measurement).",
+      "If the gNB-CU-UP can provide all of the requested information it shall initiate the reporting as requested and respond with DATA COLLECTION RESPONSE.",
+      "If it can provide some but not all of the requested information it shall initiate reporting for the admitted information and include the Node Measurement Initiation Result List IE in DATA COLLECTION RESPONSE.",
+      "The gNB-CU-UP shall report only once unless a periodicity is requested in the Reporting Periodicity for Data Collection IE; no item objects to repeated reports without it.",
+      "When registration is start and one or more UE performance metrics are requested, the UE Performance Collection Configuration IE shall be included.",
+      "The gNB-CU-UP shall take the UE Performance Collection Configuration IE into account when configuring UE performance collection and reporting.",
+      "The gNB-CU-UP shall terminate UE performance collection when the time since successful bearer context establishment equals the Collection Time Duration for UE Performance, or when all established bearers are suspended or released.",
+      "The UE performance result may be reported periodically during the Collection Time Duration via DATA COLLECTION UPDATE messages.",
+      "After UE performance collection is terminated, its result shall be reported in the next available DATA COLLECTION UPDATE message.",
+      "DATA COLLECTION UPDATE shall include Average Packet Delay, Average Packet Drop DL and Average Packet Loss UL when the first, second or third bit of Report Characteristics is set and the object is admitted; no item objects to including them when the bit was not set or the object not admitted."
+     ]
     ],
     [
      "9.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.E1ap.collectionCharacteristicsOnlyToStart",
@@ -82780,7 +83256,7 @@
     ],
     [
      "9.2.1.23",
-     "written",
+     "checked",
      [
       [
        "FiveG.E1ap.collectionAveragingWindow",
@@ -82863,14 +83339,17 @@
      [
       [
        "FiveG.E1ap.collectionType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.E1ap.updateType",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "The Message Type must uniquely identify every other E1AP message too (for example DATA COLLECTION RESPONSE, DATA COLLECTION FAILURE and DATA COLLECTION UPDATE), but only two messages are covered.",
+      "The Message Type, with its Procedure Code (0..255) and Type of Message, is mandatory in every E1AP message; no item states this for messages in general."
+     ]
     ]
    ]
   },
@@ -85616,8 +86095,8 @@
    "status": "in progress",
    "clauses": 191,
    "todo": 101,
-   "written": 12,
-   "checked": 78,
+   "written": 7,
+   "checked": 83,
    "confirmed": 0,
    "out": 0,
    "words": 179373,
@@ -85804,7 +86283,8 @@
       ]
      ],
      [
-      "For SI or SIB1 request with ra-AssociationPeriodIndex and si-RequestPeriod (or the SIB1 equivalents) configured, the PRACH occasion must be the next available one in that association period of the request period; the occasion rule only compares beam, RO type and repetition number."
+      "The PRACH occasion must be the next available one allowed by ra-ssb-OccasionMaskIndex, ssb-SharedRO-MaskIndex, or the mask from the PDCCH or the LTM Cell Switch Command; item 3 checks only the beam, RO type and repetition number.",
+      "With RO_TYPE 2nd-RO, no sbfd-RACH-SingleConfig or sbfd-RACH-DualConfig, and the CCCH condition false, group A must be selected; item 7 leaves the group unchecked in that case."
      ]
     ],
     [
@@ -85841,7 +86321,9 @@
       ]
      ],
      [
-      "For contention-free 2-step RA the PUSCH occasion must be the one in msgA-CFRA-PUSCH given by msgA-PUSCH-Resource-Index for the selected SSB; no item checks which PUSCH occasion is chosen."
+      "The PRACH occasion must be the next available one allowed by msgA-SSB-SharedRO-MaskIndex, ra-ssb-OccasionMaskIndex or ssb-SharedRO-MaskIndex.",
+      "For a contention-based preamble the PUSCH occasion must correspond to the selected preamble and PRACH occasion per TS 38.213 clause 8.1A; only its validity is checked.",
+      "For a contention-based preamble the MSGA UL grant must follow the PUSCH configuration of the selected preamble group."
      ]
     ],
     [
@@ -86028,7 +86510,9 @@
       ]
      ],
      [
-      "After an RO type switch with sbfd-RACH-DualConfig, PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI must be re-initialized as in 5.1.1a for the new set; no item checks the new values, and the RO type rule takes whatever step is set."
+      "Item 20 leaves out RA initiated by a PDCCH order for an LTM candidate cell, for which the text still sets the response window start.",
+      "PDCCH monitoring for the RA-RNTI or on recoverySearchSpaceId while the window runs is checked only when an omission of monitoring is reported.",
+      "No item objects to processing the TA command, the UL grant or TEMPORARY_C-RNTI of a RAR whose subPDUs do not match the transmitted PREAMBLE_INDEX."
      ]
     ],
     [
@@ -86156,8 +86640,7 @@
       ]
      ],
      [
-      "After an RO type switch with sbfd-RACH-DualConfig, PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI must be re-initialized as in 5.1.1a for the new set; no item checks the new values.",
-      "On ra-ContentionResolutionTimer expiry on a non-terrestrial network, the TEMPORARY_C-RNTI is discarded and Contention Resolution is not successful only if no PDCCH to the TC-RNTI granting a Msg3 retransmission came after the timer started; no item objects when this is done although such a PDCCH came."
+      "No item objects to stopping ra-ContentionResolutionTimer or discarding TEMPORARY_C-RNTI upon a C-RNTI PDCCH that does not resolve the contention (e.g. without a new UL grant for a MAC- or RRC-initiated procedure)."
      ]
     ],
     [
@@ -86253,15 +86736,13 @@
       ]
      ],
      [
-      "On expiry of the PTAG timeAlignmentTimer the NTA of all TAGs must be maintained; the case checks only the NTA of the expired TAG.",
-      "When a conditional LTM cell switch is triggered for a CLTM candidate cell without two TAGs whose ltm-TimeAlignmentTimer is not running, and the TA has been measured, the measured TA must be applied for the PTAG and its timer started; the case reader produces no case for this.",
-      "For a contention-based TAC with SI request, the timeAlignmentTimer is stopped only after HARQ feedback is sent for the MAC PDU with the UE Contention Resolution Identity MAC CE; no item checks this ordering.",
-      "For the multi-panel SDM scheme, no PUSCH may be sent on a Serving Cell if any TCI state used is associated with a TAG whose timeAlignmentTimer is not running; no item checks it."
+      "For a Serving Cell with two TAGs, the UE Initiated Report Indication on PUCCH is forbidden when the cell belongs to a TAG whose timer is not running even if the other TAG's timer runs; item 59 requires only one running TAG.",
+      "The TA actions for a conditional LTM cell switch indicated by upper layers (clause 5.36.3) are not watched, only a triggered switch."
      ]
     ],
     [
      "5.2a",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.noUplinkWithoutSync",
@@ -86291,7 +86772,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The stop of the ltm timers and release of the stored TA when all execution conditions of a CLTM candidate configuration are released are not covered; only release of the configuration is."
+     ]
     ],
     [
      "5.3.1",
@@ -86346,7 +86829,7 @@
     ],
     [
      "5.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.tbAllocation",
@@ -86357,13 +86840,11 @@
        "checked"
       ]
      ],
-     [
-      "No item requires the TB to be allocated at all when a downlink assignment has been indicated; both versions only check where an allocation goes."
-     ]
+     []
     ],
     [
      "5.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.dlNdiComparison",
@@ -86390,9 +86871,7 @@
        "checked"
       ]
      ],
-     [
-      "No item states that NDIs received for the Temporary C-RNTI are ignored when judging whether the NDI for the C-RNTI has been toggled."
-     ]
+     []
     ],
     [
      "5.3.3",
@@ -86502,7 +86981,8 @@
       ]
      ],
      [
-      "No item states that NDIs received in uplink grants for the Temporary C-RNTI are ignored when judging whether the NDI has been toggled."
+      "For a retransmission, ignoring the grant in the listed cases (CS-RNTI with empty buffer, bundle without MAC PDU, overlap with a RAR or MSGA grant, overlap with a PDCCH grant with the sTx-2Panel coresetPoolIndex rule, non-prioritized grant with lch-basedPrioritization), and otherwise delivering the grant and redundancy version and instructing a retransmission.",
+      "The configured-grant timers must start at the beginning of the first symbol of the PUSCH transmission."
      ]
     ],
     [
@@ -87265,7 +87745,7 @@
     ],
     [
      "5.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.resetBfi",
@@ -87300,15 +87780,11 @@
        "checked"
       ]
      ],
-     [
-      "No item requires SBj of each logical channel to be initialised to zero when Sidelink resource allocation mode 1 is configured, nor the NDIs of all HARQ process IDs for Sidelink mode 1 PDCCH monitoring to be set to 0.",
-      "No item requires the reset to cancel triggered Sidelink consistent LBT failure, Sidelink BSR, configured sidelink grant confirmation and SL-PRS resource request, nor to clear configured sidelink grants.",
-      "No item covers the Sidelink specific reset for a PC5-RRC connection (flush and free its Sidelink processes, cancel its SR, SL-BSR, SL-PRS request, SL-CSI, SL DRX command and IUC procedures, stop its timers, reset numConsecutiveDTX, initialise its SBj)."
-     ]
+     []
     ],
     [
      "5.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.sidelinkRestDiscard",
@@ -87327,9 +87803,7 @@
        "checked"
       ]
      ],
-     [
-      "No item covers MAC PDUs received on SL-SCH: discarding the subPDU with a reserved LCID for broadcast or groupcast or an unconfigured LCID, and discarding it and all remaining subPDUs for a reserved LCID for unicast."
-     ]
+     []
     ],
     [
      "5.14",
