@@ -97,6 +97,8 @@ def measTakes (term source : String) : Act := rcfAct measTaking term [("source",
 /-- Fact: no cell individual offset is configured for the cell of this variable. Fact: the UE measures this quantity of a relay UE, SL-RSRP or SD-RSRP. -/
 def measNoOffset (term : String) : Act := configuredWith "no cell individual offset for the cell of the variable" term
 def measRelayBy (quantity : String) : Act := configuredWith "relay UE measured by" quantity
+/-- Fact: in a CHO with candidate SCGs, the serving PSCell is a candidate PSCell for the CondEvent A4, and this evaluation is about it. -/
+def measPsCellIsCandidate := configuredWith "the serving PSCell as the candidate PSCell of this CondEvent A4, in a CHO with candidate SCGs"
 /-! The places. A result is always the one without any offset. -/
 def measResult (of : String) : String := "measurement result, without offset, of " ++ of
 def measNrReport (f : String) : String := f ++ " of reportConfigNR"
@@ -113,7 +115,7 @@ def measNrEvents : List String := ["A3", "A4", "A5", "A3H1", "A3H2", "A4H1", "A4
 def measRatOffsets : List String := ["eutra-Q-OffsetRange of the measObjectEUTRA of the neighbour cell", "utra-FDD-Q-OffsetRange of the measObjectUTRA-FDD of the neighbour cell"]
 def measResultSources : MeasSources :=
   [(["A1"], "Ms", [measResult "the NR serving cell of the measObjectNR", measResult "the NR serving cell of the csi-LoggedMeasurementEventTriggerConfig"]), (["A2"], "Ms", [measResult "the NR serving cell of the measObjectNR", measResult "the NR serving cell of the csi-LoggedMeasurementEventTriggerConfig"]),
-   (["A3", "A5", "A6", "A3H1", "A3H2", "A4H1", "A4H2", "A5H1", "A5H2"], "Mn", [measResult measNeighbourCell]), (["A4"], "Mn", [measResult measNeighbourCell, measResult "the serving PSCell, as a candidate PSCell of a CHO with candidate SCGs"]),
+   (["A3", "A5", "A6", "A3H1", "A3H2", "A4H1", "A4H2", "A5H1", "A5H2"], "Mn", [measResult measNeighbourCell]), (["A4"], "Mn", [measResult measNeighbourCell]),
    (["A3", "A5", "A3H1", "A3H2", "A5H1", "A5H2"], "Mp", [measResult "the SpCell"]), (["A6"], "Ms", [measResult "the SCell of the measObjectNR"]), (["B1", "B2"], "Mn", [measResult "the inter-RAT neighbour cell"]), (["B2", "Y1"], "Mp", [measResult "the PCell"]),
    (["I1"], "Mi", [measResult "the interference"]), (["C1", "C2"], "Ms", [measResult "the channel busy ratio of the transmission resource pool"]), (["X1", "X2", "Z1"], "Mr", [measResult "the serving L2 U2N Relay UE"]), (["X1"], "Mn", [measResult "the NR cell"]),
    (["Y1", "Y2"], "Mr", [measResult "the candidate L2 U2N Relay UE"]), (["Z1"], "Mn", [measResult "the candidate L2 U2N Relay UE"]), (["H1", "H2", "A3H1", "A3H2", "A4H1", "A4H2", "A5H1", "A5H2"], "Ms", ["altitude of the Aerial UE relative to the sea level"]),
@@ -128,7 +130,7 @@ def measOffsetSources : MeasSources :=
 def measHysteresisSources : MeasSources :=
   [(["A1", "A2"], "Hys", [measNrReport "hysteresis", measCsiReport "hysteresis"]), (["A3", "A4", "A5", "A6", "I1", "X1", "X2"], "Hys", [measNrReport "hysteresis"]), (["B1", "B2", "Y1", "Y2", "Z1"], "Hys", [measRatReport "hysteresis"]), (["C1", "C2"], "Hys", [measSlReport "hysteresis"]),
    (["D1", "D2"], "Hys", [measNrReport "hysteresisLocation"]), (["H1"], "Hys", [measNrReport "h1-Hysteresis"]), (["H2"], "Hys", [measNrReport "h2-Hysteresis"]), (["A3H1", "A4H1", "A5H1"], "Hys2", [measNrReport "h1-Hysteresis"]), (["A3H2", "A4H2", "A5H2"], "Hys2", [measNrReport "h2-Hysteresis"]),
-   (["A3H1", "A3H2"], "Hys1", [measNrReport "a3-Hysteresis", measNrReport "hysteresis"]), (["A4H1", "A4H2"], "Hys1", [measNrReport "a4-Hysteresis"]), (["A5H1", "A5H2"], "Hys1", [measNrReport "a5-Hysteresis", measNrReport "hysteresis"])]
+   (["A3H1", "A3H2"], "Hys1", [measNrReport "a3-Hysteresis"]), (["A4H1", "A4H2"], "Hys1", [measNrReport "a4-Hysteresis"]), (["A5H1", "A5H2"], "Hys1", [measNrReport "a5-Hysteresis"])]
 def measThresholdSources : MeasSources :=
   [(["A1"], "Thresh", [measNrReport "a1-Threshold", measCsiReport "a1-Threshold"]), (["A2"], "Thresh", [measNrReport "a2-Threshold", measCsiReport "a2-Threshold"]), (["A4"], "Thresh", [measNrReport "a4-Threshold"]), (["A4H1", "A4H2"], "Thresh1", [measNrReport "a4-Threshold"]),
    (["A5", "A5H1", "A5H2"], "Thresh1", [measNrReport "a5-Threshold1"]), (["A5", "A5H1", "A5H2"], "Thresh2", [measNrReport "a5-Threshold2"]), (["B1"], "Thresh", [measRatReport "b1-ThresholdEUTRA", measRatReport "b1-ThresholdUTRA-FDD"]),
@@ -143,10 +145,11 @@ def measSourceTable : MeasSources := measResultSources ++ measOffsetSources ++ m
 def measSourcesOf {l : List Act} (x : RrcDeed l) (event term : String) : List String :=
   if event == "Z1" && term == "Thresh1" then ["SL-RSRP", "SD-RSRP"].filterMap fun q => if x.is (measRelayBy q) then some (measRatReport ((if q == "SL-RSRP" then "sl-RSRP" else "sd-RSRP") ++ " in z1-Threshold1-Relay")) else none
   else if measZeroable.contains term && x.is (measNoOffset term) then [measZero]
+  else if event == "A4" && term == "Mn" && x.is measPsCellIsCandidate then [measResult "the serving PSCell"]
   else (measSourceTable.find? fun (es, v, _) => v == term && es.contains event).map (·.2.2) |>.getD []
 /-- For each variable of an event, the UE takes the value from the place that the clause of the event gives, listed in `measSourceTable`, and from no other. Where the clause gives several places, as the measurement object and the report configuration for the cell individual offset of a neighbour, one of them is taken, and which one is not judged.
     The SpCell serves for Mp, Ofp and Ocp in A3, A3H1 and A3H2, and for Mp in A5, A5H1 and A5H2. The serving cell of A1 and A2 is that of the measurement object or of the CSI logged measurement; the one of A6 is the SCell of the measurement object.
-    A cell individual offset that is not configured for the cell is zero. For Z1, Thresh1 is the sl-RSRP of z1-Threshold1-Relay when the UE measures the SL-RSRP, and its sd-RSRP when it measures the SD-RSRP. -/
+    A cell individual offset that is not configured for the cell is zero. For Z1, Thresh1 is the sl-RSRP of z1-Threshold1-Relay when the UE measures the SL-RSRP, and its sd-RSRP when it measures the SD-RSRP. For A4, Mn is the result of the neighbour cell; only where the evaluation is about the serving PSCell, itself a candidate PSCell of a CHO with candidate SCGs, is it the result of this PSCell. -/
 abbrev measEventSources : Rule (RrcDeed [rcfKind measTaking]) where
   sources := [⟨"38.331", "5.5.4.2"⟩, ⟨"38.331", "5.5.4.3"⟩, ⟨"38.331", "5.5.4.4"⟩, ⟨"38.331", "5.5.4.5"⟩, ⟨"38.331", "5.5.4.6"⟩, ⟨"38.331", "5.5.4.7"⟩, ⟨"38.331", "5.5.4.8"⟩, ⟨"38.331", "5.5.4.9"⟩, ⟨"38.331", "5.5.4.10"⟩, ⟨"38.331", "5.5.4.11"⟩, ⟨"38.331", "5.5.4.12"⟩, ⟨"38.331", "5.5.4.15"⟩, ⟨"38.331", "5.5.4.15a"⟩, ⟨"38.331", "5.5.4.16"⟩, ⟨"38.331", "5.5.4.17"⟩, ⟨"38.331", "5.5.4.18"⟩, ⟨"38.331", "5.5.4.19"⟩, ⟨"38.331", "5.5.4.20"⟩, ⟨"38.331", "5.5.4.20b"⟩, ⟨"38.331", "5.5.4.21"⟩, ⟨"38.331", "5.5.4.22"⟩, ⟨"38.331", "5.5.4.23"⟩, ⟨"38.331", "5.5.4.24"⟩, ⟨"38.331", "5.5.4.25"⟩, ⟨"38.331", "5.5.4.26"⟩, ⟨"38.331", "5.5.4.27"⟩, ⟨"38.331", "5.5.4.28"⟩]
   strength := .must

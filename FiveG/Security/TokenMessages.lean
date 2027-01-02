@@ -113,15 +113,16 @@ def accessTokenNamesTheNetworks.watch : Watch accessTokenNamesTheNetworks where 
 
 /-! ## The client credentials assertion -/
 
-/-- A client credentials assertion is a JSON Web Token with a signature. It has the consumer as subject, the time of issue, the time of expiration and the types of its audience, and x5u or x5c for the certificate that signs. -/
+/-- A client credentials assertion is a JSON Web Token with a signature. Its subject is the NF instance ID of the consumer that sends it, so not that of another NF. It has the times of issue and of expiration as numbers. Its audience is one type at least, and only types that the assertion is meant for: NRF, the type of the producer, or both. The header has x5u or x5c for the certificate that signs. What the consumer is and whom it means are known from the course of events; where they are not, the form alone is looked at. -/
 abbrev assertionShowsItsContents : Rule AssertionSent where
   sources := [⟨"33.501", "13.3.8.2"⟩]
   strength := .must
   actors := ["NF", "NF service consumer"]
   applies x := x.forSource = false
-  demands x := jwt.accepts x.token = true ∧ (textAt x.head "alg").any (· != "none") = true ∧ (∀ c ∈ ["sub", "iat", "exp", "aud"], x.claims.has c = true) ∧ (x.head.has "x5u" || x.head.has "x5c") = true
-  respected := { token := anAssertion, subject := [instanceA] }
-  broken := { token := assertionWithoutCertificate }
+  demands x := jwt.accepts x.token = true ∧ (textAt x.head "alg").any (· != "none") = true ∧ x.claims.one "sub" (fun j => j.string?.any fun s => uuid.accepts s && (x.subject.isEmpty || x.subject.contains s)) = true ∧ x.claims.one "iat" Json.isInteger = true ∧ x.claims.one "exp" Json.isInteger = true ∧
+    x.claims.one "aud" (fun j => !j.items.isEmpty && j.items.all fun v => v.string?.any fun s => x.audience.isEmpty || x.audience.contains s) = true ∧ (x.head.has "x5u" || x.head.has "x5c") = true
+  respected := { token := anAssertion, subject := [instanceA], audience := ["NRF", "UDM"] }
+  broken := { token := anAssertion, subject := [instanceB], audience := ["NRF", "UDM"] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def assertionShowsItsContents.watch : Watch assertionShowsItsContents where read := inMessages assertionsSent

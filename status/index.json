@@ -1,11 +1,11 @@
 {
  "rules": {
-  "written": 15435,
-  "proved": 15435,
-  "seen": 386,
+  "written": 15515,
+  "proved": 15515,
+  "seen": 390,
   "contradicted": 12,
-  "reader": 13400,
-  "confirmed": 342
+  "reader": 14255,
+  "confirmed": 379
  },
  "later": {
   "Conformance tests": "They test rules stated elsewhere. Kept to cross-check our rules.",
@@ -10100,8 +10100,8 @@
    "status": "in progress",
    "clauses": 1018,
    "todo": 2,
-   "written": 342,
-   "checked": 605,
+   "written": 101,
+   "checked": 846,
    "confirmed": 69,
    "out": 0,
    "words": 744757,
@@ -10121,11 +10121,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The PTI that the PCF allocates for UE policy delivery procedures is also released when the procedure is completed and should not be released immediately; the items only name the UE."
+     ]
     ],
     [
      "4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmOutlivesSm",
@@ -10184,7 +10186,7 @@
     ],
     [
      "4.2A.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.lowerLayersGetTechList",
@@ -10207,7 +10209,7 @@
     ],
     [
      "4.2A.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.keepsTechListClean",
@@ -10226,7 +10228,7 @@
     ],
     [
      "4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.oneUsageSetting",
@@ -10276,7 +10278,7 @@
     ],
     [
      "4.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.onDataCentric",
@@ -10295,7 +10297,7 @@
     ],
     [
      "4.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.afterRejectInS1",
@@ -10404,7 +10406,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The ngKSI has the value of KSIAMF for a native 5G NAS security context and of KSIASME when the current context is mapped, with its type of security context parameter set accordingly.",
+      "The SECURITY MODE COMMAND carries in the ngKSI IE the ngKSI of the 5G NAS security context that integrity protects it."
+     ]
     ],
     [
      "4.4.2.1.2",
@@ -10419,7 +10424,7 @@
     ],
     [
      "4.4.2.1.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.storesBothOnlyTogether",
@@ -10567,7 +10572,7 @@
     ],
     [
      "4.4.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.amfAnswersUnprotected",
@@ -10642,9 +10647,7 @@
        "checked"
       ]
      ],
-     [
-      "The UE may support multiple records of NAS security context storage for multiple registration."
-     ]
+     []
     ],
     [
      "4.4.2.6",
@@ -11408,7 +11411,7 @@
     ],
     [
      "4.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.appliesSliceLists",
@@ -11590,7 +11593,7 @@
      [
       [
        "FiveG.Nas.associatesStoredLists",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.bareCommandDeletesRejected",
@@ -11614,7 +11617,7 @@
       ],
       [
        "FiveG.Nas.keepsAllowedNonVolatile",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.keepsDefaultOnSubscriptionChange",
@@ -11630,7 +11633,7 @@
       ],
       [
        "FiveG.Nas.keepsSlicingNonVolatile",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.listSizes",
@@ -11638,7 +11641,7 @@
       ],
       [
        "FiveG.Nas.mappedAvailability",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mayAddEpsSlice",
@@ -11717,7 +11720,12 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When the UE enters 5GMM-DEREGISTERED after an unsuccessful registration for a cause other than #62, registers with a new PLMN or SNPN, enters 5GMM-DEREGISTERED after an unsuccessful registration with a new PLMN or SNPN, or completes a tracking area update after N1 to S1 change, and is not registered over another access with the network that gave it, it deletes the rejected NSSAI for the current PLMN or SNPN and the one for the failed or revoked NSSAA.",
+      "When the UE deregisters over an access, registers in a new registration area over it, enters 5GMM-DEREGISTERED or 5GMM-REGISTERED after an unsuccessful registration in a new registration area over it, or completes a tracking area update after N1 to S1 change, it deletes the rejected NSSAI for the current registration area of that access and the partially rejected NSSAI.",
+      "When a new partially rejected NSSAI without any S-NSSAI is received, the UE deletes the stored partially rejected NSSAI, and only it.",
+      "When the UE deregisters from or enters 5GMM-DEREGISTERED for the current network, registers with a new non-equivalent PLMN or new SNPN, enters 5GMM-DEREGISTERED after an unsuccessful registration with a new PLMN or SNPN, or initiates an attach or tracking area update in S1 mode in single-registration mode, and is not registered over another access with the network that gave it, it deletes the pending NSSAI of the current PLMN and its equivalent PLMNs or of the current SNPN."
+     ]
     ],
     [
      "4.6.2.3",
@@ -11744,7 +11752,7 @@
     ],
     [
      "4.6.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.choosesAccessForReauth",
@@ -11811,10 +11819,7 @@
        "checked"
       ]
      ],
-     [
-      "The UE shall indicate in the 5GMM capability IE of the REGISTRATION REQUEST whether it supports NSSAA.",
-      "The UE and the network may support NSSAA."
-     ]
+     []
     ],
     [
      "4.6.2.5",
@@ -11881,7 +11886,9 @@
       ]
      ],
      [
-      "Each NSAG in the NSAG information provided by the network contains an NSAG ID and an associated priority value besides its S-NSSAIs."
+      "The UE NAS layer provides the lower layers with the most recent NSAG information it stores.",
+      "The UE NAS layer provides the lower layers with the allowed and partially allowed NSSAI, or the requested NSSAI, for network slice-based cell reselection.",
+      "For an access attempt in 5GMM-IDLE mode or with RRC inactive indication, the UE NAS layer provides the S-NSSAIs of items i) to v), giving no S-NSSAI only for de-registration, a PDU session establishment without S-NSSAI, a service request for NAS transport of SMS, LPP, UPP-CMI, SLPP, SOR, UE policy, UE parameters update or location services containers, and emergency services, and the allowed and partially allowed NSSAI in other cases."
      ]
     ],
     [
@@ -11941,7 +11948,7 @@
     ],
     [
      "4.6.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.dropsAlternativeEntry",
@@ -11988,9 +11995,7 @@
        "checked"
       ]
      ],
-     [
-      "To a UE that indicated support, the AMF may include S-NSSAI time validity information for S-NSSAIs of the configured NSSAI in the REGISTRATION ACCEPT or CONFIGURATION UPDATE COMMAND message."
-     ]
+     []
     ],
     [
      "4.6.2.9",
@@ -12054,12 +12059,14 @@
       ]
      ],
      [
-      "The UE includes the on-demand S-NSSAI that it requests in the requested NSSAI during the registration procedure."
+      "At expiry of the slice deregistration inactivity timer in the AMF, for a UE supporting network slice usage control, the AMF locally removes the S-NSSAI from the allowed NSSAI of that access.",
+      "At expiry of the timer in the AMF, for a UE not supporting network slice usage control, the AMF provides the updated allowed NSSAI without the S-NSSAI in a CONFIGURATION UPDATE COMMAND.",
+      "When the AMF locally removes a replaced or alternative S-NSSAI at expiry of the timer, it deletes the alternative NSSAI entry that contains it."
      ]
     ],
     [
      "4.6.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.aosFor3gppOnly",
@@ -12090,13 +12097,11 @@
        "checked"
       ]
      ],
-     [
-      "A UE supporting S-NSSAI location validity information indicates this support during the registration procedure."
-     ]
+     []
     ],
     [
      "4.6.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.givesChangedPartial",
@@ -12135,9 +12140,7 @@
        "checked"
       ]
      ],
-     [
-      "Mobility management for partial network slice is only applicable to 3GPP access, so partial lists are not used for non-3GPP access."
-     ]
+     []
     ],
     [
      "4.6.3.0",
@@ -12286,7 +12289,7 @@
     ],
     [
      "4.6.3.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smfInsideAos",
@@ -12305,10 +12308,7 @@
        "checked"
       ]
      ],
-     [
-      "Outside the NS-AoS the UE shall not initiate a PDU session establishment for the S-NSSAI, request user plane resources, or send CIoT user data for its sessions.",
-      "Outside the NS-AoS the UE shall not initiate any UE-requested 5GSM procedure for the session except release or a modification setting the 3GPP PS data off status to deactivated."
-     ]
+     []
     ],
     [
      "4.7.2.1",
@@ -12539,7 +12539,7 @@
     ],
     [
      "4.8.4A.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.disablesN1On31",
@@ -12554,9 +12554,7 @@
        "checked"
       ]
      ],
-     [
-      "The network redirects the UE to EPC by rejecting the registration or service request with 5GMM cause #31."
-     ]
+     []
     ],
     [
      "4.9.1",
@@ -12794,7 +12792,7 @@
     ],
     [
      "4.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.atsssByMaSession",
@@ -12844,7 +12842,7 @@
     ],
     [
      "4.14.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.managesForbiddenAreasOfSnpns",
@@ -12903,10 +12901,7 @@
        "checked"
       ]
      ],
-     [
-      "The UE in SNPN access operation mode manages the permanently and temporarily forbidden SNPN lists per access type and, where supported, per subscriber data entry or PLMN subscription, with separate lists for onboarding and for localized services.",
-      "The lists of 5GS forbidden tracking areas for roaming and for regional provision of service are managed per SNPN and, where supported, per subscriber data entry or PLMN subscription."
-     ]
+     []
     ],
     [
      "4.14.3",
@@ -12963,7 +12958,7 @@
     ],
     [
      "4.15.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.forwardsPmic",
@@ -12994,9 +12989,7 @@
        "checked"
       ]
      ],
-     [
-      "After a PDU session is established with the support indicated, port management information containers are exchanged by UE-requested and network-requested PDU session modification procedures."
-     ]
+     []
     ],
     [
      "4.16",
@@ -13069,7 +13062,7 @@
     ],
     [
      "4.19",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.nasTimerValues",
@@ -13096,7 +13089,7 @@
     ],
     [
      "4.20",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.nasTimerValues",
@@ -13178,8 +13171,8 @@
       ]
      ],
      [
-      "The network shall support UUAA-SM.",
-      "UUAA shall be completed successfully with the USS before connectivity for UAS services is established."
+      "When establishing a PDU session for USS communication over 3GPP access, the UE supporting UAS services provides the CAA-level UAV ID to the network.",
+      "If the upper layers give a USS address, the UE supporting UAS services provides it to the network during the registration or PDU session establishment procedure."
      ]
     ],
     [
@@ -13200,7 +13193,8 @@
       ]
      ],
      [
-      "The pairing of UAV and UAV-C shall be authorized by the USS successfully before user plane connectivity for C2 communication is enabled."
+      "For the C2 authorization procedure, the UE supporting UAS services provides the CAA-level UAV ID to the network.",
+      "During the C2 authorization procedure, the UE supporting UAS services provides the UAV flight authorization information to the network if the upper layers gave it."
      ]
     ],
     [
@@ -13243,7 +13237,7 @@
     ],
     [
      "4.23.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.networkKeepsSatelliteTimer",
@@ -13266,13 +13260,11 @@
        "checked"
       ]
      ],
-     [
-      "The network shall calculate its satellite NAS timer value at the start of a NAS procedure and not recalculate it until the procedure is completed, restarted or aborted."
-     ]
+     []
     ],
     [
      "4.23.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.networkKeepsSatelliteTimer",
@@ -13291,9 +13283,7 @@
        "checked"
       ]
      ],
-     [
-      "The SMF shall calculate its satellite NAS timer value at the start of a NAS procedure and not recalculate it until the procedure is completed, restarted or aborted."
-     ]
+     []
     ],
     [
      "4.23.5",
@@ -13421,7 +13411,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The network takes into account a received non-3GPP delay budget to ensure the end-to-end QoS requirement of the PINE."
+     ]
     ],
     [
      "4.27",
@@ -13451,7 +13443,7 @@
     ],
     [
      "4.29",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.hostingAmfSelectsSmf",
@@ -13466,9 +13458,7 @@
        "checked"
       ]
      ],
-     [
-      "The hosting AMF performs SMF selection using the determined hosting S-NSSAI and the corresponding participating S-NSSAI when the serving PLMN is the HPLMN or an EHPLMN."
-     ]
+     []
     ],
     [
      "4.30",
@@ -13495,7 +13485,7 @@
     ],
     [
      "5.1.3.2.1.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.nullStateDoesNothing",
@@ -13506,7 +13496,7 @@
     ],
     [
      "5.1.3.2.1.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.contextComesByInitialRegistration",
@@ -13517,7 +13507,7 @@
     ],
     [
      "5.1.3.2.1.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.noPeriodicOverNon3gpp",
@@ -13532,7 +13522,7 @@
     ],
     [
      "5.1.3.2.1.3.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.eCallInactiveCalls",
@@ -13555,7 +13545,7 @@
     ],
     [
      "5.1.3.2.1.4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.attemptingUpdateChosen",
@@ -13570,7 +13560,7 @@
     ],
     [
      "5.1.3.2.1.4.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.noCellLeavesMico",
@@ -13585,7 +13575,7 @@
     ],
     [
      "5.1.3.2.1.4.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.updateNeededEntered",
@@ -13616,12 +13606,13 @@
       ]
      ],
      [
-      "The 5GS update status value is changed only after a registration, network-initiated de-registration, primary authentication and key agreement, service request or paging procedure, a 5G-GUTI deletion in 5GMM-REGISTERED, or a TAI change outside the registration area while T3346 runs."
+      "Outside SNPN access operation mode, the 5GS update status is stored in non-volatile memory in the USIM if the file is present, else in the ME, as annex C says (no item states this in general).",
+      "In SNPN access operation mode, the 5GS update status is stored for each SNPN of the list of subscriber data in non-volatile memory in the ME."
      ]
     ],
     [
      "5.1.3.2.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.networkMayAnswer",
@@ -13632,7 +13623,7 @@
     ],
     [
      "5.1.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.oneCommonRegistration",
@@ -13643,7 +13634,7 @@
     ],
     [
      "5.1.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.fromN1ToS1",
@@ -13670,7 +13661,7 @@
     ],
     [
      "5.1.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.fromN1ToS1",
@@ -13697,7 +13688,7 @@
     ],
     [
      "5.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.deregisteredEntered",
@@ -13708,7 +13699,7 @@
     ],
     [
      "5.2.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.searchAtPowerOn",
@@ -13723,7 +13714,7 @@
     ],
     [
      "5.2.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.normalMayRegisterEarly",
@@ -13742,7 +13733,7 @@
     ],
     [
      "5.2.2.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.limitedMayRegisterForEmergency",
@@ -13757,7 +13748,7 @@
     ],
     [
      "5.2.2.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.attemptingMayRegister",
@@ -13780,7 +13771,7 @@
     ],
     [
      "5.2.2.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.searchMayRegisterForEmergency",
@@ -13795,7 +13786,7 @@
     ],
     [
      "5.2.2.3.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.noSupiMayRegisterForEmergency",
@@ -13806,7 +13797,7 @@
     ],
     [
      "5.2.2.3.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.noCellSelectsCell",
@@ -13817,7 +13808,7 @@
     ],
     [
      "5.2.2.3.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.eCallInactiveLeft",
@@ -13836,7 +13827,7 @@
     ],
     [
      "5.2.2.3.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.registrationNeededMayRegisterForEmergency",
@@ -13851,7 +13842,7 @@
     ],
     [
      "5.2.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.substateWhenBack",
@@ -13862,7 +13853,7 @@
     ],
     [
      "5.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.registeredAfterInitial",
@@ -13873,7 +13864,7 @@
     ],
     [
      "5.2.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.normalServiceActs",
@@ -13888,7 +13879,7 @@
     ],
     [
      "5.2.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.nonAllowedActs",
@@ -13899,7 +13890,7 @@
     ],
     [
      "5.2.3.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.updatingMay",
@@ -13930,7 +13921,7 @@
     ],
     [
      "5.2.3.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.limitedRegActs",
@@ -13945,7 +13936,7 @@
     ],
     [
      "5.2.3.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.searchRegActs",
@@ -13960,7 +13951,7 @@
     ],
     [
      "5.2.3.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.noCellRegActs",
@@ -13982,7 +13973,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UE shall not send any user data, nor signalling information other than a service request responding to paging or signalling for emergency services or emergency services fallback (in particular no answer to a notification)."
+     ]
     ],
     [
      "5.3.1.1",
@@ -21443,7 +21436,7 @@
     ],
     [
      "5.5.1.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.noMusimFeaturesInEmergency",
@@ -21782,9 +21775,7 @@
       ]
      ],
      [
-      "Case z): no item asks the UE in 5GMM-REGISTERED to initiate the registration procedure for mobility and periodic registration update when it needs to request new ciphering keys for ciphered broadcast assistance data.",
-      "No item asks the AMF to process the REGISTRATION REQUEST obtained from the NAS message container IE when the message includes one.",
-      "No item asks the UE without a valid 5G NAS security context, after an idle S1 to N1 change, to put the entire REGISTRATION REQUEST in the NAS message container IE of the SECURITY MODE COMPLETE message."
+      "For case zq, the requested subset of the configured NSSAI consists only of S-NSSAIs of the partially rejected NSSAI whose current TAI is in the list where they are not rejected; no accepted item limits the request this way."
      ]
     ],
     [
@@ -22640,19 +22631,12 @@
       ]
      ],
      [
-      "No item asks the AMF to include in the allowed NSSAI the S-NSSAI of each active PDN connection with interworking to 5GS when the UE status IE says EMM-REGISTERED and the AMF supports N26.",
-      "No item asks the UE to act on each rejection cause of a received rejected NSSAI (add it to the matching rejected NSSAI and not attempt to use it until the listed events), nor to stop, start and handle T3526 for S-NSSAIs rejected for maximum number of UEs.",
-      "No item asks the UE that supports NSSAA to store a received pending NSSAI (also for each equivalent PLMN), or to delete its pending NSSAI when none is received and the NSSAA to be performed indicator is not set.",
-      "No item asks the AMF, for a requested S-NSSAI whose time validity says it is unavailable, to send a configured NSSAI with time validity information, a configured NSSAI without the S-NSSAI, or the S-NSSAI in a rejected NSSAI for the registration area, according to the TempNS bit.",
-      "No item asks the AMF that provides network slice replacement mapping to include the Alternative NSSAI IE with the alternative S-NSSAI in the allowed or partially allowed and configured NSSAI, to update or empty the alternative NSSAI when replaced S-NSSAIs become available, and to start T3550.",
-      "No item asks the AMF to keep the S-NSSAIs of the pending NSSAI and the allowed NSSAI associated with at least one common NSSRG value.",
-      "No item asks the UE to replace its stored CAG information list, or the serving VPLMN entry, or to remove the serving VPLMN entry, as cases a) to c) say.",
-      "No item forbids the UE to locally release a persistent PDU session when IMS voice over PS is not supported, or an emergency PDU session with established user-plane resources when emergency services are not supported, unless the AMF reports the session inactive.",
-      "No item asks the AMF to set the RestrictEC bit when it restricts CE mode B, CE modes A and B, or enhanced coverage in NB-N1 mode.",
-      "No item asks the UE to act as a UE with access identity 1 or 2 configured in the registered PLMN or SNPN and its equivalents after receiving the MPS or MCS indicator bit set to valid.",
-      "No item asks the AMF to delete any stored paging restriction when the MUSIM UE omits the Paging restriction IE, to initiate the release of the NAS signalling connection after the update when the UE asked for it, or to answer a paging restriction request with the 5GS additional request result IE and store or discard the restriction.",
-      "No item asks the AMF to delete any stored Unavailability information when the UE does not provide the Unavailability information IE.",
-      "No item asks the AMF or the UE to handle MA PDU sessions from the PDU session status IE (local release of the session or of the user-plane resources on the access of the message)."
+      "In a registration for mobility and periodic registration update, if SMSF selection or SMS activation via the SMSF is not successful, or the AMF does not allow SMS over NAS, the AMF sets the SMS allowed bit to \"SMS over NAS not allowed\" (the accepted rows cover only the initial registration and the case where SMS was not requested).",
+      "In a registration for mobility registration update from a UE with unavailability or discontinuous coverage, the AMF stores the unavailability period duration and start it could determine and gives them in the Unavailability configuration IE, and sets the EUPR bit there; no accepted item states this for the update.",
+      "For an update whose REGISTRATION ACCEPT carries a SOR transparent container asking for an acknowledgement, the UE includes the acknowledgement in the REGISTRATION COMPLETE, sets the ME support of SOR-CMCI indicator to supported, sets SOR-SNPN-SI-LS support when it supports localized services in SNPN, and may set SOR-SNPN-SI support; the accepted rows cover only the initial registration.",
+      "When the UUAA procedure is to be performed by operator policy and there is no valid successful UUAA result, the AMF initiates the UUAA-MM procedure, includes the service-level-AA pending indication and stores that a UUAA is pending, over any access (item 86 adds a condition the text lacks).",
+      "If there is no emergency PDU session and the UE is not registered for disaster roaming services, the UE removes from the stored list of equivalent PLMNs any PLMN code in the forbidden PLMN list (item 160 keys this on the update type instead).",
+      "If the UE supports extended rejected NSSAI and the maximum number of UEs is reached for all S-NSSAIs of the requested NSSAI, the AMF includes in the Extended rejected NSSAI IE of the REGISTRATION ACCEPT the rejected NSSAI with the cause \"maximum number of UEs reached\" (item 190 states it for a single S-NSSAI)."
      ]
     ],
     [
@@ -23421,27 +23405,12 @@
       ]
      ],
      [
-      "In a single-registration UE, no accepted item states the EMM parameter handling of 24.301 with the parameters the clause lists for each cause (#3, #6, #7, #9, #10, #11, #12, #13, #15, #22, #31, #36, #78).",
-      "No item states the rejected NSSAI handling for #62: adding each S-NSSAI to the rejected NSSAI list for its rejection cause and not using it until the stated events; the zero back-off exception; stopping and starting T3526 with the received or an implementation value; removing the S-NSSAI when T3526 expires.",
-      "No accepted item lets the UE with a non-rejected S-NSSAI, in the allowed, configured or default configured NSSAI, stay in the cell and start a registration for mobility and periodic registration update with those S-NSSAIs after #62.",
-      "For #62, no item states the case of a UE with neither allowed nor configured NSSAI whose default S-NSSAIs are all rejected, with one rejected for the current registration area. That UE must store the TAIs of the registration area, or the current TAI, in the forbidden list for roaming (for the SNPN in SNPN mode), memorize it, enter 5GMM-REGISTERED.LIMITED-SERVICE and search for a cell in another tracking area.",
-      "For #76 with a CAG information list IE received, no item states the replacement: the whole list in the HPLMN or EHPLMN, the serving VPLMN's entry elsewhere, and removal of that entry when the IE lacks it.",
-      "For #76 from a CAG cell, no item states the states after the CAG-IDs are deleted: 5GMM-REGISTERED.LIMITED-SERVICE with a cell search when CAG access is not exclusive, when CAG-IDs are still authorized or when there is no entry; 5GMM-REGISTERED.PLMN-SEARCH with PLMN selection when only CAG cells are allowed and none is authorized.",
-      "For #76 from a non-CAG cell, no accepted item states 5GMM-REGISTERED.LIMITED-SERVICE with a cell search (some CAG-ID authorized) or 5GMM-REGISTERED.PLMN-SEARCH with PLMN selection (none authorized).",
-      "For #11 and #13, no accepted item states that a UE supporting MINT that receives the Disaster return wait range IE deletes the stored range and stores the received one.",
-      "No item states that the network may include a disaster return wait range when it rejects a MINT UE's update with #11 or #13 because the disaster condition no longer applies.",
-      "For #79, no item states that the UE may re-attempt registration for services other than UAS, and must not include the CAA-level UAV ID until a CONFIGURATION UPDATE COMMAND enables UAS services.",
-      "For #80 in an update, no item states that the UE adds the current TAI back to the forbidden list from which it deleted it to attempt disaster roaming.",
-      "For #81 and #82, no item states that the UE deletes the 5G-GUTI, last visited registered TAI, TAI list and ngKSI when it selects a new N3IWF or TNAN and performs a new initial registration attempt.",
-      "No item states the UE handling of the Forbidden TAI(s) IEs in a REGISTRATION REJECT via satellite NG-RAN: storing only the TAIs of the serving or equivalent PLMNs in the roaming list (when no Access technology utilization control IE is present) or in the regional list, and ignoring the others.",
-      "For #15, no item states that a UE outside SNPN mode stores the current TAI in the list of 5GS forbidden tracking areas for roaming when conditions i) to iv) hold. No item states that an SNPN-mode UE removes the current TAI from the stored TAI list.",
-      "For #9, #10 and #15 in an update started for emergency services fallback, no item states that a single-registration UE that has changed to S1 mode disables the N1 mode capability for 3GPP access.",
-      "In a shared network with #36, #74 or #75 in SNPN mode, no item states that a UE configured to use T3245 starts T3245 and proceeds as 5.3.19A says."
+      "The UE handles as 5.5.1.3.7 says every REGISTRATION REJECT of an update that this clause calls an abnormal case (for example #15 over non-3GPP access, #72 over 3GPP access, #22 without a usable T3346, #31 without CIoT and S1 support) and every 5GMM cause value not listed; the accepted items send none of these to 5.5.1.3.7."
      ]
     ],
     [
      "5.5.1.3.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.emergencyUpdateFails",
@@ -23459,11 +23428,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The other abnormal cases of clause 5.5.1.3.7, not only b, c, d, e and g, are also to be handled as clause 5.5.1.3.7 says."
+     ]
     ],
     [
      "5.5.1.3.6B",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mayLeaveUpdateForFallback",
@@ -23609,11 +23580,16 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Case m: while T3447 runs, the UE shall not start the update with Follow-on request pending except in the listed cases, with no T3346 or mo-ExceptionData condition added.",
+      "Case n: while T3448 runs, the UE shall not set the Follow-on request pending indication for control plane user data, except in the listed cases.",
+      "The registration update is started, if still needed, when T3447 expires or is stopped and when T3448 expires.",
+      "In cases c, d and e, the registration attempt counter is incremented unless it is already 5 and the update is not for emergency."
+     ]
     ],
     [
      "5.5.1.3.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.abortsUpdateAtFifth",
@@ -25707,7 +25683,7 @@
     ],
     [
      "5.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.eCallFromGeran",
@@ -25734,7 +25710,7 @@
     ],
     [
      "5.5.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.prtiAllocated",
@@ -25749,7 +25725,7 @@
     ],
     [
      "5.5.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.relayRequestSent",
@@ -25787,11 +25763,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Upon receiving the RELAY KEY REQUEST message, the AMF processes it and interacts with the AUSF of the remote UE or end UE as 33.503 says."
+     ]
     ],
     [
      "5.5.4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.relayRejectUsed",
@@ -25806,7 +25784,7 @@
     ],
     [
      "5.5.4.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.relayAbortsOnFailure",
@@ -25829,7 +25807,7 @@
     ],
     [
      "5.5.4.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.relayBesidesOthers",
@@ -25848,7 +25826,7 @@
     ],
     [
      "5.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.unprotectedAs551ForOthers",
@@ -25910,11 +25888,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UE shall not invoke the service request procedure in the state 5GMM-SERVICE-REQUEST-INITIATED.",
+      "Outside the LADN service area the procedure shall not be used for 5GSM signalling other than the UE-requested release of a LADN PDU session or the modification that indicates a change of 3GPP PS data off status."
+     ]
     ],
     [
      "5.6.1.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.allowedStatusInNonAllowedArea",
@@ -26244,11 +26225,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "In cases d and k, the Uplink data status IE shall also indicate the PDU sessions associated with active multicast MBS sessions (only a may rule exists)."
+     ]
     ],
     [
      "5.6.1.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mayStartCommon",
@@ -26259,7 +26242,7 @@
     ],
     [
      "5.6.1.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.stopsT3448WithoutValue",
@@ -26270,7 +26253,7 @@
     ],
     [
      "5.6.1.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.acceptCompletesService",
@@ -26509,14 +26492,11 @@
        "checked"
       ]
      ],
-     [
-      "For cases a, b and e, if T3540 was started and no CONFIGURATION UPDATE COMMAND came before the network released the N1 NAS signalling connection, or before T3540 expired or stopped, the UE may initiate a mobility registration when the connection is released.",
-      "For case p, when the request set the Request type to 'Rejection of paging' and included the Paging restriction IE, the AMF shall release the N1 NAS signalling connection after the generic UE configuration update procedure that follows the service request."
-     ]
+     []
     ],
     [
      "5.6.1.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.acceptCompletesService",
@@ -27530,7 +27510,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When a service request for mobile originated services is rejected due to general NAS level congestion control, or due to operator determined barring in NB-N1 mode, the network shall set cause #22 and assign a T3346 value."
+     ]
     ],
     [
      "5.6.1.6",
@@ -27549,7 +27531,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "After AUTHENTICATION REJECT or abnormal cases a), f) or l) of clause 5.6.1.7, in the same selected PLMN, the UE shall inform the upper layers or de-register locally and attempt initial registration for emergency services."
+     ]
     ],
     [
      "5.6.1.6A",
@@ -27580,11 +27564,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "After AUTHENTICATION REJECT, if the UE does not select an E-UTRA cell and is camped on a 5GCN cell in the same PLMN, it shall inform the upper layers of the failure."
+     ]
     ],
     [
      "5.6.1.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.barredNoService",
@@ -27806,7 +27792,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "A SERVICE REJECT sent for a protocol error shall carry one of the causes #96, #99, #100 or #111."
+     ]
     ],
     [
      "5.6.2",
@@ -38057,7 +38045,7 @@
     ],
     [
      "9.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.no5gsmOctets",
@@ -38076,7 +38064,7 @@
     ],
     [
      "9.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.headerTypeMay",
@@ -38099,7 +38087,7 @@
     ],
     [
      "9.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.macIncluded",
@@ -38110,7 +38098,7 @@
     ],
     [
      "9.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.plainInside",
@@ -38125,7 +38113,7 @@
     ],
     [
      "9.11.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.unknownIeJumped",
@@ -38136,15 +38124,15 @@
     ],
     [
      "9.11.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38155,15 +38143,15 @@
     ],
     [
      "9.11.2.1A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38171,7 +38159,7 @@
       ],
       [
        "FiveG.Nas.mmCommonSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonValuesAsDemanded",
@@ -38182,15 +38170,15 @@
     ],
     [
      "9.11.2.1B",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38201,15 +38189,15 @@
     ],
     [
      "9.11.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38220,7 +38208,7 @@
     ],
     [
      "9.11.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38231,7 +38219,7 @@
     ],
     [
      "9.11.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38242,7 +38230,7 @@
     ],
     [
      "9.11.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38253,15 +38241,15 @@
     ],
     [
      "9.11.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38269,7 +38257,7 @@
       ],
       [
        "FiveG.Nas.mmCommonSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonValuesAsDemanded",
@@ -38280,15 +38268,15 @@
     ],
     [
      "9.11.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38299,15 +38287,15 @@
     ],
     [
      "9.11.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38326,15 +38314,15 @@
     ],
     [
      "9.11.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38342,7 +38330,7 @@
       ],
       [
        "FiveG.Nas.mmCommonSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonUeMayTreatsThemAsTold",
@@ -38357,15 +38345,15 @@
     ],
     [
      "9.11.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38384,15 +38372,15 @@
     ],
     [
      "9.11.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38403,15 +38391,15 @@
     ],
     [
      "9.11.2.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38426,15 +38414,15 @@
     ],
     [
      "9.11.2.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38445,15 +38433,15 @@
     ],
     [
      "9.11.2.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38461,7 +38449,7 @@
       ],
       [
        "FiveG.Nas.mmCommonSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonValuesAsDemanded",
@@ -38472,15 +38460,15 @@
     ],
     [
      "9.11.2.15",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38495,15 +38483,15 @@
     ],
     [
      "9.11.2.17",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38511,7 +38499,7 @@
       ],
       [
        "FiveG.Nas.mmCommonSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonValuesAsDemanded",
@@ -38522,15 +38510,15 @@
     ],
     [
      "9.11.2.18",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38538,14 +38526,14 @@
       ],
       [
        "FiveG.Nas.mmCommonSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.2.19",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38556,7 +38544,7 @@
     ],
     [
      "9.11.2.20",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38567,7 +38555,7 @@
     ],
     [
      "9.11.2.21",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmCommonMeanWhatTheTextSays",
@@ -38578,15 +38566,15 @@
     ],
     [
      "9.11.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38598,11 +38586,11 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstValuesShouldBeSo",
@@ -38613,15 +38601,15 @@
     ],
     [
      "9.11.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38636,15 +38624,15 @@
     ],
     [
      "9.11.3.2A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38652,7 +38640,7 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstUnusedValuesAreTakenAsTold",
@@ -38663,15 +38651,15 @@
     ],
     [
      "9.11.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38679,7 +38667,7 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstUnusedValuesAreTakenAsTold",
@@ -38690,15 +38678,15 @@
     ],
     [
      "9.11.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38706,7 +38694,7 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstUnusedValuesAreTakenAsTold",
@@ -38714,22 +38702,22 @@
       ],
       [
        "FiveG.Nas.mmFirstValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38737,7 +38725,7 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstUeTreatsThemAsTold",
@@ -38745,22 +38733,22 @@
       ],
       [
        "FiveG.Nas.mmFirstValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38768,7 +38756,7 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstUeTreatsThemAsTold",
@@ -38780,22 +38768,22 @@
       ],
       [
        "FiveG.Nas.mmFirstValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38810,15 +38798,15 @@
     ],
     [
      "9.11.3.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38846,22 +38834,22 @@
       ],
       [
        "FiveG.Nas.mmFirstValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38873,7 +38861,7 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstUeTreatsThemAsTold",
@@ -38885,26 +38873,26 @@
       ],
       [
        "FiveG.Nas.mmFirstValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmListsHoldAtMost16Tais",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.9A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38912,26 +38900,26 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38946,15 +38934,15 @@
     ],
     [
      "9.11.3.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38962,22 +38950,22 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.12A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -38985,22 +38973,22 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -39008,14 +38996,14 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -39026,7 +39014,7 @@
     ],
     [
      "9.11.3.15",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -39037,7 +39025,7 @@
     ],
     [
      "9.11.3.16",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -39048,7 +39036,7 @@
     ],
     [
      "9.11.3.17",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -39059,15 +39047,15 @@
     ],
     [
      "9.11.3.18",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFirstFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFirstMeanWhatTheTextSays",
@@ -39075,14 +39063,14 @@
       ],
       [
        "FiveG.Nas.mmFirstSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.18A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmEntriesAreDifferent",
@@ -39090,11 +39078,11 @@
       ],
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39102,26 +39090,26 @@
       ],
       [
        "FiveG.Nas.mmSecondSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.18B",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39133,22 +39121,22 @@
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.18C",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39156,7 +39144,7 @@
       ],
       [
        "FiveG.Nas.mmSecondSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondUeTreatsThemAsTold",
@@ -39164,22 +39152,22 @@
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.18D",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39187,7 +39175,7 @@
       ],
       [
        "FiveG.Nas.mmSecondSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondUnusedValuesAreTakenAsTold",
@@ -39198,7 +39186,7 @@
     ],
     [
      "9.11.3.19",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39209,15 +39197,15 @@
     ],
     [
      "9.11.3.20",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39225,14 +39213,14 @@
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.23",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39243,7 +39231,7 @@
     ],
     [
      "9.11.3.23A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39254,15 +39242,15 @@
     ],
     [
      "9.11.3.24",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39273,7 +39261,7 @@
     ],
     [
      "9.11.3.25",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39284,7 +39272,7 @@
     ],
     [
      "9.11.3.26",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39295,7 +39283,7 @@
     ],
     [
      "9.11.3.26A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39306,7 +39294,7 @@
     ],
     [
      "9.11.3.28",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39317,7 +39305,7 @@
     ],
     [
      "9.11.3.29",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmEntriesAreDifferent",
@@ -39325,11 +39313,11 @@
       ],
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39341,14 +39329,14 @@
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.30",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmEntriesAreDifferent",
@@ -39356,11 +39344,11 @@
       ],
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39372,22 +39360,22 @@
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.31",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39395,26 +39383,26 @@
       ],
       [
        "FiveG.Nas.mmSecondSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.31A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39429,15 +39417,15 @@
     ],
     [
      "9.11.3.31B",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39448,7 +39436,7 @@
     ],
     [
      "9.11.3.31C",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39459,15 +39447,15 @@
     ],
     [
      "9.11.3.32",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39479,22 +39467,22 @@
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.33",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39505,15 +39493,15 @@
     ],
     [
      "9.11.3.34",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39521,14 +39509,14 @@
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.35",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39539,15 +39527,15 @@
     ],
     [
      "9.11.3.36",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39555,18 +39543,18 @@
       ],
       [
        "FiveG.Nas.mmSecondSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.36A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39577,15 +39565,15 @@
     ],
     [
      "9.11.3.37",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39601,7 +39589,7 @@
       ],
       [
        "FiveG.Nas.mmSecondValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondValuesMayBeSo",
@@ -39612,15 +39600,15 @@
     ],
     [
      "9.11.3.37A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmSecondFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmSecondMeanWhatTheTextSays",
@@ -39628,22 +39616,22 @@
       ],
       [
        "FiveG.Nas.mmSecondSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.38",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39651,26 +39639,26 @@
       ],
       [
        "FiveG.Nas.mmThirdSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.39",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39682,7 +39670,7 @@
       ],
       [
        "FiveG.Nas.mmThirdSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdUeTreatsThemAsTold",
@@ -39690,22 +39678,22 @@
       ],
       [
        "FiveG.Nas.mmThirdValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.40",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39717,22 +39705,22 @@
       ],
       [
        "FiveG.Nas.mmThirdValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.41",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39743,15 +39731,15 @@
     ],
     [
      "9.11.3.42",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39759,22 +39747,22 @@
       ],
       [
        "FiveG.Nas.mmThirdSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.43",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39785,15 +39773,15 @@
     ],
     [
      "9.11.3.44",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39801,14 +39789,14 @@
       ],
       [
        "FiveG.Nas.mmThirdSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.45",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39819,15 +39807,15 @@
     ],
     [
      "9.11.3.46",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39839,14 +39827,14 @@
       ],
       [
        "FiveG.Nas.mmThirdValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.46A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39857,15 +39845,15 @@
     ],
     [
      "9.11.3.47",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39877,7 +39865,7 @@
       ],
       [
        "FiveG.Nas.mmThirdSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdUnusedValuesAreTakenAsTold",
@@ -39885,14 +39873,14 @@
       ],
       [
        "FiveG.Nas.mmThirdValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.48",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39903,7 +39891,7 @@
     ],
     [
      "9.11.3.48A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39914,19 +39902,19 @@
     ],
     [
      "9.11.3.49",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmListsHoldAtMost16Tais",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39950,22 +39938,22 @@
       ],
       [
        "FiveG.Nas.mmThirdValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.50",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -39977,22 +39965,22 @@
       ],
       [
        "FiveG.Nas.mmThirdValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.50A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -40000,7 +39988,7 @@
       ],
       [
        "FiveG.Nas.mmThirdSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -40011,11 +39999,11 @@
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -40031,7 +40019,7 @@
       ],
       [
        "FiveG.Nas.mmThirdSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdUeTreatsThemAsTold",
@@ -40039,14 +40027,16 @@
       ],
       [
        "FiveG.Nas.mmThirdValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "For the criterion type DNN, the criterion value is coded as the length and value part of the DNN element of 9.11.2.1B from its second octet, and no item states this coding."
+     ]
     ],
     [
      "9.11.3.51A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -40057,7 +40047,7 @@
     ],
     [
      "9.11.3.52",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -40068,7 +40058,7 @@
     ],
     [
      "9.11.3.53",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -40079,15 +40069,15 @@
     ],
     [
      "9.11.3.53A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmThirdFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdMeanWhatTheTextSays",
@@ -40099,7 +40089,7 @@
       ],
       [
        "FiveG.Nas.mmThirdSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmThirdUeTreatsThemAsTold",
@@ -40107,7 +40097,7 @@
       ],
       [
        "FiveG.Nas.mmThirdValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -40118,15 +40108,15 @@
      [
       [
        "FiveG.Nas.capabilityOctetsPaired",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40142,22 +40132,25 @@
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "The AMF that received octets 7 to 10 includes them when it sends the UE security capability to the UE.",
+      "A receiver ignores the spare octets 5 to 10 (UE without E-UTRA algorithms) or 7 to 10 (otherwise) that it receives."
+     ]
     ],
     [
      "9.11.3.55",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40165,22 +40158,22 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.56",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40188,22 +40181,22 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.57",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40211,22 +40204,22 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.68",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40237,15 +40230,15 @@
     ],
     [
      "9.11.3.69",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40253,7 +40246,7 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthUnusedValuesAreTakenAsTold",
@@ -40264,15 +40257,15 @@
     ],
     [
      "9.11.3.70",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40284,14 +40277,14 @@
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.71",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40302,15 +40295,15 @@
     ],
     [
      "9.11.3.72",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40318,22 +40311,22 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.73",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40341,7 +40334,7 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthUnusedValuesAreTakenAsTold",
@@ -40352,15 +40345,15 @@
     ],
     [
      "9.11.3.74",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40368,22 +40361,22 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.75",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40391,7 +40384,7 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthUeTreatsThemAsTold",
@@ -40403,7 +40396,7 @@
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthValuesMayBeSo",
@@ -40414,7 +40407,7 @@
     ],
     [
      "9.11.3.76",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40425,15 +40418,15 @@
     ],
     [
      "9.11.3.77",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40441,18 +40434,18 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.79",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40463,15 +40456,15 @@
     ],
     [
      "9.11.3.80",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40483,22 +40476,22 @@
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.81",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40506,26 +40499,26 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.82",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40541,22 +40534,22 @@
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.83",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40564,22 +40557,22 @@
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.3.84",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40590,15 +40583,15 @@
     ],
     [
      "9.11.3.85",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40606,7 +40599,7 @@
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -40621,11 +40614,11 @@
       ],
       [
        "FiveG.Nas.mmFourthFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthMeanWhatTheTextSays",
@@ -40637,18 +40630,21 @@
       ],
       [
        "FiveG.Nas.mmFourthSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.mmFourthValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "The length of entry contents is 4 when there is no allowed CAG-ID for the PLMN (NOTE 2).",
+      "The CAG-IDs not associated with additional information are coded as the CAG-Identifier of 23.003."
+     ]
     ],
     [
      "9.11.3.87",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40675,7 +40671,7 @@
     ],
     [
      "9.11.3.88",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40698,7 +40694,7 @@
     ],
     [
      "9.11.3.89",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40721,7 +40717,7 @@
     ],
     [
      "9.11.3.90",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40740,7 +40736,7 @@
     ],
     [
      "9.11.3.91",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40763,7 +40759,7 @@
     ],
     [
      "9.11.3.92",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40786,7 +40782,7 @@
     ],
     [
      "9.11.3.93",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40809,7 +40805,7 @@
     ],
     [
      "9.11.3.94",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40836,7 +40832,7 @@
     ],
     [
      "9.11.3.95",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40859,7 +40855,7 @@
     ],
     [
      "9.11.3.96",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmEntriesAreDifferent",
@@ -40894,7 +40890,7 @@
     ],
     [
      "9.11.3.97",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40921,7 +40917,7 @@
     ],
     [
      "9.11.3.98",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40940,7 +40936,7 @@
     ],
     [
      "9.11.3.99",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40963,7 +40959,7 @@
     ],
     [
      "9.11.3.100",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -40990,7 +40986,7 @@
     ],
     [
      "9.11.3.101",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41017,7 +41013,7 @@
     ],
     [
      "9.11.3.102",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41040,7 +41036,7 @@
     ],
     [
      "9.11.3.103",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41071,7 +41067,7 @@
     ],
     [
      "9.11.3.104",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41094,7 +41090,7 @@
     ],
     [
      "9.11.3.105",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41117,7 +41113,7 @@
     ],
     [
      "9.11.3.106",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41140,7 +41136,7 @@
     ],
     [
      "9.11.3.107",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41167,7 +41163,7 @@
     ],
     [
      "9.11.3.108",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41190,7 +41186,7 @@
     ],
     [
      "9.11.3.109",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41213,7 +41209,7 @@
     ],
     [
      "9.11.3.110",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthMeanWhatTheTextSays",
@@ -41224,7 +41220,7 @@
     ],
     [
      "9.11.3.111",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -41251,7 +41247,7 @@
     ],
     [
      "9.11.3.112",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmFifthFollowTheirFigure",
@@ -42315,7 +42311,7 @@
     ],
     [
      "9.12.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.servingNameWritten",
@@ -42345,7 +42341,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UE starts and stops each timer of table 10.2.1 on the listed causes and performs the listed action at expiry (for example T3510 expiry starts T3511 or T3502, T3516 expiry deletes RAND and RES*, T3519 expiry deletes the SUCI, T3526 expiry removes the S-NSSAI from the rejected NSSAI); no item states this.",
+      "The AMF starts and stops each timer of table 10.2.2 on the listed causes and performs the listed action at expiry (retransmissions, implicit de-registration, network-initiated de-registration for the onboarding timer); no item states this.",
+      "The UE implicitly de-registers for non-3GPP access at the first expiry of the non-3GPP de-registration timer; no item states this."
+     ]
     ],
     [
      "10.3",
@@ -42364,11 +42364,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The SMF starts T3593 with the PDU session address lifetime sent in the PDU SESSION MODIFICATION COMMAND, else with the default (NOTE 2), and calculates its timers in NB-N1 mode as 4.18 says (NOTE 3); the only item for this names the AMF.",
+      "The UE and the SMF start and stop each timer of tables 10.3.1 and 10.3.2 on the listed causes and perform the listed expiry actions (retransmissions, T3583 deletion of the derived QoS rule, T3586 abort on the third expiry, T3587 join request); no item states this."
+     ]
     ],
     [
      "A.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.disasterCauses",
@@ -42442,7 +42445,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When registered for emergency services or in eCall only mode, the UE also keeps temporarily, and deletes afterwards, the CAG information list and the disaster condition lists and wait ranges it would otherwise store; the temporary storage and deletion items cover only the USIM and ME parameter lists."
+     ]
     ],
     [
      "C.2",
@@ -42485,11 +42490,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Each configured NSSAI is stored together with an SNPN identity when it is associated with an SNPN; no item ties the configured NSSAI to its SNPN."
+     ]
     ],
     [
      "D.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.upsiOfHplmn",
@@ -42500,7 +42507,7 @@
     ],
     [
      "D.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.noOtherPti",
@@ -42562,11 +42569,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "On a VPS URSP configuration with replacement type 'full list of tuples' and one or more tuples, the UE stores the received tuples after deleting its stored configuration; the storing case applies only without a stored configuration, so nothing demands it when one was stored before."
+     ]
     ],
     [
      "D.2.1.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.pcfHoldsPti",
@@ -42585,7 +42594,7 @@
     ],
     [
      "D.2.1.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.pcfHoldsPtiOnReject",
@@ -42608,7 +42617,7 @@
     ],
     [
      "D.2.1.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.pcfRepeats",
@@ -42623,7 +42632,7 @@
     ],
     [
      "D.2.1.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.badInstructionRefused",
@@ -42646,7 +42655,7 @@
     ],
     [
      "D.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.ueMayTellOs",
@@ -42661,7 +42670,7 @@
     ],
     [
      "D.2.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.pcfTakesState",
@@ -42672,7 +42681,7 @@
     ],
     [
      "D.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.policyAssembled",
@@ -42687,7 +42696,7 @@
     ],
     [
      "D.5.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.policyMessagesFollowTheirTable",
@@ -42698,7 +42707,7 @@
     ],
     [
      "D.5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.policyMessagesFollowTheirTable",
@@ -42709,7 +42718,7 @@
     ],
     [
      "D.5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.policyMessagesFollowTheirTable",
@@ -42720,7 +42729,7 @@
     ],
     [
      "D.5.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.policyMessagesFollowTheirTable",
@@ -42731,7 +42740,7 @@
     ],
     [
      "D.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmPolicyFollowTheirFigure",
@@ -42762,7 +42771,7 @@
     ],
     [
      "D.6.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmPolicyFollowTheirFigure",
@@ -42793,7 +42802,7 @@
     ],
     [
      "D.6.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmPolicyFollowTheirFigure",
@@ -42820,7 +42829,7 @@
     ],
     [
      "D.6.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmPolicyFollowTheirFigure",
@@ -42847,7 +42856,7 @@
     ],
     [
      "D.6.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmPolicyFollowTheirFigure",
@@ -42866,7 +42875,7 @@
     ],
     [
      "D.6.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mmPolicyFollowTheirFigure",
@@ -42916,11 +42925,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The MCC digits of the MCC pairs are coded as E.212 annex A says (BCD digits); the rows check only the PLMN IDs and the odd MCC."
+     ]
     ],
     [
      "D.8.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.errorsInOrder",
@@ -42931,7 +42942,7 @@
     ],
     [
      "D.8.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.shortIgnored",
@@ -42942,7 +42953,7 @@
     ],
     [
      "D.8.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.badPtiAtNetwork",
@@ -42957,7 +42968,7 @@
     ],
     [
      "D.8.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mismatchIgnored",
@@ -42972,7 +42983,7 @@
     ],
     [
      "D.8.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mandatoryAtNetwork",
@@ -42987,7 +42998,7 @@
     ],
     [
      "D.8.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.unknownIeIgnored",
@@ -42998,7 +43009,7 @@
     ],
     [
      "D.8.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.orderAtNetwork",
@@ -43013,7 +43024,7 @@
     ],
     [
      "D.8.6.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.repeatsAtNetwork",
@@ -43028,7 +43039,7 @@
     ],
     [
      "D.8.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.badOptionalAbsent",
@@ -43039,7 +43050,7 @@
     ],
     [
      "D.8.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.mandatoryAtNetwork",
@@ -43054,7 +43065,7 @@
     ],
     [
      "D.8.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.semanticAtNetwork",
@@ -75573,8 +75584,8 @@
    "status": "in progress",
    "clauses": 332,
    "todo": 201,
-   "written": 3,
-   "checked": 127,
+   "written": 4,
+   "checked": 126,
    "confirmed": 1,
    "out": 0,
    "words": 183499,
@@ -76174,15 +76185,15 @@
        "checked"
       ],
       [
+       "FiveG.Nrf.emptyHeartBeatHasNoPrecondition",
+       "checked"
+      ],
+      [
        "FiveG.Nrf.entityTagStaysTheSame",
        "checked"
       ],
       [
        "FiveG.Nrf.failureHasItsStatus",
-       "checked"
-      ],
-      [
-       "FiveG.Nrf.heartBeatHasNoPrecondition",
        "checked"
       ],
       [
@@ -78134,6 +78145,10 @@
        "checked"
       ],
       [
+       "FiveG.Nrf.bootstrappingMayTellWhoTheNrfIs",
+       "checked"
+      ],
+      [
        "FiveG.Nrf.nrfOffersItsServices",
        "checked"
       ],
@@ -78276,7 +78291,7 @@
     ],
     [
      "6.1.2.2.5",
-     "checked",
+     "written",
      [
       [
        "FiveG.Nrf.entityTagIsSentBack",
@@ -78284,7 +78299,7 @@
       ],
       [
        "FiveG.Nrf.heartBeatHasNoPrecondition",
-       "confirmed"
+       "checked"
       ]
      ],
      []
@@ -80895,8 +80910,8 @@
    "status": "in progress",
    "clauses": 379,
    "todo": 3,
-   "written": 158,
-   "checked": 212,
+   "written": 150,
+   "checked": 220,
    "confirmed": 6,
    "out": 0,
    "words": 172328,
@@ -80991,6 +81006,10 @@
      "written",
      [
       [
+       "FiveG.SmPolicy.boundRuleStaysOnTheDefaultFlow",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.elementsStayInTheirCase",
        "checked"
       ],
@@ -81015,11 +81034,19 @@
        "checked"
       ],
       [
+       "FiveG.SmPolicy.ruleIdentityIsNotUsedTwice",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.rulesHaveNoOtherOperation",
        "checked"
       ],
       [
        "FiveG.SmPolicy.rulesHaveTheirOperations",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.servicesAreReportedApart",
        "checked"
       ],
       [
@@ -81036,6 +81063,10 @@
       ],
       [
        "FiveG.SmPolicy.transportModeNeedsMpquic",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.upfReportsMonitoringDirectly",
        "checked"
       ]
      ],
@@ -81303,6 +81334,10 @@
       [
        "FiveG.SmPolicy.servicesAreUsedForTheirTask",
        "checked"
+      ],
+      [
+       "FiveG.SmPolicy.smallBurstStaysInItsAttribute",
+       "checked"
       ]
      ],
      [
@@ -81409,6 +81444,10 @@
      "written",
      [
       [
+       "FiveG.SmPolicy.chargingAddressesComeAtFirst",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.chargingInformationHasItsSources",
        "checked"
       ],
@@ -81459,6 +81498,10 @@
      [
       [
        "FiveG.SmPolicy.chargingIsNotModifiedLater",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.chargingMethodComesAtFirst",
        "checked"
       ],
       [
@@ -82160,10 +82203,6 @@
       [
        "FiveG.SmPolicy.smfEnforcesAmbrAndQos",
        "checked"
-      ],
-      [
-       "FiveG.SmPolicy.splitSessionsEnforceTheAmbr",
-       "checked"
       ]
      ],
      []
@@ -82602,10 +82641,6 @@
        "checked"
       ],
       [
-       "FiveG.SmPolicy.tscaiOfAnotherClockStays",
-       "checked"
-      ],
-      [
        "FiveG.SmPolicy.uncorrectedTscaiStaysAsItIs",
        "checked"
       ]
@@ -82875,6 +82910,14 @@
      "written",
      [
       [
+       "FiveG.SmPolicy.healthCheckIsAnsweredWithTheState",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.healthCheckIsPassedToTheSmf",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.healthOfTheCoreIsAnswered",
        "checked"
       ],
@@ -82913,7 +82956,7 @@
     ],
     [
      "4.2.4.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.SmPolicy.errorsOfLaterRequestsAreAnswered",
@@ -83011,7 +83054,7 @@
     ],
     [
      "4.2.4.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.SmPolicy.changedAmbrAndQosAreAuthorized",
@@ -83031,10 +83074,6 @@
       ],
       [
        "FiveG.SmPolicy.smfEnforcesAmbrAndQos",
-       "checked"
-      ],
-      [
-       "FiveG.SmPolicy.splitSessionsEnforceTheAmbr",
        "checked"
       ]
      ],
@@ -83093,6 +83132,10 @@
       ],
       [
        "FiveG.SmPolicy.startMayComeWithItsFlows",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.unknownStartHasNoStop",
        "checked"
       ],
       [
@@ -83384,6 +83427,10 @@
        "checked"
       ],
       [
+       "FiveG.SmPolicy.keptRuleIsNotInactive",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.lostRulesAreInactive",
        "checked"
       ],
@@ -83425,6 +83472,10 @@
        "checked"
       ],
       [
+       "FiveG.SmPolicy.irrelevantAreasAreNotReported",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.presenceIsCheckedForThePcf",
        "checked"
       ],
@@ -83458,6 +83509,10 @@
        "checked"
       ],
       [
+       "FiveG.SmPolicy.conflictNeedsCoveredFilters",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.conflictingModificationIsIgnored",
        "checked"
       ],
@@ -83466,11 +83521,19 @@
        "checked"
       ],
       [
-       "FiveG.SmPolicy.modificationIsRejectedAfterAnError",
+       "FiveG.SmPolicy.knownFiltersAreNamed",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.oneFilterForEachElement",
        "checked"
       ],
       [
        "FiveG.SmPolicy.refusalBringsNoPccRules",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.refusedFiltersEndTheModification",
        "checked"
       ],
       [
@@ -83564,6 +83627,10 @@
        "checked"
       ],
       [
+       "FiveG.SmPolicy.oneVersionMayStandForSeveral",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.pcfPassesTheTargetsOn",
        "checked"
       ],
@@ -83598,6 +83665,10 @@
       ],
       [
        "FiveG.SmPolicy.failedRulesAreInTheUpdate",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.keptRuleIsNotInactive",
        "checked"
       ],
       [
@@ -83653,7 +83724,7 @@
      "written",
      [
       [
-       "FiveG.SmPolicy.sessionOfTheNodeIsIdentified",
+       "FiveG.SmPolicy.nodeReportHasItsTrigger",
        "checked"
       ],
       [
@@ -84077,7 +84148,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item allows the policy provisioning for XR and Interactive Media Services, the last entry of the list of what policy decisions may include."
+     ]
     ],
     [
      "4.2.6.2.1",
@@ -84164,11 +84237,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Nothing objects when a PCC rule carries traffParaData although the PowerSaving feature is not supported."
+     ]
     ],
     [
      "4.2.6.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.flowStatusDescribesTheGates",
@@ -84265,11 +84340,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Nothing objects when the SMF reports MISS_REDI_SER_ADDR although redirectServerAddress was provided or a redirect address is preconfigured for the rule."
+     ]
     ],
     [
      "4.2.6.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.monitoredRuleRefersToItsInstance",
@@ -84299,7 +84376,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Nothing objects when, in the home-routed roaming scenario, the PCF combines payload header handling with traffic steering other than AF influenced service function chaining.",
+      "Nothing objects when the PCF gives endpoint information for the NEF on the UEs of a traffic correlation without the CommonEASDNAI feature."
+     ]
     ],
     [
      "4.2.6.2.6.1",
@@ -84338,7 +84418,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Nothing objects when the Traffic Control Data decision carries metadata that the AF did not provide."
+     ]
     ],
     [
      "4.2.6.2.6.2",
@@ -84437,11 +84519,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Nothing objects when the PCF has the PCC rules of an AF request with a temporal validity condition installed before that condition is fulfilled.",
+      "Nothing objects when upPathChgEvent carries afAckInd although neither URLLC nor UeSatUeComm is supported."
+     ]
     ],
     [
      "4.2.6.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.deferredRuleHasItsCondition",
@@ -84511,7 +84596,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item says that the SMF considers the uplink and downlink GBR separately, so the two highest values may come from different PCC rules."
+     ]
     ],
     [
      "4.2.6.2.9",
@@ -84542,11 +84629,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires the PCF to rederive the shared ARP of the impacted PCC rules when the 5QI or ARP of a rule that shares priority changes."
+     ]
     ],
     [
      "4.2.6.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.bindingToTheDefaultIsSaid",
@@ -84569,7 +84658,7 @@
     ],
     [
      "4.2.6.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.changeOfMutingIsRejected",
@@ -84635,7 +84724,7 @@
     ],
     [
      "4.2.6.2.12.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.priorityConnectivityIsInvoked",
@@ -84650,7 +84739,7 @@
     ],
     [
      "4.2.6.2.12.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.imsPriorityIsFollowed",
@@ -84661,7 +84750,7 @@
     ],
     [
      "4.2.6.2.12.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.transportPriorityFailureIsReported",
@@ -84676,7 +84765,7 @@
     ],
     [
      "4.2.6.2.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.dataMayBeSponsored",
@@ -84707,7 +84796,7 @@
     ],
     [
      "4.2.6.2.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.SmPolicy.modifiedVersionIsWholeAndNew",
@@ -86388,6 +86477,10 @@
       [
        "FiveG.SmPolicy.problemDetailsExplainAnError",
        "checked"
+      ],
+      [
+       "FiveG.SmPolicy.redirectedCreationSaysWhere",
+       "checked"
       ]
      ],
      [
@@ -87071,6 +87164,10 @@
        "checked"
       ],
       [
+       "FiveG.SmPolicy.chargingIsLeftOutPerAccess",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.consumerFeaturesAreKeyedByService",
        "checked"
       ],
@@ -87400,6 +87497,10 @@
       ],
       [
        "FiveG.SmPolicy.decisionDataStayInTheirCase",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.nextThresholdsBeginAtTheirTime",
        "checked"
       ],
       [
@@ -87745,6 +87846,10 @@
        "confirmed"
       ],
       [
+       "FiveG.SmPolicy.pathChangeNoticeHasItsCorrelation",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.pathChangesMayGoToThePcf",
        "checked"
       ]
@@ -87791,6 +87896,10 @@
       [
        "FiveG.SmPolicy.reportObjectsHaveTheirAttributes",
        "confirmed"
+      ],
+      [
+       "FiveG.SmPolicy.undeducedFlowsAreNotGiven",
+       "checked"
       ]
      ],
      [
@@ -87964,6 +88073,10 @@
       [
        "FiveG.SmPolicy.requestAttributesNeedTheirFeature",
        "checked"
+      ],
+      [
+       "FiveG.SmPolicy.usedAlternativeIsReported",
+       "checked"
       ]
      ],
      [
@@ -88025,8 +88138,16 @@
        "checked"
       ],
       [
+       "FiveG.SmPolicy.filterNamesAreNotUsedTwice",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.optionalAttributesOfRequestsMayBeGiven",
        "confirmed"
+      ],
+      [
+       "FiveG.SmPolicy.pcfNamesTheFilters",
+       "checked"
       ],
       [
        "FiveG.SmPolicy.requestObjectsHaveTheirAttributes",
@@ -88094,6 +88215,10 @@
       ],
       [
        "FiveG.SmPolicy.missingSupportMayBeReported",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.missingSupportNeedsTheRequiredQos",
        "checked"
       ],
       [
@@ -88367,6 +88492,10 @@
        "checked"
       ],
       [
+       "FiveG.SmPolicy.delayThresholdsAreNotNegative",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.flagsOfDataAreUnderstood",
        "checked"
       ],
@@ -88376,6 +88505,10 @@
       ],
       [
        "FiveG.SmPolicy.measuredParametersAreOfTheirKind",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.monitoringNoticeHasItsCorrelation",
        "checked"
       ],
       [
@@ -88901,6 +89034,14 @@
        "checked"
       ],
       [
+       "FiveG.SmPolicy.flowDescriptionIsSupported",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.flowDescriptionIsText",
+       "checked"
+      ],
+      [
        "FiveG.SmPolicy.policySimpleTypesAreSupported",
        "checked"
       ],
@@ -89004,6 +89145,10 @@
       ],
       [
        "FiveG.SmPolicy.metTriggersAreReported",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.otherTriggersWaitForThePcf",
        "checked"
       ],
       [
@@ -89136,6 +89281,10 @@
      "5.6.3.10",
      "written",
      [
+      [
+       "FiveG.SmPolicy.absentSignallingSaysNothing",
+       "checked"
+      ],
       [
        "FiveG.SmPolicy.decisionEnumerationsHaveTheirValues",
        "checked"
@@ -89368,6 +89517,10 @@
      "5.6.3.20",
      "written",
      [
+      [
+       "FiveG.SmPolicy.absentMulticastIsNotAllowed",
+       "checked"
+      ],
       [
        "FiveG.SmPolicy.decisionEnumerationsHaveTheirValues",
        "checked"
@@ -89742,10 +89895,6 @@
        "checked"
       ],
       [
-       "FiveG.SmPolicy.policyErrorsBecome5gsmCauses",
-       "checked"
-      ],
-      [
        "FiveG.SmPolicy.policyReasonHasItsCode",
        "checked"
       ],
@@ -89802,6 +89951,10 @@
       ],
       [
        "FiveG.SmPolicy.policyRequestsMayBeRedirected",
+       "checked"
+      ],
+      [
+       "FiveG.SmPolicy.redirectionsNeedTheirFeature",
        "checked"
       ],
       [
@@ -91108,9 +91261,9 @@
    "status": "in progress",
    "clauses": 448,
    "todo": 250,
-   "written": 198,
-   "checked": 0,
-   "confirmed": 0,
+   "written": 95,
+   "checked": 91,
+   "confirmed": 12,
    "out": 0,
    "words": 177639,
    "tables": 529,
@@ -91118,7 +91271,7 @@
    "work": [
     [
      "6.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commApiFollowsTheCommonClauses",
@@ -91126,7 +91279,7 @@
       ],
       [
        "FiveG.Amf.commApiHasItsVersion",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -91141,7 +91294,7 @@
     ],
     [
      "6.1.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commApiFollowsTheCommonClauses",
@@ -91152,7 +91305,7 @@
     ],
     [
      "6.1.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commApiFollowsTheCommonClauses",
@@ -91163,11 +91316,11 @@
     ],
     [
      "6.1.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.binaryPartsHaveTheirSubtype",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commApiFollowsTheCommonClauses",
@@ -91175,7 +91328,7 @@
       ],
       [
        "FiveG.Amf.commBodiesHaveTheirMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commContentTypesAreSupported",
@@ -91194,7 +91347,7 @@
     ],
     [
      "6.1.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commApiFollowsTheCommonClauses",
@@ -91202,7 +91355,7 @@
       ],
       [
        "FiveG.Amf.noCustomHeaderOfTheService",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -91213,11 +91366,11 @@
      [
       [
        "FiveG.Amf.binaryDataComeInTheirPart",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commBodiesHaveTheirMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commContentTypesAreSupported",
@@ -91233,14 +91386,16 @@
       ],
       [
        "FiveG.Amf.rootNeedsNoStartParameter",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "No item asks for multipart support in the responses of UEContextTransfer and CreateUEContext, though the list does not limit these operations to the request and their responses carry binary parts (ueRadioCapability, targetToSourceData)."
+     ]
     ],
     [
      "6.1.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -91252,14 +91407,14 @@
       ],
       [
        "FiveG.Amf.commResourcesHaveOnlyTheirOperations",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commResourcesFollowTheirArchetype",
@@ -91270,7 +91425,7 @@
     ],
     [
      "6.1.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -91286,7 +91441,7 @@
       ],
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.uriVariablesAreSupported",
@@ -91321,7 +91476,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commReasonHasItsCode",
@@ -91341,7 +91496,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.createdCommResourceIsAtItsUri",
@@ -91385,14 +91540,16 @@
       ],
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "No item objects to a 3gpp-Sbi-Producer-Id header in a 201 answer when the UE context was created in the AMF that answers, though the header is conditional on the context being created in another AMF."
+     ]
     ],
     [
      "6.1.3.2.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -91411,11 +91568,11 @@
     ],
     [
      "6.1.3.2.4.2.1",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -91446,7 +91603,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commReasonHasItsCode",
@@ -91466,7 +91623,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -91493,15 +91650,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires support of the ProblemDetails structure of the 403 and 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
+     ]
     ],
     [
      "6.1.3.2.4.3.1",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -91548,7 +91707,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commReasonHasItsCode",
@@ -91568,7 +91727,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -91599,15 +91758,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires the 200 answer to include releasedEbiList when the request contained releasedEbiList (commMessagesHaveTheirBody only checks mandatory attributes)."
+     ]
     ],
     [
      "6.1.3.2.4.4.1",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -91638,7 +91799,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commReasonHasItsCode",
@@ -91658,7 +91819,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -91681,15 +91842,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires support of the ProblemDetails structure of the 403 and 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
+     ]
     ],
     [
      "6.1.3.2.4.5.1",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -91720,7 +91883,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commReasonHasItsCode",
@@ -91740,7 +91903,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -91763,15 +91926,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires support of the ProblemDetails structure of the 403 and 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
+     ]
     ],
     [
      "6.1.3.2.4.6.1",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -91802,7 +91967,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commReasonHasItsCode",
@@ -91822,7 +91987,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -91845,15 +92010,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires support of the ProblemDetails structure of the 403 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
+     ]
     ],
     [
      "6.1.3.2.4.7.1",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -91884,7 +92051,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commReasonHasItsCode",
@@ -91904,7 +92071,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -91931,11 +92098,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires support of the ProblemDetails structure of the 403 and 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
+     ]
     ],
     [
      "6.1.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commResourcesFollowTheirArchetype",
@@ -91946,7 +92115,7 @@
     ],
     [
      "6.1.3.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.emergencyUeIsNamedByItsPei",
@@ -91958,7 +92127,7 @@
       ],
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.uriVariablesAreSupported",
@@ -91969,7 +92138,7 @@
     ],
     [
      "6.1.3.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.bodyOfACommRedirectionHasItsType",
@@ -92001,7 +92170,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.createdCommResourceIsAtItsUri",
@@ -92040,18 +92209,18 @@
     ],
     [
      "6.1.3.3.4",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.commResourcesHaveOnlyTheirOperations",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commResourcesFollowTheirArchetype",
@@ -92062,7 +92231,7 @@
     ],
     [
      "6.1.3.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commSubscriptionIsAddressedByItsUri",
@@ -92078,7 +92247,7 @@
       ],
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.uriVariablesAreSupported",
@@ -92133,7 +92302,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -92164,22 +92333,24 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires support of the ProblemDetails structure of the 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
+     ]
     ],
     [
      "6.1.3.4.4",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.commResourcesHaveOnlyTheirOperations",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commResourcesFollowTheirArchetype",
@@ -92218,14 +92389,16 @@
       ],
       [
        "FiveG.Amf.ueIsNamedByTheRightIdentity",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.uriVariablesAreSupported",
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects to a ueContextId made of an LCS correlation identity that the AMF did not give the LMF in an earlier location request."
+     ]
     ],
     [
      "6.1.3.5.3.1",
@@ -92257,7 +92430,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsServeTheirPurpose",
@@ -92281,7 +92454,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -92337,18 +92510,21 @@
       ],
       [
        "FiveG.Amf.transferCauseFitsItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.transferHasItsMessages",
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires support of the ProblemDetails structure of the 403 and 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it.",
+      "No item states that the AMF may add retryAfter to the N1N2MessageTransferError of a 409 or 504 answer."
+     ]
     ],
     [
      "6.1.3.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commResourcesFollowTheirArchetype",
@@ -92359,7 +92535,7 @@
     ],
     [
      "6.1.3.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -92398,7 +92574,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsServeTheirPurpose",
@@ -92422,7 +92598,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.createdCommResourceIsAtItsUri",
@@ -92453,11 +92629,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires support of the ProblemDetails structure of the 403 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
+     ]
     ],
     [
      "6.1.3.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commResourcesFollowTheirArchetype",
@@ -92468,7 +92646,7 @@
     ],
     [
      "6.1.3.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -92531,7 +92709,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -92566,11 +92744,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires support of the ProblemDetails structure of the 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
+     ]
     ],
     [
      "6.1.3.7.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.bodyOfACommRedirectionHasItsType",
@@ -92590,7 +92770,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsServeTheirPurpose",
@@ -92614,7 +92794,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -92653,7 +92833,7 @@
     ],
     [
      "6.1.3.8.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commResourcesFollowTheirArchetype",
@@ -92664,7 +92844,7 @@
     ],
     [
      "6.1.3.8.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -92679,18 +92859,18 @@
     ],
     [
      "6.1.3.8.3",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.commResourcesHaveOnlyTheirOperations",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.8.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -92705,7 +92885,7 @@
     ],
     [
      "6.1.3.8.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -92720,7 +92900,7 @@
     ],
     [
      "6.1.3.8.4.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.bodyOfACommRedirectionHasItsType",
@@ -92744,7 +92924,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commReasonHasItsCode",
@@ -92764,7 +92944,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commonErrorsMayBeUsedToo",
@@ -92799,7 +92979,7 @@
     ],
     [
      "6.1.3.9.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commResourcesFollowTheirArchetype",
@@ -92810,7 +92990,7 @@
     ],
     [
      "6.1.3.9.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -92825,7 +93005,7 @@
     ],
     [
      "6.1.3.9.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.bodyOfACommRedirectionHasItsType",
@@ -92845,7 +93025,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsServeTheirPurpose",
@@ -92869,7 +93049,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.createdCommResourceIsAtItsUri",
@@ -92904,18 +93084,18 @@
     ],
     [
      "6.1.3.9.4",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.commResourcesHaveOnlyTheirOperations",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.10.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commResourcesFollowTheirArchetype",
@@ -92926,7 +93106,7 @@
     ],
     [
      "6.1.3.10.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -92945,7 +93125,7 @@
     ],
     [
      "6.1.3.10.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.bodyOfACommRedirectionHasItsType",
@@ -92989,7 +93169,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -93024,29 +93204,29 @@
     ],
     [
      "6.1.3.10.4",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.commResourcesHaveOnlyTheirOperations",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.4",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Amf.commResourcesHaveOnlyTheirOperations",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93061,7 +93241,7 @@
     ],
     [
      "6.1.5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93076,7 +93256,7 @@
     ],
     [
      "6.1.5.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93087,7 +93267,7 @@
     ],
     [
      "6.1.5.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.bodyOfACommRedirectionHasItsType",
@@ -93111,7 +93291,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsServeTheirPurpose",
@@ -93135,7 +93315,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -93162,7 +93342,7 @@
     ],
     [
      "6.1.5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93173,7 +93353,7 @@
     ],
     [
      "6.1.5.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93188,7 +93368,7 @@
     ],
     [
      "6.1.5.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.bodyOfACommRedirectionHasItsType",
@@ -93204,7 +93384,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsServeTheirPurpose",
@@ -93224,7 +93404,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -93251,7 +93431,7 @@
     ],
     [
      "6.1.5.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93262,7 +93442,7 @@
     ],
     [
      "6.1.5.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.callbackMayComeFromTheNrf",
@@ -93277,7 +93457,7 @@
     ],
     [
      "6.1.5.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.bodyOfACommRedirectionHasItsType",
@@ -93297,7 +93477,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsServeTheirPurpose",
@@ -93321,7 +93501,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -93352,7 +93532,7 @@
     ],
     [
      "6.1.5.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93363,7 +93543,7 @@
     ],
     [
      "6.1.5.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93374,7 +93554,7 @@
     ],
     [
      "6.1.5.5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.answerToN2InformationHasABodyWhenNeeded",
@@ -93394,7 +93574,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsServeTheirPurpose",
@@ -93414,7 +93594,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.mandatoryCommErrorCodesApply",
@@ -93441,7 +93621,7 @@
     ],
     [
      "6.1.5.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93452,7 +93632,7 @@
     ],
     [
      "6.1.5.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.commOperationsHaveTheirMethodAndUri",
@@ -93479,7 +93659,7 @@
       ],
       [
        "FiveG.Amf.commMessagesHaveTheirBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commOperationsServeTheirPurpose",
@@ -93499,7 +93679,7 @@
       ],
       [
        "FiveG.Amf.commSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.failureNoticeHasOneOfItsCauses",
@@ -93526,7 +93706,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The AMF may add retryAfter to the failure notification so that the consumer holds back further N1/N2 message transfers for a short time; no item states it."
+     ]
     ],
     [
      "6.1.6.1",
@@ -93537,11 +93719,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The types reused from TS 29.571 (e.g. Snssai, Guami, ProblemDetails, RedirectResponse), NFType from TS 29.510 and AmfEventSubscription from clause 6.2.6.2.2 are to be taken from these places; the accepted item covers only the other reused types."
+     ]
     ],
     [
      "6.1.6.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.absencesAndCausesAreReadWithTheirMeaning",
@@ -93572,7 +93756,7 @@
     ],
     [
      "6.1.6.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfNoticesSayWhatIsKnown",
@@ -93587,7 +93771,7 @@
     ],
     [
      "6.1.6.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfNoticesSayWhatIsKnown",
@@ -93606,7 +93790,7 @@
     ],
     [
      "6.1.6.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesNeedTheirFeature",
@@ -93629,7 +93813,7 @@
     ],
     [
      "6.1.6.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesNeedTheirFeature",
@@ -93656,7 +93840,7 @@
     ],
     [
      "6.1.6.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfContextRequestsSayWhatIsKnown",
@@ -93675,7 +93859,7 @@
     ],
     [
      "6.1.6.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfContextRequestsSayWhatIsKnown",
@@ -93702,7 +93886,7 @@
     ],
     [
      "6.1.6.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfTransfersSayWhatIsKnown",
@@ -93718,14 +93902,14 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfNoticesMayBeGivenInTheirCase",
@@ -93772,7 +93956,7 @@
     ],
     [
      "6.1.6.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfNoticesSayWhatIsKnown",
@@ -93799,7 +93983,7 @@
     ],
     [
      "6.1.6.2.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfNoticesSayWhatIsKnown",
@@ -93822,7 +94006,7 @@
     ],
     [
      "6.1.6.2.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfNoticesSayWhatIsKnown",
@@ -93845,7 +94029,7 @@
     ],
     [
      "6.1.6.2.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesNeedTheirFeature",
@@ -93892,7 +94076,7 @@
     ],
     [
      "6.1.6.2.15",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesNeedTheirFeature",
@@ -93904,18 +94088,18 @@
       ],
       [
        "FiveG.Amf.neededAttributesOfInformationAreGiven",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.objectsOfInformationHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.16",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfNoticesMayBeGivenInTheirCase",
@@ -93962,7 +94146,7 @@
     ],
     [
      "6.1.6.2.17",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfTransfersSayWhatIsKnown",
@@ -93974,7 +94158,7 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.optionalAttributesOfTransfersMayBeGiven",
@@ -94001,7 +94185,7 @@
       ],
       [
        "FiveG.Amf.attributesOfTransfersMayBeGivenInTheirCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.attributesOfTransfersSayWhatIsKnown",
@@ -94009,7 +94193,7 @@
       ],
       [
        "FiveG.Amf.attributesOfTransfersStayInTheirCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commFeatureMaskIsTrue",
@@ -94037,7 +94221,7 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.optionalAttributesOfTransfersMayBeGiven",
@@ -94064,11 +94248,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Nothing objects to extBufSupport being sent with the value true when Extended Buffering is not permitted in one of the listed procedures.",
+      "No item requires the AMF to send the message over the access type given in targetAccess, e.g. the LPP message over the access that the LMF indicates."
+     ]
     ],
     [
      "6.1.6.2.19",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfTransfersSayWhatIsKnown",
@@ -94084,14 +94271,14 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.20",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfContextRequestsSayWhatIsKnown",
@@ -94130,7 +94317,7 @@
     ],
     [
      "6.1.6.2.21",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.areaOfValidityJoinsBothLists",
@@ -94146,7 +94333,7 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.optionalAttributesOfTransfersMayBeGiven",
@@ -94157,7 +94344,7 @@
     ],
     [
      "6.1.6.2.23",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfContextRequestsSayWhatIsKnown",
@@ -94188,7 +94375,7 @@
     ],
     [
      "6.1.6.2.24",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesNeedTheirFeature",
@@ -94314,11 +94501,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item says that the source AMF supporting binding procedures should include the binding indications it received for the event notifications or subscription change notifications of an event subscription.",
+      "No item says that the source AMF should indicate the NF type of the NF that created an event subscription when it knows it."
+     ]
     ],
     [
      "6.1.6.2.26",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesNeedTheirFeature",
@@ -94330,11 +94520,11 @@
       ],
       [
        "FiveG.Amf.neededAttributesOfInformationAreGiven",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.objectsOfInformationHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.servingSliceIsMapped",
@@ -94345,7 +94535,7 @@
     ],
     [
      "6.1.6.2.27",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfInformationSayWhatIsKnown",
@@ -94357,22 +94547,22 @@
       ],
       [
        "FiveG.Amf.contentTellsItsKind",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.neededAttributesOfInformationAreGiven",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.objectsOfInformationHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.28",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfInformationSayWhatIsKnown",
@@ -94384,7 +94574,7 @@
       ],
       [
        "FiveG.Amf.objectsOfInformationHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.optionalAttributesOfInformationMayBeGiven",
@@ -94395,7 +94585,7 @@
     ],
     [
      "6.1.6.2.29",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfInformationSayWhatIsKnown",
@@ -94415,11 +94605,11 @@
       ],
       [
        "FiveG.Amf.neededAttributesOfInformationAreGiven",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.objectsOfInformationHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.optionalAttributesOfInformationMayBeGiven",
@@ -94442,7 +94632,7 @@
     ],
     [
      "6.1.6.2.30",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfNoticesMayBeGivenInTheirCase",
@@ -94481,7 +94671,7 @@
     ],
     [
      "6.1.6.2.31",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfTransfersSayWhatIsKnown",
@@ -94489,7 +94679,7 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.optionalAttributesOfTransfersMayBeGiven",
@@ -94500,11 +94690,11 @@
     ],
     [
      "6.1.6.2.32",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfTransfersMayBeGivenInTheirCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.attributesOfTransfersSayWhatIsKnown",
@@ -94512,7 +94702,7 @@
       ],
       [
        "FiveG.Amf.attributesOfTransfersStayInTheirCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.higherPriorityPagingIsRespected",
@@ -94524,7 +94714,7 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.throttlingLastsLessThanTenMinutes",
@@ -94535,11 +94725,11 @@
     ],
     [
      "6.1.6.2.33",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfTransfersMayBeGivenInTheirCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.attributesOfTransfersSayWhatIsKnown",
@@ -94547,7 +94737,7 @@
       ],
       [
        "FiveG.Amf.attributesOfTransfersStayInTheirCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.commFeatureMaskIsTrue",
@@ -94559,14 +94749,14 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.34",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesNeedTheirFeature",
@@ -94621,7 +94811,7 @@
     ],
     [
      "6.1.6.2.35",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfSessionsSayWhatIsKnown",
@@ -94644,7 +94834,7 @@
     ],
     [
      "6.1.6.2.36",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfSessionsSayWhatIsKnown",
@@ -94738,11 +94928,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item gives the AMF leave to use smfServiceInstanceId to identify the PDU session contexts affected by a failure or restart of the SMF service instance."
+     ]
     ],
     [
      "6.1.6.2.38",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfSessionsSayWhatIsKnown",
@@ -94757,7 +94949,7 @@
     ],
     [
      "6.1.6.2.39",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesNeedTheirFeature",
@@ -94791,11 +94983,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires the application level error cause to be encoded in the cause attribute of the ProblemDetails in error."
+     ]
     ],
     [
      "6.1.6.2.41",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfContextRequestsSayWhatIsKnown",
@@ -94826,7 +95020,7 @@
     ],
     [
      "6.1.6.2.42",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfContextRequestsSayWhatIsKnown",
@@ -94880,11 +95074,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires the application level error cause to be encoded in the cause attribute of the ProblemDetails in error."
+     ]
     ],
     [
      "6.1.6.2.44",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfContextRequestsSayWhatIsKnown",
@@ -94907,7 +95103,7 @@
      [
       [
        "FiveG.Amf.attributesOfTransfersMayBeGivenInTheirCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.attributesOfTransfersSayWhatIsKnown",
@@ -94915,7 +95111,7 @@
       ],
       [
        "FiveG.Amf.attributesOfTransfersStayInTheirCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.neededAttributesOfTransfersAreGiven",
@@ -94923,10 +95119,12 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "No item requires more information on the error to be given in the cause attribute of the ProblemDetails in error."
+     ]
     ],
     [
      "6.1.6.2.46",
@@ -94938,7 +95136,7 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Amf.optionalAttributesOfTransfersMayBeGiven",
@@ -94949,11 +95147,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item requires ngapMessageType to be the numeric Procedure Code of the PWS response message as defined in TS 38.413 clause 9.4.7."
+     ]
     ],
     [
      "6.1.6.2.47",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.absencesAndCausesAreReadWithTheirMeaning",
@@ -94969,14 +95169,14 @@
       ],
       [
        "FiveG.Amf.objectsOfTransfersHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.49",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfSessionsSayWhatIsKnown",
@@ -94991,7 +95191,7 @@
     ],
     [
      "6.1.6.2.50",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfSessionsSayWhatIsKnown",
@@ -95006,7 +95206,7 @@
     ],
     [
      "6.1.6.2.51",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfSessionsSayWhatIsKnown",
@@ -95021,7 +95221,7 @@
     ],
     [
      "6.1.6.2.52",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfContextRequestsSayWhatIsKnown",
@@ -95044,7 +95244,7 @@
     ],
     [
      "6.1.6.2.53",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfInformationSayWhatIsKnown",
@@ -95052,14 +95252,14 @@
       ],
       [
        "FiveG.Amf.objectsOfInformationHaveTheirAttributes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.54",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfNoticesSayWhatIsKnown",
@@ -95086,7 +95286,7 @@
     ],
     [
      "6.1.6.2.55",
-     "written",
+     "checked",
      [
       [
        "FiveG.Amf.attributesOfUeContextsSayWhatIsKnown",
@@ -100061,8 +100261,8 @@
    "status": "in progress",
    "clauses": 359,
    "todo": 2,
-   "written": 5,
-   "checked": 352,
+   "written": 18,
+   "checked": 339,
    "confirmed": 0,
    "out": 0,
    "words": 89210,
@@ -100999,6 +101199,10 @@
      [
       [
        "FiveG.CommonData.amfIdentityHasItsThreeParts",
+       "checked"
+      ],
+      [
+       "FiveG.CommonData.applicationLayerIdFitsInItsElement",
        "checked"
       ],
       [
@@ -102415,7 +102619,7 @@
     ],
     [
      "5.4.4.15",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.trafficAttributesAgree",
@@ -102434,7 +102638,7 @@
     ],
     [
      "5.4.4.16",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.trafficAttributesAgree",
@@ -103018,7 +103222,7 @@
     ],
     [
      "5.4.4.45",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.optionalTrafficAttributesMayBeGiven",
@@ -103281,7 +103485,7 @@
     ],
     [
      "5.4.4.58",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.optionalTrafficAttributesMayBeGiven",
@@ -103498,7 +103702,7 @@
     ],
     [
      "5.4.4.69",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.availableServerDataAreGiven",
@@ -103532,7 +103736,7 @@
     ],
     [
      "5.4.4.71",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.trafficAttributesAgree",
@@ -103643,7 +103847,7 @@
     ],
     [
      "5.4.4.76",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.trafficAttributesAgree",
@@ -103700,7 +103904,7 @@
     ],
     [
      "5.4.4.79",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.trafficAttributesSayWhatIsKnown",
@@ -103719,7 +103923,7 @@
     ],
     [
      "5.4.4.80",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.trafficAttributesSayWhatIsKnown",
@@ -103814,7 +104018,7 @@
     ],
     [
      "5.4.4.85",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.absenceIsMeant",
@@ -104079,7 +104283,7 @@
     ],
     [
      "5.4.4.96",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.trafficAttributesSayWhatIsKnown",
@@ -107623,7 +107827,7 @@
     ],
     [
      "5.11.4.8",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.channelAndReportSettingsAreUnderstood",
@@ -107799,7 +108003,7 @@
     ],
     [
      "5.11.4.14",
-     "checked",
+     "written",
      [
       [
        "FiveG.CommonData.imsEventAttributesAgree",
@@ -109367,8 +109571,8 @@
    "status": "in progress",
    "clauses": 461,
    "todo": 72,
-   "written": 49,
-   "checked": 340,
+   "written": 53,
+   "checked": 336,
    "confirmed": 0,
    "out": 0,
    "words": 168695,
@@ -113886,6 +114090,10 @@
      "written",
      [
       [
+       "FiveG.Security.firstKsnTravelsOverXnC",
+       "checked"
+      ],
+      [
        "FiveG.Security.variantsHaveTheirNodes",
        "checked"
       ]
@@ -114689,6 +114897,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.usimKeepsToTheCasesOfTheNullScheme",
+       "checked"
+      ],
+      [
        "FiveG.Security.usimSchemesAreProprietary",
        "checked"
       ]
@@ -114750,10 +114962,6 @@
       ],
       [
        "FiveG.Security.identificationMayBeUsed",
-       "checked"
-      ],
-      [
-       "FiveG.Security.knownUeIsNotAsked",
        "checked"
       ],
       [
@@ -115282,10 +115490,6 @@
        "checked"
       ],
       [
-       "FiveG.Security.asDoesNotProtectTheReestablishment",
-       "checked"
-      ],
-      [
        "FiveG.Security.falseNetworkIsNotFollowed",
        "checked"
       ],
@@ -115385,6 +115589,10 @@
       ],
       [
        "FiveG.Security.ueChecksTheSuspendRelease",
+       "checked"
+      ],
+      [
+       "FiveG.Security.unusedPairsStayWithoutANewOne",
        "checked"
       ]
      ],
@@ -115522,6 +115730,10 @@
       [
        "FiveG.Security.sameNodeStillRenewsTheKey",
        "checked"
+      ],
+      [
+       "FiveG.Security.unusedPairsStayWithoutANewOne",
+       "checked"
       ]
      ],
      [
@@ -115639,6 +115851,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.homeOperatorDecidesTheTrust",
+       "checked"
+      ],
+      [
        "FiveG.Security.ikeRolesAreNotExchanged",
        "checked"
       ],
@@ -115680,10 +115896,6 @@
      "written",
      [
       [
-       "FiveG.Security.trustedNetworksMayBeConfigured",
-       "checked"
-      ],
-      [
        "FiveG.Security.usimListGoesFirst",
        "checked"
       ],
@@ -115704,6 +115916,10 @@
      [
       [
        "FiveG.Security.acceptGoesThroughTheSa",
+       "checked"
+      ],
+      [
+       "FiveG.Security.acceptWaitsForTheResponse",
        "checked"
       ],
       [
@@ -115923,6 +116139,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.unansweredSessionFails",
+       "checked"
+      ],
+      [
        "FiveG.Security.unsuitedNodeBringsAReject",
        "checked"
       ],
@@ -116061,6 +116281,10 @@
       ],
       [
        "FiveG.Security.noSuccessBeforeTheNotification",
+       "checked"
+      ],
+      [
+       "FiveG.Security.notificationWaitsForTheKey",
        "checked"
       ],
       [
@@ -116296,10 +116520,6 @@
       ],
       [
        "FiveG.Security.eapTravelsTwoWays",
-       "checked"
-      ],
-      [
-       "FiveG.Security.gutiLeadsToTheServingAmf",
        "checked"
       ],
       [
@@ -116607,6 +116827,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.nullSecurityNeedsTheWaiver",
+       "checked"
+      ],
+      [
        "FiveG.Security.udmResolvesTheFnRg",
        "checked"
       ],
@@ -116760,6 +116984,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.concealedIdentityIsLeftAlone",
+       "checked"
+      ],
+      [
        "FiveG.Security.deviceAnswersTheChallenge",
        "checked"
       ],
@@ -116769,6 +116997,10 @@
       ],
       [
        "FiveG.Security.ethernetHasNoHandshake",
+       "checked"
+      ],
+      [
+       "FiveG.Security.failedDeviceGetsNoMsk",
        "checked"
       ],
       [
@@ -116886,6 +117118,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.concealedIdentityIsLeftAlone",
+       "checked"
+      ],
+      [
        "FiveG.Security.deviceAnswersTheChallenge",
        "checked"
       ],
@@ -116903,6 +117139,10 @@
       ],
       [
        "FiveG.Security.ethernetHasNoHandshake",
+       "checked"
+      ],
+      [
+       "FiveG.Security.failedDeviceGetsNoKausf",
        "checked"
       ],
       [
@@ -117220,6 +117460,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.unvalidatedUeIsCheckedByTheOldAmf",
+       "checked"
+      ],
+      [
        "FiveG.Security.unvalidatedUeIsNotVouchedFor",
        "checked"
       ],
@@ -117406,6 +117650,18 @@
        "checked"
       ],
       [
+       "FiveG.Security.otherAccessNodesProtectTheirData",
+       "checked"
+      ],
+      [
+       "FiveG.Security.otherAccessNodesSecureN2",
+       "checked"
+      ],
+      [
+       "FiveG.Security.otherAccessNodesUseDtlsWell",
+       "checked"
+      ],
+      [
        "FiveG.Security.radioNodesHaveIpsec",
        "checked"
       ]
@@ -117428,6 +117684,14 @@
       ],
       [
        "FiveG.Security.interfacesAreProtected",
+       "checked"
+      ],
+      [
+       "FiveG.Security.otherAccessNodesProtectTheirData",
+       "checked"
+      ],
+      [
+       "FiveG.Security.otherAccessNodesSecureN3",
        "checked"
       ],
       [
@@ -117794,6 +118058,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.emergencyUeKnowsItsIntent",
+       "checked"
+      ],
+      [
        "FiveG.Security.emergencyUeMayBeAuthenticated",
        "checked"
       ],
@@ -117811,6 +118079,10 @@
       ],
       [
        "FiveG.Security.nullCommandComesRegardless",
+       "checked"
+      ],
+      [
+       "FiveG.Security.nullCommandNeedsAFailure",
        "checked"
       ],
       [
@@ -118044,6 +118316,14 @@
        "checked"
       ],
       [
+       "FiveG.Security.failedReauthenticationBringsNoSuccess",
+       "checked"
+      ],
+      [
+       "FiveG.Security.failureWaitsForTheUpf",
+       "checked"
+      ],
+      [
        "FiveG.Security.sameUpfCarriesTheIdentity",
        "checked"
       ],
@@ -118140,11 +118420,11 @@
        "checked"
       ],
       [
-       "FiveG.Security.exposedCertificatesFollowTheProfile",
+       "FiveG.Security.nefCertificatesFollowTheProfile",
        "checked"
       ],
       [
-       "FiveG.Security.exposedInterfacesUseTls",
+       "FiveG.Security.outsideAfIsAuthenticatedByTls",
        "checked"
       ]
      ],
@@ -118167,7 +118447,7 @@
        "checked"
       ],
       [
-       "FiveG.Security.exposedInterfacesUseTls",
+       "FiveG.Security.nefInterfaceIsProtectedByTls",
        "checked"
       ]
      ],
@@ -118214,7 +118494,7 @@
        "checked"
       ],
       [
-       "FiveG.Security.otherMeansMayReplaceTls",
+       "FiveG.Security.otherSecurityMayReplaceTls",
        "checked"
       ],
       [
@@ -118439,7 +118719,7 @@
     ],
     [
      "13.2.2.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.Security.controlConnectionCarriesTheParameters",
@@ -118497,11 +118777,11 @@
        "checked"
       ],
       [
-       "FiveG.Security.parametersMayBeExchanged",
+       "FiveG.Security.policiesGoBothWays",
        "checked"
       ],
       [
-       "FiveG.Security.policiesGoBothWays",
+       "FiveG.Security.policiesMayBeExchanged",
        "checked"
       ],
       [
@@ -118720,6 +119000,10 @@
       ],
       [
        "FiveG.Security.modificationPoliciesAreExchanged",
+       "checked"
+      ],
+      [
+       "FiveG.Security.modificationPolicyIsAgreedBefore",
        "checked"
       ],
       [
@@ -119200,6 +119484,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.protectedRequestGoesByPost",
+       "checked"
+      ],
+      [
        "FiveG.Security.recordIsMadeInEveryCase",
        "checked"
       ],
@@ -119236,6 +119524,10 @@
      "13.2.4.9",
      "written",
      [
+      [
+       "FiveG.Security.intermediarySignaturesAreReadByTheProfile",
+       "checked"
+      ],
       [
        "FiveG.Security.jweFollowsItsProfile",
        "checked"
@@ -119363,7 +119655,7 @@
     ],
     [
      "13.3.2.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.Security.authenticationMayBeImplicit",
@@ -120390,6 +120682,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.laterAnswerHasItsPacket",
+       "checked"
+      ],
+      [
        "FiveG.Security.laterRequestHasItsInput",
        "confirmed"
       ],
@@ -120420,6 +120716,10 @@
       ],
       [
        "FiveG.Security.deregistrationReturnsNothing",
+       "checked"
+      ],
+      [
+       "FiveG.Security.failedAuthenticationClearsNothing",
        "checked"
       ],
       [
@@ -120456,6 +120756,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.steeringCodesAreThoseOfTheAnnex",
+       "checked"
+      ],
+      [
        "FiveG.Security.steeringRequestMayHaveData",
        "checked"
       ],
@@ -120486,6 +120790,10 @@
       ],
       [
        "FiveG.Security.securityServicesAreOffered",
+       "checked"
+      ],
+      [
+       "FiveG.Security.updateCodesAreThoseOfTheAnnex",
        "checked"
       ],
       [
@@ -120531,6 +120839,10 @@
       [
        "FiveG.Security.failureToldToTheUdmHasItsData",
        "confirmed"
+      ],
+      [
+       "FiveG.Security.supiNeedsASuciAtTheUdm",
+       "checked"
       ],
       [
        "FiveG.Security.udmMayGiveData",
@@ -120738,19 +121050,19 @@
      "written",
      [
       [
-       "FiveG.Security.exposedCertificatesFollowTheProfile",
-       "checked"
-      ],
-      [
        "FiveG.Security.exposedInterfacesFollowTheProfiles",
        "checked"
       ],
       [
-       "FiveG.Security.exposedInterfacesUseTls",
+       "FiveG.Security.managementHasTwoKindsOfCredentials",
        "checked"
       ],
       [
-       "FiveG.Security.managementHasTwoKindsOfCredentials",
+       "FiveG.Security.outsideManagementCertificatesFollowTheProfile",
+       "checked"
+      ],
+      [
+       "FiveG.Security.outsideManagementIsAuthenticatedByTls",
        "checked"
       ],
       [
@@ -120769,15 +121081,19 @@
      "written",
      [
       [
-       "FiveG.Security.exposedCertificatesFollowTheProfile",
-       "checked"
-      ],
-      [
        "FiveG.Security.exposedInterfacesFollowTheProfiles",
        "checked"
       ],
       [
-       "FiveG.Security.exposedInterfacesUseTls",
+       "FiveG.Security.outsideManagementCertificatesFollowTheProfile",
+       "checked"
+      ],
+      [
+       "FiveG.Security.outsideManagementIsAuthenticatedByTls",
+       "checked"
+      ],
+      [
+       "FiveG.Security.outsideManagementIsProtectedByTls",
        "checked"
       ]
      ],
@@ -120905,6 +121221,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.proxyMayBeInTheNssaaf",
+       "checked"
+      ],
+      [
        "FiveG.Security.secondAccessMaySkipNssaa",
        "checked"
       ],
@@ -120934,6 +121254,10 @@
       ],
       [
        "FiveG.Security.sliceEapIsExchanged",
+       "checked"
+      ],
+      [
+       "FiveG.Security.sliceMethodHidesTheEapId",
        "checked"
       ],
       [
@@ -121128,6 +121452,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.nsacfIsToldTheEvent",
+       "checked"
+      ],
+      [
        "FiveG.Security.nsacfNotifiesTheNef",
        "checked"
       ],
@@ -121144,6 +121472,10 @@
        "checked"
       ],
       [
+       "FiveG.Security.quotaTokenWaitsForTheChecks",
+       "checked"
+      ],
+      [
        "FiveG.Security.unauthorizedAfGetsNoQuery",
        "checked"
       ]
@@ -121155,7 +121487,7 @@
     ],
     [
      "17.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Security.exposedCertificatesFollowTheProfile",
@@ -121178,7 +121510,7 @@
     ],
     [
      "17.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Security.exposedCertificatesFollowTheProfile",
@@ -121819,6 +122151,10 @@
       [
        "FiveG.Security.homeCodesHaveTheirInput",
        "checked"
+      ],
+      [
+       "FiveG.Security.updateDataAreThoseOfTheContainer",
+       "checked"
       ]
      ],
      [
@@ -122054,6 +122390,10 @@
       [
        "FiveG.Security.tlsPrivacyIsSupported",
        "checked"
+      ],
+      [
+       "FiveG.Security.ueIsToldOfTheTlsPrivacy",
+       "checked"
       ]
      ],
      [
@@ -122132,6 +122472,10 @@
       ],
       [
        "FiveG.Security.schemeOutputHasItsSize",
+       "checked"
+      ],
+      [
+       "FiveG.Security.uniqueSchemesAreUsedWithCare",
        "checked"
       ]
      ],
@@ -136394,8 +136738,8 @@
    "status": "in progress",
    "clauses": 1194,
    "todo": 970,
-   "written": 15,
-   "checked": 209,
+   "written": 38,
+   "checked": 186,
    "confirmed": 0,
    "out": 0,
    "words": 635244,
@@ -137838,6 +138182,10 @@
        "checked"
       ],
       [
+       "FiveG.NrRrc.reconfGoesOnReporting",
+       "checked"
+      ],
+      [
        "FiveG.NrRrc.reconfInterruptionOnlyThen",
        "checked"
       ],
@@ -137859,6 +138207,10 @@
       ],
       [
        "FiveG.NrRrc.reconfReportsPsCellChange",
+       "checked"
+      ],
+      [
+       "FiveG.NrRrc.reconfResumesOnlyAtFirst",
        "checked"
       ],
       [
@@ -138011,7 +138363,7 @@
     ],
     [
      "5.3.5.5.6",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.reconfSetsSpCell",
@@ -140689,6 +141041,10 @@
       [
        "FiveG.NrRrc.measNetworkMay",
        "checked"
+      ],
+      [
+       "FiveG.NrRrc.measNetworkMayInIdle",
+       "checked"
       ]
      ],
      [
@@ -140771,7 +141127,7 @@
     ],
     [
      "5.5.4.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140790,7 +141146,7 @@
     ],
     [
      "5.5.4.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140809,7 +141165,7 @@
     ],
     [
      "5.5.4.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140849,7 +141205,7 @@
     ],
     [
      "5.5.4.6",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140868,7 +141224,7 @@
     ],
     [
      "5.5.4.7",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140887,7 +141243,7 @@
     ],
     [
      "5.5.4.8",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140906,7 +141262,7 @@
     ],
     [
      "5.5.4.9",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140925,7 +141281,7 @@
     ],
     [
      "5.5.4.10",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140944,7 +141300,7 @@
     ],
     [
      "5.5.4.11",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140963,7 +141319,7 @@
     ],
     [
      "5.5.4.12",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -140982,7 +141338,7 @@
     ],
     [
      "5.5.4.15",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141001,7 +141357,7 @@
     ],
     [
      "5.5.4.15a",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141020,7 +141376,7 @@
     ],
     [
      "5.5.4.16",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141039,7 +141395,7 @@
     ],
     [
      "5.5.4.17",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141058,7 +141414,7 @@
     ],
     [
      "5.5.4.18",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141077,7 +141433,7 @@
     ],
     [
      "5.5.4.19",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141096,7 +141452,7 @@
     ],
     [
      "5.5.4.20",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141115,7 +141471,7 @@
     ],
     [
      "5.5.4.20b",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141134,7 +141490,7 @@
     ],
     [
      "5.5.4.21",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141153,7 +141509,7 @@
     ],
     [
      "5.5.4.22",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141214,7 +141570,7 @@
     ],
     [
      "5.5.4.25",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141233,7 +141589,7 @@
     ],
     [
      "5.5.4.26",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRrc.measEventConditions",
@@ -141298,6 +141654,10 @@
      [
       [
        "FiveG.NrRrc.measAfterReport",
+       "checked"
+      ],
+      [
+       "FiveG.NrRrc.measAfterSharedReport",
        "checked"
       ],
       [
@@ -141401,6 +141761,14 @@
        "checked"
       ],
       [
+       "FiveG.NrRrc.measScgBestHasBeams",
+       "checked"
+      ],
+      [
+       "FiveG.NrRrc.measScgBestHasResults",
+       "checked"
+      ],
+      [
        "FiveG.NrRrc.measSingleReport",
        "checked"
       ]
@@ -141484,6 +141852,10 @@
      "5.5.7.1",
      "written",
      [
+      [
+       "FiveG.NrRrc.measScalesNothingElse",
+       "checked"
+      ],
       [
        "FiveG.NrRrc.measSpeedDetected",
        "checked"

@@ -263,18 +263,18 @@ def endedDirectReportsLeaveNoTarget.watch : Watch endedDirectReportsLeaveNoTarge
 
 /-- What a value has, and when. -/
 def reportsToThePcfHaveTheirTriggerTable : List PolicyContent := [
-  ⟨"SmPolicyDecision", ["the direct notification of the UPF has to end for these QoS monitoring data", "the PCF sends the reports to the AF", (notSo (provisioned "QOS_MONITORING"))], [(["policyCtrlReqTriggers"], "QOS_MONITORING")]⟩,
+  ⟨"SmPolicyDecision", ["the direct notification of the UPF has to end for these QoS monitoring data", "no other QoS monitoring parameter is in the QosMonitoringData", "the PCF sends the reports to the AF", (notSo (provisioned "QOS_MONITORING"))], [(["policyCtrlReqTriggers"], "QOS_MONITORING")]⟩,
   ⟨"SmPolicyDecision", ["the reports that the SMF sent to the AF directly have to go to the PCF", (notSo (provisioned "QOS_MONITORING"))], [(["policyCtrlReqTriggers"], "QOS_MONITORING")]⟩]
 example : contentsExist reportsToThePcfHaveTheirTriggerTable = true := by decide +kernel
 
-/-- When the reports of QoS monitoring now go to the PCF, because the direct notification of the UPF ended or the SMF no longer sends them to the AF itself, the decision has the trigger QOS_MONITORING, if it is not provisioned yet. (`reportsToThePcfHaveTheirTriggerTable`) -/
+/-- When the reports of QoS monitoring now go to the PCF, because the direct notification of the UPF ended for data that have no other parameter to monitor, or because the SMF no longer sends them to the AF itself, the decision has the trigger QOS_MONITORING, if it is not provisioned yet. (`reportsToThePcfHaveTheirTriggerTable`) -/
 abbrev reportsToThePcfHaveTheirTrigger : Rule (CommonValue "reports to the pcf have their trigger") where
   sources := [⟨"29.512", "4.2.3.25.1"⟩]
   strength := .must
   actors := ["PCF"]
   applies x := !(contentsIn reportsToThePcfHaveTheirTriggerTable x).isEmpty
   demands x := hasContents reportsToThePcfHaveTheirTriggerTable x
-  respected := { type := "SmPolicyDecision", value := readJson "{\"policyCtrlReqTriggers\":[\"QOS_MONITORING\"]}", told := [("the direct notification of the UPF has to end for these QoS monitoring data", true), ("the PCF sends the reports to the AF", true), (provisioned "QOS_MONITORING", false)] }
+  respected := { type := "SmPolicyDecision", value := readJson "{\"policyCtrlReqTriggers\":[\"QOS_MONITORING\"]}", told := [("the direct notification of the UPF has to end for these QoS monitoring data", true), ("no other QoS monitoring parameter is in the QosMonitoringData", true), ("the PCF sends the reports to the AF", true), (provisioned "QOS_MONITORING", false)] }
   broken := { type := "SmPolicyDecision", value := readJson "{}", told := [("the reports that the SMF sent to the AF directly have to go to the PCF", true), (provisioned "QOS_MONITORING", false)] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel

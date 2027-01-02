@@ -113,23 +113,6 @@ abbrev modifiedAmbrAndQosFitTheVplmn : Rule (PolicyDeed "modified ambr and qos f
   broken_ok := by decide +kernel
 def modifiedAmbrAndQosFitTheVplmn.watch : Watch modifiedAmbrAndQosFitTheVplmn where read := policyDeeds "modified ambr and qos fit the vplmn"
 
-/-- What the SMF does, and when. -/
-def splitSessionsEnforceTheAmbrTable : List CommonDuty := [
-  ⟨"provisions the policies of the session AMBR for uplink and downlink to the uplink classifier or the branching point", [["the PCF gave the authorized session AMBR", "the PDU session has an uplink classifier or is multi-homed"]]⟩,
-  ⟨"provisions the policies of the session AMBR for downlink to all the PDU session anchors as 29.244 5.4.4 says", [["the PCF gave the authorized session AMBR", "the PDU session has an uplink classifier or is multi-homed"]]⟩]
-/-- For a PDU session with an uplink classifier or with multi-homing, the SMF gives the policies for the session AMBR of both directions to the classifier or branching point, and those for the downlink also to every PDU session anchor, as 29.244 5.4.4 says. (`splitSessionsEnforceTheAmbrTable`) -/
-abbrev splitSessionsEnforceTheAmbr : Rule (PolicyDeed "split sessions enforce the ambr") where
-  sources := [⟨"29.512", "4.2.3.5"⟩, ⟨"29.512", "4.2.4.4"⟩]
-  strength := .must
-  actors := ["SMF"]
-  applies x := x.isNf ["SMF"] && x.isCalled splitSessionsEnforceTheAmbrTable
-  demands x := x.done
-  respected := { nfType := "SMF", deed := "provisions the policies of the session AMBR for uplink and downlink to the uplink classifier or the branching point", told := [("the PCF gave the authorized session AMBR", true), ("the PDU session has an uplink classifier or is multi-homed", true)], done := true }
-  broken := { nfType := "SMF", deed := "provisions the policies of the session AMBR for downlink to all the PDU session anchors as 29.244 5.4.4 says", told := [("the PCF gave the authorized session AMBR", true), ("the PDU session has an uplink classifier or is multi-homed", true)], done := false }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def splitSessionsEnforceTheAmbr.watch : Watch splitSessionsEnforceTheAmbr where read := policyDeeds "split sessions enforce the ambr"
-
 /-! ## Application detection -/
 
 /-- What the PCF may do, and when. -/

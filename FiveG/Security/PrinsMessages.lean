@@ -8,10 +8,10 @@ namespace FiveG.Security
 /-! ## From the function to N32-f (33.501 13.2.4.1, 13.2.4.8) -/
 
 def messageIsPreparedForN32Cases : List SecurityCase :=
-  [{ who := ["SEPP"], deeds := ["parses the message", "reformats the message to produce the input of JWE", "applies JWE to the reformatted message", "puts the JWE object in the body of an HTTP/2 message", "sends this message towards the other SEPP over N32-f with HTTP POST"] },
+  [{ who := ["SEPP"], deeds := ["parses the message", "reformats the message to produce the input of JWE", "applies JWE to the reformatted message", "puts the JWE object in the body of an HTTP/2 message", "sends this message towards the other SEPP over N32-f"] },
    { who := ["SEPP"], so := ["there is a Roaming Intermediary on the path"], deeds := ["sends this message to the first Roaming Intermediary"] }]
 
-/-- The SEPP parses the message, reformats it as the input of JWE, applies JWE, puts the object in the body of a new HTTP/2 message, and sends it to the other SEPP by a POST, to the first intermediary where there is one. -/
+/-- The SEPP parses the message, reformats it as the input of JWE, applies JWE, puts the object in the body of a new HTTP/2 message, and sends it to the other SEPP, to the first intermediary where there is one. -/
 abbrev messageIsPreparedForN32 : Rule (SecurityStep "sends over N32-f with PRINS a message received from an NF or an SCP") where
   sources := [⟨"33.501", "13.2.1"⟩, ⟨"33.501", "13.2.4.1"⟩, ⟨"33.501", "13.2.4.4.0"⟩, ⟨"33.501", "13.2.4.8"⟩]
   strength := .must
@@ -424,11 +424,11 @@ def onlyTwoIntermediariesModify.watch : Watch onlyTwoIntermediariesModify where 
 
 def intermediariesHaveTheirOrderCases : List SecurityCase :=
   [{ who := ["Roaming Intermediary", "Roaming Hub"], so := ["the message goes from the cSEPP to the pSEPP", "it is the intermediary of the cSEPP"], deeds := ["acts as the first intermediary"] },
-   { who := ["Roaming Intermediary", "Roaming Hub"], so := ["the message goes from the cSEPP to the pSEPP"], no := ["it is the intermediary of the cSEPP"], deeds := ["acts as the second intermediary"] },
+   { who := ["Roaming Intermediary", "Roaming Hub"], so := ["the message goes from the cSEPP to the pSEPP", "it is the intermediary of the pSEPP"], deeds := ["acts as the second intermediary"] },
    { who := ["Roaming Intermediary", "Roaming Hub"], so := ["it is the intermediary of the cSEPP"], no := ["the message goes from the cSEPP to the pSEPP"], deeds := ["acts as the second intermediary"] },
-   { who := ["Roaming Intermediary", "Roaming Hub"], no := ["the message goes from the cSEPP to the pSEPP", "it is the intermediary of the cSEPP"], deeds := ["acts as the first intermediary"] }]
+   { who := ["Roaming Intermediary", "Roaming Hub"], so := ["it is the intermediary of the pSEPP"], no := ["the message goes from the cSEPP to the pSEPP"], deeds := ["acts as the first intermediary"] }]
 
-/-- From the cSEPP to the pSEPP, the intermediary of the cSEPP is the first and that of the pSEPP the second; the other way, it is the reverse. -/
+/-- From the cSEPP to the pSEPP, the intermediary of the cSEPP is the first and that of the pSEPP the second; the other way, it is the reverse. Others on the path only pass the message on, and have no rank. -/
 abbrev intermediariesHaveTheirOrder : Rule (SecurityStep "passes on a PRINS message to the next hop") where
   sources := [⟨"33.501", "13.2.4.5.2"⟩]
   strength := .must

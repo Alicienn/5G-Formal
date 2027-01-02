@@ -28,9 +28,8 @@ def updateServicesEndInTheAnswerSubject : Subject where
 
 def updateServicesTscUserPlaneNodeSubject : Subject where
   title := "5G session policies: services of the update: TSC user plane node"
-  members := [⟨tscNodeIsReported.watch⟩, ⟨tscReportHasItsContent.watch⟩, ⟨tscContainersArePassedOnUnchanged.watch⟩, ⟨sessionOfTheNodeIsIdentified.watch⟩]
-  scenario := courseOfPolicyDeed 1 tscNodeIsReported.respected ++ courseOfPolicyValue 2 tscReportHasItsContent.respected ++ courseOfPolicyValue 3 tscContainersArePassedOnUnchanged.respected ++
-    courseOfPolicyDeed 4 sessionOfTheNodeIsIdentified.respected
+  members := [⟨tscNodeIsReported.watch⟩, ⟨tscReportHasItsContent.watch⟩, ⟨tscContainersArePassedOnUnchanged.watch⟩]
+  scenario := courseOfPolicyDeed 1 tscNodeIsReported.respected ++ courseOfPolicyValue 2 tscReportHasItsContent.respected ++ courseOfPolicyValue 3 tscContainersArePassedOnUnchanged.respected
   together := Or.inr (by decide +kernel)
 
 def updateServicesAccessesSubject : Subject where

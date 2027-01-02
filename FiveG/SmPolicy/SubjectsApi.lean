@@ -40,10 +40,10 @@ def policyHttpSubject : Subject where
 
 def policyErrorsSubject : Subject where
   title := "5G session policies: application errors"
-  members := [⟨policyReasonHasItsCode.watch⟩, ⟨policyCauseIsGiven.watch⟩, ⟨policyCauseMayBeGiven.watch⟩, ⟨policyErrorMeansWhatItSays.watch⟩, ⟨policyErrorsBecome5gsmCauses.watch⟩,
+  members := [⟨policyReasonHasItsCode.watch⟩, ⟨policyCauseIsGiven.watch⟩, ⟨policyCauseMayBeGiven.watch⟩, ⟨policyErrorMeansWhatItSays.watch⟩,
     ⟨conflictingUeRequestIsRejected.watch⟩, ⟨permanentFailureIsNotTriedAgain.watch⟩, ⟨temporaryFailureMayBeTriedAgain.watch⟩]
   scenario := courseOfPolicyMessage 1 policyReasonHasItsCode.respected ++ courseOfPolicyMessage 2 policyCauseIsGiven.respected ++ courseOfPolicyMessage 3 policyCauseMayBeGiven.respected ++
-    courseOfPolicyMessage 4 policyErrorMeansWhatItSays.respected ++ courseOfPolicyDeed 5 policyErrorsBecome5gsmCauses.respected ++ courseOfPolicyDeed 6 conflictingUeRequestIsRejected.respected ++
+    courseOfPolicyMessage 4 policyErrorMeansWhatItSays.respected ++ courseOfPolicyDeed 6 conflictingUeRequestIsRejected.respected ++
     courseOfPolicyDeed 7 permanentFailureIsNotTriedAgain.respected ++ courseOfPolicyDeed 8 temporaryFailureMayBeTriedAgain.respected
   together := Or.inr (by decide +kernel)
 

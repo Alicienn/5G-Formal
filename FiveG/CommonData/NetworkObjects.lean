@@ -61,14 +61,18 @@ abbrev authorizationObjectsHaveTheirAttributes : Rule (CommonValue "authorizatio
   broken_ok := by decide +kernel
 def authorizationObjectsHaveTheirAttributes.watch : Watch authorizationObjectsHaveTheirAttributes where read := commonValues "authorization objects have their attributes"
 
-/-- Every object of routes, servers and offloading is as its table says: each mandatory attribute is there once, each other one at most once, and each has the type, the range and the number of elements of its row. The tables are in `trafficTypes`. An object may have more attributes than these. -/
+/-- The types of routes and offloading that the OpenAPI annex declares nullable. -/
+def nullableTraffic : List String := ["RouteToLocation", "RouteInformation", "VplmnOffloadingInfo", "VplmnDlAmbr", "LocalOffloadingManagementInfo"]
+/-- The value is null and its type is one of these. -/
+def isNullTraffic (type : String) (j : Json) : Bool := nullableTraffic.contains type && (match j with | .null => true | _ => false)
+/-- Every object of routes, servers and offloading is as its table says: each mandatory attribute is there once, each other one at most once, and each has the type, the range and the number of elements of its row. The tables are in `trafficTypes`. An object may have more attributes than these. For the types that the OpenAPI annex makes nullable, null stands as well (`isNullTraffic`). -/
 abbrev trafficObjectsHaveTheirAttributes : Rule (CommonValue "traffic objects have their attributes") where
   sources := [⟨"29.571", "5.4.4.15"⟩, ⟨"29.571", "5.4.4.16"⟩, ⟨"29.571", "5.4.4.45"⟩, ⟨"29.571", "5.4.4.58"⟩, ⟨"29.571", "5.4.4.69"⟩, ⟨"29.571", "5.4.4.71"⟩, ⟨"29.571", "5.4.4.76"⟩, ⟨"29.571", "5.4.4.79"⟩,
     ⟨"29.571", "5.4.4.80"⟩, ⟨"29.571", "5.4.4.85"⟩, ⟨"29.571", "5.4.4.96"⟩, ⟨"29.571", "5.4.4.97"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.isOf trafficTypes
-  demands x := fitsType x.type x.value
+  demands x := isNullTraffic x.type x.value || fitsType x.type x.value
   respected := { type := "EasServerAddress", value := readJson "{\"ip\":{\"ipv4Addr\":\"192.0.2.1\"},\"port\":80}" }
   broken := { type := "EasServerAddress", value := readJson "{\"ip\":{\"ipv4Addr\":\"192.0.2.1\"}}" }
   respected_ok := by decide +kernel
@@ -415,12 +419,12 @@ abbrev capabilitiesAgree : Rule (CommonValue "capabilities agree") where
   broken_ok := by decide +kernel
 def capabilitiesAgree.watch : Watch capabilitiesAgree where read := commonValues "capabilities agree"
 
-/-- In routes, servers and offloading, the attributes of an object agree with each other as the table or its note asks: one at least, one alone, both or none, one with another, or one according to the value of another (the bonds of `trafficTypes`). -/
+/-- In routes, servers and offloading, the attributes of an object agree with each other as the table or its note asks: one at least, one alone, both or none, one with another, or one according to the value of another (the bonds of `trafficTypes`). A null, where the OpenAPI annex lets it stand for the object, has no attributes to agree (`isNullTraffic`). -/
 abbrev trafficAttributesAgree : Rule (CommonValue "traffic attributes agree") where
   sources := [⟨"29.571", "5.4.4.15"⟩, ⟨"29.571", "5.4.4.16"⟩, ⟨"29.571", "5.4.4.45"⟩, ⟨"29.571", "5.4.4.58"⟩, ⟨"29.571", "5.4.4.71"⟩, ⟨"29.571", "5.4.4.76"⟩, ⟨"29.571", "5.4.4.85"⟩, ⟨"29.571", "5.4.4.97"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
-  applies x := x.isOf trafficTypes && !(bondsOf x.type).isEmpty
+  applies x := x.isOf trafficTypes && !isNullTraffic x.type x.value && !(bondsOf x.type).isEmpty
   demands x := (bondsOf x.type).all fun b => b.holds x.value
   respected := { type := "IpAddr", value := readJson "{\"ipv4Addr\":\"192.0.2.1\"}" }
   broken := { type := "IpAddr", value := readJson "{\"ipv4Addr\":\"192.0.2.1\",\"ipv6Addr\":\"2001:db8::1\"}" }

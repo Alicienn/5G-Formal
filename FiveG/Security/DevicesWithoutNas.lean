@@ -138,17 +138,17 @@ abbrev deviceGivesItsNai : Rule (SecurityStep "is asked for its identity as an N
 def deviceGivesItsNai.watch : Watch deviceGivesItsNai where read := onOccasion "is asked for its identity as an N5CW device" deviceGivesItsNaiCases
 
 def newDeviceGivesItsSuciCases : List SecurityCase :=
-  [{ who := ["N5CW device"], so := ["it registers to the 5GC for the first time"], deeds := ["includes the SUCI in the NAI", "constructs the SUCI as in 6.12.2"] }]
+  [{ who := ["N5CW device"], so := ["it registers to the 5GC over 3GPP access for the first time"], deeds := ["includes the SUCI in the NAI", "constructs the SUCI as in 6.12.2"] }]
 
-/-- When it registers to the 5GC for the first time, the NAI has its SUCI, constructed as 6.12.2 says. -/
+/-- When it registers to the 5GC over 3GPP access for the first time, the NAI has its SUCI, constructed as 6.12.2 says. -/
 abbrev newDeviceGivesItsSuci : Rule (SecurityStep "is asked for its identity as an N5CW device") where
   sources := [⟨"33.501", "7A.2.4.1"⟩]
   strength := .must
   actors := ["N5CW device"]
   applies x := x.inCase newDeviceGivesItsSuciCases
   demands x := x.done = true
-  respected := { roles := ["N5CW device"], facts := [("it registers to the 5GC for the first time", true)], deed := "includes the SUCI in the NAI", done := true }
-  broken := { roles := ["N5CW device"], facts := [("it registers to the 5GC for the first time", true)], deed := "includes the SUCI in the NAI", done := false }
+  respected := { roles := ["N5CW device"], facts := [("it registers to the 5GC over 3GPP access for the first time", true)], deed := "includes the SUCI in the NAI", done := true }
+  broken := { roles := ["N5CW device"], facts := [("it registers to the 5GC over 3GPP access for the first time", true)], deed := "includes the SUCI in the NAI", done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def newDeviceGivesItsSuci.watch : Watch newDeviceGivesItsSuci where read := onOccasion "is asked for its identity as an N5CW device" newDeviceGivesItsSuciCases
@@ -216,22 +216,6 @@ abbrev twifSendsItToAnAmf : Rule (SecurityStep "receives the AAA request for an 
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def twifSendsItToAnAmf.watch : Watch twifSendsItToAnAmf where read := onOccasion "receives the AAA request for an N5CW device" twifSendsItToAnAmfCases
-
-def gutiLeadsToTheServingAmfCases : List SecurityCase :=
-  [{ who := ["TWIF"], so := ["the NAI has a 5G-GUTI"], deeds := ["selects the AMF that serves the device over 3GPP access"] }]
-
-/-- The 5G-GUTI in a NAI is there to lead the TWIF to the AMF that serves the device over 3GPP access. -/
-abbrev gutiLeadsToTheServingAmf : Rule (SecurityStep "receives the AAA request for an N5CW device") where
-  sources := [⟨"33.501", "7A.2.4.1"⟩]
-  strength := .must
-  actors := ["TWIF"]
-  applies x := x.inCase gutiLeadsToTheServingAmfCases
-  demands x := x.done = true
-  respected := { roles := ["TWIF"], facts := [("the NAI has a 5G-GUTI", true)], deed := "selects the AMF that serves the device over 3GPP access", done := true }
-  broken := { roles := ["TWIF"], facts := [("the NAI has a 5G-GUTI", true)], deed := "selects the AMF that serves the device over 3GPP access", done := false }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def gutiLeadsToTheServingAmf.watch : Watch gutiLeadsToTheServingAmf where read := onOccasion "receives the AAA request for an N5CW device" gutiLeadsToTheServingAmfCases
 
 def deviceIsAlwaysAuthenticatedCases : List SecurityCase :=
   [{ who := ["AMF"], deeds := ["initiates the primary authentication"] }]

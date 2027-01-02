@@ -413,33 +413,33 @@ def noSuccessBeforeTheNotification.watch : Watch noSuccessBeforeTheNotification 
 /-! ## Registration over trusted access: the two layers of protection (33.501 7A.1, 7A.2.1.1) -/
 
 def ktnapSecuresLayerTwoCases : List SecurityCase :=
-  [{ who := ["UE", "TNAP"], deeds := ["derives security keys from KTNAP according to the non-3GPP technology", "establishes a security association to protect all subsequent traffic"] }]
+  [{ who := ["UE", "TNAP"], so := ["they carry out the step that secures layer 2"], deeds := ["derives security keys from KTNAP according to the non-3GPP technology", "establishes a security association to protect all subsequent traffic"] }]
 
-/-- From the common KTNAP, the UE and the TNAP derive keys in the way of the technology used, and set up a security association that protects all the traffic that follows. -/
+/-- From the common KTNAP, the UE and the TNAP derive keys in the way of the technology used, and set up a security association that protects all the traffic that follows. Whether they take this step at all is left open by a note; the rule speaks of those that do. -/
 abbrev ktnapSecuresLayerTwo : Rule (SecurityStep "has KTNAP for a UE and a TNAP") where
   sources := [⟨"33.501", "7A.2.1.1"⟩]
   strength := .must
   actors := ["UE", "TNAP"]
   applies x := x.inCase ktnapSecuresLayerTwoCases
   demands x := x.done = true
-  respected := { roles := ["UE"], deed := "derives security keys from KTNAP according to the non-3GPP technology", done := true }
-  broken := { roles := ["UE"], deed := "derives security keys from KTNAP according to the non-3GPP technology", done := false }
+  respected := { roles := ["UE"], facts := [("they carry out the step that secures layer 2", true)], deed := "derives security keys from KTNAP according to the non-3GPP technology", done := true }
+  broken := { roles := ["UE"], facts := [("they carry out the step that secures layer 2", true)], deed := "derives security keys from KTNAP according to the non-3GPP technology", done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def ktnapSecuresLayerTwo.watch : Watch ktnapSecuresLayerTwo where read := onOccasion "has KTNAP for a UE and a TNAP" ktnapSecuresLayerTwoCases
 
 def ktnapIsThePmkCases : List SecurityCase :=
-  [{ who := ["UE", "TNAP"], so := ["the access is IEEE 802.11"], deeds := ["uses KTNAP as the Pairwise Master Key", "executes a 4-way handshake"] }]
+  [{ who := ["UE", "TNAP"], so := ["the access is IEEE 802.11", "they carry out the step that secures layer 2"], deeds := ["uses KTNAP as the Pairwise Master Key", "executes a 4-way handshake"] }]
 
-/-- For IEEE 802.11, KTNAP is the pairwise master key of a 4-way handshake. -/
+/-- For IEEE 802.11, KTNAP is the pairwise master key of a 4-way handshake, if layer 2 is secured at all: a note leaves this open. -/
 abbrev ktnapIsThePmk : Rule (SecurityStep "has KTNAP for a UE and a TNAP") where
   sources := [⟨"33.501", "7A.2.1.1"⟩]
   strength := .must
   actors := ["UE", "TNAP"]
   applies x := x.inCase ktnapIsThePmkCases
   demands x := x.done = true
-  respected := { roles := ["UE"], facts := [("the access is IEEE 802.11", true)], deed := "uses KTNAP as the Pairwise Master Key", done := true }
-  broken := { roles := ["UE"], facts := [("the access is IEEE 802.11", true)], deed := "uses KTNAP as the Pairwise Master Key", done := false }
+  respected := { roles := ["UE"], facts := [("the access is IEEE 802.11", true), ("they carry out the step that secures layer 2", true)], deed := "uses KTNAP as the Pairwise Master Key", done := true }
+  broken := { roles := ["UE"], facts := [("the access is IEEE 802.11", true), ("they carry out the step that secures layer 2", true)], deed := "uses KTNAP as the Pairwise Master Key", done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def ktnapIsThePmk.watch : Watch ktnapIsThePmk where read := onOccasion "has KTNAP for a UE and a TNAP" ktnapIsThePmkCases

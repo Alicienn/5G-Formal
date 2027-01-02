@@ -277,9 +277,9 @@ def unacceptedFiltersAreRefused.watch : Watch unacceptedFiltersAreRefused where 
 /-- What the SMF does, and when. -/
 def modificationIsRejectedAfterAnErrorTable : List CommonDuty := [
   ⟨"rejects the PDU session modification that led to the update", [["the PCF answered the update with ERROR_INITIAL_PARAMETERS"], ["the PCF answered the update with ERROR_TRIGGER_EVENT"], ["the PCF answered the update with ERROR_CONFLICTING_REQUEST"], ["the PCF answered the update with ERROR_TRAFFIC_MAPPING_INFO_REJECTED"]]⟩]
-/-- When the PCF refuses an update with one of these errors, the SMF rejects the modification of the PDU session that led to it. (4.2.4.17 asks for this with ERROR_TRAFFIC_MAPPING_INFO_REJECTED only.) (`modificationIsRejectedAfterAnErrorTable`) -/
+/-- When the PCF refuses an update with one of these errors, the SMF rejects the modification of the PDU session that led to it. (For ERROR_CONFLICTING_REQUEST, 4.2.4.17 says otherwise, in a rule of its own.) (`modificationIsRejectedAfterAnErrorTable`) -/
 abbrev modificationIsRejectedAfterAnError : Rule (PolicyDeed "modification is rejected after an error") where
-  sources := [⟨"29.512", "4.2.4.2"⟩, ⟨"29.512", "4.2.4.17"⟩]
+  sources := [⟨"29.512", "4.2.4.2"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.isNf ["SMF"] && x.isCalled modificationIsRejectedAfterAnErrorTable

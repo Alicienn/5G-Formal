@@ -171,8 +171,6 @@ theorem schemesAreListedInTheUsim_or_usimSchemesAreProprietary : Apart schemesAr
 theorem meReadsTheUsim_or_meTakesTheBestScheme : Apart meReadsTheUsim meTakesTheBestScheme := ⟨fun _ => casesApart (by decide +kernel)⟩
 def registrationBringsANewGuti_and_periodicUpdateBringsANewGuti : Agree registrationBringsANewGuti periodicUpdateBringsANewGuti := ⟨{ roles := ["AMF"], facts := [("it is of type initial registration", true), ("it is of type periodic registration update", true)], deed := "sends the UE a new 5G-GUTI in the registration procedure", done := true }, (by show (_ ∧ _) ∧ _ ∧ _; exact ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩)⟩
 def identificationMayBeUsed_and_identificationIsUsedWithoutSupi : Agree identificationMayBeUsed identificationIsUsedWithoutSupi := ⟨{ roles := ["AMF"], facts := [("the UE can be identified by its 5G-GUTI", false), ("it can retrieve the SUPI from the 5G-GUTI of the UE", false)], deed := "requests the UE to send its SUCI", done := true }, (by show (_ ∧ _) ∧ _ ∧ _; exact ⟨⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩)⟩
-theorem identificationMayBeUsed_or_knownUeIsNotAsked : Apart identificationMayBeUsed knownUeIsNotAsked := ⟨fun _ => casesApart (by decide +kernel)⟩
-theorem identificationIsUsedWithoutSupi_or_knownUeIsNotAsked : Apart identificationIsUsedWithoutSupi knownUeIsNotAsked := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem sidfFindsTheSupi_or_sidfServesTheHomeNetworkOnly : Apart sidfFindsTheSupi sidfServesTheHomeNetworkOnly := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmObtainsTheSteeringList_or_udmMayObtainMoreSteering : Apart udmObtainsTheSteeringList udmMayObtainMoreSteering := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmHasTheSteeringProtected_or_udmAsksForTheExpectedSteeringCode : Apart udmHasTheSteeringProtected udmAsksForTheExpectedSteeringCode := ⟨fun _ => casesApart (by decide +kernel)⟩
@@ -226,7 +224,6 @@ theorem oldCounterIsRefused_or_verifiedCounterIsStored : Apart oldCounterIsRefus
 theorem oldCounterIsRefused_or_unverifiedCounterIsNotStored : Apart oldCounterIsRefused unverifiedCounterIsNotStored := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem verifiedCounterIsStored_or_unverifiedCounterIsNotStored : Apart verifiedCounterIsStored unverifiedCounterIsNotStored := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem smallDataGoInNas_or_smallDataAreProtected : Apart smallDataGoInNas smallDataAreProtected := ⟨fun _ => casesApart (by decide +kernel)⟩
-theorem nasProtectsTheReestablishment_or_asDoesNotProtectTheReestablishment : Apart nasProtectsTheReestablishment asDoesNotProtectTheReestablishment := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem nasMacHasItsInputs_or_nasMacIsCutInTwo : Apart nasMacHasItsInputs nasMacIsCutInTwo := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem amfVerifiesTheReestablishment_or_amfAnswersTheReestablishment : Apart amfVerifiesTheReestablishment amfAnswersTheReestablishment := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem ueRecognisesTheNetwork_or_falseNetworkIsNotFollowed : Apart ueRecognisesTheNetwork falseNetworkIsNotFollowed := ⟨fun _ => casesApart (by decide +kernel)⟩

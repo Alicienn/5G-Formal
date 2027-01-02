@@ -257,7 +257,7 @@ def otherRootsOfAnIntermediaryAreNotTrustedCases : List SecurityCase :=
 /-- The root certificates of the list of this anchor are then the only ones trusted. -/
 abbrev otherRootsOfAnIntermediaryAreNotTrusted : Rule (SecurityStep "verifies the certificate of a Roaming Intermediary when NDS/IP or a TLS VPN is set up") where
   sources := [⟨"33.501", "13.1.2"⟩]
-  strength := .must
+  strength := .should
   actors := ["SEPP"]
   applies x := x.inCase otherRootsOfAnIntermediaryAreNotTrustedCases
   demands x := x.done = false
@@ -504,7 +504,7 @@ def parametersMayBeExchangedCases : List SecurityCase :=
 
 /-- What the SEPPs can exchange there is their modification policies, their encryption policies by type of data, the cipher suites, and the identifiers of the N32-f context. -/
 abbrev parametersMayBeExchanged : Rule (SecurityStep "negotiates the parameters of PRINS with another SEPP") where
-  sources := [⟨"33.501", "13.2.2.1"⟩, ⟨"33.501", "13.2.2.2"⟩]
+  sources := [⟨"33.501", "13.2.2.1"⟩]
   strength := .may
   actors := ["SEPP"]
   applies x := x.inCase parametersMayBeExchangedCases

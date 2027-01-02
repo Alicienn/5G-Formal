@@ -70,22 +70,6 @@ abbrev oneTrustForAllDataNetworks : Rule (SecurityStep "connects to several data
   broken_ok := by decide +kernel
 def oneTrustForAllDataNetworks.watch : Watch oneTrustForAllDataNetworks where read := onOccasion "connects to several data networks from one non-3GPP access network" oneTrustForAllDataNetworksCases
 
-def trustedNetworksMayBeConfiguredCases : List SecurityCase :=
-  [{ who := ["UE"], deeds := ["has a list of trusted non-3GPP access networks configured beforehand"] }]
-
-/-- The networks that are trusted may be written in the UE beforehand. -/
-abbrev trustedNetworksMayBeConfigured : Rule (SecurityStep "holds its configuration of trusted non-3GPP access networks") where
-  sources := [⟨"33.501", "7.1a"⟩]
-  strength := .may
-  actors := ["UE"]
-  applies x := x.inCase trustedNetworksMayBeConfiguredCases
-  demands x := x.done = true
-  respected := { roles := ["UE"], deed := "has a list of trusted non-3GPP access networks configured beforehand", done := true }
-  broken := { roles := ["UE"], deed := "has a list of trusted non-3GPP access networks configured beforehand", done := false }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def trustedNetworksMayBeConfigured.watch : Watch trustedNetworksMayBeConfigured where read := onOccasion "holds its configuration of trusted non-3GPP access networks" trustedNetworksMayBeConfiguredCases
-
 def usimMayListTrustedNetworksCases : List SecurityCase :=
   [{ who := ["USIM"], so := ["it supports the service for non-3GPP access networks"], deeds := ["has a list of trusted non-3GPP access networks from the home operator"] }]
 

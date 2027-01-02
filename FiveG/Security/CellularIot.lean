@@ -126,22 +126,6 @@ abbrev nasProtectsTheReestablishment : Rule (SecurityStep "re-establishes the RR
   broken_ok := by decide +kernel
 def nasProtectsTheReestablishment.watch : Watch nasProtectsTheReestablishment where read := onOccasion "re-establishes the RRC connection of a UE that uses only the Control Plane CIoT 5GS Optimisation" nasProtectsTheReestablishmentCases
 
-def asDoesNotProtectTheReestablishmentCases : List SecurityCase :=
-  [{ who := ["UE", "ng-eNB"], deeds := ["protects the procedure as in 6.11"] }]
-
-/-- The protection of 6.11 is not used: it needs AS security. -/
-abbrev asDoesNotProtectTheReestablishment : Rule (SecurityStep "re-establishes the RRC connection of a UE that uses only the Control Plane CIoT 5GS Optimisation") where
-  sources := [⟨"33.501", "6.16.1.2"⟩]
-  strength := .must
-  actors := ["UE", "ng-eNB"]
-  applies x := x.inCase asDoesNotProtectTheReestablishmentCases
-  demands x := x.done = false
-  respected := { roles := ["UE"], deed := "protects the procedure as in 6.11", done := false }
-  broken := { roles := ["UE"], deed := "protects the procedure as in 6.11", done := true }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def asDoesNotProtectTheReestablishment.watch : Watch asDoesNotProtectTheReestablishment where read := onOccasion "re-establishes the RRC connection of a UE that uses only the Control Plane CIoT 5GS Optimisation" asDoesNotProtectTheReestablishmentCases
-
 def nasMacHasItsInputsCases : List SecurityCase :=
   [{ who := ["UE", "AMF"], deeds := ["uses the NAS integrity algorithm in use", "uses KNASint as the key", "sets DIRECTION to 0", "takes the target Cell-ID as the message"] },
    { who := ["UE"], deeds := ["takes the uplink NAS COUNT of its next uplink NAS message"] },

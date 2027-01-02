@@ -292,9 +292,9 @@ abbrev entityTagIsSentBack : Rule (NrfSent "precondition of an update") where
   broken_ok := by decide +kernel
 def entityTagIsSentBack.watch : Watch entityTagIsSentBack where read := nrfMessages "precondition of an update"
 
-/-- A heart-beat has no If-Match header: 5.2.2.3.2 says it of one that changes no attribute of the profile, 6.1.2.2.5 of every heart-beat. -/
+/-- A heart-beat has no If-Match header, whether it changes an attribute of the profile or not. -/
 abbrev heartBeatHasNoPrecondition : Rule (NrfSent "precondition of a heart-beat") where
-  sources := [⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "6.1.2.2.5"⟩]
+  sources := [⟨"29.510", "6.1.2.2.5"⟩]
   strength := .must
   actors := ["NF service consumer"]
   applies x := x.asksFor [.heartBeat] = true
