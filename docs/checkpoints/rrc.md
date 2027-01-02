@@ -28,3 +28,5 @@ The first part of the reconfiguration (5.3.5.1 to 5.3.5.8), on 1 January 2027, b
 The second part of the reconfiguration (5.3.5.9 to the end of 5.3.5), the same day, by another author on Opus 5.6: 89 rules, 14 problems of the text. It found that a rule of the first part forbade a stop of T310 that 5.3.5.13b asks for, which the tools do not see since they only compare rules on the same list of deeds.
 
 The two parts of the reconfiguration cost **$29.29**, repair included: the repair of the first part, by its author, settled 15 remarks of the readers and the stop of T310; six new rules say what a reconfiguration leaves alone.
+
+The measurements (5.5), 2 January 2027, by another author on Opus 5.6, for **$13.88**: 99 rules, the 27 events over one table, 16 problems of the text.

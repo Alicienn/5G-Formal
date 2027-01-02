@@ -18745,5 +18745,2023 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "9.4.5": {
+  "text": "3bcbcbc3fbb4a8f2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.ecnMarkingOrCongestionInformationReportingStatusIeComposition": {
+    "digest": "b32b74d3e1fa50823176",
+    "match": true,
+    "observable": true,
+    "why": "ECNMarkingorCongestionInformationReportingStatus is an enumeration of active and not-active, which is the one value the rule checks."
+   },
+   "FiveG.F1ap.gnbCuConfigurationUpdateComposition": {
+    "digest": "d722000c21c0bf675760",
+    "match": true,
+    "observable": true,
+    "why": "The table matches GNBCUConfigurationUpdateIEs and the 9.4.5 item types: presence, criticalities (reject/ignore), list bounds 512, 32 and 256, NR PCI 0..1007, the extensions of Cells-to-be-Activated-List-Item, Cells-to-be-Barred-Item and the TNL removal item, and the OnDemand-SIB1-Cell fields."
+   },
+   "FiveG.F1ap.gnbDuResourceConfigurationComposition": {
+    "digest": "d35a43947e63b67be969",
+    "match": true,
+    "observable": true,
+    "why": "The IEs and criticalities match GNBDUResourceConfigurationIEs, and the Activated-Cells, Child-Nodes, Child-Node-Cells, Neighbour-Node-Cells and Serving-Cells items, with bounds 512, 1024, 1024, 1024 and 32 and the FDD/TDD NA resource choice, match 9.4.5."
+   },
+   "FiveG.F1ap.mbsMulticastConfigurationResponseInformationIeComposition": {
+    "digest": "2df5919706bb78c4cf99",
+    "match": true,
+    "observable": true,
+    "why": "MBSMulticastConfigurationResponseInfo is a CHOICE between a container holding a mandatory OCTET STRING and a not-available enumeration, as the table states."
+   },
+   "FiveG.F1ap.nrCarrierListIeComposition": {
+    "digest": "0c046911a5a9a944aa9e",
+    "match": true,
+    "observable": true,
+    "why": "NRCarrierList is SIZE(1..maxnoofNRSCSs=5) of NRCarrierItem with carrierSCS NRSCS (scs15..scs120, scs480, scs960), offsetToCarrier 0..2199 and carrierBandwidth 0..275, all mandatory, as the rule demands."
+   },
+   "FiveG.F1ap.trpBeamAntennaAnglesIeComposition": {
+    "digest": "657cfd29bded0e0fd88c",
+    "match": true,
+    "observable": true,
+    "why": "TRP-BeamAntennaAngles is 1..3600 items with azimuth 0..359, optional fine 0..9, an elevation list 1..1801 with elevation 0..180, optional fine 0..9 and a beam power list 2..24 of optional PRS resource set ID 0..7, PRS resource ID 0..63, relative power 0..30 and optional fine 0..9."
+   },
+   "FiveG.F1ap.trpIdIeComposition": {
+    "digest": "9edd2f243cfca304ec4d",
+    "match": true,
+    "observable": true,
+    "why": "TRPID is INTEGER (0..maxnoofTRPs) with maxnoofTRPs 65535, as the rule demands."
+   },
+   "FiveG.F1ap.ueContextModificationRequestComposition": {
+    "digest": "6b4cda16e47ea8bdc2f2",
+    "match": true,
+    "observable": true,
+    "why": "Top-level IEs, presences and criticalities match UEContextModificationRequestIEs, and the nested items (SCell, SRB, DRB setup/modify, BH, SL DRB, Uu/PC5 RLC channels, conditional intra-DU mobility, CPAC, LTM, early sync) match their 9.4.5 definitions and bounds."
+   },
+   "FiveG.F1ap.ueContextSetupRequestComposition": {
+    "digest": "f4b324b40cbe0c1e8ecc",
+    "match": true,
+    "observable": true,
+    "why": "Top-level IEs, presences (including the conditional gNB-DU UE AMBR UL) and criticalities match UEContextSetupRequestIEs, and the nested list items and extensions match 9.4.5 and their 9.4.7 bounds."
+   }
+  },
+  "missing": [
+   "No item objects when the Target gNB-DU UE F1AP ID is absent from Conditional Inter-DU Mobility Information while the CHO trigger is cho-replace.",
+   "No item objects when targetCellsTocancel is absent from Conditional Intra-DU Mobility Information while the CHO trigger is cho-cancel.",
+   "No item objects when candidatePSCellsToCancel is absent from CPAC MCG Information while the CPAC trigger is cpac-cancel.",
+   "No item objects when the SSB Positions In Burst is absent from an Early Sync Candidate Cell Information item that carries earlyULSyncConfig or earlyULSyncConfigSUL.",
+   "No item objects when the PSCell ID is absent from Inter-SN LTM MCG Information with the trigger LTM-preparation or LTM-executed, or when candidatePSCellsToCancel is absent with LTM-cancel.",
+   "No rule requires delayCritical and averagingWindow in Dynamic5QIDescriptor, or averagingWindow in DynamicPQIDescriptor, when GBR QoS Flow Information is present in the QoS Flow Level QoS Parameters.",
+   "No rule requires prach-ConfigIndex in EUTRA-PRACH-Configuration when the EUTRA-Mode-Info of the Resource Coordination E-UTRA Cell Information is TDD.",
+   "No rule requires mbsProgressInformation in MulticastF1UContext-ToBeSetup-Item when the MC F1-U Context usage is ptp forwarding.",
+   "No rule requires the M2, M5, M6 and M7 configurations in MDTConfiguration when the second, fifth, seventh and eighth bits of Measurements to Activate are set.",
+   "No rule requires the DL or UL available bitrate report thresholds in MonitoringRequestonAvailableBitrate when the Monitoring Request is dl, ul or both.",
+   "No rule requires the time for neighbour future coverage modification when the Future Coverage Modification Cause is coverage or cell edge capacity.",
+   "No rule requires LPWUSSupportedBandInfo in a Paging Cell item when LPWUSSubgroupingSupportIndication is present.",
+   "No rule requires requestedDLPRSTransmissionCharacteristics in a PRSTRPItem when the PRS Configuration Request Type is configure, or pRSTransmissionOffInformation when it is off.",
+   "No rule requires numberOfTransmissions in RequestedSRSTransmissionCharacteristics when the Resource Type is periodic.",
+   "No rule requires reportingPeriodicityValue in ReportingRequestType when the Event Type is periodic.",
+   "No rule requires the periodicity in a Time Window Information Measurement item or SRS item when the Time Window Type is periodic.",
+   "No rule requires Mobile-IAB-MT-UE-ID in TRPInformation when the TRP type is mobile-trp.",
+   "No rule requires the field after the MRB Type Reconfiguration in UE-MulticastMRBs-RequiredToBeModified-Item when the MRB Type Reconfiguration is present.",
+   "The composition (presence, value ranges, sizes and extension criticalities) of every other information element that 9.4.5 defines, outside the six elements and the four message tables that the accepted items check, is stated by no accepted item."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "9.4.7": {
+  "text": "c8f1e410c4de9200",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.iabStcInfoIeComposition": {
+    "digest": "f30585ba9b1dce7fddc6",
+    "match": true,
+    "observable": true,
+    "why": "The IAB STC-Info list is bounded by maxnoofIABSTCInfo = 45 and SSB-freqInfo by maxNRARFCN = 3279165, and the other fields match their 9.4.5 types."
+   },
+   "FiveG.F1ap.iabUpConfigurationUpdateRequestComposition": {
+    "digest": "80209233defb7ffd6604",
+    "match": true,
+    "observable": true,
+    "why": "IABUPConfigurationUpdateRequestIEs and the two item types match, with the list bounds maxnoofULUPTNLInformationforIAB = 32678 and maxnoofUPTNLAddresses = 8 that 9.4.7 sets."
+   }
+  },
+  "missing": [
+   "The values of all other constants that 9.4.7 defines (the maxno* list sizes and other bounds) are applied by accepted items only where they bound the checked elements and messages; no accepted item applies them to the other lists and ranges that use them."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.7.1": {
+  "text": "32e38285bd20e82b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningMeasurementUpdateSignallingInGeneral": {
+    "digest": "938be95ad2554a5039a4",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses non-UE-associated signalling, which the identifier demand states."
+   },
+   "FiveG.F1ap.positioningMeasurementUpdateTellsInGeneral": {
+    "digest": "8eb3b74e77064b9b773e",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.7.2": {
+  "text": "2fae894609489989",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningMeasurementUpdateHandling": {
+    "digest": "54b8b5205d58a7fa025c",
+    "match": true,
+    "observable": false,
+    "why": "The text obliges the gNB-DU to overwrite the measurement configuration and to clear and store the TEG, characteristics-indicator and time-occasion information, which the rows state."
+   },
+   "FiveG.F1ap.positioningMeasurementUpdatePasses": {
+    "digest": "45447b6822c7102bf7c5",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.7.4": {
+  "text": "b99607dac9f9b65b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningMeasurementUpdateHandlingAbnormally": {
+    "digest": "8bd0cce61400758a98c1",
+    "match": true,
+    "observable": false,
+    "why": "The text obliges the gNB-DU to regard the procedure as failed and start local error handling when it cannot identify the measurements, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.8.1": {
+  "text": "610f08eba3a22362",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.trpInformationRequestSignallingInGeneral": {
+    "digest": "31d000c392cdd0966093",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses non-UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.8.2": {
+  "text": "da182eba10634462",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.trpInformationRequestHandling": {
+    "digest": "1425d110e1099304c2c2",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-DU responds with TRP INFORMATION RESPONSE when it can give some of the information, not when it can give none, and derives and includes the mobile TRP location if supported."
+   },
+   "FiveG.F1ap.trpInformationRequestPasses": {
+    "digest": "69f52baa0502d51ad6af",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.trpInformationResponseHandlingAllowed": {
+    "digest": "09faff4670ead5ef2b36",
+    "match": true,
+    "observable": false,
+    "why": "The text allows the gNB-CU to use PRS Muting, QCL Info (SSB or DL-PRS), Aggregated PRS Resource Set List, DL-PRS Resource Coordinates and Mobile IAB-MT UE ID for further signalling, as the rows state at the right places of 9.3.1.176/9.3.1.177."
+   },
+   "FiveG.F1ap.trpInformationResponseShouldTell": {
+    "digest": "a1581dddf87cf165dea4",
+    "match": true,
+    "observable": true,
+    "why": "The text recommends giving the information for all TRPs of the TRP list (the tabular name is 'TRP list') or, without it, for all hosted TRPs."
+   },
+   "FiveG.F1ap.trpInformationResponseTells": {
+    "digest": "e6f88cb0f8193779cd15",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.8.3": {
+  "text": "f5082be07015738a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.trpInformationRequestHandlingUnsuccessfully": {
+    "digest": "9586011d5ce1d0896358",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.9.1": {
+  "text": "e44f306af6a3e031",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningInformationRequestSignallingInGeneral": {
+    "digest": "5249221bba1fe742cf97",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.9.2": {
+  "text": "78040fce4dc1c6c4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningInformationRequestHandling": {
+    "digest": "260844ae5d3d6cc95d25",
+    "match": true,
+    "observable": true,
+    "why": "The rows state the one-to-one mapping, the time window (tabular name Time Window Information SRS List), the validity-area handling and the preconfiguration handling, with 'if supported' where the text says it."
+   },
+   "FiveG.F1ap.positioningInformationRequestHandlingAllowed": {
+    "digest": "92a580ccaf9c73b66aed",
+    "match": true,
+    "observable": true,
+    "why": "The text allows the gNB-DU to take the Requested SRS Transmission Characteristics and UE Reporting Information into account and to run UE Context Modification Required before the response."
+   },
+   "FiveG.F1ap.positioningInformationRequestPasses": {
+    "digest": "f4cd81bc06589ea246d8",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.positioningInformationResponseIncludes": {
+    "digest": "230cc40f9659910b6735",
+    "match": true,
+    "observable": true,
+    "why": "The text obliges SRS Configuration and SFN Initialisation Time with Requested SRS Transmission Characteristics, and, if supported, the INACTIVE config, the validity-area config with its SFN time, and the SRS Preconfiguration List under their conditions."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.9.3": {
+  "text": "e8a93b9070989823",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningInformationFailureTellsUnsuccessfully": {
+    "digest": "0716fd23cd19bdb02014",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   },
+   "FiveG.F1ap.positioningInformationRequestHandlingUnsuccessfully": {
+    "digest": "7d066cbb1b5e1b8859d2",
+    "match": true,
+    "observable": true,
+    "why": "The text obliges POSITIONING INFORMATION FAILURE when the gNB-DU cannot provide any of the requested information, as the rows state."
+   }
+  },
+  "missing": [
+   "When the Requested SRS Transmission Characteristics IE is in the request and the gNB-DU cannot configure any SRS transmission, it shall send POSITIONING INFORMATION FAILURE; no item obliges the failure in this case, the rows only spare it from the ban."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.10.1": {
+  "text": "fed653629c07c4b5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningActivationRequestSignallingInGeneral": {
+    "digest": "8592364cc1536030cb9b",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.10.2": {
+  "text": "9a04da14f7d094ac",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningActivationRequestHandling": {
+    "digest": "aa269edb11eb3dec2fd1",
+    "match": true,
+    "observable": true,
+    "why": "The rows state the SRS Resource Trigger and Activation Time handling, the aggregated resource sets if supported with bandwidth aggregation, and the response after successful activation only."
+   },
+   "FiveG.F1ap.positioningActivationRequestMayInclude": {
+    "digest": "522cd1814aa02ba45d0c",
+    "match": true,
+    "observable": true,
+    "why": "The text allows the request to carry the spatial relation for the semi-persistent SRS resource, i.e. SRS Spatial Relation or Spatial Relation Information per SRS Resource."
+   },
+   "FiveG.F1ap.positioningActivationRequestPasses": {
+    "digest": "e541c5fb059afb828f18",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.positioningActivationRequestTells": {
+    "digest": "7c70435544f67a2374ac",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   },
+   "FiveG.F1ap.positioningActivationResponseHandling": {
+    "digest": "28999c7984af1de72a9c",
+    "match": true,
+    "observable": false,
+    "why": "The gNB-CU shall consider System Frame Number and Slot Number as the activation time of the SRS transmission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.10.3": {
+  "text": "b07445c18c44912e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningActivationFailureTellsUnsuccessfully": {
+    "digest": "4c649eaf401a27c9c1d8",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   },
+   "FiveG.F1ap.positioningActivationRequestHandlingUnsuccessfully": {
+    "digest": "dd9dfea1e087cddf4907",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.11.1": {
+  "text": "bfae89e93efa7a0d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningDeactivationSignallingInGeneral": {
+    "digest": "ab371afd699afad49716",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   },
+   "FiveG.F1ap.positioningDeactivationTellsInGeneral": {
+    "digest": "6d33545e665193905850",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.11.2": {
+  "text": "460ba533a3d8c091",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningDeactivationPasses": {
+    "digest": "4fa47a84b44f33b0888c",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.positioningDeactivationTells": {
+    "digest": "de1a24db7bd272b532a5",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.12.1": {
+  "text": "43c86733eca002e4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.eCidMeasurementInitiationRequestSignallingInGeneral": {
+    "digest": "65b9d2e0243f5ea4fd43",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.12.2": {
+  "text": "e01099d680c13f85",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.eCidMeasurementInitiationRequestHandling": {
+    "digest": "71de514e678ea7a8d145",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-DU replies with the response only if it can initiate the measurements and, for Periodic, initiates them and starts the report procedure periodically."
+   },
+   "FiveG.F1ap.eCidMeasurementInitiationRequestPasses": {
+    "digest": "69a7eba3dc2b3769e4d9",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.eCidMeasurementInitiationResponseHandling": {
+    "digest": "aa9b55e49baf2a2e3232",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.eCidMeasurementInitiationResponseIncludes": {
+    "digest": "ff5483b76b40b8ceb85a",
+    "match": true,
+    "observable": true,
+    "why": "The rows state the OnDemand result with coordinates and Cell Portion ID if available, the Measured Results List when other than Default is asked, and neither result nor Cell Portion ID for Periodic."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.12.3": {
+  "text": "81c24e154875c2d2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.eCidMeasurementInitiationRequestHandlingUnsuccessfully": {
+    "digest": "5fa299a44fb49bddc072",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.13.1": {
+  "text": "59496116f12ed364",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.eCidMeasurementFailureIndicationSignallingInGeneral": {
+    "digest": "4cf66337772c78151e5f",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   },
+   "FiveG.F1ap.eCidMeasurementFailureIndicationTellsInGeneral": {
+    "digest": "996addd9bd578f1f2261",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.13.2": {
+  "text": "c67927be085a4a22",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.eCidMeasurementFailureIndicationHandling": {
+    "digest": "f2950c27fd84763cdc3a",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.eCidMeasurementFailureIndicationPasses": {
+    "digest": "f5bfa04a3a5898316f68",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.14.1": {
+  "text": "faa6ad58e09c1efe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.eCidMeasurementReportSignallingInGeneral": {
+    "digest": "2c2bc18806074f3c2624",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.14.2": {
+  "text": "51554f4b3d6a88d4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.eCidMeasurementReportIncludes": {
+    "digest": "239a2b96000eab2ec57a",
+    "match": true,
+    "observable": true,
+    "why": "The report shall include the Measured Results List when other than Default is asked and the coordinates, Cell Portion ID and mobile access point location when available."
+   },
+   "FiveG.F1ap.eCidMeasurementReportPasses": {
+    "digest": "d2e8f0a0db608963a8c9",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.eCidMeasurementReportTells": {
+    "digest": "1e8c683bd23191ab0fc3",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.15.1": {
+  "text": "4dd7745a7f67fe85",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.eCidMeasurementTerminationCommandSignallingInGeneral": {
+    "digest": "27cf4e50c002c684b5aa",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   },
+   "FiveG.F1ap.eCidMeasurementTerminationCommandTellsInGeneral": {
+    "digest": "38ec34de3e945f329230",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.15.2": {
+  "text": "7eb6b2ee6e5d5da5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.eCidMeasurementTerminationCommandPasses": {
+    "digest": "20e0f1905eec358f3913",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.16.1": {
+  "text": "14f05617723cf822",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningInformationUpdateSignallingInGeneral": {
+    "digest": "955660134ae85b9cee46",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   },
+   "FiveG.F1ap.positioningInformationUpdateTellsInGeneral": {
+    "digest": "ec8d34c68e9843b15584",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.16.2": {
+  "text": "6e71f8ea6f75fae7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningInformationUpdateHandling": {
+    "digest": "5e525c6f3fa5aeda8b8c",
+    "match": true,
+    "observable": false,
+    "why": "The gNB-CU shall consider the SRS configuration (tabular name 'SRS configuration') and the SFN Initialisation Time as the updated ones."
+   },
+   "FiveG.F1ap.positioningInformationUpdatePasses": {
+    "digest": "135a8340449bbd6fd37d",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.17.1": {
+  "text": "d0a75953302c5483",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.prsConfigurationRequestSignallingInGeneral": {
+    "digest": "79faa2deab29a9780b71",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses non-UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.17.2": {
+  "text": "5502df94aec97587",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.prsConfigurationRequestHandling": {
+    "digest": "9d1387c25f4928f5a967",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.prsConfigurationRequestHandlingAdvised": {
+    "digest": "be0bcad6c7396eefbe94",
+    "match": true,
+    "observable": true,
+    "why": "The text recommends configuring DL-PRS with Requested DL PRS Transmission Characteristics for 'configure' and, if supported, turning it off with PRS Transmission Off Information for 'off'."
+   },
+   "FiveG.F1ap.prsConfigurationRequestPasses": {
+    "digest": "dc89f91ebc3df78c59f1",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.17.3": {
+  "text": "fedf550a847fbb5b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.prsConfigurationFailureTellsUnsuccessfully": {
+    "digest": "4d6d04b300fbec160abb",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   },
+   "FiveG.F1ap.prsConfigurationRequestHandlingUnsuccessfully": {
+    "digest": "d4f86c491ea8ca2f4204",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.18.2": {
+  "text": "a93fcb225b72ee38",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.measurementPreconfigurationConfirmHandling": {
+    "digest": "3b1b4d121bf651f43059",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.measurementPreconfigurationRequiredHandling": {
+    "digest": "ed38f364d37d1ff2af67",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.measurementPreconfigurationRequiredPasses": {
+    "digest": "cdbd1f19c87e0d80605b",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.18.3": {
+  "text": "1b4c8b2bef513d1b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.measurementPreconfigurationRequiredHandlingUnsuccessfully": {
+    "digest": "f138cd79d02b9d310efe",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.19.2": {
+  "text": "8a9d27c04566c2fa",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.measurementActivationHandlingAllowed": {
+    "digest": "e20b76e2d8eda627cd8d",
+    "match": true,
+    "observable": false,
+    "why": "The clause allows this action, as the may-rule states."
+   },
+   "FiveG.F1ap.measurementActivationPasses": {
+    "digest": "b2e48d5ac880ae57ce61",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.20.1": {
+  "text": "59babb080c7ddaa1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.positioningSystemInformationDeliveryCommandSignallingInGeneral": {
+    "digest": "4516a5b70f8fd9c9caad",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses non-UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.20.2": {
+  "text": "39d395043aceb6d8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.gnbDuConfigurationUpdateInUePositioningIncludes": {
+    "digest": "273ee77af33b8312d4f7",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the inclusion under the stated condition, as the rows state."
+   },
+   "FiveG.F1ap.positioningSystemInformationDeliveryCommandHandling": {
+    "digest": "ebe42e1c7be2438638c9",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-DU shall broadcast the Positioning SI messages, delete the context of a Confirmed UE not in RRC connected state, and, if supported, start or stop broadcast per Delivery Status Request."
+   },
+   "FiveG.F1ap.positioningSystemInformationDeliveryCommandHandlingAllowed": {
+    "digest": "7a938a53846cf22798a7",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows this action, as the may-rule states."
+   },
+   "FiveG.F1ap.positioningSystemInformationDeliveryCommandPasses": {
+    "digest": "933040079ca390cd020b",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.13.21.2": {
+  "text": "f436eb52213ec2e4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.srsInformationReservationNotificationHandling": {
+    "digest": "537f82935ebb791e38f9",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.srsInformationReservationNotificationPasses": {
+    "digest": "85db90b2ace0103d6b6f",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.1.1": {
+  "text": "a27f4567fa339ec0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextSetupRequestSignallingInGeneral": {
+    "digest": "e6aaff69050959252fac",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.1.2": {
+  "text": "8b855d742063548e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextSetupRequestHandling": {
+    "digest": "bad5fcac9e901841be50",
+    "match": true,
+    "observable": true,
+    "why": "The rows state the response on success, the MBS Service Area, Supported UE Type List and Associated Session ID handling, and the F1-U Tunnel Not Established indication."
+   },
+   "FiveG.F1ap.broadcastContextSetupRequestHandlingAllowed": {
+    "digest": "f6ce570c29aa8755dcbc",
+    "match": true,
+    "observable": false,
+    "why": "The text allows the gNB-DU to store and use RAN Sharing Assistance Information for deciding on shared F1-U tunnel resources."
+   },
+   "FiveG.F1ap.broadcastContextSetupRequestPasses": {
+    "digest": "202feba59fb53c0f02c9",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.broadcastContextSetupResponseAccounts": {
+    "digest": "e0cda52004d65b4ee849",
+    "match": true,
+    "observable": true,
+    "why": "Every requested MRB must be reported once in either the success list or the failed list, as demanded."
+   },
+   "FiveG.F1ap.broadcastContextSetupResponseHandling": {
+    "digest": "ba5a0e8d5dcf34d41b08",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.broadcastContextSetupResponseIncludes": {
+    "digest": "40cd8b7159bac5b62366",
+    "match": true,
+    "observable": true,
+    "why": "The Broadcast Area Scope shall be included when MBS Service Area was in the request, or when it was not and resources are not established in all cells."
+   },
+   "FiveG.F1ap.broadcastContextSetupResponseTells": {
+    "digest": "b31ea6cf30fcc6525cc7",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.1.3": {
+  "text": "5ecaface81022b7c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextSetupRequestHandlingUnsuccessfully": {
+    "digest": "ef247edf537f8c889255",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.2.1": {
+  "text": "cd5856bd3f2133fe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextReleaseCommandSignallingInGeneral": {
+    "digest": "31f0f144d4851589330a",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.2.2": {
+  "text": "1dff80513613bd0f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextReleaseCommandHandling": {
+    "digest": "cb0181979b34c7f0bf04",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.broadcastContextReleaseCommandPasses": {
+    "digest": "ff23ebd73f1e08defa75",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.3.1": {
+  "text": "f46ab1f0c5824e57",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextReleaseRequestSignallingInGeneral": {
+    "digest": "17db9d6fce329d677528",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.3.2": {
+  "text": "b75115f005057597",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextReleaseRequestHandlingAdvised": {
+    "digest": "ca9e7f8a6d2e1722b043",
+    "match": true,
+    "observable": true,
+    "why": "The clause recommends this action, as the should-rule states."
+   },
+   "FiveG.F1ap.broadcastContextReleaseRequestPasses": {
+    "digest": "5a5d09d2f1b1c48e3a1a",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.4.1": {
+  "text": "efc6e7c063236365",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextModificationRequestSignallingInGeneral": {
+    "digest": "053724052a54e0138e3d",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.4.2": {
+  "text": "b4c9c22c3e29dc62",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextModificationRequestHandling": {
+    "digest": "c24ca270e59598fcf7a0",
+    "match": true,
+    "observable": true,
+    "why": "The rows state performing the modifications, the response if at least one succeeds, MRB setup and modification, the three MBS Service Area actions and the Supported UE Type List handling."
+   },
+   "FiveG.F1ap.broadcastContextModificationRequestPasses": {
+    "digest": "a8b0c2bffa6f2cd914f5",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.broadcastContextModificationResponseAccounts": {
+    "digest": "55732af158e973026e7d",
+    "match": true,
+    "observable": true,
+    "why": "Every requested MRB must be reported once in either the success list or the failed list, as demanded."
+   },
+   "FiveG.F1ap.broadcastContextModificationResponseHandling": {
+    "digest": "5bcdf41092c1bfffac09",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.broadcastContextModificationResponseIncludes": {
+    "digest": "c754803ae3eb138d0472",
+    "match": true,
+    "observable": true,
+    "why": "The Broadcast Area Scope shall be included when MBS Service Area is in the request, or when it is not and resources were released or established in at least one cell."
+   },
+   "FiveG.F1ap.broadcastContextModificationResponseTells": {
+    "digest": "89bba174384dc878c6af",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.4.3": {
+  "text": "5c20fd99cfb15cae",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastContextModificationFailureTellsUnsuccessfully": {
+    "digest": "7f983d7db90369a66f39",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   },
+   "FiveG.F1ap.broadcastContextModificationRequestHandlingUnsuccessfully": {
+    "digest": "9696d23cc110d973a59c",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.5.1": {
+  "text": "6b140cdf160d0dc0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastGroupPagingSignallingInGeneral": {
+    "digest": "fc635a6d59e89ef612ad",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses non-UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.5.2": {
+  "text": "756b451df99d9e10",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastGroupPagingHandling": {
+    "digest": "4eed9065097b56795ab9",
+    "match": true,
+    "observable": true,
+    "why": "The rows state paging of the MBS session, in all served cells of the PLMN without MC Paging Cell List or only in the listed cells if supported, Paging DRX, UE Identity List if supported, and default paging cycle."
+   },
+   "FiveG.F1ap.multicastGroupPagingPasses": {
+    "digest": "b8b3e56a78ce10864a3e",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.6.1": {
+  "text": "538cd0c79048cfbf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextSetupRequestSignallingInGeneral": {
+    "digest": "38df918bc6c1494fed7c",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.6.2": {
+  "text": "a4ac3229e7e9d8c1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextSetupRequestHandling": {
+    "digest": "c5904caa8f2c0692774f",
+    "match": true,
+    "observable": true,
+    "why": "The rows state the response on success, MBS Service Area handling and triggering Multicast Distribution Setup per accepted MRB."
+   },
+   "FiveG.F1ap.multicastContextSetupRequestPasses": {
+    "digest": "cb980594367ab7d8d6b3",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.multicastContextSetupResponseAccounts": {
+    "digest": "f991487e1566291b0ca9",
+    "match": true,
+    "observable": true,
+    "why": "Every requested MRB must be reported once in either the success list or the failed list, as demanded."
+   },
+   "FiveG.F1ap.multicastContextSetupResponseHandling": {
+    "digest": "aca71ce7921dabe9b7b4",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.multicastContextSetupResponseIncludes": {
+    "digest": "0408fc8be370fae5883a",
+    "match": true,
+    "observable": true,
+    "why": "With a 'query', the gNB-DU shall, if supported, include the MBS Multicast Configuration or the 'not available' indication in the Multicast DU to CU RRC Information."
+   },
+   "FiveG.F1ap.multicastContextSetupResponseTells": {
+    "digest": "c5593659c4561b8116cc",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.6.3": {
+  "text": "33b04d5364091ce5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextSetupRequestHandlingUnsuccessfully": {
+    "digest": "e1539d04a50549814853",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.7.1": {
+  "text": "77239d3b45039f14",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextReleaseCommandSignallingInGeneral": {
+    "digest": "074edac6e655237f1640",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.7.2": {
+  "text": "fec4ed640bbc2e6d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextReleaseCommandHandling": {
+    "digest": "d14d72179e5fdd9ca1d3",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.multicastContextReleaseCommandPasses": {
+    "digest": "3d3ec3b36ed2bc348c36",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.8.1": {
+  "text": "ef815e39260e7f03",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextReleaseRequestSignallingInGeneral": {
+    "digest": "26edfa86b094d33fbaa1",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.8.2": {
+  "text": "73ded57916a82dac",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextReleaseRequestHandlingAdvised": {
+    "digest": "5b94ec6e71b23cb64e33",
+    "match": true,
+    "observable": true,
+    "why": "The clause recommends this action, as the should-rule states."
+   },
+   "FiveG.F1ap.multicastContextReleaseRequestPasses": {
+    "digest": "40410f0df0a3604634d8",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.9.1": {
+  "text": "df2cd3d407bbbfbd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextModificationRequestSignallingInGeneral": {
+    "digest": "3f02979f9155d8ce76e2",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.9.2": {
+  "text": "f5220ad4f0f0eb8d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextModificationRequestHandling": {
+    "digest": "24a33478c8260df2055f",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.multicastContextModificationRequestPasses": {
+    "digest": "c0c01633aa7bd872782c",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.multicastContextModificationResponseAccounts": {
+    "digest": "a4e755120c51cb6f3807",
+    "match": true,
+    "observable": true,
+    "why": "Every requested MRB must be reported once in either the success list or the failed list, as demanded."
+   },
+   "FiveG.F1ap.multicastContextModificationResponseHandling": {
+    "digest": "148efb0cf253c1267434",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.multicastContextModificationResponseIncludes": {
+    "digest": "c00b2c79ace2f3a81b2d",
+    "match": true,
+    "observable": true,
+    "why": "With a 'query', the gNB-DU shall, if supported, include the MBS Multicast Configuration or the 'not available' indication in the Multicast DU to CU RRC Information."
+   },
+   "FiveG.F1ap.multicastContextModificationResponseTells": {
+    "digest": "7229f269a2bfb82638d3",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.9.3": {
+  "text": "f693694e0ae4f2e2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextModificationFailureTellsUnsuccessfully": {
+    "digest": "a6a567e2124a208f305b",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   },
+   "FiveG.F1ap.multicastContextModificationRequestHandlingUnsuccessfully": {
+    "digest": "6e45de8bb1105818d944",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.10.1": {
+  "text": "729f5d72c819d229",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastDistributionSetupRequestSignallingInGeneral": {
+    "digest": "7e32c139d77e47726a1e",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.10.2": {
+  "text": "b8ed37b0dab6f70a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastDistributionSetupRequestHandling": {
+    "digest": "9ae3f91dada53c9ea710",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-CU shall allocate F1-U resources and reply with the response when it can, and, if supported, use MRB Progress Information for 'ptp forwarding'."
+   },
+   "FiveG.F1ap.multicastDistributionSetupRequestPasses": {
+    "digest": "49d3c298e3cf6b92a9e7",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.multicastDistributionSetupRequestTells": {
+    "digest": "5535d3f213bac201410d",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [
+   "The MULTICAST DISTRIBUTION SETUP REQUEST shall carry F1-U TNL information for every MRB that the gNB-DU accepted for the MBS session; the items only give meaning to the entries present, none demands that no accepted MRB is left out."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.10.3": {
+  "text": "d09fc65c0e0a7aa9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastDistributionSetupRequestHandlingUnsuccessfully": {
+    "digest": "e8dd859ab45c4cbfd17c",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-CU shall regard the procedure as failed and reply with a failure when it cannot provide the resources; the text names MULTICAST CONTEXT SETUP FAILURE by mistake for the distribution failure."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.11.1": {
+  "text": "ce7447e13c1fcc8c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastDistributionReleaseCommandSignallingInGeneral": {
+    "digest": "b48bf810e282676e6b26",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.11.2": {
+  "text": "f4cd172279b016bc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastDistributionReleaseCommandHandling": {
+    "digest": "4501ecdb63f52a4a165e",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.multicastDistributionReleaseCommandPasses": {
+    "digest": "1362d231a357cd4b51cc",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.12.1": {
+  "text": "d2d8d6019db16afe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextNotificationIndicationSignallingInGeneral": {
+    "digest": "719120de5bff4f02fcce",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.12.2": {
+  "text": "777cb8c6ccee72c1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextNotificationIndicationHandling": {
+    "digest": "fbfa203a0951b20fc0c6",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-CU shall replace the cell's multicast configuration with the notification and confirm only when it can execute the requested functions."
+   },
+   "FiveG.F1ap.multicastContextNotificationIndicationPasses": {
+    "digest": "529b6b23f5b556cbbada",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.12.3": {
+  "text": "999810264899b60d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastContextNotificationIndicationHandlingUnsuccessfully": {
+    "digest": "af2b42239f62aea739ad",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.13.1": {
+  "text": "d042d95e2b715cc7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastCommonConfigurationRequestSignallingInGeneral": {
+    "digest": "bb3a6ebc9c46611dce9e",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses non-UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.13.2": {
+  "text": "522b5d5423ec2f4f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastCommonConfigurationRequestHandling": {
+    "digest": "7be51d794f0c4debe9ce",
+    "match": true,
+    "observable": false,
+    "why": "If supported, the gNB-DU shall use the Multicast Common CU2DU Cell List to configure MBS session resources."
+   },
+   "FiveG.F1ap.multicastCommonConfigurationRequestPasses": {
+    "digest": "414233f9e2e1aaeed5b8",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.13.3": {
+  "text": "3e5057d6beb57f4e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.multicastCommonConfigurationRequestHandlingUnsuccessfully": {
+    "digest": "8abfb9cf6a47c8f54210",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.14.1": {
+  "text": "c94a59f1c7f2e862",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastTransportResourceRequestSignallingInGeneral": {
+    "digest": "ed8f799af69b91d2f46f",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses MBS-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.14.14.2": {
+  "text": "a59df48a631e14f0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.broadcastTransportResourceRequestHandling": {
+    "digest": "c4d285cbcf42e63af42d",
+    "match": true,
+    "observable": true,
+    "why": "If supported, the gNB-CU shall consider the shared F1-U resources released and behave as in TS 38.401 when F1-U Path Failure is 'true'."
+   },
+   "FiveG.F1ap.broadcastTransportResourceRequestHandlingAdvised": {
+    "digest": "d29d0c0807d02a276c76",
+    "match": true,
+    "observable": true,
+    "why": "The clause recommends this action, as the should-rule states."
+   },
+   "FiveG.F1ap.broadcastTransportResourceRequestPasses": {
+    "digest": "a6ac0c2de09b966d5b42",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.1.1": {
+  "text": "d8d05f9a25e31f5f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementInitiationRequestSignallingInGeneral": {
+    "digest": "6bf4d06df98fc440decf",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.1.2": {
+  "text": "9ca33ac93970da70",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementInitiationRequestHandling": {
+    "digest": "b7b3d1cbc5b3ba0e50de",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.pdcMeasurementInitiationRequestPasses": {
+    "digest": "2206ac1ad0f51dc8f10c",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.pdcMeasurementInitiationResponseHandling": {
+    "digest": "13ff08a7bef859df0044",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.pdcMeasurementInitiationResponseIncludes": {
+    "digest": "07263b2319b6a6d28534",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the inclusion under the stated condition, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.1.3": {
+  "text": "2031ec6007e3e66f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementInitiationRequestHandlingUnsuccessfully": {
+    "digest": "f31c0a6f404ce5421504",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.2.1": {
+  "text": "d1860babb11d7818",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementReportSignallingInGeneral": {
+    "digest": "ab151ec8e5fce5d7e9ac",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.2.2": {
+  "text": "7e36a872c3707d62",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementReportPasses": {
+    "digest": "4a62dddf610760f022ac",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   },
+   "FiveG.F1ap.pdcMeasurementReportTells": {
+    "digest": "c3603e2ff84781b27755",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.3.1": {
+  "text": "c4126f3f05c7da04",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementTerminationCommandSignallingInGeneral": {
+    "digest": "75031a93141062ab60ec",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.3.2": {
+  "text": "caff465fabce5beb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementTerminationCommandHandling": {
+    "digest": "ad7599bd2da065d7507d",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.pdcMeasurementTerminationCommandHandlingAllowed": {
+    "digest": "0f472075f14646253e39",
+    "match": true,
+    "observable": false,
+    "why": "The clause allows this action, as the may-rule states."
+   },
+   "FiveG.F1ap.pdcMeasurementTerminationCommandPasses": {
+    "digest": "6e88dfe246b2a6904fb0",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.3.4": {
+  "text": "77851425b3bf9ae0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementTerminationCommandHandlingAbnormally": {
+    "digest": "ed4d832b8b73cd346d4f",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges this action in the abnormal case, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.4.1": {
+  "text": "310cf2620355828f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementFailureIndicationSignallingInGeneral": {
+    "digest": "9dbb2a0039d310dca8b1",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   },
+   "FiveG.F1ap.pdcMeasurementFailureIndicationTellsInGeneral": {
+    "digest": "bb420ac8615f23fcccbe",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives this meaning to the message or IE, as the row states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.15.4.2": {
+  "text": "d5903b6b373c1ae7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.pdcMeasurementFailureIndicationHandling": {
+    "digest": "4f34c176531eaea334cb",
+    "match": true,
+    "observable": false,
+    "why": "The clause obliges the receiving node to act as the rows state."
+   },
+   "FiveG.F1ap.pdcMeasurementFailureIndicationPasses": {
+    "digest": "8333eb5be7e6356d6f18",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.16.1.1": {
+  "text": "b8163adef5d39a96",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.qoeInformationTransferSignallingInGeneral": {
+    "digest": "8f1059c0038ff50ebca5",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.16.1.2": {
+  "text": "3b03f99084c3398c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.qoeInformationTransferHandlingAllowed": {
+    "digest": "99eed01cbb6ec11f84e7",
+    "match": true,
+    "observable": false,
+    "why": "The clause allows this action, as the may-rule states."
+   },
+   "FiveG.F1ap.qoeInformationTransferPasses": {
+    "digest": "02dcc07f7b89ea9d5cea",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.16.2.1": {
+  "text": "f9ce3f93616e4967",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.qoeInformationTransferControlSignallingInGeneral": {
+    "digest": "eb4b8c8ec250c0a7fbc8",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses non-UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.16.2.2": {
+  "text": "84eed2df93f1bc2e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.qoeInformationTransferControlHandling": {
+    "digest": "83a4ade2030a6e35446c",
+    "match": true,
+    "observable": true,
+    "why": "If supported, the gNB-CU shall stop QoE transfer for the listed UEs with 'Per UE' or for all UEs of the gNB-DU with 'Deactivate ALL'."
+   },
+   "FiveG.F1ap.qoeInformationTransferControlPasses": {
+    "digest": "fb7cf5485519fc7e5f67",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.17.1.1": {
+  "text": "1dcf8bb7b5bb6bf9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.timingSynchronisationStatusRequestSignallingInGeneral": {
+    "digest": "280230c905c698f1d13c",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses non-UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.17.1.2": {
+  "text": "db39631e07373314",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.timingSynchronisationStatusRequestHandling": {
+    "digest": "73e4781573aca5e182a7",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-DU shall start reporting on 'start' when able, stop on 'stop', and reply with the response when it can report."
+   },
+   "FiveG.F1ap.timingSynchronisationStatusRequestPasses": {
+    "digest": "4243ebee92930a8b91a8",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.17.1.3": {
+  "text": "3b51ea15d7464574",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.timingSynchronisationStatusRequestHandlingUnsuccessfully": {
+    "digest": "071865661eb4a5318c59",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the failure message exactly when the stated condition holds, as the rows state."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.17.2.1": {
+  "text": "6a9a7efdaaf47c69",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.timingSynchronisationStatusReportSignallingInGeneral": {
+    "digest": "541ddd4c4409c043ff7b",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the procedure uses non-UE-associated signalling, which the identifier demand states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.17.2.2": {
+  "text": "38f4e0f3aeaf3899",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.timingSynchronisationStatusReportPasses": {
+    "digest": "4f0be922e07d208280c1",
+    "match": true,
+    "observable": true,
+    "why": "The clause says which node sends the message to which peer, as demanded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
  }
 }

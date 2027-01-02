@@ -15425,6 +15425,121 @@
   "why": "The AND exception list omits preferred-serving-scope and both preferred-vendor-specific parameters, whose rows allow non-matching profiles."
  },
  {
+  "id": "29.510/37",
+  "kind": "reference",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "The GET method refers to tables 6.1.3.2.3.1-2 and -3, which belong to another resource; the tables that follow are 6.2.3.2.3.1-2 and -3.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "specified in table 6.1.3.2.3.1-2 and the response data structures"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.510, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/38",
+  "kind": "reference",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "The list of exceptions to the logical AND names mbs-session-id, but the query parameter is mbs-session-id-list.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "\"preferred-features\", \"mbs-session-id\", \"ind-com-with-del-disc\""
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.510, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/39",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "The default logical AND excludes only the listed preference parameters, yet preferred-serving-scope, preferred-vendor-specific-features and preferred-up-positioning-ind also allow returning profiles that do not match them.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "The default logical relationship among the supported query parameters is logical \"AND\""
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.510, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/40",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 6.2.3.2.3.1",
+   "29.510 6.2.9"
+  ],
+  "problem": "The table limits tai-list to six target NF types, while feature Query-TAI-LIST says the parameter applies to any target NF type.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "It may be included if the target NF type is \"NEF\", \"MB-SMF\", \"AMF\""
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.510, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/41",
+  "kind": "wording",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "The msisdn row speaks of the IMS Public Identity instead of the MSISDN.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "IMS Public Identity may be included if the target NF type is"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.510, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/42",
+  "kind": "wording",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "\"interclause\" is written where \"intersection\" is meant, in the snssais, additional-snssais, plmn-specific-snssai-list and vendor feature rows.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "shall be an interclause of the S-NSSAIs requested and the S-NSSAIs supported"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.510, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.511/1",
   "kind": "contradiction",
   "clauses": [
@@ -20016,6 +20131,676 @@
   "why": ""
  },
  {
+  "id": "33.501/87",
+  "kind": "reference",
+  "clauses": [
+   "33.501 6.10.3.1",
+   "33.501 6.7.3.3",
+   "33.501 6.9.4.1"
+  ],
+  "problem": "The KNG-RAN refresh by intra cell handover is described with key change on the fly in 6.9.4 (6.9.4.5); 6.7.3.3 is about algorithm selection at intra-gNB-CU handover.",
+  "quotes": [
+   [
+    "33.501 6.10.3.1",
+    "using intra cell handover as described in subclause 6.7.3.3 of the present document"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/88",
+  "kind": "gap",
+  "clauses": [
+   "33.501 6.10.4"
+  ],
+  "problem": "The list of SN keys gives only KUPenc for SN-terminated DRBs, though the same clause and 6.10.2.4.3 provide UP integrity protection with the SN, which needs KUPint.",
+  "quotes": [
+   [
+    "33.501 6.10.4",
+    "KRRCenc and KRRCint for the SRB whose PDCP terminates on the SN and KUPenc"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/89",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 6.10.2.4.4"
+  ],
+  "problem": "Step 5 puts the candidate SCG configurations in the message that activates the new KgNB, but no KgNB change occurs in the flow; it is unclear whether they go in the step 5 message or wait for a KgNB change.",
+  "quotes": [
+   [
+    "33.501 6.10.2.4.4",
+    "in the same RRC Reconfiguration Request message as the one that activates the new KgNB"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/90",
+  "kind": "gap",
+  "clauses": [
+   "33.501 6.10.2.4.4"
+  ],
+  "problem": "The SN must terminate the connection if it does not receive the SN Reconfiguration Complete, but no time or event says when it may conclude that the message will not come.",
+  "quotes": [
+   [
+    "33.501 6.10.2.4.4",
+    "The SN shall terminate the connection with the UE if the SN does not receive"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/91",
+  "kind": "wording",
+  "clauses": [
+   "33.501 6.11"
+  ],
+  "problem": "The condition on whether the source algorithms are the ones chosen by the target gNB covers both cases and so says nothing.",
+  "quotes": [
+   [
+    "33.501 6.11",
+    "these algorithms are the chosen algorithms or they are not the chosen algorithms"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/92",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 6.12.4"
+  ],
+  "problem": "The UE shall answer every Identity Request with a freshly calculated SUCI, but also shall limit how often it answers with a fresh SUCI. The text does not say what the UE sends once the limit applies.",
+  "quotes": [
+   [
+    "33.501 6.12.4",
+    "The UE shall implement a mechanism to limit the frequency at which the UE responds"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/93",
+  "kind": "reference",
+  "clauses": [
+   "33.501 6.14.2.1",
+   "33.501 2"
+  ],
+  "problem": "Step 12 sends the reader to TS 23.122 as reference [53], but [53] is TS 33.122. TS 23.122 is [130], as cited elsewhere in the clause.",
+  "quotes": [
+   [
+    "33.501 6.14.2.1",
+    "the behaviour of the UE is specified in TS 23.122 [53]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/94",
+  "kind": "gap",
+  "clauses": [
+   "33.501 6.16.1.2"
+  ],
+  "problem": "Nothing says what the AMF does when UL_NAS_MAC differs from the first 16 bits of XNAS-MAC. The obligation to set and send DL_NAS_MAC is written without condition.",
+  "quotes": [
+   [
+    "33.501 6.16.1.2",
+    "The AMF shall set DL_NAS_MAC to the last 16 bits of already calculated XNAS-MAC"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/95",
+  "kind": "wording",
+  "clauses": [
+   "33.501 6.14.2.2"
+  ],
+  "problem": "Step 4 writes 'transaprent' and 'VPMN AMF' in a procedure that also covers the HPLMN.",
+  "quotes": [
+   [
+    "33.501 6.14.2.2",
+    "which contains the SoR transaprent container as specified in clause 6.1.6.3.2"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/96",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 8.3.2"
+  ],
+  "problem": "The UE receives only the 8 LSB of the downlink NAS COUNT, yet is told to set its downlink COUNT to the received value; whether the estimated full value or the 8 bits are meant is left open.",
+  "quotes": [
+   [
+    "33.501 8.3.2",
+    "to the received downlink NAS COUNT value"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/97",
+  "kind": "wording",
+  "clauses": [
+   "33.501 8.4.2"
+  ],
+  "problem": "The reference to the handling of multiple NAS connections misspells clause, and the key derivation sentence omits that A.7 of TS 33.401 is for the ng-eNB.",
+  "quotes": [
+   [
+    "33.501 8.4.2",
+    "is given in clasue 6.4.2.2"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/98",
+  "kind": "wording",
+  "clauses": [
+   "33.501 A.7.0"
+  ],
+  "problem": "After listing four SUPI types (IMSI, NAI, GLI, GCI), the last sentence says the character-string rule applies to both SUPI types.",
+  "quotes": [
+   [
+    "33.501 A.7.0",
+    "P0 shall be represented as a character string as specified in B.2.1.2"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/99",
+  "kind": "wording",
+  "clauses": [
+   "33.501 9.5"
+  ],
+  "problem": "Grammar slip: a plural subject with a singular verb.",
+  "quotes": [
+   [
+    "33.501 9.5",
+    "These includes the Rx interface between the PCF and the IMS System"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/100",
+  "kind": "wording",
+  "clauses": [
+   "33.501 8.6.2"
+  ],
+  "problem": "The word 'context' is missing after 'EPS security'.",
+  "quotes": [
+   [
+    "33.501 8.6.2",
+    "from an EPS security is done as described below"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/101",
+  "kind": "wording",
+  "clauses": [
+   "33.501 A.14.1",
+   "33.501 A.14.2"
+  ],
+  "problem": "A.14.1 writes K'ASME where A.14.2 and the rest of the document write KASME'.",
+  "quotes": [
+   [
+    "33.501 A.14.1",
+    "there is a need to derive K'ASME from KAMF"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/102",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 13.1.2"
+  ],
+  "problem": "A PLMN-ID may be in one trust anchor only, but the same PLMN has its place in the anchor of N32-c and in that of the intermediary through which it is reached. The text does not say that the limit holds for each use apart.",
+  "quotes": [
+   [
+    "33.501 13.1.2",
+    "shall appear in at most one trust anchor"
+   ]
+  ],
+  "reading": "The limit holds among the anchors of one use.",
+  "rules": [
+   "FiveG.Security.identifierHasOneAnchor"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/103",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 13.2.2.2",
+   "33.501 13.2.3.4"
+  ],
+  "problem": "The exchange of modification policies over N32-c is optional in one clause and required in the other.",
+  "quotes": [
+   [
+    "33.501 13.2.2.2",
+    "may perform the following exchange of Data-type encryption policies and Modification policies"
+   ],
+   [
+    "33.501 13.2.3.4",
+    "both involved roaming partners shall exchange their modification policies"
+   ]
+  ],
+  "reading": "The exchange is required where an intermediary may modify messages, unless a security profile stands for the policies.",
+  "rules": [
+   "FiveG.Security.modificationPoliciesAreExchanged",
+   "FiveG.Security.parametersMayBeExchanged"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/104",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.2.2"
+  ],
+  "problem": "The answer that carries the policies has another name than the answer of step 1c and than the request to which it belongs.",
+  "quotes": [
+   [
+    "33.501 13.2.2.2",
+    "shall send a Security Parameter Negotiation Response message"
+   ]
+  ],
+  "reading": "It is the Security Parameter Exchange Response.",
+  "rules": [
+   "FiveG.Security.policiesGoBothWays"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/105",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 13.2.2.3"
+  ],
+  "problem": "An error is sent over N32-c in every case by one sentence; by the next, one that matters to the intermediaries goes over N32-f, and over N32-c if that failed. It is open whether such an error also goes over N32-c when N32-f delivered it.",
+  "quotes": [
+   [
+    "33.501 13.2.2.3",
+    "shall use the N32-c connection to send the signalling message"
+   ],
+   [
+    "33.501 13.2.2.3",
+    "shall be sent over N32-c if delivery over N32-f failed"
+   ]
+  ],
+  "reading": "An error relevant for intermediaries goes over N32-c is asked for only when the delivery over N32-f failed.",
+  "rules": [
+   "FiveG.Security.errorGoesOverTheControlConnection",
+   "FiveG.Security.errorForIntermediariesGoesWithTheMessages"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/106",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 13.2.4.3.2"
+  ],
+  "problem": "The encrypted part is called a JSON patch document, whose entries are operations, and then an array whose entries are the values themselves.",
+  "quotes": [
+   [
+    "33.501 13.2.4.3.2",
+    "is a JSON patch document as per RFC 6902"
+   ],
+   [
+    "33.501 13.2.4.3.2",
+    "Each array entry represents the value of the attribute to be protected"
+   ]
+  ],
+  "reading": "It is an array of values, as the index needs.",
+  "rules": [
+   "FiveG.Security.secretValuesMove"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/107",
+  "kind": "gap",
+  "clauses": [
+   "33.501 13.2.4.4.1"
+  ],
+  "problem": "The hash function of HKDF is not named, so two SEPPs cannot know that they derive the same keys. The form in which the N32-f context ID goes into the input is not given either.",
+  "quotes": [
+   [
+    "33.501 13.2.4.4.1",
+    "shall be based on HKDF [62] and shall use only the HKDF-Expand function"
+   ]
+  ],
+  "reading": "The computation is judged where the node says that the hash is SHA-256, with the context ID in the octets that it declares.",
+  "rules": [
+   "FiveG.Security.n32KeysAreExpanded"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/108",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.4.1"
+  ],
+  "problem": "The JSON patch of an intermediary is once called by the name operators, elsewhere operations.",
+  "quotes": [
+   [
+    "33.501 13.2.4.1",
+    "with the \"operators\" JSON Patch object"
+   ]
+  ],
+  "reading": "It is the operations element.",
+  "rules": [
+   "FiveG.Security.firstIntermediaryRecordsItsChanges"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/109",
+  "kind": "gap",
+  "clauses": [
+   "33.501 13.2.4.7"
+  ],
+  "problem": "The policies to use are told for cRI and pRI by name, which is right only when the pSEPP receives. For a response, received by the cSEPP, the two sources are the other way round, and the text does not say so here.",
+  "quotes": [
+   [
+    "33.501 13.2.4.7",
+    "use the modification policy of pRI configured within the receiving SEPP"
+   ]
+  ],
+  "reading": "The configured policy is that of the receiver's own intermediary, the exchanged one that of the sender's.",
+  "rules": [
+   "FiveG.Security.modificationsAreHeldAgainstThePolicies"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/110",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 13.2.4.8",
+   "33.501 13.2.4.5.2"
+  ],
+  "problem": "A note takes the behaviour of the intermediaries as not normative, while the body obliges them in both clauses.",
+  "quotes": [
+   [
+    "33.501 13.2.4.8",
+    "The behaviour of the Roaming Intermediaries is not normative"
+   ],
+   [
+    "33.501 13.2.4.5.2",
+    "The first RI shall create a modifiedDataToIntegrityProtect JSON object"
+   ]
+  ],
+  "reading": "The body binds the intermediaries.",
+  "rules": [
+   "FiveG.Security.recordIsMadeInEveryCase",
+   "FiveG.Security.recordIsSignedAndAppended"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/111",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 13.2.4.7"
+  ],
+  "problem": "The identity of each signer has to match the provider that the sending SEPP authorized. That field names the first intermediary only, so a second one, which the clauses before oblige to sign, could never match.",
+  "quotes": [
+   [
+    "33.501 13.2.4.7",
+    "matches to the RI provider referred to in the \"authorizedIPX ID\" field"
+   ],
+   [
+    "33.501 13.2.4.3.1.2",
+    "String identifying the first hop RI"
+   ]
+  ],
+  "reading": "The check is asked for as written, without saying which of two signatures it is about.",
+  "rules": [
+   "FiveG.Security.signaturesAreVerified"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/112",
+  "kind": "reference",
+  "clauses": [
+   "33.501 13.3.4",
+   "33.501 13.1.2"
+  ],
+  "problem": "For the authentication between SEPPs the clause sends to 13.2, which has PRINS; the certificates and trust anchors are in 13.1.2. The heading of 13.3.5, on the SEPP and the SCP, stands as ordinary text inside this clause.",
+  "quotes": [
+   [
+    "33.501 13.3.4",
+    "Authentication and authorization between SEPPs in different PLMNs is defined in clause 13.2"
+   ]
+  ],
+  "reading": "The rule keeps the reference as it is; those on the SEPP and the SCP cite 13.3.4.",
+  "rules": [
+   "FiveG.Security.seppsAuthenticateByTheirOwnClause",
+   "FiveG.Security.peersAuthenticateAtTheTransport"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/113",
+  "kind": "gap",
+  "clauses": [
+   "33.501 13.4.1.1.2"
+  ],
+  "problem": "For a consumer that may not access a producer of a given type, the NRF answers with an OAuth error. For a request that names a given producer, nothing is said of the answer.",
+  "quotes": [
+   [
+    "33.501 13.4.1.1.2",
+    "otherwise it shall reply based on Oauth 2.0 error response defined in RFC 6749"
+   ]
+  ],
+  "reading": "The error response is asked for with a request for a type only.",
+  "rules": [
+   "FiveG.Security.refusalIsAnOauthError"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/114",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.4.1.2.2"
+  ],
+  "problem": "A MAC with a shared secret is called a digital signature.",
+  "quotes": [
+   [
+    "33.501 13.4.1.2.2",
+    "shall digitally sign the generated access token based on a shared secret or private key"
+   ]
+  ],
+  "reading": "The token has a signature or a MAC, as in 13.4.1.1.2.",
+  "rules": [
+   "FiveG.Security.authorizedConsumerGetsAToken"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/115",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 13.4.1.5.2.1",
+   "33.501 13.4.1.5.2.2"
+  ],
+  "problem": "The SCP of the source network asks the target network for the token by the general clause, whereas in one of the cases listed after it the consumer asks the NRF itself over a mutually authenticated connection.",
+  "quotes": [
+   [
+    "33.501 13.4.1.5.2.1",
+    "The SCP at the source PLMN sends an access token request to the target PLMN"
+   ]
+  ],
+  "reading": "The SCP asks unless the consumer and the NRF are mutually authenticated at the transport layer.",
+  "rules": [
+   "FiveG.Security.sourceScpReachesTheProducer"
+  ],
+  "found_by": "author, 33.501 13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/116",
+  "kind": "reference",
+  "clauses": [
+   "33.501 7.2.1",
+   "23.501 6.3.5"
+  ],
+  "problem": "Step 6 sends the reader to TS 23.501 clause 6.5.3 for AMF selection, but 23.501 has no clause 6.5.3; AMF discovery and selection is clause 6.3.5.",
+  "quotes": [
+   [
+    "33.501 7.2.1",
+    "The N3IWF shall select an AMF as specified in TS 23.501 [2], clause 6.5.3."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/117",
+  "kind": "wording",
+  "clauses": [
+   "33.501 7.2.1"
+  ],
+  "problem": "Step 7 has a word missing or garbled ('then s the primary authentication'), apparently meaning the primary authentication may be skipped.",
+  "quotes": [
+   [
+    "33.501 7.2.1",
+    "then s the primary authentication and step 8 to step 11 may be skipped"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/118",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 7A.2.1.1",
+   "33.501 7A.1"
+  ],
+  "problem": "7A.1 says the TNGF initiates one or more child SAs per PDU session, while step 16-18 says it may establish one or more; the 'may' reads either as a choice of how many or as making a child SA optional, and the second leaves user plane data of step 19 without an SA.",
+  "quotes": [
+   [
+    "33.501 7A.2.1.1",
+    "The TNGF may establish one or more IPSec child SA’s per PDU session."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "36.322/1",
   "kind": "ambiguity",
   "clauses": [
@@ -24207,6 +24992,468 @@
    "FiveG.NrRrc.ltmEndsSwitch"
   ],
   "found_by": "author, 38.331 5.3.5 second part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/62",
+  "kind": "reference",
+  "clauses": [
+   "38.331 5.3.5.17.3.4.1",
+   "38.331 5.3.5.17.3.3"
+  ],
+  "problem": "The bearer mapping release has a branch for n3c-IndirectPathConfigRelay set to release, but 5.3.5.17.3.3 calls it only when the field is setup with n3c-MappingToReleaseList; on release it just releases the configuration itself.",
+  "quotes": [
+   [
+    "38.331 5.3.5.17.3.4.1",
+    "if the release is triggered by reception of n3c-IndirectPathConfigRelay set to release"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/63",
+  "kind": "reference",
+  "clauses": [
+   "38.331 5.3.5.18.6"
+  ],
+  "problem": "The security-change test names the candidate selected according to 5.3.7.3 only, omitting the cell selected on fulfilled execution conditions (5.3.5.18.8), which the later steps include.",
+  "quotes": [
+   [
+    "38.331 5.3.5.18.6",
+    "indicated by lower layers or for the selected cell in accordance with 5.3.7.3"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/64",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.3.5.18.6"
+  ],
+  "problem": "For a switch triggered by execution conditions or after T311 cell selection, the message to apply is looked up only in ltm-Config, leaving out a candidate configured via ltm-ConfigNRDC.",
+  "quotes": [
+   [
+    "38.331 5.3.5.18.6",
+    "apply the RRCReconfiguration message in ltm-CandidateConfig within LTM-Candidate IE in ltm-Config related to"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/65",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.3.5.15.3"
+  ],
+  "problem": "The target Remote UE addition names the field sl-L2IdentityRemoteUE, while the modification branch calls it sl-L2IdentityRemote.",
+  "quotes": [
+   [
+    "38.331 5.3.5.15.3",
+    "for each target L2 U2U Remote UE indicated in sl-L2IdentityRemoteUE value"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/66",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.5.2.9"
+  ],
+  "problem": "When gapToAddModList has an entry whose measGapId is already set up, no step releases the earlier gap. For gapFR1, gapFR2, gapUE and the preconfigured gaps for positioning, the same clause does release it first.",
+  "quotes": [
+   [
+    "38.331 5.5.2.9",
+    "for each GapConfig received in gapToAddModList:"
+   ],
+   [
+    "38.331 5.5.2.9",
+    "associated with the measPosPreConfigGapId indicated by the PosGapConfig is already setup:"
+   ]
+  ],
+  "reading": "No release is demanded for gapToAddModList.",
+  "rules": [
+   "FiveG.NrRrc.measGapsReleased"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/67",
+  "kind": "contradiction",
+  "clauses": [
+   "38.331 5.5.2.10",
+   "38.331 MeasObjectNR"
+  ],
+  "problem": "For smtc2, the procedure uses the offset of smtc1 as it is, which may be larger than the shorter periodicity of smtc2: the condition then never holds. The field description takes this offset modulo the periodicity.",
+  "quotes": [
+   [
+    "38.331 5.5.2.10",
+    "use the Offset (derived from parameter periodicityAndOffset) and duration parameter from the smtc1 configuration"
+   ],
+   [
+    "38.331 MeasObjectNR",
+    "equal to the offset indicated in periodicityAndOffset modulo periodicity"
+   ]
+  ],
+  "reading": "The offset is taken modulo the periodicity.",
+  "rules": [
+   "FiveG.NrRrc.measSmtcSetUp"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/68",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.5.4.1",
+   "38.331 5.5.3.1",
+   "38.331 5.5.5.1"
+  ],
+  "problem": "For reportSFTD, no step adds an entry to VarMeasReportList or sets numberOfReportsSent to 0, while 5.5.3.1 measures only as long as this number is below one, and 5.5.5.1 increments it.",
+  "quotes": [
+   [
+    "38.331 5.5.4.1",
+    "if the corresponding reportConfig includes a reportType is set to reportSFTD:"
+   ],
+   [
+    "38.331 5.5.3.1",
+    "for the associated reportConfig is set to reportSFTD and the numberOfReportsSent"
+   ]
+  ],
+  "reading": "A number that is absent counts as 0, and no entry is demanded.",
+  "rules": [
+   "FiveG.NrRrc.measSftdMeasured",
+   "FiveG.NrRrc.measOtherTriggers"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/69",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.5.4.1"
+  ],
+  "problem": "For transmission resource pools, the leaving of an event has no step for reportOnLeave, unlike cells, relay UEs and CLI resources: nothing says whether this field has an effect there.",
+  "quotes": [
+   [
+    "38.331 5.5.4.1",
+    "if the poolsTriggeredList defined within the VarMeasReportList for this measId is empty:"
+   ]
+  ],
+  "reading": "No report is demanded when a pool leaves.",
+  "rules": [
+   "FiveG.NrRrc.measTriggers"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/70",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.5.4.1"
+  ],
+  "problem": "The leaving of relay UEs is joined by \"else if\" to the entering of others, and that of cells and CLI resources is not. If one relay UE enters while another leaves, the text read to the letter leaves the second in the list.",
+  "quotes": [
+   [
+    "38.331 5.5.4.1",
+    "for one or more of the L2 U2N Relay UEs included in the relaysTriggeredList"
+   ]
+  ],
+  "reading": "The branches are taken as the text chains them.",
+  "rules": [
+   "FiveG.NrRrc.measTriggers",
+   "FiveG.NrRrc.measKeepsTriggered"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/71",
+  "kind": "reference",
+  "clauses": [
+   "38.331 5.5.4.1",
+   "38.331 VarMeasReportList"
+  ],
+  "problem": "The procedures use a poolsTriggeredList in VarMeasReportList; the variable has no field of this name, but tx-PoolMeasToAddModListNR.",
+  "quotes": [
+   [
+    "38.331 5.5.4.1",
+    "include the concerned transmission resource pool(s) in the poolsTriggeredList"
+   ],
+   [
+    "38.331 VarMeasReportList",
+    "tx-PoolMeasToAddModListNR-r16 Tx-PoolMeasList-r16 OPTIONAL"
+   ]
+  ],
+  "reading": "The name of the procedures is used.",
+  "rules": [
+   "FiveG.NrRrc.measReportPools",
+   "FiveG.NrRrc.measTriggers"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/72",
+  "kind": "reference",
+  "clauses": [
+   "38.331 5.5.5.1",
+   "38.331 MeasResults"
+  ],
+  "problem": "The RSRP of an E-UTRA PSCell goes in a field rsrpResult-EUTRA, which the message does not have: the field of MeasResultSFTD-EUTRA is rsrp-Result.",
+  "quotes": [
+   [
+    "38.331 5.5.5.1",
+    "set rsrpResult-EUTRA to the RSRP of the EUTRA PSCell"
+   ]
+  ],
+  "reading": "The field is rsrp-Result.",
+  "rules": [
+   "FiveG.NrRrc.measReportSftd"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/73",
+  "kind": "reference",
+  "clauses": [
+   "38.331 5.5.3.1"
+  ],
+  "problem": "The cell to read for the CGI is said to be indicated by a reportCGI field for the measurement object. The cell is in cellForWhichToReportCGI of the report configuration.",
+  "quotes": [
+   [
+    "38.331 5.5.3.1",
+    "if the cell indicated by reportCGI field for the associated measObject is an NR cell"
+   ]
+  ],
+  "reading": "The cell is the one of cellForWhichToReportCGI.",
+  "rules": [
+   "FiveG.NrRrc.measReadsCgi"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/74",
+  "kind": "reference",
+  "clauses": [
+   "38.331 5.5.4.23",
+   "38.331 5.5.4.24",
+   "38.331 5.5.4.27",
+   "38.331 5.5.4.28"
+  ],
+  "problem": "The events A3H1, A3H2, A5H1 and A5H2 also serve as conditional events, and take the radio hysteresis from a3-Hysteresis or a5-Hysteresis; in CondTriggerConfig this field is called hysteresis.",
+  "quotes": [
+   [
+    "38.331 5.5.4.23",
+    "a3-Hysteresis as defined within reportConfigNR for this event"
+   ],
+   [
+    "38.331 5.5.4.27",
+    "a5-Hysteresis as defined within reportConfigNR for this event"
+   ]
+  ],
+  "reading": "Both names are accepted.",
+  "rules": [
+   "FiveG.NrRrc.measEventSources"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/75",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.5.4.16"
+  ],
+  "problem": "For CondEvent T1, the leaving condition implies the entering condition: after the duration both hold, and the clause does not say which one prevails.",
+  "quotes": [
+   [
+    "38.331 5.5.4.16",
+    "Mt > Thresh1 + Duration"
+   ]
+  ],
+  "reading": "Each condition is judged as written.",
+  "rules": [
+   "FiveG.NrRrc.measEventConditions"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/76",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.5.2.3"
+  ],
+  "problem": "With useAutonomousGaps, the longer T321 is for an (e)RedCap UE with one Rx branch in FR1, and for a RedCap UE in FR2. It is not clear whether the eRedCap UE is left out of FR2 on purpose.",
+  "quotes": [
+   [
+    "38.331 5.5.2.3",
+    "if the UE is an (e)RedCap UE with 1 Rx branch"
+   ],
+   [
+    "38.331 5.5.2.3",
+    "if the UE is a RedCap UE with 1 Rx branch"
+   ]
+  ],
+  "reading": "The text is followed to the letter.",
+  "rules": [
+   "FiveG.NrRrc.measStartsTimers"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/77",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.5.5.1",
+   "38.331 5.5.5.3",
+   "38.331 5.5.4.1"
+  ],
+  "problem": "A report for the event D1, D2, H1 or H2 has the best applicable cells, but 5.5.4.1 does not say which cells are applicable for these events, nor 5.5.5.3 which quantity sorts them.",
+  "quotes": [
+   [
+    "38.331 5.5.5.1",
+    "eventId is not set to eventD1 or eventD2 or eventH1 or eventH2"
+   ],
+   [
+    "38.331 5.5.5.3",
+    "for an NR cell, consider the quantity used in the aN-Threshold"
+   ]
+  ],
+  "reading": "The choice of the cells and their order are not judged.",
+  "rules": [
+   "FiveG.NrRrc.measReportOwn"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/78",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.5.5.1"
+  ],
+  "problem": "For an NR cell of reportCGI, noSIB1 is joined by \"else\" to the condition on hsdn-Cell only. A UE that has obtained neither has to report noSIB1 whenever the MIB says so, whatever it did with the other lists.",
+  "quotes": [
+   [
+    "38.331 5.5.5.1",
+    "else if MIB indicates the SIB1 is not broadcast:"
+   ]
+  ],
+  "reading": "The text is followed to the letter.",
+  "rules": [
+   "FiveG.NrRrc.measReportCgiNr"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/79",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.5.3.1",
+   "38.331 5.5.3.2"
+  ],
+  "problem": "5.5.3.1 takes CLI results out of the results that are filtered before use, while 5.5.3.2 filters each CLI measurement quantity and 5.5.4.1 and 5.5.5.1 use filtered CLI results.",
+  "quotes": [
+   [
+    "38.331 5.5.3.1",
+    "For all cell measurement results, except for RSSI, and CLI measurement results in RRC_CONNECTED"
+   ],
+   [
+    "38.331 5.5.3.2",
+    "for each CLI measurement quantity that the UE performs measurements according to 5.5.3.1"
+   ]
+  ],
+  "reading": "CLI results are filtered, and the RSSI is not judged.",
+  "rules": [
+   "FiveG.NrRrc.measFilteredOrNot"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/80",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.5.6.2"
+  ],
+  "problem": "The UE may ask for the activation of a preconfigured gap, or indicate a start, if and only if upper layers indicate one, while a note lets it repeat the procedure once per frequency when the gaps given are insufficient.",
+  "quotes": [
+   [
+    "38.331 5.5.6.2",
+    "if and only if upper layers indicate to start performing location measurements"
+   ],
+   [
+    "38.331 5.5.6.2",
+    "only allowed to further repeat the procedure in the same PCell once per frequency"
+   ]
+  ],
+  "reading": "The repetition is not judged.",
+  "rules": [
+   "FiveG.NrRrc.measLocationGaps",
+   "FiveG.NrRrc.measLocationMessage"
+  ],
+  "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/81",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.5.3"
+  ],
+  "problem": "Slips: the event of relay UEs is called eventZ1 here and eventZ1-Relay elsewhere, and the \"else\" of the choice between RSRP and RSRQ is indented as if it belonged to another level.",
+  "quotes": [
+   [
+    "38.331 5.5.5.3",
+    "z1-Threshold2-Relay (for eventZ1)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.331 5.5",
   "check": "reported",
   "why": ""
  },
@@ -29654,6 +30901,316 @@
   "why": ""
  },
  {
+  "id": "38.473/110",
+  "kind": "reference",
+  "clauses": [
+   "38.473 8.3.4.4",
+   "38.473 9.2.2.8"
+  ],
+  "problem": "The failed DRBs are to be reported in a DRB Failed to Setup List of UE CONTEXT MODIFICATION RESPONSE, but that message names the list DRB Failed to be Setup List.",
+  "quotes": [
+   [
+    "38.473 8.3.4.4",
+    "failed in the DRB Failed to Setup List IE of the UE CONTEXT MODIFICATION RESPONSE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/111",
+  "kind": "reference",
+  "clauses": [
+   "38.473 8.3.4.2",
+   "38.473 9.3.1.331"
+  ],
+  "problem": "The text names a Ranging and Sidelink Positioning Authorized IE, but the IE in the Ranging and Sidelink Positioning Service Information is called Sidelink Positioning and Ranging Authorized.",
+  "quotes": [
+   [
+    "38.473 8.3.4.2",
+    "the Ranging and Sidelink Positioning Authorized IE within the Ranging and Sidelink"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/112",
+  "kind": "reference",
+  "clauses": [
+   "38.473 8.3.4.2",
+   "38.473 9.2.2.7"
+  ],
+  "problem": "The text speaks of a Performance Delay Monitoring IE, while the request carries it as UE Performance Delay Monitoring.",
+  "quotes": [
+   [
+    "38.473 8.3.4.2",
+    "for which the Performance Delay Monitoring IE was included in the DRB to Be Setup"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/113",
+  "kind": "wording",
+  "clauses": [
+   "38.473 8.3.4.2",
+   "38.473 9.2.2.7"
+  ],
+  "problem": "The release lists are called Uu RLC Channel To Be Release List and PC5 RLC Channel To Be Release List, while the message names them to Be Released List.",
+  "quotes": [
+   [
+    "38.473 8.3.4.2",
+    "If the Uu RLC Channel To Be Release List IE is included"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/114",
+  "kind": "wording",
+  "clauses": [
+   "38.473 8.3.4.2"
+  ],
+  "problem": "In the DC based duplication sentence, id stands for if.",
+  "quotes": [
+   [
+    "38.473 8.3.4.2",
+    "de-configured for this DRB id the value is set to be"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/115",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.473 8.3.4.2"
+  ],
+  "problem": "The sentence that the number of RLC entities to set up is the Additional Duplication Indication value minus 1 follows the SRB Mapping Info case but is written generally, so it may or may not also apply to the earlier sentence where the indicated RLC entities are set up without SRB Mapping Info.",
+  "quotes": [
+   [
+    "38.473 8.3.4.2",
+    "The number of RLC entities to be set up is the indicated value"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/116",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.473 8.3.3.2"
+  ],
+  "problem": "A shall on triggering the release with cause UE rejection sits inside an e.g., so it can be read as binding or as only an example.",
+  "quotes": [
+   [
+    "38.473 8.3.3.2",
+    "e.g. when gNB-CU rejects UE access it shall trigger UE Context Release procedure"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/117",
+  "kind": "reference",
+  "clauses": [
+   "38.473 8.3.13.2"
+  ],
+  "problem": "The clause names a TCI State Information IE, but the CU-DU CSI-RS COORDINATION REQUEST of 9.2.2.20 has only a TCI State Information List IE, with TCI State Information Items inside.",
+  "quotes": [
+   [
+    "38.473 8.3.13.2",
+    "If the TCI State Information IE is included in the CU-DU CSI-RS"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/118",
+  "kind": "wording",
+  "clauses": [
+   "38.473 8.4.2.1"
+  ],
+  "problem": "The purpose sentence runs into the next one without a full stop after 'an RRC message'.",
+  "quotes": [
+   [
+    "38.473 8.4.2.1",
+    "is to transfer an RRC message The procedure uses UE-associated signalling."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/119",
+  "kind": "wording",
+  "clauses": [
+   "38.473 8.4.4.2"
+  ],
+  "problem": "'containing' is misspelt 'containng'.",
+  "quotes": [
+   [
+    "38.473 8.4.4.2",
+    "containng the RRC Delivery Status IE and the SRB ID IE."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/120",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.4.5"
+  ],
+  "problem": "Several ASN.1 names are misspelt: SSB-transmisisonBitmap-ExtIEs, gNB-DU-Cell-NA-Resourc-Configuration-TDD and gNB-DU-Cell-Resourc-Configuration-TDD, oldIPAdress/newIPAdress and on-demandSIBIndindicator. They are used consistently, so nobody is misled.",
+  "quotes": [
+   [
+    "38.473 9.4.5",
+    "SSB-transmisisonBitmap-ExtIEs F1AP-PROTOCOL-IES ::= {"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/121",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 8.13.9.2",
+   "38.473 9.2.12.14"
+  ],
+  "problem": "The gNB-DU is told to include the Positioning Validity Area Cell List IE in the POSITIONING INFORMATION RESPONSE, but neither the message table nor the ASN.1 of that message has such an IE.",
+  "quotes": [
+   [
+    "38.473 8.13.9.2",
+    "the SFN Initialisation Time IE and the Positioning Validity Area Cell List IE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/122",
+  "kind": "reference",
+  "clauses": [
+   "38.473 8.13.9.2",
+   "38.473 9.2.12.13"
+  ],
+  "problem": "The procedure text names a Time Window Information for SRS IE; the POSITIONING INFORMATION REQUEST defines it as the Time Window Information SRS List IE.",
+  "quotes": [
+   [
+    "38.473 8.13.9.2",
+    "If the Time Window Information for SRS IE is included"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/123",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.473 8.14.1.3"
+  ],
+  "problem": "The failure condition reads either as being unable to set up any MRB in any cell, or as having no cell where all MRBs can be set up; the two readings send FAILURE in different cases.",
+  "quotes": [
+   [
+    "38.473 8.14.1.3",
+    "establish the requested MBS session context for all the MRBs in any of its cells"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/124",
+  "kind": "wording",
+  "clauses": [
+   "38.473 8.14.1.2"
+  ],
+  "problem": "The IE is called Broadcast MRB Failed To Setup List, a slip for Broadcast MRB Failed To Be Setup List.",
+  "quotes": [
+   [
+    "38.473 8.14.1.2",
+    "If the Broadcast MRB Failed To Setup List IE is contained"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/125",
+  "kind": "wording",
+  "clauses": [
+   "38.473 8.14.9.2"
+  ],
+  "problem": "The gNB-CU is said to indicate the 'resource' for the failure, a slip for the reason, as in the broadcast text.",
+  "quotes": [
+   [
+    "38.473 8.14.9.2",
+    "indicated the resource for the failure with an appropriate cause value"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.523-1/1",
   "kind": "test",
   "clauses": [
@@ -30209,314 +31766,5 @@
   "found_by": "translator of tests, 37.324",
   "check": "confirmed",
   "why": "The specific message contents give the default DRB sdap-HeaderUL present, as 38.331 requires, so 'without header' holds only for the other DRB and for the downlink."
- },
- {
-  "id": "29.510/37",
-  "kind": "reference",
-  "clauses": [
-   "29.510 6.2.3.2.3.1"
-  ],
-  "problem": "The GET method refers to tables 6.1.3.2.3.1-2 and -3, which belong to another resource; the tables that follow are 6.2.3.2.3.1-2 and -3.",
-  "quotes": [
-   [
-    "29.510 6.2.3.2.3.1",
-    "specified in table 6.1.3.2.3.1-2 and the response data structures"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 29.510, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "29.510/38",
-  "kind": "reference",
-  "clauses": [
-   "29.510 6.2.3.2.3.1"
-  ],
-  "problem": "The list of exceptions to the logical AND names mbs-session-id, but the query parameter is mbs-session-id-list.",
-  "quotes": [
-   [
-    "29.510 6.2.3.2.3.1",
-    "\"preferred-features\", \"mbs-session-id\", \"ind-com-with-del-disc\""
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 29.510, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "29.510/39",
-  "kind": "contradiction",
-  "clauses": [
-   "29.510 6.2.3.2.3.1"
-  ],
-  "problem": "The default logical AND excludes only the listed preference parameters, yet preferred-serving-scope, preferred-vendor-specific-features and preferred-up-positioning-ind also allow returning profiles that do not match them.",
-  "quotes": [
-   [
-    "29.510 6.2.3.2.3.1",
-    "The default logical relationship among the supported query parameters is logical \"AND\""
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 29.510, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "29.510/40",
-  "kind": "contradiction",
-  "clauses": [
-   "29.510 6.2.3.2.3.1",
-   "29.510 6.2.9"
-  ],
-  "problem": "The table limits tai-list to six target NF types, while feature Query-TAI-LIST says the parameter applies to any target NF type.",
-  "quotes": [
-   [
-    "29.510 6.2.3.2.3.1",
-    "It may be included if the target NF type is \"NEF\", \"MB-SMF\", \"AMF\""
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 29.510, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "29.510/41",
-  "kind": "wording",
-  "clauses": [
-   "29.510 6.2.3.2.3.1"
-  ],
-  "problem": "The msisdn row speaks of the IMS Public Identity instead of the MSISDN.",
-  "quotes": [
-   [
-    "29.510 6.2.3.2.3.1",
-    "IMS Public Identity may be included if the target NF type is"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 29.510, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "29.510/42",
-  "kind": "wording",
-  "clauses": [
-   "29.510 6.2.3.2.3.1"
-  ],
-  "problem": "\"interclause\" is written where \"intersection\" is meant, in the snssais, additional-snssais, plmn-specific-snssai-list and vendor feature rows.",
-  "quotes": [
-   [
-    "29.510 6.2.3.2.3.1",
-    "shall be an interclause of the S-NSSAIs requested and the S-NSSAIs supported"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 29.510, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/110",
-  "kind": "reference",
-  "clauses": [
-   "38.473 8.3.4.4",
-   "38.473 9.2.2.8"
-  ],
-  "problem": "The failed DRBs are to be reported in a DRB Failed to Setup List of UE CONTEXT MODIFICATION RESPONSE, but that message names the list DRB Failed to be Setup List.",
-  "quotes": [
-   [
-    "38.473 8.3.4.4",
-    "failed in the DRB Failed to Setup List IE of the UE CONTEXT MODIFICATION RESPONSE"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/111",
-  "kind": "reference",
-  "clauses": [
-   "38.473 8.3.4.2",
-   "38.473 9.3.1.331"
-  ],
-  "problem": "The text names a Ranging and Sidelink Positioning Authorized IE, but the IE in the Ranging and Sidelink Positioning Service Information is called Sidelink Positioning and Ranging Authorized.",
-  "quotes": [
-   [
-    "38.473 8.3.4.2",
-    "the Ranging and Sidelink Positioning Authorized IE within the Ranging and Sidelink"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/112",
-  "kind": "reference",
-  "clauses": [
-   "38.473 8.3.4.2",
-   "38.473 9.2.2.7"
-  ],
-  "problem": "The text speaks of a Performance Delay Monitoring IE, while the request carries it as UE Performance Delay Monitoring.",
-  "quotes": [
-   [
-    "38.473 8.3.4.2",
-    "for which the Performance Delay Monitoring IE was included in the DRB to Be Setup"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/113",
-  "kind": "wording",
-  "clauses": [
-   "38.473 8.3.4.2",
-   "38.473 9.2.2.7"
-  ],
-  "problem": "The release lists are called Uu RLC Channel To Be Release List and PC5 RLC Channel To Be Release List, while the message names them to Be Released List.",
-  "quotes": [
-   [
-    "38.473 8.3.4.2",
-    "If the Uu RLC Channel To Be Release List IE is included"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/114",
-  "kind": "wording",
-  "clauses": [
-   "38.473 8.3.4.2"
-  ],
-  "problem": "In the DC based duplication sentence, id stands for if.",
-  "quotes": [
-   [
-    "38.473 8.3.4.2",
-    "de-configured for this DRB id the value is set to be"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/115",
-  "kind": "ambiguity",
-  "clauses": [
-   "38.473 8.3.4.2"
-  ],
-  "problem": "The sentence that the number of RLC entities to set up is the Additional Duplication Indication value minus 1 follows the SRB Mapping Info case but is written generally, so it may or may not also apply to the earlier sentence where the indicated RLC entities are set up without SRB Mapping Info.",
-  "quotes": [
-   [
-    "38.473 8.3.4.2",
-    "The number of RLC entities to be set up is the indicated value"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/116",
-  "kind": "ambiguity",
-  "clauses": [
-   "38.473 8.3.3.2"
-  ],
-  "problem": "A shall on triggering the release with cause UE rejection sits inside an e.g., so it can be read as binding or as only an example.",
-  "quotes": [
-   [
-    "38.473 8.3.3.2",
-    "e.g. when gNB-CU rejects UE access it shall trigger UE Context Release procedure"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/117",
-  "kind": "reference",
-  "clauses": [
-   "38.473 8.3.13.2"
-  ],
-  "problem": "The clause names a TCI State Information IE, but the CU-DU CSI-RS COORDINATION REQUEST of 9.2.2.20 has only a TCI State Information List IE, with TCI State Information Items inside.",
-  "quotes": [
-   [
-    "38.473 8.3.13.2",
-    "If the TCI State Information IE is included in the CU-DU CSI-RS"
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/118",
-  "kind": "wording",
-  "clauses": [
-   "38.473 8.4.2.1"
-  ],
-  "problem": "The purpose sentence runs into the next one without a full stop after 'an RRC message'.",
-  "quotes": [
-   [
-    "38.473 8.4.2.1",
-    "is to transfer an RRC message The procedure uses UE-associated signalling."
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
- },
- {
-  "id": "38.473/119",
-  "kind": "wording",
-  "clauses": [
-   "38.473 8.4.4.2"
-  ],
-  "problem": "'containing' is misspelt 'containng'.",
-  "quotes": [
-   [
-    "38.473 8.4.4.2",
-    "containng the RRC Delivery Status IE and the SRB ID IE."
-   ]
-  ],
-  "reading": "",
-  "rules": [],
-  "found_by": "reader of 38.473, Opus 5.5",
-  "check": "reported",
-  "why": ""
  }
 ]
