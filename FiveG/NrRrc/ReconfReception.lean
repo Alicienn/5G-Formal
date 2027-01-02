@@ -18,13 +18,13 @@ def reconfFirstCases : List (Act × SiCase) :=
 /-- On RRCReconfiguration, before anything else, each of these only in its case:
     when a conditional reconfiguration is executed upon a cell selection made while T311 ran, the UE removes the entries of both condReconfigList but those with subsequentCondReconfig;
     with daps-SourceRelease, it resets the source MAC and releases its configuration, releases for each DAPS bearer the RLC entities with their logical channel for the source SpCell and reconfigures PDCP to release DAPS, releases for each SRB the PDCP and RLC entities with the logical channel for the source SpCell, releases the physical channel configuration of the source SpCell and discards the keys used there;
-    while T348 runs, it stops T348 if the configuration stays within the restriction that it last indicated in musim-CapRestriction;
+    while T348 runs, it stops T348 if the configuration stays within the restriction that it last indicated in musim-CapRestriction; when otherConfig releases musim-CapabilityRestrictionConfig, 5.3.5.9 stops this timer too, and the rule leaves it to that clause;
     in a handover from another RAT without fullConfig, connected to 5GC, it re-uses the SDAP and PDCP configurations that it has from the source RAT. -/
 abbrev reconfFirstSteps : Rule (RrcDeed (reconfFirstCases.map (·.1))) where
   sources := [⟨"38.331", "5.3.5.3"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := reconfHeeds x ∧ siInCases x reconfFirstCases
+  applies x := reconfHeeds x ∧ (x.deed ≠ stops t348 ∨ resumeSetOtherwise "musim-CapabilityRestrictionConfig" setupValue (x.retag []) = false) ∧ siInCases x reconfFirstCases
   demands x := x.done = siDue x reconfFirstCases
   respected := reconfAt [("daps-SourceRelease", "true")] (releasing "physical channel configuration of the source SpCell")
   broken := reconfAt [] (stops t348) [timerRuns t348]
@@ -147,12 +147,15 @@ abbrev reconfEndsAppLayer : Rule (RrcDeed setupAppLayerSteps) where
   broken_ok := by decide +kernel
 def reconfEndsAppLayer.watch : Watch reconfEndsAppLayer where read := rrcDeeds setupAppLayerSteps
 
-/-- An RRCReconfiguration with appLayerMeasConfig does not make the UE release with its variables a configuration with appLayerIdleInactiveConfig while the RPLMN is in the list and idleInactiveReportAllowed is there; one without appLayerMeasConfig never does. -/
+/-- The UE releases its SCG on this message: NR asks for the MR-DC release, or E-UTRA or NR has already triggered the release. -/
+def reconfScgGoes {l : List Act} (x : RrcDeed l) : Bool :=
+  x.message.says "mrdc-SecondaryCellGroupConfig" releaseValue || x.message.has "mrdc-ReleaseAndAdd" || x.earlier.any fun a => a.name == "5.3.5.4" || a.name == "5.3.5.10"
+/-- An RRCReconfiguration with appLayerMeasConfig does not make the UE release with its variables a configuration with appLayerIdleInactiveConfig while the RPLMN is in the list and idleInactiveReportAllowed is there; one without appLayerMeasConfig never does. The release of the SCG is left aside: by 5.3.5.4 it ends the application layer configurations of the SCG. -/
 abbrev reconfKeepsAppLayer : Rule (RrcDeed [appLayerReleaseWithVariables]) where
   sources := [⟨"38.331", "5.3.5.3"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := reconfHeeds x ∧ x.is appLayerWithIdle ∧ reconfFull x = false ∧ (x.message.has "appLayerMeasConfig" = false ∨ (x.message.has "idleInactiveReportAllowed" ∧ x.isNot setupRplmnOutOfAppList ∧ x.message.has "measConfigAppLayerToReleaseList" = false))
+  applies x := reconfHeeds x ∧ x.is appLayerWithIdle ∧ reconfFull x = false ∧ reconfScgGoes x = false ∧ (x.message.has "appLayerMeasConfig" = false ∨ (x.message.has "idleInactiveReportAllowed" ∧ x.isNot setupRplmnOutOfAppList ∧ x.message.has "measConfigAppLayerToReleaseList" = false))
   demands x := x.done = false
   respected := reconfAt [("appLayerMeasConfig", present), ("idleInactiveReportAllowed", "true")] appLayerReleaseWithVariables [appLayerWithIdle] (done := false)
   broken := reconfAt [] appLayerReleaseWithVariables [appLayerWithIdle]

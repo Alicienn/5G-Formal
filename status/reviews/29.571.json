@@ -920,42 +920,46 @@
  "5.2.4.20": {
   "text": "7cb7c376bcf72300",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.genericAttributesSayWhatIsKnown": {
     "digest": "e1ee7c0e883262fef386",
     "match": true,
     "observable": true,
-    "why": "Each present attribute carries what its description says."
+    "why": "Each attribute of a Property carries what its description says it is, for example the name or the value of the property."
    },
    "FiveG.CommonData.genericFlagsAreUnderstood": {
     "digest": "b7e86105b4e4a834db77",
     "match": true,
     "observable": true,
-    "why": "required and unexpStatusInd are read as the table says, false when absent."
+    "why": "A receiver reads required true as required and false or absent as not required, as the table defines."
    },
    "FiveG.CommonData.genericFlagsSayWhatIsMeant": {
     "digest": "b1f6a8a7b49483b4ea73",
     "match": true,
     "observable": true,
-    "why": "The flag is set to the value that says what is meant."
+    "why": "required is true when the property is required, and false or absent (the default) when it is not, as the table says."
    },
    "FiveG.CommonData.genericObjectsHaveTheirAttributes": {
     "digest": "bb2fe49d405c7df7759a",
     "match": true,
     "observable": true,
-    "why": "The object has the attributes, presence and types of its table."
+    "why": "Property must carry its mandatory name and optional required, regex and value with their types, as Table 5.2.4.20-1 defines."
    },
    "FiveG.CommonData.optionalGenericAttributesMayBeGiven": {
     "digest": "f8249ac7c56fd6efadb3",
     "match": true,
     "observable": true,
-    "why": "Optional attributes may be present."
+    "why": "required, regex and value are optional (P = O) with no condition, so they may be given."
+   },
+   "FiveG.CommonData.propertyValueIsJson": {
+    "digest": "2c8d95f03cfc4653049d",
+    "match": true,
+    "observable": true,
+    "why": "When value is present it shall be a valid JSON string, so its text must parse as JSON."
    }
   },
-  "missing": [
-   "The value of a Property, when present, shall be a valid JSON string; no item checks that its text is valid JSON."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1364,95 +1368,95 @@
  "5.3.2": {
   "text": "ed06eb1adb32e85b",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.amfIdentityHasItsThreeParts": {
     "digest": "49cc7af53ba540f85e87",
     "match": true,
     "observable": true,
-    "why": "The AMF ID is region (8 bits), set (10 bits) and pointer (6 bits) in 24 bits."
+    "why": "AmfId is region (8 bits), set (10 bits), pointer (6 bits) in 24 bits, so its value is region*65536 + set*64 + pointer."
    },
    "FiveG.CommonData.everyUuidIsAcceptedForAnInstance": {
     "digest": "5ad3120cbc28236bd98e",
     "match": true,
     "observable": true,
-    "why": "NOTE 3: NFs shall be able to receive an NF Instance Id in any UUID format."
+    "why": "NOTE 3 says NFs shall be able to receive an NF Instance Id in any UUID format."
    },
    "FiveG.CommonData.groupIdentityNamesItsService": {
     "digest": "2bbebad92676f4580c5a",
     "match": true,
     "observable": true,
-    "why": "The GroupServiceId part names the service for which the group is used."
+    "why": "In a GroupId, the GroupServiceId (the first, hexadecimal part) shall identify the service for which the IMSI-Group-Id is used."
    },
    "FiveG.CommonData.hexadecimalStringsWriteTheirNumber": {
     "digest": "2cbe97370caba034d177",
     "match": true,
     "observable": true,
-    "why": "The hexadecimal string writes the value most significant character first."
+    "why": "AmfRegionId and AmfSetId encode their 8-bit and 10-bit numbers as hexadecimal characters, as the clause says."
    },
    "FiveG.CommonData.identityIsWrittenWithItsKind": {
     "digest": "52381e103c67d1f3b1dc",
     "match": true,
     "observable": true,
-    "why": "Identities are written with their prefix and format, as the type and NOTE 1 require."
+    "why": "Supi, Gpsi and Pei carry the identity with the prefix of its kind (imsi-, nai-, gci-, gli-, msisdn-, extid-, imei-, imeisv-, mac-, eui-), as the clause and NOTE 1 require."
    },
    "FiveG.CommonData.identitySimpleValuesHaveTheirForm": {
     "digest": "7aebcb02cb136221b409",
     "match": true,
     "observable": true,
-    "why": "Each identity type has the form the table gives."
+    "why": "The identity types of Table 5.3.2-1 (Dnn, Gpsi, Supi, NfInstanceId as UUID v4, AmfId, GroupId, CagId, Imsi, RfspIndex 1..256 and so on) must have the form and pattern the table gives."
    },
    "FiveG.CommonData.instanceShouldBeInLowerCase": {
     "digest": "5aebb9071a2963916f9c",
     "match": true,
     "observable": true,
-    "why": "The sender should write the hexadecimal letters in lower case."
+    "why": "The hexadecimal letters of an NfInstanceId should be written in lower case by the sender, a recommendation."
    },
    "FiveG.CommonData.namesAreComparedWithoutCase": {
     "digest": "2e0f38a7558625d5d836",
     "match": true,
     "observable": true,
-    "why": "FQDNs, DNNs, NF instance, set and service set IDs are compared without regard to case, as the text says."
+    "why": "DNNs are handled as case-insensitive strings, and the receiver handles NfInstanceId case-insensitively."
    },
    "FiveG.CommonData.nullMayStandForSimpleValues": {
     "digest": "790d431cbc6b90442a83",
     "match": true,
     "observable": true,
-    "why": "nullable: true allows null for the Rm types."
+    "why": "The Rm types of the clause are defined with nullable: true, so null is allowed in their place."
    },
    "FiveG.CommonData.nullableSimpleValuesHaveTheirForm": {
     "digest": "770fe57234f5b35f197c",
     "match": true,
     "observable": true,
-    "why": "Each Rm type takes the form of its base type or null."
+    "why": "A value of an Rm type that is not null must have the form of its base type, since the type is 'defined in the same way'."
    },
    "FiveG.CommonData.numbersAreUnderstood": {
     "digest": "1f24ff5edd6b0aedb141",
     "match": true,
     "observable": true,
-    "why": "Month, weekday, NsacSai and GroupServiceId values are read with the meaning the text gives."
+    "why": "A receiver reads ENTIRE_PLMN in NsacSai as the NSACF serving the entire PLMN."
    },
    "FiveG.CommonData.numbersSayWhatIsMeant": {
     "digest": "9b152a1f94985942dde0",
     "match": true,
     "observable": true,
-    "why": "A sender writes the number or reserved value that stands for what it means."
+    "why": "NsacSai uses the reserved value ENTIRE_PLMN when the NSACF serves the entire PLMN."
    },
    "FiveG.CommonData.simpleValuesSayWhatIsKnown": {
     "digest": "f6a5e60e865a82fbd9e9",
     "match": true,
     "observable": true,
-    "why": "Each simple value carries the thing its description says it represents."
+    "why": "Dnn, Imsi, CagId, RfspIndex, NfGroupId, MtcProviderInformation, ApplicationlayerId and NsacSai carry the data their descriptions say."
    },
    "FiveG.CommonData.supiFitsInAUri": {
-    "digest": "7514056a2e4efe130783",
-    "match": false,
+    "digest": "e3c197645e90792af767",
+    "match": true,
     "observable": true,
-    "why": "The text restricts the Supi to characters of the lower-with-hyphen convention (lowercase letters, digits, hyphen), while the item accepts every pchar, uppercase and @ included."
+    "why": "The clause says the Supi string shall only contain characters allowed by lower-with-hyphen, which TS 29.501 clause 5.1.1 defines as lowercase letters, digits and hyphens."
    }
   },
   "missing": [
-   "A Supi shall only contain characters allowed by the lower-with-hyphen convention of TS 29.501; no accepted item limits it to these characters."
+   "A Dnn must be either a DNN Network Identifier (not starting with rac, lac, sgsn or rnc, not ending in the label gprs, not '*', at most 63 octets) or a Network Identifier followed by a three-label Operator Identifier ending in gprs, as TS 23.003 clauses 9.1.1 and 9.1.2 define; the Dnn form only checks dot-separated labels."
   ],
   "out": null,
   "failed": 0
@@ -2866,30 +2870,34 @@
  "5.4.4.1": {
   "text": "1d3af784e00dcf40",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.CommonData.givenPriorityLevelOverrides": {
+    "digest": "52713c25735e0aba350d",
+    "match": true,
+    "observable": true,
+    "why": "When priorityLevel is present, its value overrides the standardized or pre-configured priority level, so it is the level used."
+   },
    "FiveG.CommonData.optionalSliceAttributesMayBeSent": {
     "digest": "5a711fc86a4b3751cb83",
     "match": true,
     "observable": true,
-    "why": "priorityLevel is optional and may be present."
+    "why": "priorityLevel is optional with no condition, so it may be sent."
    },
    "FiveG.CommonData.sliceAttributesSayWhatIsKnown": {
     "digest": "2af8ce1194cde1203e66",
     "match": true,
     "observable": true,
-    "why": "Each present attribute carries what its description says."
+    "why": "5qi, arp and priorityLevel carry the default 5QI, default ARP and 5QI priority level that are known."
    },
    "FiveG.CommonData.sliceObjectsHaveTheirAttributes": {
     "digest": "f556a603e1f43b508be0",
     "match": true,
     "observable": true,
-    "why": "The object has the attributes of its table."
+    "why": "SubscribedDefaultQos carries its mandatory 5qi and arp and, optionally, priorityLevel, with their types."
    }
   },
-  "missing": [
-   "When priorityLevel is present, its value overrides the standardized or pre-configured priority level of the 5QI; no item makes the receiver use it in place of that value."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -8482,10 +8490,95 @@
   "failed": 0
  },
  "5.6.4.2": {
-  "text": "",
-  "reader": "",
-  "date": "2027-01-01",
-  "rules": {},
+  "text": "5af905426ddfa5f5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.CommonData.gnssInLteNeedsM1": {
+    "digest": "98de514d8c4c45f2dacb",
+    "match": true,
+    "observable": true,
+    "why": "For LTE, GNSS may be selected in positioningMethod or addPositioningMethodList only if M1 is in the measurement list."
+   },
+   "FiveG.CommonData.jobIsDoneAsConfigured": {
+    "digest": "9db7dfb133aa4f4c7573",
+    "match": true,
+    "observable": true,
+    "why": "The listed measurements, intervals, amounts, positioning methods, area and slices of the configuration are the ones to be used for the job."
+   },
+   "FiveG.CommonData.jobStaysInItsArea": {
+    "digest": "31b9fdc9799bcd9e7206",
+    "match": true,
+    "observable": true,
+    "why": "Data collection takes place only in the area scope, and measuring, status indication and log reporting only in the PLMNs of mdtAllowedPlmnIdList."
+   },
+   "FiveG.CommonData.jobTypeFitsItsConfiguration": {
+    "digest": "f6f1c7d8b1a42dfd0da7",
+    "match": true,
+    "observable": true,
+    "why": "jobType shall be one of the six values the table lists, which are the immediate and logged job types given."
+   },
+   "FiveG.CommonData.mbsfnAreasAreForLte": {
+    "digest": "1d68653bfe3bbad7e30e",
+    "match": true,
+    "observable": true,
+    "why": "mbsfnAreaList is applicable for E-UTRAN only, so it must be left out of a job that is not for LTE."
+   },
+   "FiveG.CommonData.mdtAttributesFollowTheJob": {
+    "digest": "e93ab70cfa5f2d5f24a6",
+    "match": true,
+    "observable": true,
+    "why": "The conditional attributes (reportType, measurement lists, triggers, intervals, amount, thresholds, eventList, logging interval and duration, collection and measurement periods) are present under the job types and lists the table names."
+   },
+   "FiveG.CommonData.optionalTraceAttributesMayBeGiven": {
+    "digest": "de2dcd3f5c77556f7c22",
+    "match": true,
+    "observable": true,
+    "why": "The attributes with P = O and no condition, such as areaScope, sensor lists, mdtAllowedPlmnIdList, mnOnlyInd or sliceAreaScope, may be given."
+   },
+   "FiveG.CommonData.periodGivenShouldBeUsed": {
+    "digest": "bcf1eac07ea778fef22f",
+    "match": true,
+    "observable": true,
+    "why": "The collection period (M2/M3 in LTE, M4/M5 in NR) and measurement period (M4/M5 in LTE) given should be used, the same for all such measurements and for UL and DL."
+   },
+   "FiveG.CommonData.traceAttributesAgree": {
+    "digest": "7cb21ee9581d5f1cb6d8",
+    "match": true,
+    "observable": true,
+    "why": "The per-measurement amounts need reportAmount, addPositioningMethodList needs positioningMethod, positioningMethod is only for immediate jobs, and mbsfnAreaList only for Logged MBSFN MDT."
+   },
+   "FiveG.CommonData.traceAttributesSayWhatIsKnown": {
+    "digest": "b41fb9006682081059e0",
+    "match": true,
+    "observable": true,
+    "why": "Each attribute of MdtConfiguration carries what its description says, for example the report type, the area or the logging duration."
+   },
+   "FiveG.CommonData.traceFlagsAreUnderstood": {
+    "digest": "e91751c66b9ea0aacc44",
+    "match": true,
+    "observable": true,
+    "why": "A receiver reads mnOnlyInd true as master node only and false or absent as both nodes."
+   },
+   "FiveG.CommonData.traceFlagsSayWhatIsMeant": {
+    "digest": "717f793170cbb5b0012a",
+    "match": true,
+    "observable": true,
+    "why": "mnOnlyInd true means the configuration is for the master node only, and false or absent means it is for both master and secondary nodes."
+   },
+   "FiveG.CommonData.traceObjectsHaveTheirAttributes": {
+    "digest": "7cc1b14f21b6f898d96a",
+    "match": true,
+    "observable": true,
+    "why": "MdtConfiguration has its mandatory jobType, list sizes (16 PLMNs, 8 MBSFN areas, 1..8 targets, 1..16 slices) and threshold ranges (0-97, 0-34, 0-127) as the table says."
+   },
+   "FiveG.CommonData.triggersAreOfOneSort": {
+    "digest": "9ff5ef2ba78c16ff7685",
+    "match": true,
+    "observable": true,
+    "why": "reportingTriggerList shall not combine periodical, event based and event based periodic reporting, which is read as allowing only one of them (see the ambiguity noted)."
+   }
+  },
   "missing": [],
   "out": null,
   "failed": 1

@@ -1460,131 +1460,139 @@
  "6.1.6.2.2": {
   "text": "61769a8864115e2c",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nssf.absenceHasItsMeaning": {
     "digest": "fca0aed65571e7187f25",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The absence of nrfOauth2Required means that the NRF gave no indication about OAuth2, and the rule makes the consumer read it so, with the other absences from its other sources."
    },
    "FiveG.Nssf.allowedNssaiMayHaveOtherSlices": {
     "digest": "f616aacb459a0c5e094f",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "NOTE 4 permits extra S-NSSAIs beyond the normal content, but the demand also counts a subscribed non-default S-NSSAI that was requested, which is the ordinary content of the Allowed NSSAI, so the permission is seen at work in every plain answer."
    },
    "FiveG.Nssf.attributesAreUsedForTheirPurpose": {
     "digest": "a6959573f79fef203450",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "nrfAmfSet is to be used to find the candidate AMFs, the target AMF (service) set for NF discovery, and nrfAmfSetAccessTokenUri shall be used to request tokens when OAuth2 is required."
    },
    "FiveG.Nssf.attributesDoNotCrowdEachOther": {
     "digest": "b76f23d67a649af1228c",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The sets follow NOTE 2 (AMF attributes when targetNssai is present), NOTE 3 (no candidateAmfList with targetAmfSet) and NOTES 5 and 6 (attributes marked with them when mappingOfNssai or snssaiInfoRspData is present), all as should."
    },
    "FiveG.Nssf.attributesNeedTheirFeature": {
     "digest": "9d18e8137312405cfb33",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The attributes with an applicability (targetNssai, mappingOfNssai, snssaiInfoRspData and their request parameters) are tied to TargetNssai, RSIPCE and SIOP, and features the peer lacks shall not be used under the negotiation of 29.500 clause 6.6 cited by 6.1.8."
    },
    "FiveG.Nssf.conditionalAttributesOfTheAnswerAreGiven": {
     "digest": "de898814941b5bb1b5b6",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The conditional attributes are due in their cases (allowed and configured NSSAI, also during UE configuration update per 5.2.2.2.4, nsiInformation, nsagInfos, mappingOfNssai, snssaiInfoRspData, and nrfAmfSetAccessTokenUri when an nrfOauth2Required entry is true)."
    },
    "FiveG.Nssf.homeInstanceIsPassedOn": {
     "digest": "e1ec6e2d68a83346a4f6",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "In HR roaming the nsiInformation of the hNSSF shall be forwarded by the vNSSF, which the rule checks on the vNSSF answer that relays the hNSSF response."
    },
    "FiveG.Nssf.managementUriGoesWithTheDiscoveryUri": {
     "digest": "f00d961d1c68f4b7d53d",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "nrfAmfSetNfMgtUri should be present where nrfAmfSet is present, and the same for the NRF of an NsiInformation from its other source, as an implication per place."
    },
    "FiveG.Nssf.mappingAnswerHasNoAmf": {
     "digest": "009d2860ca81793e913c",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "targetAmfSet, candidateAmfList and nsiInformation shall not be included when requestMapping was set to true in the request."
    },
    "FiveG.Nssf.mappingAnswersEachSlice": {
     "digest": "2123b2d1ba79b1a32204",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "mappingOfNssai shall map the HPLMN S-NSSAIs of the request, and with requestMapping the allowedNssaiList shall contain the mapping of the S-NSSAIs asked for."
    },
    "FiveG.Nssf.mappingsAreTrue": {
     "digest": "ee80a68270af82a97457",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "allowedNssaiList and mappingOfNssai shall contain the mapping of VPLMN S-NSSAIs to the corresponding HPLMN S-NSSAIs, so every mapping given must be the true one."
    },
    "FiveG.Nssf.nrfUrisAreOfTheirService": {
     "digest": "e3b08f8cfdfc9702565d",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "nrfAmfSet, nrfAmfSetNfMgtUri and nrfAmfSetAccessTokenUri shall contain the API URIs of the NRF NFDiscovery, NFManagement and Access Token services."
+   },
+   "FiveG.Nssf.nsagOnlyForUesThatSupportIt": {
+    "digest": "08f9ffbdbdc68aed92a1",
+    "match": true,
+    "observable": true,
+    "why": "nsagInfos is tied to the AMF indicating NSAG support by the UE, and the rule objects to it when that indication is absent."
    },
    "FiveG.Nssf.nssfFeaturesAreTold": {
     "digest": "e426b214d30096184f83",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.8 is supported, checked on the 200 answer to the GET."
    },
    "FiveG.Nssf.nwdafGetsTheInstances": {
     "digest": "fd962dcd7454147e491c",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "With clause 5.2.2.2.6, an answer to an NWDAF asking with slice-info-request-for-other-purpose shall contain the NSI ID(s) for the requested S-NSSAIs."
    },
    "FiveG.Nssf.optionalAttributesOfTheAnswerMayBeGiven": {
     "digest": "89f06bd97d931421f098",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The optional attributes may be included in their cases, targetAmfServiceSet and targetNssai among them as 5.2.2.2.2 allows."
    },
    "FiveG.Nssf.optionalAttributesOfTheAnswerStayInTheirCase": {
     "digest": "73fe4632af3965f2ea90",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Each optional attribute is only allowed in its case: targetAmfSet and candidateAmfList with Requested and subscribed S-NSSAIs, rejected lists with those or sNssaiForMapping in roaming, nrfAmfSet with targetAmfSet, nrfOauth2Required with nrfAmfSet or nrfAmfSetNfMgtUri, targetNssai with Requested NSSAI and TAI or the rejected NSSAI of the RA."
    },
    "FiveG.Nssf.overloadedSlicesMayBeExcluded": {
     "digest": "15f38f94db11ec38c221",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The NSSF may consider the load level from the NWDAF to exclude overloaded slices from allowedNssaiList and configuredNssai."
    },
    "FiveG.Nssf.overloadedSlicesMayBeRejected": {
     "digest": "1e7c5af05b9dc818029d",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Slices excluded as overloaded from the NWDAF load information may be included in rejectedNssaiInPlmn and rejectedNssaiInTa."
    },
    "FiveG.Nssf.sliceInformationHasItsTypes": {
     "digest": "6e48189c6d982656c208",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The forms follow the table: cardinalities 1..N, the targetAmfSet pattern, URIs, NRF service names as map keys, S-NSSAI keys and the referenced types."
    },
    "FiveG.Nssf.sliceInformationIsTrue": {
     "digest": "e410ac600e373fdef8be",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "Each attribute, when present, shall contain the authorized allowed, configured, rejected or target S-NSSAIs, the candidate AMFs, the target AMF (service) set and the OAuth2 indication of the NRF, which the rule compares with the known truth."
    }
   },
   "missing": [
-   "nsagInfos is to be present only if the AMF indicated the support of NSAG by the UE; no item objects to nsagInfos in an answer to a request without nsagSupported set to true."
+   "NOTE 4: the authorized allowed S-NSSAIs may also contain subscribed S-NSSAIs not marked as default and/or not part of the Requested NSSAI, based on local policy, beyond the ordinary content.",
+   "mappingOfNssai is tied to the query parameter slice-info-request-for-pdn-connection (it maps the HPLMN S-NSSAIs of that request), and no item objects to it in an answer to a request without that parameter.",
+   "snssaiInfoRspData is tied to the query parameter slice-info-request-for-other-purpose, and no item objects to it in an answer to a request without that parameter."
   ],
   "out": null,
   "failed": 0
@@ -2276,25 +2284,25 @@
  "6.1.10": {
   "text": "ffed795a709b501d",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nssf.newNssfIsNamed": {
     "digest": "53151bf580c401bb02c2",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "An NSSF of a set that redirects to another NSSF of the set with 307 or 308 shall name it in 3gpp-Sbi-Target-Nf-Id."
    },
    "FiveG.Nssf.redirectionMayBeUsed": {
     "digest": "db0926f0e4b965f81991",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "A request may be redirected, with 307 or 308, to another NSSF service instance."
    },
    "FiveG.Sbi.producerIsNamed": {
-    "digest": "5bb0ca8cd690d91dbb6f",
+    "digest": "04b4fa3d9a6abb2838d5",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "An SCP that (re)selected the NSSF instance returns its NF Instance ID in 3gpp-Sbi-Producer-Id, a shall in clause 6.10.3.4 of TS 29.500 to which this clause points."
    }
   },
   "missing": [],
@@ -3934,25 +3942,25 @@
  "6.2.10": {
   "text": "5fde400231190f03",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nssf.newNssfIsNamed": {
     "digest": "53151bf580c401bb02c2",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "An NSSF of a set that redirects to another NSSF of the set with 307 or 308 shall name it in 3gpp-Sbi-Target-Nf-Id."
    },
    "FiveG.Nssf.redirectionMayBeUsed": {
     "digest": "db0926f0e4b965f81991",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "A request may be redirected, with 307 or 308, to another NSSF service instance."
    },
    "FiveG.Sbi.producerIsNamed": {
-    "digest": "5bb0ca8cd690d91dbb6f",
+    "digest": "04b4fa3d9a6abb2838d5",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "An SCP that (re)selected the NSSF instance returns its NF Instance ID in 3gpp-Sbi-Producer-Id, a shall in clause 6.10.3.4 of TS 29.500 to which this clause points."
    }
   },
   "missing": [],

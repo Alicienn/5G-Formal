@@ -698,469 +698,488 @@
  "6.1.3.1": {
   "text": "c74a88261b63f2da",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.abbaIsZero": {
     "digest": "e03dfd356b92914afbbb",
     "match": true,
     "observable": true,
-    "why": "The SEAF shall set ABBA as in A.7.1, i.e. to 0x0000."
+    "why": "The SEAF shall include the ABBA in the Authentication Request and set it as in A.7.1, that is to 0x0000."
    },
    "FiveG.Security.ausfComparesTheResponses": {
     "digest": "9adbe3ecf5703dce381a",
     "match": true,
     "observable": true,
-    "why": "The AUSF shall compare XRES with RES, or RES* with the stored XRES*."
+    "why": "Step 8 says the AUSF shall verify the message by comparing XRES and RES; the 5G AKA case comes from the other source."
    },
    "FiveG.Security.ausfEndsEap": {
     "digest": "837388125cf41facb6c0",
     "match": true,
     "observable": true,
-    "why": "After successful verification the AUSF derives EMSK, KAUSF and KSEAF and sends an EAP Success to the SEAF."
+    "why": "Step 10, after a successful check, has the AUSF derive EMSK, KAUSF and KSEAF and send EAP Success to the SEAF."
    },
    "FiveG.Security.ausfMayStoreKausf": {
     "digest": "0f6018aa3f9eed4ab16b",
     "match": true,
-    "observable": true,
-    "why": "The AUSF stores KAUSF based on the home operator's policy."
+    "observable": false,
+    "why": "The AUSF stores KAUSF based on the home network operator's policy."
    },
    "FiveG.Security.ausfReportsToTheUdm": {
     "digest": "b54503d07fdd8f79a567",
     "match": true,
     "observable": true,
-    "why": "The AUSF shall inform the UDM of the authentication result."
+    "why": "Step 8 says the AUSF shall inform the UDM about the authentication result."
    },
    "FiveG.Security.ausfReturnsAnError": {
     "digest": "4daab3ce5ccc624d6951",
     "match": true,
     "observable": true,
-    "why": "If RES and XRES differ the AUSF shall return an error to the SEAF."
+    "why": "Step 8 says the AUSF shall return an error to the SEAF when the verification fails."
    },
    "FiveG.Security.ausfSendsTheChallenge": {
     "digest": "8ba866e4f32a99ceb97b",
     "match": true,
     "observable": true,
-    "why": "The AUSF shall send the EAP-Request/AKA'-Challenge to the SEAF."
+    "why": "Step 3 says the AUSF shall send the EAP-Request/AKA'-Challenge to the SEAF."
    },
    "FiveG.Security.challengeIsComplete": {
     "digest": "b6aeffee8089ea847188",
     "match": true,
     "observable": true,
-    "why": "Every Authentication Request shall include the ngKSI and the ABBA parameter."
+    "why": "Step 4 says the SEAF shall include the ngKSI and ABBA in every EAP authentication request."
    },
    "FiveG.Security.eapIsPassedUnchanged": {
     "digest": "b74bdce0b3613fa32837",
     "match": true,
     "observable": true,
-    "why": "The SEAF shall forward the EAP messages transparently."
+    "why": "Steps 4, 7, 9 and 10 say the SEAF shall forward the EAP messages transparently."
    },
    "FiveG.Security.eapParametersAreKept": {
     "digest": "01753c448a19df11c778",
     "match": true,
     "observable": true,
-    "why": "The ngKSI and ABBA sent during an EAP authentication shall not be changed."
+    "why": "Step 4 says the ngKSI and ABBA sent during one EAP authentication shall not be changed."
    },
    "FiveG.Security.eapSuccessIsComplete": {
     "digest": "d420251288a5456a1280",
     "match": true,
     "observable": true,
-    "why": "The EAP Success to the UE shall include ngKSI and ABBA set to 0x0000."
+    "why": "Step 11 requires the ngKSI and the ABBA in the message carrying EAP Success, with the ABBA set as in A.7.1, which sets it to 0x0000."
    },
    "FiveG.Security.eapVectorIsTransformed": {
     "digest": "f240cd74646fbdaabc30",
     "match": true,
     "observable": true,
-    "why": "The UDM/ARPF derives CK' and IK', replaces CK and IK, and sends AV' with the EAP-AKA' indication to the AUSF that asked."
+    "why": "Steps 1 and 2 say the UDM/ARPF shall derive CK' and IK', replace CK and IK, and send AV' with the EAP-AKA' indication to the AUSF that asked."
    },
    "FiveG.Security.failureGivesNoKamf": {
     "digest": "3d45adcc2508ae170c97",
     "match": true,
     "observable": true,
-    "why": "KAMF and ngKSI go to the AMF only when the authentication succeeded."
+    "why": "The SEAF provides the ngKSI and KAMF to the AMF only if the AUSF and SEAF determine success, which excludes doing so on failure."
    },
    "FiveG.Security.failureGivesNoKseaf": {
     "digest": "362c087c9a20517cf919",
     "match": true,
     "observable": true,
-    "why": "KSEAF and SUPI are given only for a successful authentication."
+    "why": "KSEAF and the SUPI are sent only after a successful check (step 10); on failure an error is returned instead."
    },
    "FiveG.Security.gprsKeyIsIgnored": {
     "digest": "6a0def82ec77f16a4f0a",
     "match": true,
     "observable": true,
-    "why": "The ME shall ignore a GPRS Kc and not store it."
+    "why": "The ME shall ignore a GPRS Kc from the USIM and not store it on the USIM or in the ME."
    },
    "FiveG.Security.kausfIsNotStoredAgainstThePolicy": {
     "digest": "aa29d9ab6fe09f2ad283",
     "match": true,
-    "observable": true,
-    "why": "KAUSF is stored based on the home operator's policy, so storing it without that policy is excluded."
+    "observable": false,
+    "why": "The AUSF stores KAUSF based on the home operator's policy, which excludes storing it against that policy."
    },
    "FiveG.Security.meAsksTheUsim": {
     "digest": "f8f0fd9f084cbe791e33",
     "match": true,
     "observable": true,
-    "why": "The ME shall forward RAND and AUTN to the USIM (and check the separation bit for 5G AKA)."
+    "why": "Step 4 says the ME shall forward RAND and AUTN to the USIM."
    },
    "FiveG.Security.meDerivesAfterTheChallenge": {
     "digest": "5a0a11d2ea24874fd169",
     "match": true,
     "observable": true,
-    "why": "The ME derives CK' and IK' for EAP-AKA', and RES*, KAUSF and KSEAF for 5G AKA."
+    "why": "Step 5 says the ME shall derive CK' and IK' according to A.3."
+   },
+   "FiveG.Security.meHandlesTheRefusedChallenge": {
+    "digest": "4d30112652db581c3e55",
+    "match": true,
+    "observable": true,
+    "why": "Through the reference to 6.1.3.3, the ME shall proceed as RFC 4187 and RFC 5448 say for EAP-AKA'."
    },
    "FiveG.Security.notificationsMayBeExchanged": {
     "digest": "25ae4b9cbab1d02f6549",
     "match": true,
     "observable": true,
-    "why": "The AUSF and the UE may exchange EAP-AKA' notifications."
+    "why": "Step 9 says the AUSF and UE may exchange EAP-AKA' notifications."
    },
    "FiveG.Security.seafMakesKamf": {
     "digest": "8e5222a40f67f2ece08e",
     "match": true,
     "observable": true,
-    "why": "On success the key becomes KSEAF, the SEAF derives KAMF from KSEAF, ABBA and SUPI and gives it with ngKSI to the AMF."
+    "why": "The received key becomes KSEAF, and the SEAF shall derive KAMF from KSEAF, the ABBA and the SUPI and give it with the ngKSI to the AMF on success."
    },
    "FiveG.Security.successGivesKseaf": {
     "digest": "82188b947523a37914cd",
     "match": true,
     "observable": true,
-    "why": "On success the AUSF gives KSEAF, and the SUPI if a SUCI was used."
+    "why": "Step 10 says the response carries KSEAF, and the SUPI when the AUSF received a SUCI."
    },
    "FiveG.Security.udmAnswersASuciWithTheSupi": {
     "digest": "50ed8373cb9944d465f3",
     "match": true,
     "observable": true,
-    "why": "When the request had a SUCI the UDM includes the SUPI in its answer."
+    "why": "When the request path names a SUCI, the UDM answer must carry the SUPI."
    },
    "FiveG.Security.udmGivesTheSupi": {
     "digest": "50140ef2aea62b9ce6f9",
     "match": true,
     "observable": true,
-    "why": "When the request had a SUCI the UDM includes the SUPI."
+    "why": "When the request held a SUCI, the UDM includes the SUPI in the Nudm_UEAuthentication_Get Response."
    },
    "FiveG.Security.udmGivesTheWholeVector": {
     "digest": "2385097d7cd1f2af05d2",
     "match": true,
     "observable": true,
-    "why": "The UDM answer carries the whole vector for the method: RAND, AUTN, XRES, CK', IK' or RAND, AUTN, XRES*, KAUSF."
+    "why": "Step 2 requires RAND, AUTN, XRES, CK' and IK' with an indication that the vector is for EAP-AKA', which the rule reads in authType and the vector fields."
    },
    "FiveG.Security.udmTellsAkma": {
     "digest": "cd1df4ae2900c982e2e7",
     "match": true,
     "observable": true,
-    "why": "For an AKMA subscriber the UDM shall include the AKMA indication and Routing indicator."
+    "why": "Step 2 says the UDM shall include the AKMA indication and Routing Indicator for an AKMA subscriber."
    },
    "FiveG.Security.udmVectorIsForFiveG": {
     "digest": "a3acac9a32e8c08a10a1",
     "match": true,
     "observable": true,
-    "why": "The vector's AUTN shall have the AMF separation bit (its most significant bit) set to 1."
+    "why": "The UDM vector must carry an AUTN whose AMF separation bit (the first bit of the AMF field, hex digit 13) is 1."
    },
    "FiveG.Security.ueDerivesOnEapSuccess": {
     "digest": "efbd02bd07f4ca289657",
     "match": true,
     "observable": true,
-    "why": "On EAP-Success the UE derives EMSK, the ME takes KAUSF and KSEAF, and the UE derives KAMF."
+    "why": "On EAP-Success the UE derives EMSK, KAUSF and KSEAF, and shall derive KAMF from KSEAF, the ABBA and the SUPI."
    },
    "FiveG.Security.ueReturnsTheEapResponse": {
     "digest": "31c939a21b6de466515a",
     "match": true,
     "observable": true,
-    "why": "The UE shall send the EAP-Response/AKA'-Challenge to the SEAF in a NAS message."
+    "why": "Step 6 says the UE shall send the EAP-Response/AKA'-Challenge to the SEAF in a NAS message."
    },
    "FiveG.Security.unequalResponsesMeanNoSuccess": {
     "digest": "dd4f65c1b6a63ad880f7",
     "match": true,
     "observable": true,
-    "why": "Success is tied to a successful comparison, so declaring success on a mismatch is excluded."
+    "why": "The AUSF continues to success and EAP Success only if XRES and RES match, so it must not consider success otherwise."
    },
    "FiveG.Security.usimAnswersTheMe": {
     "digest": "bf3baf0d3c8324d1a61f",
     "match": true,
     "observable": true,
-    "why": "The USIM checks AUTN and, if accepted, computes RES and returns RES, CK and IK."
+    "why": "Step 5 says the USIM shall check AUTN as in 33.102 and, if accepted, compute RES and return RES, CK and IK."
    },
    "FiveG.Security.usimGivesNothingOnFailure": {
     "digest": "8b7bd5f31ca55896a655",
     "match": true,
     "observable": true,
-    "why": "RES, CK and IK are returned only if AUTN is accepted."
+    "why": "The USIM returns RES, CK and IK only when AUTN is accepted; on failure it proceeds as in 6.1.3.3 instead."
+   },
+   "FiveG.Security.usimTellsWhyItRefused": {
+    "digest": "695d2a14dea1d47dbbee",
+    "match": true,
+    "observable": true,
+    "why": "The clause sends AUTN failures to 6.1.3.3, where the USIM gives the ME the reason and, for a synchronisation failure, AUTS."
    },
    "FiveG.Security.vectorHasTheSeparationBit": {
     "digest": "60810e65dfa39b614ae6",
     "match": true,
     "observable": true,
-    "why": "The UDM/ARPF shall generate the vector with the AMF separation bit set to 1."
+    "why": "Step 1 says the UDM/ARPF shall generate a vector with the AMF separation bit set to 1."
    }
   },
-  "missing": [
-   "If the USIM fails to verify AUTN, the USIM and the ME shall proceed as described in clause 6.1.3.3 (Authentication Failure handling); no item states this."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "6.1.3.2.0": {
   "text": "a9f98fc5a5cf6fd9",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.abbaIsZero": {
     "digest": "e03dfd356b92914afbbb",
     "match": true,
     "observable": true,
-    "why": "The SEAF shall set ABBA as in A.7.1, i.e. to 0x0000."
+    "why": "Step 6 says the SEAF shall set the ABBA as in A.7.1, that is to 0x0000."
    },
    "FiveG.Security.ausfComparesTheResponses": {
     "digest": "9adbe3ecf5703dce381a",
     "match": true,
     "observable": true,
-    "why": "The AUSF shall compare RES* with the stored XRES*."
+    "why": "Step 11 says the AUSF shall compare the received RES* with the stored XRES*."
    },
    "FiveG.Security.ausfHoldsKseafBack": {
     "digest": "28549fbe4668806c59cf",
     "match": true,
     "observable": true,
-    "why": "The AUSF removes KSEAF and replaces XRES* and KAUSF before answering the SEAF."
+    "why": "Step 5 has the AUSF remove KSEAF and replace XRES* and KAUSF, so none of them go to the SEAF."
    },
    "FiveG.Security.ausfMakesTheServingVector": {
     "digest": "9a2dacd3adaf82c6e051",
     "match": true,
     "observable": true,
-    "why": "The AUSF stores XRES*, computes HXRES* and KSEAF and returns RAND, AUTN and HXRES*."
+    "why": "Steps 3 to 5 have the AUSF store XRES*, compute HXRES* and KSEAF, and return RAND, AUTN and HXRES* to the SEAF."
    },
    "FiveG.Security.ausfMayCheckExpiry": {
     "digest": "bbad56fe102fb0c41953",
     "match": true,
     "observable": true,
-    "why": "The AUSF may check AV expiry and may then consider the authentication unsuccessful."
+    "why": "Step 11 says the AUSF may check whether the 5G AV has expired and may then consider the authentication unsuccessful."
    },
    "FiveG.Security.ausfMayStoreKausf": {
     "digest": "0f6018aa3f9eed4ab16b",
     "match": true,
-    "observable": true,
-    "why": "Upon success the AUSF stores KAUSF based on the home operator's policy."
+    "observable": false,
+    "why": "Step 11 says the AUSF stores KAUSF based on the home operator's policy."
    },
    "FiveG.Security.ausfReportsToTheUdm": {
     "digest": "b54503d07fdd8f79a567",
     "match": true,
     "observable": true,
-    "why": "The AUSF shall inform the UDM of the authentication result."
+    "why": "Step 11 says the AUSF shall inform the UDM about the result."
    },
    "FiveG.Security.ausfTellsTheResult": {
     "digest": "c3a0dfbebc04f68a00b0",
     "match": true,
     "observable": true,
-    "why": "The AUSF shall indicate to the SEAF whether the authentication was successful."
+    "why": "Step 12 says the AUSF shall indicate to the SEAF whether the authentication was successful."
    },
    "FiveG.Security.challengeGivesRandAndAutn": {
     "digest": "c4b3707a61feeef7a6b9",
     "match": true,
     "observable": true,
-    "why": "The SEAF shall send RAND and AUTN in the Authentication Request."
+    "why": "Step 6 says the SEAF shall send RAND and AUTN in the Authentication Request."
    },
    "FiveG.Security.challengeIsComplete": {
     "digest": "b6aeffee8089ea847188",
     "match": true,
     "observable": true,
-    "why": "The Authentication Request shall include the ngKSI and the ABBA parameter."
+    "why": "Step 6 requires the ngKSI and ABBA in the Authentication Request."
    },
    "FiveG.Security.confirmationAnswerGivesTheKey": {
     "digest": "1762fe452490d9186d6d",
     "match": true,
     "observable": true,
-    "why": "The confirmation answer states the result and carries KSEAF exactly when the authentication succeeded."
+    "why": "Step 12 requires the result in the confirmation response, with KSEAF only if the authentication succeeded."
    },
    "FiveG.Security.equalResponsesMeanNoFailure": {
     "digest": "b0fcc6e91c55bf79276e",
     "match": true,
     "observable": true,
-    "why": "Equal RES* and XRES* shall mean success, so declaring failure then is excluded."
+    "why": "If RES* equals XRES* (and the AV has not expired) the AUSF shall consider the authentication successful, not unsuccessful."
    },
    "FiveG.Security.equalResponsesMeanSuccess": {
     "digest": "285cbd441f8030712bd2",
     "match": true,
     "observable": true,
-    "why": "If RES* equals XRES* (and the AV is not treated as expired) the AUSF shall consider the authentication successful."
+    "why": "Step 11 says the AUSF shall consider the authentication successful if RES* and XRES* are equal; the expiry exception follows the may."
+   },
+   "FiveG.Security.failedAuthenticationActivatesNothing": {
+    "digest": "544251e256ad8427bcde",
+    "match": true,
+    "observable": true,
+    "why": "The AMF takes the new partial context into use by NAS SMC only if the AUSF indicated success."
    },
    "FiveG.Security.failureGivesNoKamf": {
     "digest": "3d45adcc2508ae170c97",
     "match": true,
     "observable": true,
-    "why": "KAMF and ngKSI go to the AMF only when the authentication succeeded."
+    "why": "The SEAF gives the ngKSI and KAMF to the AMF only after a successful authentication."
    },
    "FiveG.Security.failureGivesNoKseaf": {
     "digest": "362c087c9a20517cf919",
     "match": true,
     "observable": true,
-    "why": "KSEAF and SUPI are given only if the authentication was successful."
+    "why": "KSEAF and the SUPI are sent only if the authentication was successful."
    },
    "FiveG.Security.gprsKeyIsIgnored": {
     "digest": "6a0def82ec77f16a4f0a",
     "match": true,
     "observable": true,
-    "why": "The ME shall ignore a GPRS Kc and not store it."
+    "why": "Step 7 says the ME shall ignore the GPRS Kc and not store it."
    },
    "FiveG.Security.homeEnvironmentVectorIsMade": {
     "digest": "1341f83b6b28912b19fe",
     "match": true,
     "observable": true,
-    "why": "For each request the UDM/ARPF creates a 5G HE AV with KAUSF and XRES* and returns it with the 5G AKA indication."
+    "why": "Steps 1 and 2 have the UDM/ARPF create the 5G HE AV, derive KAUSF, compute XRES* and return it with the 5G AKA indication."
    },
    "FiveG.Security.kamfWaitsForTheSupi": {
     "digest": "a2601db2922fdc880c72",
     "match": true,
     "observable": true,
-    "why": "With a SUCI the SEAF gives ngKSI and KAMF only after receiving KSEAF and SUPI."
+    "why": "When a SUCI was used, the SEAF shall give the ngKSI and KAMF only after receiving KSEAF and the SUPI."
    },
    "FiveG.Security.kausfIsNotStoredAgainstThePolicy": {
     "digest": "aa29d9ab6fe09f2ad283",
     "match": true,
-    "observable": true,
-    "why": "KAUSF is stored based on the home operator's policy, so storing it without that policy is excluded."
+    "observable": false,
+    "why": "The AUSF stores KAUSF based on the home operator's policy, which excludes storing it against that policy."
    },
    "FiveG.Security.meAsksTheUsim": {
     "digest": "f8f0fd9f084cbe791e33",
     "match": true,
     "observable": true,
-    "why": "The ME forwards RAND and AUTN to the USIM and checks that the separation bit is 1."
+    "why": "Steps 6 and 7 have the ME forward RAND and AUTN to the USIM and check that the separation bit is 1."
    },
    "FiveG.Security.meDerivesAfterTheChallenge": {
     "digest": "5a0a11d2ea24874fd169",
     "match": true,
     "observable": true,
-    "why": "The ME computes RES*, KAUSF and KSEAF."
+    "why": "Step 7 says the ME shall compute RES*, KAUSF and KSEAF."
    },
    "FiveG.Security.noServiceBeforeTheSupi": {
     "digest": "a9c41326ebfa231fed8a",
     "match": true,
     "observable": true,
-    "why": "No communication services are provided until the SUPI is known to the serving network."
+    "why": "The clause says no communication services will be provided to the UE until the SUPI is known, which comes with KSEAF in the AUSF response."
    },
    "FiveG.Security.seafChecksTheResponse": {
     "digest": "9a7f2f792019b8391c29",
     "match": true,
     "observable": true,
-    "why": "The SEAF computes HRES*, compares it with HXRES* and considers success or failure accordingly (with 6.1.3.2.2)."
+    "why": "Step 9 says the SEAF shall compute HRES*, compare it with HXRES*, and decide success or failure accordingly."
    },
    "FiveG.Security.seafDoesNotMistakeTheResponse": {
     "digest": "f0ae271a4936bd5f3538",
     "match": true,
     "observable": true,
-    "why": "Matching HRES* means success and a mismatch means failure for the SEAF, so the reverse is excluded."
+    "why": "Step 9 and 6.1.3.2.2 tie success to HRES* and HXRES* coinciding, and failure to their not coinciding."
    },
    "FiveG.Security.seafForwardsTheResponse": {
     "digest": "91df8055b37bc447b767",
     "match": true,
     "observable": true,
-    "why": "The SEAF shall send RES* as received to the AUSF (also after a mismatch, per 6.1.3.2.2)."
+    "why": "Step 10 says the SEAF shall send RES* as received from the UE to the AUSF."
    },
    "FiveG.Security.seafMakesKamf": {
     "digest": "8e5222a40f67f2ece08e",
     "match": true,
     "observable": true,
-    "why": "On success KSEAF becomes the anchor key and the SEAF derives KAMF and gives it with ngKSI to the AMF."
+    "why": "On success KSEAF becomes the anchor key and the SEAF shall derive KAMF and provide it with the ngKSI to the AMF."
    },
    "FiveG.Security.securityModeFollowsSuccess": {
     "digest": "255cd1510e290b1305cb",
     "match": true,
     "observable": true,
-    "why": "When the AUSF indicates success the AMF shall initiate the NAS security mode command procedure."
+    "why": "If the AUSF indicates success, the AMF shall start the NAS security mode command procedure; the extra SEAF condition reconciles it with 6.1.3.2.2."
    },
    "FiveG.Security.securityModeMeansSuccess": {
     "digest": "17932812335c82e0c31c",
     "match": true,
     "observable": true,
-    "why": "Upon a valid NAS Security Mode Command the UE shall consider the primary authentication successful."
+    "why": "The UE shall consider the authentication successful upon a valid NAS Security Mode Command."
    },
    "FiveG.Security.servingVectorHidesTheKeys": {
     "digest": "c8f8bd382bd625344d3e",
     "match": true,
     "observable": true,
-    "why": "The AUSF removes KSEAF and replaces XRES* and KAUSF, so none of them is in the 5G SE AV."
+    "why": "Step 5 says the AUSF shall remove KSEAF and return only RAND, AUTN and HXRES*, so no key or XRES* may be in the answer."
    },
    "FiveG.Security.servingVectorIsGiven": {
     "digest": "1b2811291d60db6d2bcc",
     "match": true,
     "observable": true,
-    "why": "The 5G SE AV returned to the SEAF is RAND, AUTN and HXRES*."
+    "why": "Step 5 requires the 5G SE AV of RAND, AUTN and HXRES* in the response."
    },
    "FiveG.Security.silentUeIsAFailure": {
     "digest": "d74457eb6e6272d1e3f5",
     "match": true,
     "observable": true,
-    "why": "If RES* never comes the SEAF shall consider the authentication failed and indicate a failure to the AUSF."
+    "why": "Step 9 says the SEAF shall consider the authentication failed and indicate a failure to the AUSF if RES* never comes."
    },
    "FiveG.Security.successGivesKseaf": {
     "digest": "82188b947523a37914cd",
     "match": true,
     "observable": true,
-    "why": "On success the AUSF gives KSEAF, and the SUPI if a SUCI was used."
+    "why": "Step 12 says KSEAF, and the SUPI when a SUCI was received, shall be sent on success."
    },
    "FiveG.Security.udmAnswersASuciWithTheSupi": {
     "digest": "50ed8373cb9944d465f3",
     "match": true,
     "observable": true,
-    "why": "When the request had a SUCI the UDM includes the SUPI in its answer."
+    "why": "Step 2 says the UDM includes the SUPI when the request held a SUCI."
    },
    "FiveG.Security.udmGivesTheSupi": {
     "digest": "50140ef2aea62b9ce6f9",
     "match": true,
     "observable": true,
-    "why": "When the request had a SUCI the UDM includes the SUPI."
+    "why": "Step 2 says the UDM includes the SUPI when the request held a SUCI."
    },
    "FiveG.Security.udmGivesTheWholeVector": {
     "digest": "2385097d7cd1f2af05d2",
     "match": true,
     "observable": true,
-    "why": "The UDM answer carries the whole vector for the method: RAND, AUTN, XRES*, KAUSF or RAND, AUTN, XRES, CK', IK'."
+    "why": "Step 2 requires the 5G HE AV (RAND, AUTN, XRES*, KAUSF) with the 5G AKA indication, which the rule reads in authType and the vector fields."
    },
    "FiveG.Security.udmTellsAkma": {
     "digest": "cd1df4ae2900c982e2e7",
     "match": true,
     "observable": true,
-    "why": "For an AKMA subscriber the UDM shall include the AKMA indication and Routing indicator."
+    "why": "Step 2 says the UDM shall include the AKMA indication and Routing Indicator."
    },
    "FiveG.Security.udmVectorIsForFiveG": {
     "digest": "a3acac9a32e8c08a10a1",
     "match": true,
     "observable": true,
-    "why": "The vector's AUTN shall have the AMF separation bit (its most significant bit) set to 1."
+    "why": "Step 1 requires the separation bit of the AMF field of AUTN to be 1."
    },
    "FiveG.Security.ueReturnsResStar": {
     "digest": "45add092a3b10bd997b2",
     "match": true,
     "observable": true,
-    "why": "The UE shall return RES* in a NAS Authentication Response."
+    "why": "Step 8 says the UE shall return RES* to the SEAF in an Authentication Response."
+   },
+   "FiveG.Security.ueWaitsForTheSecurityMode": {
+    "digest": "e0416b54822a59788f1e",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall consider the authentication successful upon a valid NAS Security Mode Command, which excludes doing so earlier."
    },
    "FiveG.Security.unequalResponsesMeanNoSuccess": {
     "digest": "dd4f65c1b6a63ad880f7",
     "match": true,
     "observable": true,
-    "why": "Success requires equal RES* and XRES*, so declaring success on a mismatch is excluded."
+    "why": "The AUSF considers the authentication successful only when RES* equals XRES*."
    },
    "FiveG.Security.usimAnswersTheMe": {
     "digest": "bf3baf0d3c8324d1a61f",
     "match": true,
     "observable": true,
-    "why": "The USIM checks AUTN and, if accepted, computes RES and returns RES, CK and IK."
+    "why": "Step 7 says the USIM shall check AUTN and, if accepted, compute RES and return RES, CK and IK."
    },
    "FiveG.Security.usimGivesNothingOnFailure": {
     "digest": "8b7bd5f31ca55896a655",
     "match": true,
     "observable": true,
-    "why": "RES, CK and IK are returned only if AUTN is accepted."
+    "why": "The USIM computes and returns RES, CK and IK only when AUTN is accepted."
    },
    "FiveG.Security.vectorHasTheSeparationBit": {
     "digest": "60810e65dfa39b614ae6",
     "match": true,
     "observable": true,
-    "why": "The UDM/ARPF shall generate the vector with the AMF separation bit set to 1."
+    "why": "Step 1 has the UDM/ARPF generate the AV with the separation bit set to 1."
    }
   },
-  "missing": [
-   "The UE shall consider the primary authentication successful only upon a valid NAS Security Mode Command; no item objects when the UE considers it successful before or without one.",
-   "The AMF shall start the NAS security mode command procedure to take the new partial native context into use only when the AUSF indicated success; no item objects when it does so after a failed authentication."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1419,30 +1438,34 @@
  "5.2.4": {
   "text": "2fe6c0c780839f82",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.authenticationRunsInTamperResistantHardware": {
     "digest": "80fe72581171fc4f3e09",
     "match": true,
     "observable": false,
-    "why": "Authentication algorithms using the credentials shall run inside the tamper resistant hardware; internal to the UE."
+    "why": "The clause says the authentication algorithms using the credentials shall always run within the tamper-resistant hardware."
    },
    "FiveG.Security.credentialsAreInTamperResistantHardware": {
     "digest": "f3806e90d58cdfeca48f",
     "match": true,
     "observable": false,
-    "why": "Credentials are integrity protected and long-term keys kept confidential in tamper resistant hardware; internal to the UE."
+    "why": "The clause requires integrity protection of the credentials and confidentiality of K within tamper-resistant hardware in the UE."
    },
    "FiveG.Security.longTermKeyIsNeverClearOutside": {
     "digest": "7891ecf6982d320fea20",
     "match": true,
     "observable": false,
-    "why": "The long-term key shall never be in the clear outside the tamper resistant hardware; this is internal to the UE."
+    "why": "The clause says the long-term key shall never be in the clear outside the tamper-resistant hardware, which this rule forbids for the UE."
+   },
+   "FiveG.Security.tamperResistanceCanBeAssessed": {
+    "digest": "d418be48d882a5da5098",
+    "match": true,
+    "observable": false,
+    "why": "The clause requires that a security assessment of the tamper-resistant hardware be possible."
    }
   },
-  "missing": [
-   "It shall be possible to perform a security evaluation or assessment of the tamper resistant secure hardware component against its security requirements."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1875,10 +1898,41 @@
   "failed": 0
  },
  "5.5.1": {
-  "text": "",
-  "reader": "",
-  "date": "2027-01-01",
-  "rules": {},
+  "text": "df561206de7059f4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.amfSupportsNasProtection": {
+    "digest": "984f4118c9314f23b98d",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the AMF shall support ciphering of NAS signalling; integrity and replay protection come from the other source."
+   },
+   "FiveG.Security.cipheringAlgorithmsAreImplemented": {
+    "digest": "a0f3034dcc3e5a09e5a1",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the AMF shall support NEA0, 128-NEA1 and 128-NEA2; the other sources add UE and gNB."
+   },
+   "FiveG.Security.cipheringIsOptional": {
+    "digest": "5e0cfc816c77b71b8310",
+    "match": true,
+    "observable": true,
+    "why": "The clause says NAS confidentiality protection is optional to use."
+   },
+   "FiveG.Security.cipheringIsUsedWherePermitted": {
+    "digest": "8f6fbfa16829ed2744d6",
+    "match": true,
+    "observable": true,
+    "why": "The clause says NAS confidentiality protection should be used whenever regulations permit; the other sources cover RRC and user data."
+   },
+   "FiveG.Security.zucCipheringMayBeImplemented": {
+    "digest": "9af560ab7f0da31b3bfa",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the AMF may support 128-NEA3."
+   }
+  },
   "missing": [],
   "out": null,
   "failed": 2
@@ -2132,36 +2186,28 @@
  "5.9.2.2": {
   "text": "70f781a4cadc3ff7",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.nrfAndNfAuthenticateEachOther": {
     "digest": "6015669bc8b915ee5d31",
     "match": true,
     "observable": true,
-    "why": "The NRF and NFs requesting service shall be mutually authenticated."
-   },
-   "FiveG.Security.nrfAnswersDiscovery": {
-    "digest": "403338278aec754ec860",
-    "match": false,
-    "observable": true,
-    "why": "The NRF answering discovery requests is described, not required; the clause puts no shall on it."
+    "why": "The clause says the NRF and requesting NFs shall be mutually authenticated."
    },
    "FiveG.Security.nrfIsTheAuthorisationServer": {
-    "digest": "6346f45014661bc14f25",
-    "match": false,
+    "digest": "35f48f118a47f02133c3",
+    "match": true,
     "observable": true,
-    "why": "Only acting as authorisation server is a shall; maintaining NF profiles comes from a descriptive sentence, so the item is stronger than the text."
+    "why": "The clause says the NRF shall act as authorization server."
    },
    "FiveG.Security.nrfMayHelpNfs": {
     "digest": "0331cffe26d0a5aecf46",
     "match": true,
     "observable": true,
-    "why": "The NRF may provide authentication and authorisation for NF-to-NF communication."
+    "why": "The clause says the NRF may provide authentication and authorization to NFs for their secure communication."
    }
   },
-  "missing": [
-   "The NRF shall act as authorisation server (the only item stating it adds a demand the text does not make)."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -2236,33 +2282,34 @@
  "5.9.3.1": {
   "text": "06da627005023ebf",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.interconnectionIsCovered": {
     "digest": "585b79a12a662475f4e9",
     "match": true,
     "observable": true,
-    "why": "The solution covers roaming interfaces, RI modifications, SEPP-to-SEPP protection, source authenticity, replay, algorithm negotiation and bidding down."
+    "why": "The shall-requirements of the clause (roaming interfaces, changes by intermediaries, SEPP to SEPP protection, source authenticity, replay, algorithm negotiation and bidding down) are stated."
+   },
+   "FiveG.Security.interconnectionStaysLight": {
+    "digest": "ecfb996ee99b543df9f8",
+    "match": true,
+    "observable": true,
+    "why": "The four should-requirements of the clause (minimal impact, standard protocols, performance and overhead, key management) are stated."
    },
    "FiveG.Security.protectedElementsAreNotChanged": {
     "digest": "4cddd54b08ad4f017d4a",
     "match": true,
     "observable": true,
-    "why": "Modifications by Roaming Intermediaries are supported except for specific protected elements, so such a change must not be accepted."
+    "why": "The clause excludes the specific protected elements from the modifications intermediaries may make, so the SEPP must not accept changes to them."
    },
    "FiveG.Security.seppStandsAtTheEdge": {
     "digest": "5bfdd4dbf3798a51ef24",
     "match": true,
     "observable": true,
-    "why": "A SEPP shall be present at the edge of the source and destination networks."
+    "why": "The clause says a SEPP shall be present at the edge of the source and destination networks."
    }
   },
-  "missing": [
-   "The solution should have minimal impact and additions to 3GPP-defined network elements.",
-   "The solution should use standard security protocols.",
-   "The solution should take into account performance and overhead.",
-   "The solution should take into account operational aspects of key management."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -2441,53 +2488,60 @@
  "6.1.3.2.2": {
   "text": "178bf47845c89075",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.anotherAttemptMayFollow": {
     "digest": "1ac64e6d406eedcb73ce",
     "match": true,
     "observable": true,
-    "why": "After identification in the 5G-GUTI case an additional authentication attempt may be initiated."
+    "why": "With the 5G-GUTI, an additional authentication attempt may follow the Identification procedure."
    },
    "FiveG.Security.failureIsAnswered": {
     "digest": "0d8dbab9b2c04c7c770b",
     "match": true,
     "observable": true,
-    "why": "On a failure in the AUSF or the SEAF, the SEAF shall reject if the SUCI was used and start identification if the 5G-GUTI was used."
+    "why": "After a failure the SEAF shall send Authentication Reject if the SUCI was used, or start Identification if the 5G-GUTI was used."
+   },
+   "FiveG.Security.gutiIsNotRejectedAtOnce": {
+    "digest": "93c7a8384d67943358ec",
+    "match": true,
+    "observable": true,
+    "why": "With the 5G-GUTI the clause asks for Identification, not Authentication Reject, so a direct reject is excluded."
    },
    "FiveG.Security.missingResultIsAnswered": {
     "digest": "b6f20a1589d61ca80ae1",
     "match": true,
     "observable": true,
-    "why": "Without an answer from the AUSF the SEAF shall either reject the authentication or start an Identification procedure."
+    "why": "If no AUSF response comes, the SEAF shall either reject the authentication or start an Identification procedure."
    },
    "FiveG.Security.rejectionNeedsAFailure": {
     "digest": "f85336cc8710421d4d08",
     "match": true,
     "observable": true,
-    "why": "Rejection or identification is tied to a failed verification, so doing it when both checks succeed is excluded."
+    "why": "Reject or identification is tied to a failed verification in the SEAF or the AUSF, so it is excluded when both succeed."
    },
    "FiveG.Security.seafChecksTheResponse": {
     "digest": "9a7f2f792019b8391c29",
     "match": true,
     "observable": true,
-    "why": "The SEAF shall compute HRES* per A.5, compare it with HXRES* and consider a mismatch unsuccessful; the success case comes from the other cited clause."
+    "why": "The clause repeats that the SEAF shall compute and compare HRES* and HXRES* and consider a mismatch unsuccessful."
    },
    "FiveG.Security.seafDoesNotMistakeTheResponse": {
     "digest": "f0ae271a4936bd5f3538",
     "match": true,
     "observable": true,
-    "why": "If HRES* and HXRES* differ the SEAF shall consider the authentication unsuccessful, so it must not take it as successful, and the reverse follows from the cited companion clause."
+    "why": "Success and failure in the SEAF are tied to HRES* and HXRES* coinciding or not."
    },
    "FiveG.Security.seafForwardsTheResponse": {
     "digest": "91df8055b37bc447b767",
     "match": true,
     "observable": true,
-    "why": "The SEAF shall proceed with step 10, sending RES* to the AUSF, whatever its own check found."
+    "why": "The clause says the SEAF shall proceed with step 10, forwarding RES*, even after its own check failed."
    }
   },
   "missing": [
-   "On a failure when the UE used its 5G-GUTI, the SEAF is to start an Identification procedure rather than reject at once, and no item objects to a rejection sent instead."
+   "No item objects when the SEAF starts an Identification procedure after a failed RES* verification although the UE used its SUCI in the initial NAS message, where the clause asks for an Authentication Reject.",
+   "No item objects when the SEAF rejects the authentication or starts Identification after its own failed check without first forwarding RES* and waiting for the AUSF response, as the clause orders."
   ],
   "out": null,
   "failed": 0
@@ -2641,10 +2695,17 @@
   "failed": 0
  },
  "6.1.5.1": {
-  "text": "",
-  "reader": "",
-  "date": "2027-01-01",
-  "rules": {},
+  "text": "a2f99c964da0ea00",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.homeTriggerIsOptional": {
+    "digest": "a2a3ecd86a4e60243995",
+    "match": true,
+    "observable": true,
+    "why": "The clause says support of home network triggered authentication is optional for the HN and SN."
+   }
+  },
   "missing": [],
   "out": null,
   "failed": 1
@@ -2652,125 +2713,125 @@
  "6.1.5.2": {
   "text": "0509c6e3b4c96cbe",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.amfAnswersTheNotification": {
     "digest": "e6d1a3bd913d886b7a9a",
     "match": true,
     "observable": true,
-    "why": "If it cannot run the authentication the AMF/SEAF answers with a failure cause, else it acknowledges."
+    "why": "Step 3 says the AMF/SEAF answers with a failure cause if it cannot run the authentication and acknowledges otherwise."
    },
    "FiveG.Security.amfAnswersTheTruth": {
     "digest": "dd5d2315f1efaff917be",
     "match": true,
     "observable": true,
-    "why": "The answer is tied to whether the AMF can run the authentication, so the opposite answer is excluded."
+    "why": "The AMF answers with a failure cause only when it cannot run the authentication and acknowledges otherwise, so the reverse answers are excluded."
    },
    "FiveG.Security.amfDecides": {
     "digest": "2cb9b898ce68ac34233e",
     "match": true,
     "observable": true,
-    "why": "The AMF/SEAF shall decide from its local policy and the UE state whether to run the authentication."
+    "why": "Step 3 says the AMF/SEAF shall decide from its local policy and the UE state whether to run the authentication."
    },
    "FiveG.Security.amfGivesACallback": {
     "digest": "a199338604f6c126a8f8",
     "match": true,
     "observable": true,
-    "why": "The AMF shall provide a callback URI within its registration for the re-authentication notification."
+    "why": "Step 0b says the AMF shall provide a callback URI in its registration for re-authentication notifications."
    },
    "FiveG.Security.amfStartsTheAuthentication": {
     "digest": "1b3361086b36334f24d7",
     "match": true,
     "observable": true,
-    "why": "In step 4 the AMF/SEAF starts the primary authentication as in clause 6.1.2."
+    "why": "Step 4 says the AMF/SEAF starts the primary authentication when it can."
    },
    "FiveG.Security.nfMayAskForAuthentication": {
     "digest": "3abef103a090ed9d5273",
     "match": true,
     "observable": true,
-    "why": "The NF may send a Nudm_UECM_AuthTrigger Request with the SUPI of the target UE."
+    "why": "The clause says the NF may send a Nudm_UECM_AuthTrigger Request with the SUPI to the UDM."
    },
    "FiveG.Security.pendingFlagIsChecked": {
     "digest": "07a8d43a11d6761fe9fe",
     "match": true,
     "observable": true,
-    "why": "When the UE comes back or becomes reachable the AMF checks the pending flag and re-authenticates if needed."
+    "why": "When the UE comes back or becomes reachable, the AMF checks the pending flag and re-authenticates if needed."
    },
    "FiveG.Security.pendingFlagIsNotSetOtherwise": {
     "digest": "7fa6f4d85221253c37ce",
     "match": true,
-    "observable": true,
-    "why": "The flag is tied to an acknowledged request that cannot be started towards the UE, so setting it otherwise is excluded."
+    "observable": false,
+    "why": "The pending flag is tied to a notification that was acknowledged but could not be acted on, so setting it otherwise is excluded."
    },
    "FiveG.Security.pendingFlagIsReset": {
     "digest": "b90fe3c7cb049a348288",
     "match": true,
-    "observable": true,
-    "why": "Once the re-authentication is done the AMF resets the pending flag."
+    "observable": false,
+    "why": "Once the re-authentication is done, the AMF resets the pending flag."
    },
    "FiveG.Security.pendingFlagIsSet": {
     "digest": "942874fcc4ca6f659ea9",
     "match": true,
-    "observable": true,
-    "why": "If the AMF/SEAF acknowledged but cannot reach the UE it shall set the authentication pending flag."
+    "observable": false,
+    "why": "Step 3 says the AMF/SEAF shall set the pending flag if it acknowledged but cannot reach the UE."
    },
    "FiveG.Security.udmDoesNotNotifyTwo": {
     "digest": "a710d755aab7a64a7029",
     "match": true,
     "observable": true,
-    "why": "Selecting one AMF for the re-authentication excludes notifying both."
-   },
-   "FiveG.Security.udmDoesNotTriggerTwice": {
-    "digest": "0fba5dfba051ba0927ce",
-    "match": false,
-    "observable": true,
-    "why": "The condition of no ongoing authentication appears only in NOTE A, which asks nothing, so the running text forbids nothing here."
+    "why": "The UDM shall select one AMF when different AMFs are registered, which excludes notifying both."
    },
    "FiveG.Security.udmMayAcknowledge": {
     "digest": "312d9edfdf21935b860c",
     "match": true,
     "observable": true,
-    "why": "The UDM may acknowledge the request with an Nudm_UECM_AuthTrigger Response."
+    "why": "The clause says the UDM may acknowledge the request with a Nudm_UECM_AuthTrigger Response."
    },
    "FiveG.Security.udmMayGoOn": {
     "digest": "01b16b10f4a226d81fd5",
     "match": true,
     "observable": true,
-    "why": "The UDM may execute the procedures that motivated the triggered authentication."
+    "why": "Step 4 says the UDM may run the procedure that motivated the authentication."
+   },
+   "FiveG.Security.udmMayHaveAnAuthenticationPolicy": {
+    "digest": "5f979b617c477652e31a",
+    "match": true,
+    "observable": false,
+    "why": "Step 0a says the UDM may be pre-configured with an operator authentication policy."
    },
    "FiveG.Security.udmMayTrigger": {
     "digest": "f290f46ce5ff1fa0382f",
     "match": true,
     "observable": true,
-    "why": "The UDM may initiate primary authentication based on events and its local policy."
+    "why": "The UDM may initiate primary authentication, and triggers it when no primary authentication is ongoing."
    },
    "FiveG.Security.udmMayTryTheOtherAmf": {
     "digest": "b07377050fad2d765cac",
     "match": true,
     "observable": true,
-    "why": "On a failure the UDM may check for another AMF over the other access and, if one is available, retry step 2 with it."
+    "why": "After a failure the UDM may check for another AMF over the other access and retry step 2."
    },
    "FiveG.Security.udmNotifiesTheAmf": {
     "digest": "cccce6d8dd45c4fdbe46",
     "match": true,
     "observable": true,
-    "why": "Having decided to trigger, the UDM sends the serving AMF/SEAF a Nudm_UECM_Re-AuthenticationNotification with the SUPI."
+    "why": "When it decides to trigger and none is ongoing, the UDM determines the serving AMF and sends it the Re-AuthenticationNotification with the SUPI."
    },
    "FiveG.Security.udmSelectsOneAmf": {
     "digest": "917a2a9175639878fb8d",
     "match": true,
     "observable": true,
-    "why": "If different AMFs are registered for different accesses the UDM shall select one AMF."
+    "why": "The clause says the UDM shall select one AMF to perform the re-authentication."
    },
    "FiveG.Security.udmTriesNoAbsentAmf": {
     "digest": "999d6aee4d021e3986b2",
     "match": true,
     "observable": true,
-    "why": "Retrying step 2 with another AMF is allowed only if one is available over the other access."
+    "why": "The retry to another AMF is tied to one being available, so notifying an absent AMF is excluded."
    }
   },
   "missing": [
-   "Step 0a allows the UDM to be pre-configured with an operator authentication policy that decides when to trigger a primary authentication."
+   "No item objects when the UDM sends a Nudm_UECM_Re-AuthenticationNotification while a primary authentication of the UE is already ongoing, although the clause ties the notification to there being none."
   ],
   "out": null,
   "failed": 0
@@ -2778,84 +2839,88 @@
  "6.2.1": {
   "text": "37eca961875f239d",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.amfDerivesAccessKeys": {
     "digest": "04277eac3b5f8687acbb",
     "match": true,
     "observable": true,
-    "why": "The AMF derives KgNB, NH with its NCC and KN3IWF from KAMF and hands them on."
+    "why": "KgNB, NH and KN3IWF are derived by the AMF from KAMF; their delivery comes from the other source."
    },
    "FiveG.Security.amfDerivesNasKeys": {
     "digest": "fa21ae1a4b19337f0c33",
     "match": true,
     "observable": true,
-    "why": "The AMF derives KNASint and KNASenc from KAMF."
+    "why": "KNASint and KNASenc are derived by the AMF from KAMF."
    },
    "FiveG.Security.eachKeyHasOneUse": {
     "digest": "09a1b07aab04b84d6e92",
     "match": true,
     "observable": true,
-    "why": "Each NAS, RRC and UP key shall only be used for its own protection with its particular algorithm."
+    "why": "Each NAS, UP and RRC key shall only be used for its own protection with a particular algorithm."
    },
    "FiveG.Security.furtherDerivationsMatch": {
     "digest": "d6ac1087ca10269ae78e",
     "match": true,
     "observable": true,
-    "why": "KNG-RAN* is derived with the KDF of A.11/A.12 and KAMF' with that of A.13."
+    "why": "KNG-RAN* uses the KDF of A.11/A.12 and KAMF' that of A.13."
    },
    "FiveG.Security.gnbDerivesTrafficKeys": {
     "digest": "c06e793d0d7087ab7071",
     "match": true,
     "observable": true,
-    "why": "The gNB derives KRRCint, KRRCenc, KUPint and KUPenc from KgNB."
+    "why": "KRRCint, KRRCenc, KUPint and KUPenc are derived by the gNB from KgNB."
    },
    "FiveG.Security.homeKeysAreDerived": {
     "digest": "b2142fc2c00a2b932461",
     "match": true,
     "observable": true,
-    "why": "The ARPF derives CK'/IK' or KAUSF and gives them to the AUSF, which derives KAUSF for EAP-AKA' and KSEAF."
+    "why": "The clause and 6.2.2.1 have the ARPF derive CK'/IK' or KAUSF and give them to the AUSF, and the AUSF derive KAUSF (EAP-AKA') and KSEAF."
    },
    "FiveG.Security.kamfIsDerivedAtOnce": {
     "digest": "38c959bd05d3aa6419b5",
     "match": true,
     "observable": true,
-    "why": "The SEAF generates KAMF from KSEAF immediately after the authentication and hands it to the AMF."
+    "why": "KAMF is derived by the SEAF from KSEAF, and 6.2.2.1 says immediately, and handed to the AMF."
    },
    "FiveG.Security.kamfIsRenewedForTransfer": {
     "digest": "4181fd66097219983b60",
     "match": true,
     "observable": true,
-    "why": "The AMF shall, based on policy, derive KAMF' from KAMF for transfer to another AMF."
+    "why": "KAMF' can be derived by the AMF on inter-AMF mobility; the policy condition and transfer come from the other source."
    },
    "FiveG.Security.meDerivesAuthenticationKeys": {
     "digest": "1bbca7db8db37f396949",
     "match": true,
     "observable": true,
-    "why": "The ME derives KAUSF, KSEAF and KAMF, and RES* with 5G AKA."
+    "why": "The ME derives KAUSF from CK'/IK' or CK/IK, KSEAF from KAUSF and KAMF from KSEAF; RES* comes from the other source."
    },
    "FiveG.Security.meDerivesFurtherKeys": {
     "digest": "8cb14c17e1abf93de6ac",
     "match": true,
     "observable": true,
-    "why": "The ME derives NAS keys, KgNB and the AS keys, NH and KN3IWF from KAMF as needed."
+    "why": "The ME derives the NAS keys and KgNB from KAMF, the RRC and UP keys from KgNB, NH and KN3IWF."
    },
    "FiveG.Security.n3iwfKeyStays": {
     "digest": "06a3977d757477836205",
     "match": true,
     "observable": true,
-    "why": "KN3IWF is not forwarded between N3IWFs."
+    "why": "The clause says KN3IWF is not forwarded between N3IWFs."
+   },
+   "FiveG.Security.nhIsDerivedByTheFunctionOfA10": {
+    "digest": "37e95aad18842b3934b1",
+    "match": true,
+    "observable": true,
+    "why": "NH is derived by the ME and AMF as described in A.10."
    },
    "FiveG.Security.ranDerivesItsKeys": {
     "digest": "e4c3391cb624c55b39fe",
     "match": true,
     "observable": true,
-    "why": "The NG-RAN derives the further AS keys from KgNB or NH, and the ng-eNB uses KgNB as KeNB."
+    "why": "AS keys come from KgNB (or NH) and KgNB is used as KeNB with an ng-eNB."
    }
   },
-  "missing": [
-   "NH is derived by the ME and the AMF as described in Clause A.10, and no item checks this derivation."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -3068,7 +3133,7 @@
  "6.2.3.1": {
   "text": "1f0e014f5f5582df",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.keysAreTakenIntoUseByTheirProcedure": {
     "digest": "222c6eac2a64b485e44f",
@@ -3080,24 +3145,28 @@
     "digest": "baadec9e955765c60096",
     "match": true,
     "observable": true,
-    "why": "Authentication and key setting may be initiated as often as the operator wishes when an active NAS connection exists and the identity is known."
+    "why": "The clause says authentication and key setting may be initiated by the network as often as the operator wishes when an active NAS connection exists."
+   },
+   "FiveG.Security.keysUnderKamfUseTheFunctionsOfAnnexA": {
+    "digest": "adb5d85cc15daf654293",
+    "match": true,
+    "observable": true,
+    "why": "NAS and AS keys are derived from KAMF using the KDFs of Annex A."
    },
    "FiveG.Security.n3iwfKeyIsStored": {
     "digest": "a0826770d651d5e4241b",
     "match": true,
-    "observable": true,
-    "why": "KN3IWF is stored in the UE and the N3IWF."
+    "observable": false,
+    "why": "The clause says KN3IWF is stored in the UE and the N3IWF."
    },
    "FiveG.Security.newKamfIsPartial": {
     "digest": "6cf99f31c031bccf5fd2",
     "match": true,
     "observable": true,
-    "why": "A successful 5G AKA or EAP-AKA' gives a new KAMF stored in UE and AMF with a new partial, non-current context."
+    "why": "A successful run results in a new KAMF stored in the UE and the AMF with a new partial, non-current security context."
    }
   },
-  "missing": [
-   "The NAS and AS keys are derived from KAMF with the KDFs specified in Annex A, and no item checks the KDF used."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -3344,36 +3413,40 @@
  "6.3.2.1": {
   "text": "9535079958b5d32b",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.Security.contextsStayOutOfTheMe": {
+    "digest": "45e92c836475a3757670",
+    "match": true,
+    "observable": false,
+    "why": "Storage in ME non-volatile memory is tied to a USIM without 5G parameters storage, so it is excluded when the USIM supports it."
+   },
    "FiveG.Security.homeNetworkKeepsKausf": {
     "digest": "800c1af7b6c15958f01e",
     "match": true,
-    "observable": true,
-    "why": "The HN shall keep the latest KAUSF while the UE stays registered over the other access."
+    "observable": false,
+    "why": "The HN shall keep the latest KAUSF even if the UE is deregistered from that access but registered over another."
    },
    "FiveG.Security.latestKausfIsUsed": {
     "digest": "35ca2a0a340533a1dd1a",
     "match": true,
     "observable": true,
-    "why": "The latest KAUSF shall be used by UE and HN regardless of the access."
+    "why": "The latest KAUSF shall be used by the UE and the HN regardless of the access over which it was generated."
    },
    "FiveG.Security.twoContextsAreStored": {
     "digest": "868a83cf03ecb41f4c87",
     "match": true,
     "observable": true,
-    "why": "The ME shall store both contexts on the USIM if it supports 5G parameters storage, else in its non-volatile memory."
+    "why": "The ME shall store the two contexts on the USIM if it supports 5G parameters storage, else in ME non-volatile memory."
    },
    "FiveG.Security.twoNetworksHaveTwoContexts": {
     "digest": "1716a76b35b8995a22a3",
     "match": true,
     "observable": true,
-    "why": "The UE shall maintain and use one context per PLMN, each from its own primary authentication, both current."
+    "why": "The UE shall independently maintain and use one context per PLMN, each established separately, and both are current."
    }
   },
-  "missing": [
-   "When the USIM supports 5G parameters storage the two contexts shall be on the USIM, and no item objects when the ME stores them in its non-volatile memory instead."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -3862,47 +3935,53 @@
  "6.8.1.1.2.1": {
   "text": "21c8450a85118c61",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.contextIsStoredAfterAFailure": {
     "digest": "e43c5ea8b35f9f1b907c",
     "match": true,
-    "observable": false,
-    "why": "After a failed attempt the ME stores the context with the COUNTs and connection identifier and marks it valid."
+    "observable": true,
+    "why": "After a failed transition the ME shall store the context with the NAS COUNTs and connection identifier and mark it valid."
    },
    "FiveG.Security.countsAreUpdatedInMemory": {
     "digest": "0815e89324ee34cb14c4",
     "match": true,
     "observable": false,
-    "why": "The NAS COUNTs and connection identifier of the access are updated in volatile memory."
+    "why": "The NAS COUNTs and the NAS connection identifier of this access are updated in the volatile memory of the ME."
+   },
+   "FiveG.Security.currentContextIsKept": {
+    "digest": "80c73f9560c1b95cfba2",
+    "match": true,
+    "observable": true,
+    "why": "Retrieval is tied to no current context being available in the ME, so it is excluded when one is."
    },
    "FiveG.Security.invalidContextIsNotRetrieved": {
     "digest": "66b6b24ffbc525557810",
     "match": true,
-    "observable": false,
-    "why": "Retrieval is tied to the stored context being marked valid, so an invalid one is not retrieved."
+    "observable": true,
+    "why": "Retrieval is tied to the stored context being marked valid, so retrieving an invalid one is excluded."
    },
    "FiveG.Security.retrievedContextIsCompleted": {
     "digest": "b8c34a6ca586efb53401",
     "match": true,
-    "observable": false,
-    "why": "The ME derives KNASint and KNASenc from KAMF and the retrieved context becomes current."
+    "observable": true,
+    "why": "The ME shall derive KNASint and KNASenc from the retrieved KAMF and make that context current."
    },
    "FiveG.Security.storedContextBecomesInvalid": {
     "digest": "b364e43acfaeab4449a4",
     "match": true,
-    "observable": false,
-    "why": "The ME marks the stored context invalid on the USIM or in non-volatile memory by USIM support."
+    "observable": true,
+    "why": "The ME shall mark the stored context invalid on the USIM, or in non-volatile memory if the USIM lacks RM parameters storage."
    },
    "FiveG.Security.storedContextIsRetrieved": {
     "digest": "efe294b9cff6e0960e67",
     "match": true,
-    "observable": false,
-    "why": "Without a current context the ME retrieves a valid stored context from the USIM or, without USIM support, from its memory."
+    "observable": true,
+    "why": "With no current context, the ME shall retrieve the valid stored context from the USIM or, without RM storage support, from non-volatile memory."
    }
   },
   "missing": [
-   "Retrieval of the stored context is tied to no current 5G NAS security context being available in the ME, and no item objects when the ME retrieves it although a current one is available."
+   "No item objects when the ME retrieves the native context from its non-volatile memory although the USIM supports RM parameters storage, where the clause ties that retrieval to a USIM without it."
   ],
   "out": null,
   "failed": 0
@@ -4122,60 +4201,64 @@
  "6.8.1.2.2": {
   "text": "a835d05b0a98995d",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.amfGivesKgnb": {
     "digest": "899d919d940bfc15e194",
     "match": true,
     "observable": true,
-    "why": "The AMF shall communicate KgNB to the serving node in INITIAL CONTEXT SETUP."
+    "why": "The AMF shall communicate KgNB/KeNB to the serving gNB/ng-eNB in INITIAL CONTEXT SETUP."
    },
    "FiveG.Security.amfMayStartTheBearers": {
     "digest": "c2d6ccd1254ab90cc30a",
     "match": true,
     "observable": true,
-    "why": "The AMF may initiate bearer protection without re-activation when downlink data or signalling is pending."
+    "why": "The AMF may initiate the protection of radio bearers when no PDU session is to be re-activated but downlink data or signalling is pending."
    },
    "FiveG.Security.bearersAreAskedByNas": {
     "digest": "da8b29f0f6fd72a34d96",
     "match": true,
     "observable": true,
-    "why": "The UE initiates protected radio bearers with a Service Request or a Registration Request with PDU sessions to be re-activated."
+    "why": "The UE initiates bearer protection by a Service Request or a Registration Request with PDU sessions to be re-activated."
+   },
+   "FiveG.Security.bearersNeedAReason": {
+    "digest": "450cb193d693959dec35",
+    "match": true,
+    "observable": true,
+    "why": "The AMF's permission is tied to pending downlink data or signalling, so starting without it is excluded."
    },
    "FiveG.Security.countsRestartWithTheKey": {
     "digest": "8d668efe96092db26916",
     "match": true,
     "observable": true,
-    "why": "A primary authentication sets the NAS COUNTs of the new KAMF to zero."
+    "why": "After a primary authentication run, the uplink and downlink NAS COUNTs for the new KAMF shall be set to zero."
    },
    "FiveG.Security.kgnbComesFromTheRightCount": {
     "digest": "534be9d07fe34bb4e949",
     "match": true,
-    "observable": false,
-    "why": "KgNB is derived by the Annex A KDF from the current KAMF with the COUNT of the idle-leaving message or of the latest SMC Complete."
+    "observable": true,
+    "why": "KgNB uses the Annex A KDF with the current KAMF and the uplink COUNT of the message that left CM-IDLE, or of the latest SMC Complete after an SMC, or the start value with a fresh KAMF."
    },
    "FiveG.Security.olderCountIsNotUsed": {
     "digest": "cdb141d4cfe2c3c4d68f",
     "match": true,
-    "observable": false,
-    "why": "After a NAS SMC the most recent SMC Complete's COUNT is used, not the older one."
+    "observable": true,
+    "why": "After an SMC the COUNT of the most recent SMC Complete shall be used, so the COUNT of the idle-leaving message is excluded."
    },
    "FiveG.Security.ranSendsTheAsCommand": {
     "digest": "013bdde5a1b87143782d",
     "match": true,
     "observable": true,
-    "why": "The node sends an AS SMC after the Service Request or Registration with re-activation."
+    "why": "Once the radio bearers are set up the gNB/ng-eNB sends an AS SMC to the UE."
    },
    "FiveG.Security.trafficKeysComeFromKgnb": {
     "digest": "6c2a435f5b8f91d1caf8",
     "match": true,
-    "observable": false,
-    "why": "RRC and UP keys are derived from KgNB."
+    "observable": true,
+    "why": "The RRC and UP protection keys are derived from KgNB/KeNB by the UE and the gNB/ng-eNB."
    }
   },
-  "missing": [
-   "The AMF may start bearer protection without PDU sessions to be re-activated only when downlink data or signalling is pending, and no item objects when it does so with nothing pending."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -4542,30 +4625,34 @@
  "6.4.2.1": {
   "text": "6485aa72c67892ad",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.Security.contextsComeFromTheHomeNetwork": {
+    "digest": "9ac83c40c33381ac8818",
+    "match": true,
+    "observable": true,
+    "why": "Each security context shall be established separately via a successful primary authentication with the Home PLMN."
+   },
    "FiveG.Security.eachContextIsComplete": {
     "digest": "876b21cc19a5bf38dfb2",
     "match": true,
     "observable": true,
-    "why": "The clause obliges the UE to hold in each PLMN context the full set of parameters, NAS parameters for both access types included."
+    "why": "Each context shall contain the full set of parameters with NAS parameters of both access types and two pairs of NAS COUNTs."
    },
    "FiveG.Security.mechanismsApplyOnEachAccess": {
     "digest": "b27453bcf6d558bf941c",
     "match": true,
     "observable": true,
-    "why": "The clause says the NAS and AS mechanisms apply on each access independently, with the context of that PLMN."
+    "why": "All NAS and AS security mechanisms apply independently on each access with the corresponding context."
    },
    "FiveG.Security.twoNetworksHaveTwoContexts": {
     "digest": "1716a76b35b8995a22a3",
     "match": true,
     "observable": true,
-    "why": "The clause and 6.3.2.1 oblige the UE to keep one context per PLMN, each set up by its own primary authentication, both current."
+    "why": "The UE shall independently maintain and use one context per PLMN, each established separately."
    }
   },
-  "missing": [
-   "No item says that the primary authentication establishing each context must be successful and run with the Home PLMN."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -5888,65 +5975,71 @@
  "6.9.2.3.2": {
   "text": "749bf2f39343a27f",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.newContextIndicatorNeedsOne": {
     "digest": "930d4dfd689789514cdc",
     "match": true,
     "observable": true,
-    "why": "The NSCI is added only when a new KAMF context is pending, so including it otherwise is excluded."
+    "why": "The NSCI is tied to a new KAMF context not yet brought to the RAN, so including it otherwise is excluded."
    },
    "FiveG.Security.newContextIsUsedAtOnce": {
     "digest": "b7839b9c26235ebd799f",
     "match": true,
     "observable": true,
-    "why": "With NSCI the node should perform an intra-gNB-CU/intra-ng-eNB handover immediately, a recommendation as in the clause."
+    "why": "With NSCI the gNB/ng-eNB should perform an intra-gNB-CU/intra-ng-eNB handover immediately."
    },
    "FiveG.Security.pathSwitchBringsAFreshNh": {
     "digest": "2648ddef6efcf611afd3",
     "match": true,
     "observable": true,
-    "why": "The AMF increases its NCC, computes a fresh NH by A.10 from the active KAMF and returns a {NH, NCC} pair in the acknowledgement."
+    "why": "On PATH SWITCH REQUEST the AMF shall increase its NCC, compute a fresh NH with the active KAMF (except in the NSCI case) and send the pair."
    },
    "FiveG.Security.pathSwitchCarriesTheNewContext": {
     "digest": "eb6cfff0bbc72a8205ef",
     "match": true,
     "observable": true,
-    "why": "With a pending new KAMF context the acknowledgement carries NSCI and the pair {new initial KgNB from the new KAMF and latest SMC uplink COUNT, NCC 0}."
+    "why": "With a new KAMF not yet brought to the RAN, the AMF shall include NSCI and send the new initial KgNB (from the latest SMC Complete COUNT) with NCC 0."
+   },
+   "FiveG.Security.pathSwitchWaitsForTheUe": {
+    "digest": "00a2204b6aa029dd5a01",
+    "match": true,
+    "observable": true,
+    "why": "PATH SWITCH REQUEST is tied to the handover signalling with the UE being completed, so sending it earlier is excluded."
    },
    "FiveG.Security.sourceForwardsTheKey": {
     "digest": "8e9f4a9d539d1e8917c3",
     "match": true,
     "observable": true,
-    "why": "The source first computes KNG-RAN*, forwards the {KNG-RAN*, NCC} pair and forwards the target's HO Command to the UE."
+    "why": "The source shall compute KNG-RAN*, forward the {KNG-RAN*, NCC} pair and forward the target's HO Command to the UE."
    },
    "FiveG.Security.targetKeepsTheLatestPair": {
     "digest": "06b78f1e3b87fb68b4a6",
     "match": true,
     "observable": true,
-    "why": "The target stores the received pair, removes other unused pairs and, with NSCI, sets keySetChangeIndicator true in further handovers."
+    "why": "The target shall store the received pair, remove other unused pairs, and with NSCI set keySetChangeIndicator to true."
    },
    "FiveG.Security.targetUsesTheKeyAsItCame": {
     "digest": "983628520d333ea49c9b",
     "match": true,
     "observable": true,
-    "why": "The target uses KNG-RAN* directly as KgNB, associates the NCC, puts it in the HO Command in the transparent container, and sends PATH SWITCH REQUEST after the handover signalling."
+    "why": "The target shall use KNG-RAN* as KgNB, associate the NCC, put it in the HO Command, and send PATH SWITCH REQUEST after completing handover signalling."
    },
    "FiveG.Security.unusedPairIsDerivedFrom": {
     "digest": "ec8557b19f7da873cfe2",
     "match": true,
     "observable": true,
-    "why": "Vertical derivation with an unused pair, horizontal otherwise, bound to target PCI and frequency."
+    "why": "KNG-RAN* comes from NH with an unused pair, else from the active KgNB, with the target PCI and ARFCN-DL/EARFCN-DL as in A.11/A.12."
    },
    "FiveG.Security.unusedPairIsNotPassedOver": {
     "digest": "5cd3aeea2e1295bc7aed",
     "match": true,
     "observable": true,
-    "why": "The source shall perform a vertical derivation when it has an unused pair, so deriving from the active KgNB then is excluded."
+    "why": "With an unused {NH, NCC} pair the source shall perform a vertical derivation, so deriving from the current KgNB is excluded."
    }
   },
   "missing": [
-   "The target node shall send the NGAP PATH SWITCH REQUEST when it has completed the handover signalling with the UE; no item objects to sending it before then."
+   "No item objects when the gNB/ng-eNB sets keySetChangeIndicator to true in further handovers without having received an NSCI, although the clause ties this to the NSCI case."
   ],
   "out": null,
   "failed": 0
@@ -6334,42 +6427,46 @@
  "6.9.4.3": {
   "text": "d259471ef728b4ff",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.amfMayRefreshInTwoWays": {
     "digest": "81695e00010044081e92",
     "match": true,
     "observable": true,
-    "why": "The AMF may trigger a primary authentication or, on an initial NAS message, derive a new KAMF horizontally."
+    "why": "The AMF may trigger a primary authentication, or derive a new KAMF horizontally upon an initial NAS message."
+   },
+   "FiveG.Security.authenticatedRefreshIsCarriedThrough": {
+    "digest": "5f7b20254442212aad61",
+    "match": true,
+    "observable": true,
+    "why": "The AMF resets the NAS COUNTs, derives new NAS keys from the new KAMF and activates it by a NAS SMC."
    },
    "FiveG.Security.horizontalRefreshIsCarriedThrough": {
     "digest": "80f7fea2af06cf2c7976",
     "match": true,
     "observable": true,
-    "why": "Both sides use the uplink COUNT of the initial NAS message, reset the counts and derive new NAS keys, and the AMF activates the KAMF by NAS SMC."
+    "why": "The UE and AMF use the initial NAS message COUNT, reset the NAS COUNTs and derive new NAS keys, and the AMF activates the KAMF by NAS SMC."
    },
    "FiveG.Security.horizontalRefreshNeedsAnInitialMessage": {
     "digest": "073701bcfa0bff2e8528",
     "match": true,
     "observable": true,
-    "why": "Horizontal refresh is done upon the reception of an initial NAS message, so doing it without one is excluded."
+    "why": "Horizontal KAMF derivation happens upon reception of an initial NAS message, so it is excluded without one."
    },
    "FiveG.Security.horizontalRefreshReachesTheAccess": {
     "digest": "111a53c2b833b40bea06",
     "match": true,
     "observable": true,
-    "why": "With AS security established, the AMF and UE derive a new initial KgNB per A.9 with NCC 0 and the AMF sends it to the node."
+    "why": "With AS security established, the AMF and UE shall derive a new initial KgNB per A.9 with NCC 0 and the AMF sends it to the gNB/ng-eNB."
    },
    "FiveG.Security.ueFollowsTheDerivedKey": {
     "digest": "c8ebe9452ce9734caa60",
     "match": true,
     "observable": true,
-    "why": "The UE derives the same KAMF with the uplink COUNT of its initial NAS message, resets the counts and derives new NAS keys."
+    "why": "With a horizontally derived KAMF the UE shall use the COUNT of its initial NAS message, reset the COUNTs and derive new NAS keys; the rest comes from the other source."
    }
   },
-  "missing": [
-   "When the AMF refreshes the NAS keys by a primary authentication, it also resets the NAS COUNTs and activates the new KAMF by a NAS SMC; the items state this only for the horizontal derivation."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -6558,42 +6655,50 @@
  "A.7.1": {
   "text": "5573fd8bc3d1cc15",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Security.abbaIsZero": {
     "digest": "e03dfd356b92914afbbb",
     "match": true,
     "observable": true,
-    "why": "The SEAF shall set the ABBA parameter to 0x0000, for 5G AKA and for EAP methods."
+    "why": "A.7.1 says the SEAF shall set the ABBA parameter to 0x0000."
    },
    "FiveG.Security.eapSuccessIsComplete": {
     "digest": "d420251288a5456a1280",
     "match": true,
     "observable": true,
-    "why": "The SEAF gives the ngKSI and the ABBA parameter, set to 0x0000, with the EAP-Success (A.7.1 with the EAP clause)."
+    "why": "A.7.1 says the SEAF shall set the ABBA to 0x0000, which applies to the message carrying EAP Success."
+   },
+   "FiveG.Security.kamfDependsOnTheAbba": {
+    "digest": "26f9ffeda422e397e29f",
+    "match": true,
+    "observable": true,
+    "why": "The ABBA shall be an input to the KAMF derivation, and the UE shall use the value provided by the SEAF."
    }
   },
-  "missing": [
-   "The UE shall use the ABBA parameter provided by the SEAF as an input in its calculation of KAMF."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "D.2.1.1": {
   "text": "f6a5831e2592a88e",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.NrPdcp.uuDirection": {
     "digest": "41a2440ce5ae7f9a4543",
     "match": true,
     "observable": true,
-    "why": "DIRECTION is 0 for uplink (UE sending or node receiving) and 1 for downlink."
+    "why": "DIRECTION is 0 for uplink (UE sending or network receiving) and 1 for downlink."
+   },
+   "FiveG.Security.lengthOnlyCutsTheKeystream": {
+    "digest": "815b3a928fa6451cd2e2",
+    "match": true,
+    "observable": false,
+    "why": "The clause says LENGTH shall affect only the length of the keystream, not its bits."
    }
   },
-  "missing": [
-   "The LENGTH input shall affect only the length of the keystream block, not the bits in it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },

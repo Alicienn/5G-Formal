@@ -132,12 +132,18 @@ abbrev reconfSetsSpCell : Rule (RrcDeed (reconfSpCellCases.map (·.1))) where
   broken_ok := by decide +kernel
 def reconfSetsSpCell.watch : Watch reconfSetsSpCell where read := rrcDeeds (reconfSpCellCases.map (·.1))
 
-/-- Apart from a reconfiguration with sync, the release of the SCG, rlf-TimersAndConstants set to setup and a new reference signal for radio link monitoring, RRCReconfiguration does not make the UE stop T310. -/
+/-- The UE ends the radio link monitoring of the SCG, as 5.3.5.13b says: the SCG is deactivated, and bfd-and-RLM is not configured to true after the message. -/
+def reconfScgUnwatched : SiCase := fun x => reconfScgOff x && !(if x.message.has "bfd-and-RLM" then x.message.says "bfd-and-RLM" "true" else x.is reconfBfdAndRlm)
+/-- What makes the UE stop the timer of the deed, T310 or T312 of a cell group, on a message. For the cell group that the message configures: a reconfiguration with sync, which with a DAPS bearer stops T312 only; rlf-TimersAndConstants set to setup without a DAPS bearer, for a UE that uses these timers; a new reference signal for radio link monitoring. For the SCG: its release, and its deactivation without bfd-and-RLM. -/
+def reconfRlfTimerStops : SiCase := fun x =>
+  (reconfTimerGroup x == reconfGroup x.message && ((x.message.has generalWithSync && (x.isDeed (stops t312) || !reconfDaps x)) || (reconfRlfSetup x && !reconfOnlyT311 x && !reconfDaps x) || x.is reconfNewRlmSignals)) ||
+  (reconfTimerGroup x == "SCG" && (reconfScgGoes x || reconfScgUnwatched x))
+/-- RRCReconfiguration makes the UE stop T310 of a cell group only in these cases: for the cell group that it configures, a reconfiguration with sync or rlf-TimersAndConstants set to setup, both only without a DAPS bearer, and a new reference signal for radio link monitoring in spCellConfigDedicated; for the SCG, its release, and its deactivation while bfd-and-RLM is not configured to true. What fullConfig releases is left to 5.3.5.11. -/
 abbrev reconfStopsT310OnlyThen : Rule (RrcDeed [stops t310]) where
   sources := [⟨"38.331", "5.3.5.5.2"⟩, ⟨"38.331", "5.3.5.5.6"⟩, ⟨"38.331", "5.3.5.5.7"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := reconfHeeds x ∧ reconfFull x = false ∧ x.message.has generalWithSync = false ∧ (x.earlier.any fun a => a.name == "5.3.5.4" || a.name == "5.3.5.10") = false ∧ reconfRlfSetup (x.retag []) = false ∧ x.isNot reconfNewRlmSignals
+  applies x := reconfHeeds x ∧ reconfFull x = false ∧ reconfRlfTimerStops (x.retag []) = false
   demands x := x.done = false
   respected := reconfAt [("masterCellGroup", present), ("sCellToAddModList", "1")] (stops t310) [timerRuns t310] (done := false)
   broken := reconfAt [("masterCellGroup", present), ("sCellToAddModList", "1")] (stops t310) [timerRuns t310]
