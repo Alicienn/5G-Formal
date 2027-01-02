@@ -142,42 +142,46 @@
     "digest": "e5b5efe79e090fadfcff",
     "match": true,
     "observable": true,
-    "why": "Each RefToBinaryData contentId must name the Content-ID of a binary part after the JSON root."
+    "why": "Each RefToBinaryData value in the JSON matches the Content-ID of a binary body part after the root."
    },
    "FiveG.Amf.commBodiesHaveTheirMediaType": {
     "digest": "8a621cff12fe0e420edc",
     "match": true,
     "observable": true,
-    "why": "JSON bodies use application/json and ProblemDetails bodies application/problem+json, as the clause says."
+    "why": "A body that is not multipart is JSON, with application/json or application/problem+json as its media type."
    },
    "FiveG.Amf.commContentTypesAreSupported": {
     "digest": "c3ff206cd33c1f4938e8",
     "match": true,
     "observable": true,
-    "why": "JSON, problem+json, multipart/related and the 3GPP binary subtypes (gtpc from the binary data clause) must be supported."
+    "why": "The NF supports the content types of the API, JSON, problem JSON, multipart/related and the 3GPP binary types."
    },
    "FiveG.Amf.commMultipartIsWellFormed": {
     "digest": "730c727ba013ed2a9ce0",
     "match": true,
     "observable": true,
-    "why": "One JSON root part first, a type parameter of application/json, binary parts with a Content-ID referenced from the JSON, as required."
+    "why": "A multipart message has the JSON root as first part, the type parameter application/json, and binary parts with a Content-ID referenced from the JSON."
+   },
+   "FiveG.Amf.contextAnswersSupportMultipart": {
+    "digest": "62dc45f88034bb27a048",
+    "match": false,
+    "observable": true,
+    "why": "The clause lists UEContextTransfer (POST) and CreateUEContext (PUT) without their responses, while it names Request and Response for the two transfer operations, so it does not oblige multipart in these responses."
    },
    "FiveG.Amf.multipartIsSupportedWhereNeeded": {
     "digest": "bc7a831769d77e2b68ac",
     "match": true,
     "observable": true,
-    "why": "Multipart must be supported in the listed operations and messages, as the list reads."
+    "why": "Multipart is supported in the requests of the seven listed operations and in the responses of the two transfer operations."
    },
    "FiveG.Amf.rootNeedsNoStartParameter": {
     "digest": "eeddde0ff4e9018cd13a",
     "match": true,
     "observable": true,
-    "why": "The Start parameter does not need to be included, which the rule allows."
+    "why": "The Start parameter does not need to be included, so the root part may be given without it."
    }
   },
-  "missing": [
-   "No item asks for multipart support in the responses of UEContextTransfer and CreateUEContext, though the list does not limit these operations to the request and their responses carry binary parts (ueRadioCapability, targetToSourceData)."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -274,138 +278,142 @@
     "digest": "f8170674949c7805c045",
     "match": true,
     "observable": true,
-    "why": "The body of a 307 or 308 answer is a RedirectResponse."
+    "why": "The body of a redirection is a RedirectResponse."
    },
    "FiveG.Amf.commCauseMayBeGiven": {
     "digest": "1f60e295e1945b1ddccb",
     "match": true,
     "observable": true,
-    "why": "The cause may indicate the listed application errors, which the rule allows with their status."
+    "why": "Where the table says that a cause may be used, as HANDOVER_FAILURE with 403, the answer may carry it."
    },
    "FiveG.Amf.commDataStructuresAreSupported": {
     "digest": "bb1c359188229b840c0d",
     "match": true,
     "observable": true,
-    "why": "The operation shall support the data structures of its request and response tables."
+    "why": "The NFs support the data structures of the tables of the operation."
    },
    "FiveG.Amf.commErrorMeansWhatItSays": {
     "digest": "1bda98bfca77f2706553",
     "match": true,
     "observable": true,
-    "why": "An application error in the cause must match its status code and its meaning."
+    "why": "An application error given in an answer goes with its status code and its reason."
    },
    "FiveG.Amf.commFailureHasAListedCode": {
     "digest": "031f6ea504d9b14d2387",
     "match": true,
     "observable": true,
-    "why": "Error answers use the codes of the table or the mandatory codes of TS 29.500 table 5.2.7.1-1."
+    "why": "A failure or redirection uses a status code of the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.commMessagesHaveTheirBody": {
     "digest": "9d3b1a76242eb82cc002",
     "match": true,
     "observable": true,
-    "why": "The mandatory request and success response bodies must be present with their type."
+    "why": "The request carries a UeContextCreateData and the 201 a UeContextCreatedData, as the tables require."
    },
    "FiveG.Amf.commReasonHasItsCode": {
     "digest": "88ed498c198f01e22961",
     "match": true,
     "observable": true,
-    "why": "Each listed failure reason goes with the status code its row gives."
+    "why": "A failure for a reason that the table lists is answered with the status code of that row."
    },
    "FiveG.Amf.commRedirectionGivesAnotherUri": {
     "digest": "006f94a31e502fa57192",
     "match": true,
     "observable": true,
-    "why": "The Location header of 307 and 308 is mandatory and gives an alternative URI of the resource."
+    "why": "A redirection gives in Location an alternative URI of the resource."
    },
    "FiveG.Amf.commRedirectionMayHaveABody": {
     "digest": "6b1759ef06c66c3c8b1e",
     "match": true,
     "observable": true,
-    "why": "A RedirectResponse body is optional in 307 and 308, inserted by the SCP or SEPP as the note allows."
+    "why": "A 307 or 308 may carry a RedirectResponse, which an SCP or a SEPP may insert."
    },
    "FiveG.Amf.commRequestsMayBeRedirected": {
     "digest": "2383ba5d27bf546c4dc3",
     "match": true,
     "observable": true,
-    "why": "The producer may answer 307 or 308 when another instance has to take the request."
+    "why": "A request that another service instance has to take may be redirected with 307 or 308."
    },
    "FiveG.Amf.commSuccessHasItsCode": {
     "digest": "e590025a21d7551e91d8",
     "match": true,
     "observable": true,
-    "why": "Success is answered with the code of the table."
+    "why": "Success is answered with the code of the operation, 201 Created for the PUT."
    },
    "FiveG.Amf.createdCommResourceIsAtItsUri": {
     "digest": "514c7bec60c6e1b387f7",
     "match": true,
     "observable": true,
-    "why": "The 201 answer carries a Location header with the URI of the created resource in the given structure."
+    "why": "The Location of the 201 is the URI of the created resource, {apiRoot}/namf-comm/<apiVersion>/ue-contexts/{ueContextId}."
    },
    "FiveG.Amf.mandatoryCommErrorCodesApply": {
     "digest": "ffeb6e767d10569ea984",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 makes the mandatory status codes of TS 29.500 apply with a ProblemDetails body."
+    "why": "The mandatory HTTP error codes of Table 5.2.7.1-1 of TS 29.500 also apply, with a ProblemDetails body."
    },
    "FiveG.Amf.namedTargetAmfServesTheContext": {
     "digest": "1f8fd165741fce6ca94d",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Producer-Id header shall indicate the target AMF serving the created UE context."
+    "why": "The 3gpp-Sbi-Producer-Id header indicates the target AMF serving the created UE context."
    },
    "FiveG.Amf.newCommTargetIsTrue": {
     "digest": "916da149f5ebd87cf889",
     "match": true,
     "observable": true,
-    "why": "When present, 3gpp-Sbi-Target-Nf-Id names the instance towards which the request is redirected."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header of a redirection identifies the NF instance towards which the request is redirected."
    },
    "FiveG.Amf.newCommTargetMayBeNamed": {
     "digest": "4d9bf20e05b40e3f56b5",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in 307 and 308 answers."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in a redirection."
    },
    "FiveG.Amf.otherCommErrorsHaveTheirType": {
     "digest": "36371690383ab909a034",
     "match": true,
     "observable": true,
-    "why": "Error bodies are ProblemDetails unless the operation has its own error type, and 409 of assign-ebi and N1N2MessageTransfer and 404 of the non-UE transfer take only that type, as the tables say."
+    "why": "Error bodies that are not left to proxies have the error type of the operation or ProblemDetails, with the own type where the table requires it."
    },
    "FiveG.Amf.otherTargetAmfIsNamed": {
     "digest": "ce7b4f4c982643ca2a09",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Producer-Id header shall be included when the UE context is created in another AMF than the one that answers."
+    "why": "The 3gpp-Sbi-Producer-Id header shall be included when the context is created in another AMF than the one that answers."
+   },
+   "FiveG.Amf.ownContextNeedsNoProducerIdentity": {
+    "digest": "e27dead1408777f8c5e5",
+    "match": true,
+    "observable": true,
+    "why": "The 3gpp-Sbi-Producer-Id header is conditional on the context being created in another AMF than the one that answers, so it is left out otherwise."
    },
    "FiveG.Amf.problemDetailsAreLeftToProxies": {
     "digest": "f5a9d0d7024f2868edc0",
     "match": true,
     "observable": true,
-    "why": "A plain ProblemDetails in this code is only returned by an SCP or SEPP, so the AMF uses the operation own error type."
+    "why": "The AMF answers 403 with a UeContextCreateError, the ProblemDetails with 403 being only for an SCP or a SEPP."
    },
    "FiveG.Amf.redirectionStaysInTheSet": {
     "digest": "477fb23e7235b4ba51e0",
     "match": true,
     "observable": true,
-    "why": "The alternative URI is on a service instance of the same AMF or AMF (service) set."
+    "why": "The Location of a redirection by the AMF points to an alternative service instance within the same AMF or AMF (service) set."
    },
    "FiveG.Amf.someCommRequestsHaveNoQuery": {
     "digest": "e54cec32563f1a876907",
     "match": true,
     "observable": true,
-    "why": "The query parameter table says n/a, so no query is sent."
+    "why": "The PUT supports no URI query parameter."
    },
    "FiveG.Amf.ueIsNamedByTheRightIdentity": {
     "digest": "c31fa57eb0edc5bfb8e5",
     "match": true,
     "observable": true,
-    "why": "The ueContextId must be of the kinds allowed for the operation and follow its pattern, as the clause and table 6.1.3.2.2-1 say."
+    "why": "The ueContextId of the resource is composed of the SUPI or the PEI of the UE."
    }
   },
-  "missing": [
-   "No item objects to a 3gpp-Sbi-Producer-Id header in a 201 answer when the UE context was created in the AMF that answers, though the header is conditional on the context being created in another AMF."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -462,108 +470,112 @@
     "digest": "f8170674949c7805c045",
     "match": true,
     "observable": true,
-    "why": "The body of a 307 or 308 answer is a RedirectResponse."
+    "why": "The body of a 307 or 308 is a RedirectResponse."
    },
    "FiveG.Amf.commCauseMayBeGiven": {
     "digest": "1f60e295e1945b1ddccb",
     "match": true,
     "observable": true,
-    "why": "The cause may indicate the listed application errors, which the rule allows with their status."
+    "why": "Where the table says that the cause attribute may be used for an application error, the answer may carry it with its status code."
    },
    "FiveG.Amf.commDataStructuresAreSupported": {
     "digest": "bb1c359188229b840c0d",
     "match": true,
     "observable": true,
-    "why": "The operation shall support the data structures of its request and response tables."
+    "why": "The operation shall support the request and response data structures of its tables."
    },
    "FiveG.Amf.commErrorMeansWhatItSays": {
     "digest": "1bda98bfca77f2706553",
     "match": true,
     "observable": true,
-    "why": "An application error in the cause must match its status code and its meaning."
+    "why": "An application error given in an answer goes with its status code and its reason."
    },
    "FiveG.Amf.commFailureHasAListedCode": {
     "digest": "031f6ea504d9b14d2387",
     "match": true,
     "observable": true,
-    "why": "Error answers use the codes of the table or the mandatory codes of TS 29.500 table 5.2.7.1-1."
+    "why": "A failure or redirection uses a status code of the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.commMessagesHaveTheirBody": {
     "digest": "9d3b1a76242eb82cc002",
     "match": true,
     "observable": true,
-    "why": "The mandatory request and success response bodies must be present with their type."
+    "why": "The request and the successful answer carry the data structures that the tables give as mandatory."
    },
    "FiveG.Amf.commReasonHasItsCode": {
     "digest": "88ed498c198f01e22961",
     "match": true,
     "observable": true,
-    "why": "Each listed failure reason goes with the status code its row gives."
+    "why": "A failure for a reason that the table lists is answered with the status code of that row."
    },
    "FiveG.Amf.commRedirectionGivesAnotherUri": {
     "digest": "006f94a31e502fa57192",
     "match": true,
     "observable": true,
-    "why": "The Location header of 307 and 308 is mandatory and gives an alternative URI of the resource."
+    "why": "The mandatory Location of a 307 or 308 gives an alternative URI of the resource."
    },
    "FiveG.Amf.commRedirectionMayHaveABody": {
     "digest": "6b1759ef06c66c3c8b1e",
     "match": true,
     "observable": true,
-    "why": "A RedirectResponse body is optional in 307 and 308, inserted by the SCP or SEPP as the note allows."
+    "why": "A 307 or 308 may carry a RedirectResponse, which an SCP or a SEPP may insert."
    },
    "FiveG.Amf.commRequestsMayBeRedirected": {
     "digest": "2383ba5d27bf546c4dc3",
     "match": true,
     "observable": true,
-    "why": "The producer may answer 307 or 308 when another instance has to take the request."
+    "why": "A request that another service instance has to take may be redirected with 307 or 308."
    },
    "FiveG.Amf.commSuccessHasItsCode": {
     "digest": "e590025a21d7551e91d8",
     "match": true,
     "observable": true,
-    "why": "Success is answered with the code of the table."
+    "why": "Success is answered with the code that the table gives for the operation."
+   },
+   "FiveG.Amf.errorBodiesAreSupported": {
+    "digest": "826ff196fc05d7b57b7d",
+    "match": true,
+    "observable": true,
+    "why": "The ProblemDetails of the 4xx rows of the table is supported."
    },
    "FiveG.Amf.mandatoryCommErrorCodesApply": {
     "digest": "ffeb6e767d10569ea984",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 makes the mandatory status codes of TS 29.500 apply with a ProblemDetails body."
+    "why": "The mandatory HTTP error codes of Table 5.2.7.1-1 of TS 29.500 also apply to the method, with a ProblemDetails body, as NOTE 1 of the table says."
    },
    "FiveG.Amf.newCommTargetIsTrue": {
     "digest": "916da149f5ebd87cf889",
     "match": true,
     "observable": true,
-    "why": "When present, 3gpp-Sbi-Target-Nf-Id names the instance towards which the request is redirected."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header of a redirection identifies the NF instance towards which the request is redirected."
    },
    "FiveG.Amf.newCommTargetMayBeNamed": {
     "digest": "4d9bf20e05b40e3f56b5",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in 307 and 308 answers."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in a 307 or 308."
    },
    "FiveG.Amf.otherCommErrorsHaveTheirType": {
     "digest": "36371690383ab909a034",
     "match": true,
     "observable": true,
-    "why": "Error bodies are ProblemDetails unless the operation has its own error type, and 409 of assign-ebi and N1N2MessageTransfer and 404 of the non-UE transfer take only that type, as the tables say."
+    "why": "Error bodies that are not left to proxies have the error type of the operation or ProblemDetails, as the table lists."
    },
    "FiveG.Amf.redirectionStaysInTheSet": {
     "digest": "477fb23e7235b4ba51e0",
     "match": true,
     "observable": true,
-    "why": "The alternative URI is on a service instance of the same AMF or AMF (service) set."
+    "why": "The Location of a redirection by the AMF points to an alternative service instance within the same AMF or AMF (service) set."
    },
    "FiveG.Amf.someCommMessagesHaveNoBody": {
     "digest": "bbf7c65fdd0308da7a47",
     "match": true,
     "observable": true,
-    "why": "The DELETE request and the 204 answer carry no body (n/a)."
+    "why": "The 204 No Content answer has no body."
    }
   },
-  "missing": [
-   "No item requires support of the ProblemDetails structure of the 403 and 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -592,138 +604,142 @@
     "digest": "fc7d3ab69495aeb010b9",
     "match": true,
     "observable": true,
-    "why": "The AMF may allocate only a subset of the requested EBIs when not enough are available."
+    "why": "The AMF may allocate only a subset of the requested EBIs when not enough of them are available."
    },
    "FiveG.Amf.assignmentMayGoOnDuringAHandover": {
     "digest": "d884dd084ba184dc0127",
     "match": true,
     "observable": true,
-    "why": "NOTE 2 allows the AMF to go on and answer 200 during an Xn or N2 handover."
+    "why": "During an Xn or N2 handover the AMF may go on and assign the EBIs with 200 OK."
    },
    "FiveG.Amf.bearersAreReleasedAsAsked": {
     "digest": "e45f53c6637eabe4d3be",
     "match": true,
     "observable": true,
-    "why": "If the request contained releasedEbiList the AMF shall release those EBIs."
+    "why": "If the request contains releasedEbiList the AMF shall release those EBIs."
    },
    "FiveG.Amf.bearersOfAHandoverCount": {
     "digest": "0c05e0c14af0a5157f42",
-    "match": true,
-    "observable": true,
-    "why": "NOTE 2 obliges the SMF to take the assigned EBIs into account after a 200 during a handover."
+    "match": false,
+    "observable": false,
+    "why": "The duty of the SMF to take the assigned EBIs into account comes from NOTE 2, which is informative and demands nothing."
    },
    "FiveG.Amf.bodyOfACommRedirectionHasItsType": {
     "digest": "f8170674949c7805c045",
     "match": true,
     "observable": true,
-    "why": "The body of a 307 or 308 answer is a RedirectResponse."
+    "why": "The body of a 307 or 308 is a RedirectResponse."
    },
    "FiveG.Amf.commCauseIsGiven": {
     "digest": "ae2796dbab07ae541c0c",
     "match": true,
     "observable": true,
-    "why": "For these rows the cause shall be set to the listed application error."
+    "why": "Where the table says that the cause shall be set, as EBI_EXHAUSTED or TEMPORARY_REJECT_HANDOVER_ONGOING, the answer carries it with its status code."
    },
    "FiveG.Amf.commDataStructuresAreSupported": {
     "digest": "bb1c359188229b840c0d",
     "match": true,
     "observable": true,
-    "why": "The operation shall support the data structures of its request and response tables."
+    "why": "The operation shall support the request and response data structures of its tables."
    },
    "FiveG.Amf.commErrorMeansWhatItSays": {
     "digest": "1bda98bfca77f2706553",
     "match": true,
     "observable": true,
-    "why": "An application error in the cause must match its status code and its meaning."
+    "why": "An application error given in an answer goes with its status code and its reason."
    },
    "FiveG.Amf.commFailureHasAListedCode": {
     "digest": "031f6ea504d9b14d2387",
     "match": true,
     "observable": true,
-    "why": "Error answers use the codes of the table or the mandatory codes of TS 29.500 table 5.2.7.1-1."
+    "why": "A failure or redirection uses a status code of the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.commMessagesHaveTheirBody": {
     "digest": "9d3b1a76242eb82cc002",
     "match": true,
     "observable": true,
-    "why": "The mandatory request and success response bodies must be present with their type."
+    "why": "The request and the successful answer carry the data structures that the tables give as mandatory."
    },
    "FiveG.Amf.commReasonHasItsCode": {
     "digest": "88ed498c198f01e22961",
     "match": true,
     "observable": true,
-    "why": "Each listed failure reason goes with the status code its row gives."
+    "why": "A failure for a reason that the table lists is answered with the status code of that row."
    },
    "FiveG.Amf.commRedirectionGivesAnotherUri": {
     "digest": "006f94a31e502fa57192",
     "match": true,
     "observable": true,
-    "why": "The Location header of 307 and 308 is mandatory and gives an alternative URI of the resource."
+    "why": "The mandatory Location of a 307 or 308 gives an alternative URI of the resource."
    },
    "FiveG.Amf.commRedirectionMayHaveABody": {
     "digest": "6b1759ef06c66c3c8b1e",
     "match": true,
     "observable": true,
-    "why": "A RedirectResponse body is optional in 307 and 308, inserted by the SCP or SEPP as the note allows."
+    "why": "A 307 or 308 may carry a RedirectResponse, which an SCP or a SEPP may insert."
    },
    "FiveG.Amf.commRequestsMayBeRedirected": {
     "digest": "2383ba5d27bf546c4dc3",
     "match": true,
     "observable": true,
-    "why": "The producer may answer 307 or 308 when another instance has to take the request."
+    "why": "A request that another service instance has to take may be redirected with 307 or 308."
    },
    "FiveG.Amf.commSuccessHasItsCode": {
     "digest": "e590025a21d7551e91d8",
     "match": true,
     "observable": true,
-    "why": "Success is answered with the code of the table."
+    "why": "Success is answered with the code that the table gives for the operation."
    },
    "FiveG.Amf.mandatoryCommErrorCodesApply": {
     "digest": "ffeb6e767d10569ea984",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 makes the mandatory status codes of TS 29.500 apply with a ProblemDetails body."
+    "why": "The mandatory HTTP error codes of Table 5.2.7.1-1 of TS 29.500 also apply to the method, with a ProblemDetails body, as NOTE 1 of the table says."
    },
    "FiveG.Amf.newCommTargetIsTrue": {
     "digest": "916da149f5ebd87cf889",
     "match": true,
     "observable": true,
-    "why": "When present, 3gpp-Sbi-Target-Nf-Id names the instance towards which the request is redirected."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header of a redirection identifies the NF instance towards which the request is redirected."
    },
    "FiveG.Amf.newCommTargetMayBeNamed": {
     "digest": "4d9bf20e05b40e3f56b5",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in 307 and 308 answers."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in a 307 or 308."
    },
    "FiveG.Amf.ongoingHandoverMayRejectTheAssignment": {
     "digest": "c50e1b4ef14c11c92988",
     "match": true,
     "observable": true,
-    "why": "NOTE 2 allows a 409 with TEMPORARY_REJECT_HANDOVER_ONGOING during an Xn or N2 handover."
+    "why": "During an Xn or N2 handover the AMF may reject the assignment with 409 and TEMPORARY_REJECT_HANDOVER_ONGOING."
    },
    "FiveG.Amf.otherCommErrorsHaveTheirType": {
     "digest": "36371690383ab909a034",
     "match": true,
     "observable": true,
-    "why": "Error bodies are ProblemDetails unless the operation has its own error type, and 409 of assign-ebi and N1N2MessageTransfer and 404 of the non-UE transfer take only that type, as the tables say."
+    "why": "Error bodies that are not left to proxies have the error type of the operation or ProblemDetails, as the table lists."
    },
    "FiveG.Amf.problemDetailsAreLeftToProxies": {
     "digest": "f5a9d0d7024f2868edc0",
     "match": true,
     "observable": true,
-    "why": "A plain ProblemDetails in this code is only returned by an SCP or SEPP, so the AMF uses the operation own error type."
+    "why": "The AMF answers 403 with an AssignEbiError, the ProblemDetails with 403 being only for errors that an SCP originates."
    },
    "FiveG.Amf.redirectionStaysInTheSet": {
     "digest": "477fb23e7235b4ba51e0",
     "match": true,
     "observable": true,
-    "why": "The alternative URI is on a service instance of the same AMF or AMF (service) set."
+    "why": "The Location of a redirection by the AMF points to an alternative service instance within the same AMF or AMF (service) set."
+   },
+   "FiveG.Amf.releasedIdentitiesAreAnswered": {
+    "digest": "4a118aa113a9cb70a987",
+    "match": true,
+    "observable": true,
+    "why": "If the request contains releasedEbiList the 200 answer includes the list of released EBIs."
    }
   },
-  "missing": [
-   "No item requires the 200 answer to include releasedEbiList when the request contained releasedEbiList (commMessagesHaveTheirBody only checks mandatory attributes)."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -752,102 +768,106 @@
     "digest": "f8170674949c7805c045",
     "match": true,
     "observable": true,
-    "why": "The body of a 307 or 308 answer is a RedirectResponse."
+    "why": "The body of a 307 or 308 is a RedirectResponse."
    },
    "FiveG.Amf.commCauseIsGiven": {
     "digest": "ae2796dbab07ae541c0c",
     "match": true,
     "observable": true,
-    "why": "For these rows the cause shall be set to the listed application error."
+    "why": "A 403 for a failed integrity check carries INTEGRITY_CHECK_FAIL, and a 404 for a missing UE context carries CONTEXT_NOT_FOUND."
    },
    "FiveG.Amf.commDataStructuresAreSupported": {
     "digest": "bb1c359188229b840c0d",
     "match": true,
     "observable": true,
-    "why": "The operation shall support the data structures of its request and response tables."
+    "why": "The operation shall support the request and response data structures of its tables."
    },
    "FiveG.Amf.commErrorMeansWhatItSays": {
     "digest": "1bda98bfca77f2706553",
     "match": true,
     "observable": true,
-    "why": "An application error in the cause must match its status code and its meaning."
+    "why": "An application error given in an answer goes with its status code and its reason."
    },
    "FiveG.Amf.commFailureHasAListedCode": {
     "digest": "031f6ea504d9b14d2387",
     "match": true,
     "observable": true,
-    "why": "Error answers use the codes of the table or the mandatory codes of TS 29.500 table 5.2.7.1-1."
+    "why": "A failure or redirection uses a status code of the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.commMessagesHaveTheirBody": {
     "digest": "9d3b1a76242eb82cc002",
     "match": true,
     "observable": true,
-    "why": "The mandatory request and success response bodies must be present with their type."
+    "why": "The request and the successful answer carry the data structures that the tables give as mandatory."
    },
    "FiveG.Amf.commReasonHasItsCode": {
     "digest": "88ed498c198f01e22961",
     "match": true,
     "observable": true,
-    "why": "Each listed failure reason goes with the status code its row gives."
+    "why": "A failure for a reason that the table lists is answered with the status code of that row."
    },
    "FiveG.Amf.commRedirectionGivesAnotherUri": {
     "digest": "006f94a31e502fa57192",
     "match": true,
     "observable": true,
-    "why": "The Location header of 307 and 308 is mandatory and gives an alternative URI of the resource."
+    "why": "The mandatory Location of a 307 or 308 gives an alternative URI of the resource."
    },
    "FiveG.Amf.commRedirectionMayHaveABody": {
     "digest": "6b1759ef06c66c3c8b1e",
     "match": true,
     "observable": true,
-    "why": "A RedirectResponse body is optional in 307 and 308, inserted by the SCP or SEPP as the note allows."
+    "why": "A 307 or 308 may carry a RedirectResponse, which an SCP or a SEPP may insert."
    },
    "FiveG.Amf.commRequestsMayBeRedirected": {
     "digest": "2383ba5d27bf546c4dc3",
     "match": true,
     "observable": true,
-    "why": "The producer may answer 307 or 308 when another instance has to take the request."
+    "why": "A request that another service instance has to take may be redirected with 307 or 308."
    },
    "FiveG.Amf.commSuccessHasItsCode": {
     "digest": "e590025a21d7551e91d8",
     "match": true,
     "observable": true,
-    "why": "Success is answered with the code of the table."
+    "why": "Success is answered with the code that the table gives for the operation."
+   },
+   "FiveG.Amf.errorBodiesAreSupported": {
+    "digest": "826ff196fc05d7b57b7d",
+    "match": true,
+    "observable": true,
+    "why": "The ProblemDetails of the 4xx rows of the table is supported."
    },
    "FiveG.Amf.mandatoryCommErrorCodesApply": {
     "digest": "ffeb6e767d10569ea984",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 makes the mandatory status codes of TS 29.500 apply with a ProblemDetails body."
+    "why": "The mandatory HTTP error codes of Table 5.2.7.1-1 of TS 29.500 also apply to the method, with a ProblemDetails body, as NOTE 1 of the table says."
    },
    "FiveG.Amf.newCommTargetIsTrue": {
     "digest": "916da149f5ebd87cf889",
     "match": true,
     "observable": true,
-    "why": "When present, 3gpp-Sbi-Target-Nf-Id names the instance towards which the request is redirected."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header of a redirection identifies the NF instance towards which the request is redirected."
    },
    "FiveG.Amf.newCommTargetMayBeNamed": {
     "digest": "4d9bf20e05b40e3f56b5",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in 307 and 308 answers."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in a 307 or 308."
    },
    "FiveG.Amf.otherCommErrorsHaveTheirType": {
     "digest": "36371690383ab909a034",
     "match": true,
     "observable": true,
-    "why": "Error bodies are ProblemDetails unless the operation has its own error type, and 409 of assign-ebi and N1N2MessageTransfer and 404 of the non-UE transfer take only that type, as the tables say."
+    "why": "Error bodies that are not left to proxies have the error type of the operation or ProblemDetails, as the table lists."
    },
    "FiveG.Amf.redirectionStaysInTheSet": {
     "digest": "477fb23e7235b4ba51e0",
     "match": true,
     "observable": true,
-    "why": "The alternative URI is on a service instance of the same AMF or AMF (service) set."
+    "why": "The Location of a redirection by the AMF points to an alternative service instance within the same AMF or AMF (service) set."
    }
   },
-  "missing": [
-   "No item requires support of the ProblemDetails structure of the 403 and 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -876,102 +896,106 @@
     "digest": "f8170674949c7805c045",
     "match": true,
     "observable": true,
-    "why": "The body of a 307 or 308 answer is a RedirectResponse."
+    "why": "The body of a 307 or 308 is a RedirectResponse."
    },
    "FiveG.Amf.commCauseIsGiven": {
     "digest": "ae2796dbab07ae541c0c",
     "match": true,
     "observable": true,
-    "why": "For these rows the cause shall be set to the listed application error."
+    "why": "When the AMF does not have the UE context it returns 404 with the cause CONTEXT_NOT_FOUND."
    },
    "FiveG.Amf.commDataStructuresAreSupported": {
     "digest": "bb1c359188229b840c0d",
     "match": true,
     "observable": true,
-    "why": "The operation shall support the data structures of its request and response tables."
+    "why": "The operation shall support the request and response data structures of its tables."
    },
    "FiveG.Amf.commErrorMeansWhatItSays": {
     "digest": "1bda98bfca77f2706553",
     "match": true,
     "observable": true,
-    "why": "An application error in the cause must match its status code and its meaning."
+    "why": "An application error given in an answer goes with its status code and its reason."
    },
    "FiveG.Amf.commFailureHasAListedCode": {
     "digest": "031f6ea504d9b14d2387",
     "match": true,
     "observable": true,
-    "why": "Error answers use the codes of the table or the mandatory codes of TS 29.500 table 5.2.7.1-1."
+    "why": "A failure or redirection uses a status code of the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.commMessagesHaveTheirBody": {
     "digest": "9d3b1a76242eb82cc002",
     "match": true,
     "observable": true,
-    "why": "The mandatory request and success response bodies must be present with their type."
+    "why": "The request and the successful answer carry the data structures that the tables give as mandatory."
    },
    "FiveG.Amf.commReasonHasItsCode": {
     "digest": "88ed498c198f01e22961",
     "match": true,
     "observable": true,
-    "why": "Each listed failure reason goes with the status code its row gives."
+    "why": "A failure for a reason that the table lists is answered with the status code of that row."
    },
    "FiveG.Amf.commRedirectionGivesAnotherUri": {
     "digest": "006f94a31e502fa57192",
     "match": true,
     "observable": true,
-    "why": "The Location header of 307 and 308 is mandatory and gives an alternative URI of the resource."
+    "why": "The mandatory Location of a 307 or 308 gives an alternative URI of the resource."
    },
    "FiveG.Amf.commRedirectionMayHaveABody": {
     "digest": "6b1759ef06c66c3c8b1e",
     "match": true,
     "observable": true,
-    "why": "A RedirectResponse body is optional in 307 and 308, inserted by the SCP or SEPP as the note allows."
+    "why": "A 307 or 308 may carry a RedirectResponse, which an SCP or a SEPP may insert."
    },
    "FiveG.Amf.commRequestsMayBeRedirected": {
     "digest": "2383ba5d27bf546c4dc3",
     "match": true,
     "observable": true,
-    "why": "The producer may answer 307 or 308 when another instance has to take the request."
+    "why": "A request that another service instance has to take may be redirected with 307 or 308."
    },
    "FiveG.Amf.commSuccessHasItsCode": {
     "digest": "e590025a21d7551e91d8",
     "match": true,
     "observable": true,
-    "why": "Success is answered with the code of the table."
+    "why": "Success is answered with the code that the table gives for the operation."
+   },
+   "FiveG.Amf.errorBodiesAreSupported": {
+    "digest": "826ff196fc05d7b57b7d",
+    "match": true,
+    "observable": true,
+    "why": "The ProblemDetails of the 4xx rows of the table is supported."
    },
    "FiveG.Amf.mandatoryCommErrorCodesApply": {
     "digest": "ffeb6e767d10569ea984",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 makes the mandatory status codes of TS 29.500 apply with a ProblemDetails body."
+    "why": "The mandatory HTTP error codes of Table 5.2.7.1-1 of TS 29.500 also apply to the method, with a ProblemDetails body, as NOTE 1 of the table says."
    },
    "FiveG.Amf.newCommTargetIsTrue": {
     "digest": "916da149f5ebd87cf889",
     "match": true,
     "observable": true,
-    "why": "When present, 3gpp-Sbi-Target-Nf-Id names the instance towards which the request is redirected."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header of a redirection identifies the NF instance towards which the request is redirected."
    },
    "FiveG.Amf.newCommTargetMayBeNamed": {
     "digest": "4d9bf20e05b40e3f56b5",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in 307 and 308 answers."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in a 307 or 308."
    },
    "FiveG.Amf.otherCommErrorsHaveTheirType": {
     "digest": "36371690383ab909a034",
     "match": true,
     "observable": true,
-    "why": "Error bodies are ProblemDetails unless the operation has its own error type, and 409 of assign-ebi and N1N2MessageTransfer and 404 of the non-UE transfer take only that type, as the tables say."
+    "why": "Error bodies that are not left to proxies have the error type of the operation or ProblemDetails, as the table lists."
    },
    "FiveG.Amf.redirectionStaysInTheSet": {
     "digest": "477fb23e7235b4ba51e0",
     "match": true,
     "observable": true,
-    "why": "The alternative URI is on a service instance of the same AMF or AMF (service) set."
+    "why": "The Location of a redirection by the AMF points to an alternative service instance within the same AMF or AMF (service) set."
    }
   },
-  "missing": [
-   "No item requires support of the ProblemDetails structure of the 403 and 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1000,102 +1024,106 @@
     "digest": "f8170674949c7805c045",
     "match": true,
     "observable": true,
-    "why": "The body of a 307 or 308 answer is a RedirectResponse."
+    "why": "The body of a 307 or 308 is a RedirectResponse."
    },
    "FiveG.Amf.commCauseMayBeGiven": {
     "digest": "1f60e295e1945b1ddccb",
     "match": true,
     "observable": true,
-    "why": "The cause may indicate the listed application errors, which the rule allows with their status."
+    "why": "Where the table says that the cause attribute may be used for an application error, the answer may carry it with its status code."
    },
    "FiveG.Amf.commDataStructuresAreSupported": {
     "digest": "bb1c359188229b840c0d",
     "match": true,
     "observable": true,
-    "why": "The operation shall support the data structures of its request and response tables."
+    "why": "The operation shall support the request and response data structures of its tables."
    },
    "FiveG.Amf.commErrorMeansWhatItSays": {
     "digest": "1bda98bfca77f2706553",
     "match": true,
     "observable": true,
-    "why": "An application error in the cause must match its status code and its meaning."
+    "why": "An application error given in an answer goes with its status code and its reason."
    },
    "FiveG.Amf.commFailureHasAListedCode": {
     "digest": "031f6ea504d9b14d2387",
     "match": true,
     "observable": true,
-    "why": "Error answers use the codes of the table or the mandatory codes of TS 29.500 table 5.2.7.1-1."
+    "why": "A failure or redirection uses a status code of the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.commMessagesHaveTheirBody": {
     "digest": "9d3b1a76242eb82cc002",
     "match": true,
     "observable": true,
-    "why": "The mandatory request and success response bodies must be present with their type."
+    "why": "The request and the successful answer carry the data structures that the tables give as mandatory."
    },
    "FiveG.Amf.commReasonHasItsCode": {
     "digest": "88ed498c198f01e22961",
     "match": true,
     "observable": true,
-    "why": "Each listed failure reason goes with the status code its row gives."
+    "why": "A failure for a reason that the table lists is answered with the status code of that row."
    },
    "FiveG.Amf.commRedirectionGivesAnotherUri": {
     "digest": "006f94a31e502fa57192",
     "match": true,
     "observable": true,
-    "why": "The Location header of 307 and 308 is mandatory and gives an alternative URI of the resource."
+    "why": "The mandatory Location of a 307 or 308 gives an alternative URI of the resource."
    },
    "FiveG.Amf.commRedirectionMayHaveABody": {
     "digest": "6b1759ef06c66c3c8b1e",
     "match": true,
     "observable": true,
-    "why": "A RedirectResponse body is optional in 307 and 308, inserted by the SCP or SEPP as the note allows."
+    "why": "A 307 or 308 may carry a RedirectResponse, which an SCP or a SEPP may insert."
    },
    "FiveG.Amf.commRequestsMayBeRedirected": {
     "digest": "2383ba5d27bf546c4dc3",
     "match": true,
     "observable": true,
-    "why": "The producer may answer 307 or 308 when another instance has to take the request."
+    "why": "A request that another service instance has to take may be redirected with 307 or 308."
    },
    "FiveG.Amf.commSuccessHasItsCode": {
     "digest": "e590025a21d7551e91d8",
     "match": true,
     "observable": true,
-    "why": "Success is answered with the code of the table."
+    "why": "Success is answered with the code that the table gives for the operation."
+   },
+   "FiveG.Amf.errorBodiesAreSupported": {
+    "digest": "826ff196fc05d7b57b7d",
+    "match": true,
+    "observable": true,
+    "why": "The ProblemDetails of the 4xx rows of the table is supported."
    },
    "FiveG.Amf.mandatoryCommErrorCodesApply": {
     "digest": "ffeb6e767d10569ea984",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 makes the mandatory status codes of TS 29.500 apply with a ProblemDetails body."
+    "why": "The mandatory HTTP error codes of Table 5.2.7.1-1 of TS 29.500 also apply to the method, with a ProblemDetails body, as NOTE 1 of the table says."
    },
    "FiveG.Amf.newCommTargetIsTrue": {
     "digest": "916da149f5ebd87cf889",
     "match": true,
     "observable": true,
-    "why": "When present, 3gpp-Sbi-Target-Nf-Id names the instance towards which the request is redirected."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header of a redirection identifies the NF instance towards which the request is redirected."
    },
    "FiveG.Amf.newCommTargetMayBeNamed": {
     "digest": "4d9bf20e05b40e3f56b5",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in 307 and 308 answers."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in a 307 or 308."
    },
    "FiveG.Amf.otherCommErrorsHaveTheirType": {
     "digest": "36371690383ab909a034",
     "match": true,
     "observable": true,
-    "why": "Error bodies are ProblemDetails unless the operation has its own error type, and 409 of assign-ebi and N1N2MessageTransfer and 404 of the non-UE transfer take only that type, as the tables say."
+    "why": "Error bodies that are not left to proxies have the error type of the operation or ProblemDetails, as the table lists."
    },
    "FiveG.Amf.redirectionStaysInTheSet": {
     "digest": "477fb23e7235b4ba51e0",
     "match": true,
     "observable": true,
-    "why": "The alternative URI is on a service instance of the same AMF or AMF (service) set."
+    "why": "The Location of a redirection by the AMF points to an alternative service instance within the same AMF or AMF (service) set."
    }
   },
-  "missing": [
-   "No item requires support of the ProblemDetails structure of the 403 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1124,108 +1152,112 @@
     "digest": "f8170674949c7805c045",
     "match": true,
     "observable": true,
-    "why": "The body of a 307 or 308 answer is a RedirectResponse."
+    "why": "The body of a 307 or 308 is a RedirectResponse."
    },
    "FiveG.Amf.commCauseMayBeGiven": {
     "digest": "1f60e295e1945b1ddccb",
     "match": true,
     "observable": true,
-    "why": "The cause may indicate the listed application errors, which the rule allows with their status."
+    "why": "Where the table says that the cause attribute may be used for an application error, the answer may carry it with its status code."
    },
    "FiveG.Amf.commDataStructuresAreSupported": {
     "digest": "bb1c359188229b840c0d",
     "match": true,
     "observable": true,
-    "why": "The operation shall support the data structures of its request and response tables."
+    "why": "The operation shall support the request and response data structures of its tables."
    },
    "FiveG.Amf.commErrorMeansWhatItSays": {
     "digest": "1bda98bfca77f2706553",
     "match": true,
     "observable": true,
-    "why": "An application error in the cause must match its status code and its meaning."
+    "why": "An application error given in an answer goes with its status code and its reason."
    },
    "FiveG.Amf.commFailureHasAListedCode": {
     "digest": "031f6ea504d9b14d2387",
     "match": true,
     "observable": true,
-    "why": "Error answers use the codes of the table or the mandatory codes of TS 29.500 table 5.2.7.1-1."
+    "why": "A failure or redirection uses a status code of the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.commMessagesHaveTheirBody": {
     "digest": "9d3b1a76242eb82cc002",
     "match": true,
     "observable": true,
-    "why": "The mandatory request and success response bodies must be present with their type."
+    "why": "The request and the successful answer carry the data structures that the tables give as mandatory."
    },
    "FiveG.Amf.commReasonHasItsCode": {
     "digest": "88ed498c198f01e22961",
     "match": true,
     "observable": true,
-    "why": "Each listed failure reason goes with the status code its row gives."
+    "why": "A failure for a reason that the table lists is answered with the status code of that row."
    },
    "FiveG.Amf.commRedirectionGivesAnotherUri": {
     "digest": "006f94a31e502fa57192",
     "match": true,
     "observable": true,
-    "why": "The Location header of 307 and 308 is mandatory and gives an alternative URI of the resource."
+    "why": "The mandatory Location of a 307 or 308 gives an alternative URI of the resource."
    },
    "FiveG.Amf.commRedirectionMayHaveABody": {
     "digest": "6b1759ef06c66c3c8b1e",
     "match": true,
     "observable": true,
-    "why": "A RedirectResponse body is optional in 307 and 308, inserted by the SCP or SEPP as the note allows."
+    "why": "A 307 or 308 may carry a RedirectResponse, which an SCP or a SEPP may insert."
    },
    "FiveG.Amf.commRequestsMayBeRedirected": {
     "digest": "2383ba5d27bf546c4dc3",
     "match": true,
     "observable": true,
-    "why": "The producer may answer 307 or 308 when another instance has to take the request."
+    "why": "A request that another service instance has to take may be redirected with 307 or 308."
    },
    "FiveG.Amf.commSuccessHasItsCode": {
     "digest": "e590025a21d7551e91d8",
     "match": true,
     "observable": true,
-    "why": "Success is answered with the code of the table."
+    "why": "Success is answered with the code that the table gives for the operation."
+   },
+   "FiveG.Amf.errorBodiesAreSupported": {
+    "digest": "826ff196fc05d7b57b7d",
+    "match": true,
+    "observable": true,
+    "why": "The ProblemDetails of the 4xx rows of the table is supported."
    },
    "FiveG.Amf.mandatoryCommErrorCodesApply": {
     "digest": "ffeb6e767d10569ea984",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 makes the mandatory status codes of TS 29.500 apply with a ProblemDetails body."
+    "why": "The mandatory HTTP error codes of Table 5.2.7.1-1 of TS 29.500 also apply to the method, with a ProblemDetails body, as NOTE 1 of the table says."
    },
    "FiveG.Amf.newCommTargetIsTrue": {
     "digest": "916da149f5ebd87cf889",
     "match": true,
     "observable": true,
-    "why": "When present, 3gpp-Sbi-Target-Nf-Id names the instance towards which the request is redirected."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header of a redirection identifies the NF instance towards which the request is redirected."
    },
    "FiveG.Amf.newCommTargetMayBeNamed": {
     "digest": "4d9bf20e05b40e3f56b5",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in 307 and 308 answers."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in a 307 or 308."
    },
    "FiveG.Amf.otherCommErrorsHaveTheirType": {
     "digest": "36371690383ab909a034",
     "match": true,
     "observable": true,
-    "why": "Error bodies are ProblemDetails unless the operation has its own error type, and 409 of assign-ebi and N1N2MessageTransfer and 404 of the non-UE transfer take only that type, as the tables say."
+    "why": "Error bodies that are not left to proxies have the error type of the operation or ProblemDetails, as the table lists."
    },
    "FiveG.Amf.redirectionStaysInTheSet": {
     "digest": "477fb23e7235b4ba51e0",
     "match": true,
     "observable": true,
-    "why": "The alternative URI is on a service instance of the same AMF or AMF (service) set."
+    "why": "The Location of a redirection by the AMF points to an alternative service instance within the same AMF or AMF (service) set."
    },
    "FiveG.Amf.someCommMessagesHaveNoBody": {
     "digest": "bbf7c65fdd0308da7a47",
     "match": true,
     "observable": true,
-    "why": "The DELETE request and the 204 answer carry no body (n/a)."
+    "why": "The 204 No Content answer has no body."
    }
   },
-  "missing": [
-   "No item requires support of the ProblemDetails structure of the 403 and 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1466,114 +1498,118 @@
     "digest": "f8170674949c7805c045",
     "match": true,
     "observable": true,
-    "why": "The body of a 307 or 308 answer is a RedirectResponse."
+    "why": "The body of a 307 or 308 is a RedirectResponse."
    },
    "FiveG.Amf.commCauseIsGiven": {
     "digest": "ae2796dbab07ae541c0c",
     "match": true,
     "observable": true,
-    "why": "For these rows the cause shall be set to the listed application error."
+    "why": "When the subscription is not found the AMF returns 404 with the cause SUBSCRIPTION_NOT_FOUND."
    },
    "FiveG.Amf.commDataStructuresAreSupported": {
     "digest": "bb1c359188229b840c0d",
     "match": true,
     "observable": true,
-    "why": "The operation shall support the data structures of its request and response tables."
+    "why": "The operation shall support the request and response data structures of its tables."
    },
    "FiveG.Amf.commErrorMeansWhatItSays": {
     "digest": "1bda98bfca77f2706553",
     "match": true,
     "observable": true,
-    "why": "An application error in the cause must match its status code and its meaning."
+    "why": "An application error given in an answer goes with its status code and its reason."
    },
    "FiveG.Amf.commFailureHasAListedCode": {
     "digest": "031f6ea504d9b14d2387",
     "match": true,
     "observable": true,
-    "why": "Error answers use the codes of the table or the mandatory codes of TS 29.500 table 5.2.7.1-1."
+    "why": "A failure or redirection uses a status code of the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.commOperationsServeTheirPurpose": {
     "digest": "891b0996eb18f9d054b9",
     "match": true,
     "observable": true,
-    "why": "Each service operation is mapped to its resource and purpose, and the rule asks that the right operation be used for each purpose."
+    "why": "A consumer that wants to stop the N1/N2 notifications of a UE uses this DELETE."
    },
    "FiveG.Amf.commReasonHasItsCode": {
     "digest": "88ed498c198f01e22961",
     "match": true,
     "observable": true,
-    "why": "Each listed failure reason goes with the status code its row gives."
+    "why": "A failure for a reason that the table lists is answered with the status code of that row."
    },
    "FiveG.Amf.commRedirectionGivesAnotherUri": {
     "digest": "006f94a31e502fa57192",
     "match": true,
     "observable": true,
-    "why": "The Location header of 307 and 308 is mandatory and gives an alternative URI of the resource."
+    "why": "The mandatory Location of a 307 or 308 gives an alternative URI of the resource."
    },
    "FiveG.Amf.commRedirectionMayHaveABody": {
     "digest": "6b1759ef06c66c3c8b1e",
     "match": true,
     "observable": true,
-    "why": "A RedirectResponse body is optional in 307 and 308, inserted by the SCP or SEPP as the note allows."
+    "why": "A 307 or 308 may carry a RedirectResponse, which an SCP or a SEPP may insert."
    },
    "FiveG.Amf.commRequestsMayBeRedirected": {
     "digest": "2383ba5d27bf546c4dc3",
     "match": true,
     "observable": true,
-    "why": "The producer may answer 307 or 308 when another instance has to take the request."
+    "why": "A request that another service instance has to take may be redirected with 307 or 308."
    },
    "FiveG.Amf.commSuccessHasItsCode": {
     "digest": "e590025a21d7551e91d8",
     "match": true,
     "observable": true,
-    "why": "Success is answered with the code of the table."
+    "why": "Success is answered with the code that the table gives for the operation."
+   },
+   "FiveG.Amf.errorBodiesAreSupported": {
+    "digest": "826ff196fc05d7b57b7d",
+    "match": true,
+    "observable": true,
+    "why": "The ProblemDetails of the 4xx rows of the table is supported."
    },
    "FiveG.Amf.mandatoryCommErrorCodesApply": {
     "digest": "ffeb6e767d10569ea984",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 makes the mandatory status codes of TS 29.500 apply with a ProblemDetails body."
+    "why": "The mandatory HTTP error codes of Table 5.2.7.1-1 of TS 29.500 also apply to the method, with a ProblemDetails body, as NOTE 1 of the table says."
    },
    "FiveG.Amf.newCommTargetIsTrue": {
     "digest": "916da149f5ebd87cf889",
     "match": true,
     "observable": true,
-    "why": "When present, 3gpp-Sbi-Target-Nf-Id names the instance towards which the request is redirected."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header of a redirection identifies the NF instance towards which the request is redirected."
    },
    "FiveG.Amf.newCommTargetMayBeNamed": {
     "digest": "4d9bf20e05b40e3f56b5",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in 307 and 308 answers."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional in a 307 or 308."
    },
    "FiveG.Amf.otherCommErrorsHaveTheirType": {
     "digest": "36371690383ab909a034",
     "match": true,
     "observable": true,
-    "why": "Error bodies are ProblemDetails unless the operation has its own error type, and 409 of assign-ebi and N1N2MessageTransfer and 404 of the non-UE transfer take only that type, as the tables say."
+    "why": "Error bodies that are not left to proxies have the error type of the operation or ProblemDetails, as the table lists."
    },
    "FiveG.Amf.redirectionStaysInTheSet": {
     "digest": "477fb23e7235b4ba51e0",
     "match": true,
     "observable": true,
-    "why": "The alternative URI is on a service instance of the same AMF or AMF (service) set."
+    "why": "The Location of a redirection by the AMF points to an alternative service instance within the same AMF or AMF (service) set."
    },
    "FiveG.Amf.someCommMessagesHaveNoBody": {
     "digest": "bbf7c65fdd0308da7a47",
     "match": true,
     "observable": true,
-    "why": "The DELETE request and the 204 answer carry no body (n/a)."
+    "why": "The 204 No Content answer has no body."
    },
    "FiveG.Amf.subscriptionIsDeleted": {
     "digest": "2bf6d903d2ec42eeeccd",
     "match": true,
     "observable": true,
-    "why": "Releasing the UE context or deleting the subscription is what the operation does when accepted."
+    "why": "The DELETE removes the individual N1/N2 message notification subscription."
    }
   },
-  "missing": [
-   "No item requires support of the ProblemDetails structure of the 404 answer: isInTheTables has no such row, so commDataStructuresAreSupported never applies to it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1624,48 +1660,52 @@
     "digest": "d4a775cb839874525572",
     "match": true,
     "observable": true,
-    "why": "Each operation must use its HTTP method and the resource URI structure {apiRoot}/namf-comm/v1/..., which fitsCommOp checks."
+    "why": "Requests use the resource URI {apiRoot}/namf-comm/<apiVersion>/ue-contexts/{ueContextId}/n1-n2-messages with its method."
+   },
+   "FiveG.Amf.correlationIdentityComesFromTheAmf": {
+    "digest": "51ebe29edeedee8d0d66",
+    "match": true,
+    "observable": true,
+    "why": "The LCS Correlation ID may be used only when the AMF gave it to the LMF, so it is not used otherwise."
    },
    "FiveG.Amf.correlationIdentityIsForLcsOnly": {
     "digest": "b2f266c49637b3eb514c",
     "match": true,
     "observable": true,
-    "why": "The LCS correlation identity shall only be applied to LCS related messages."
+    "why": "The LCS Correlation ID is applied only for LCS related N1 and N2 messages."
    },
    "FiveG.Amf.correlationIdentityMayNameTheUe": {
     "digest": "59a6af9abbe5e21265c8",
     "match": true,
     "observable": true,
-    "why": "The LCS correlation identity may form the ueContextId for LCS messages when the AMF gave it to the LMF before."
+    "why": "For LCS related messages the ueContextId may be the LCS Correlation ID that the AMF provided to the LMF."
    },
    "FiveG.Amf.emergencyUeIsNamedByItsPei": {
     "digest": "78e6c1313c1f9c1ccc5e",
     "match": true,
     "observable": true,
-    "why": "For an emergency registered UE without UICC or with an unauthenticated SUPI the PEI shall be used."
+    "why": "An emergency registered UE without UICC, or whose SUPI is not authenticated, is named by its PEI."
    },
    "FiveG.Amf.otherUesAreNamedByTheirSupi": {
     "digest": "d93ff7cf27434dc88eef",
     "match": true,
     "observable": true,
-    "why": "In the other cases the SUPI shall be used, as demanded."
+    "why": "Outside the two emergency cases a ueContextId made of a SUPI or a PEI uses the SUPI."
    },
    "FiveG.Amf.ueIsNamedByTheRightIdentity": {
     "digest": "c31fa57eb0edc5bfb8e5",
     "match": true,
     "observable": true,
-    "why": "The ueContextId must be of the kinds allowed for the operation and follow its pattern, as the clause and table 6.1.3.2.2-1 say."
+    "why": "The ueContextId is a SUPI, a PEI of pattern imei or imeisv, or an LCS Correlation ID of pattern cid, each in its form."
    },
    "FiveG.Amf.uriVariablesAreSupported": {
     "digest": "4f1370484084ac7fe587",
     "match": true,
     "observable": true,
-    "why": "The resource shall support its URI variables, as demanded."
+    "why": "The resource supports the URI variables apiRoot, apiVersion and ueContextId."
    }
   },
-  "missing": [
-   "No item objects to a ueContextId made of an LCS correlation identity that the AMF did not give the LMF in an earlier location request."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -8322,127 +8362,127 @@
     "digest": "26aed837b44c41720c00",
     "match": true,
     "observable": true,
-    "why": "The target AMF may take over the analytics subscriptions received in the UE context."
+    "why": "The target AMF may take over the analytics subscriptions received in the context."
    },
    "FiveG.Amf.askedAccessHasNoSessionsAtInitialRegistration": {
     "digest": "eb45849e3e908910901b",
     "match": true,
     "observable": true,
-    "why": "For INIT_REG both case a and case b leave out the PDU session contexts of the access type named in the request."
+    "why": "For INIT_REG the 200 answer carries no PDU session context of the access type named in the request."
    },
    "FiveG.Amf.contextAnswersHaveTheirContent": {
     "digest": "dbf04f5f52b9c4dbaefe",
     "match": true,
     "observable": true,
-    "why": "The 200 OK answer to UEContextTransfer carries a UeContextTransferRspData with the UE context (the other rows come from the other sources)."
+    "why": "The 200 answer to the transfer must carry a UeContextTransferRspData with its mandatory ueContext."
    },
    "FiveG.Amf.contextFailureHasAListedCode": {
     "digest": "b55e44dfa92f5b5747d6",
     "match": true,
     "observable": true,
-    "why": "On failure or redirection one of the codes of the operation's table shall be returned (or a mandatory code of TS 29.500)."
+    "why": "On failure or redirection the status code must be one listed for the operation or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.contextFailureIsExplained": {
     "digest": "ce46b66b73e6d585b51c",
     "match": true,
     "observable": true,
-    "why": "For a 4xx/5xx answer the body shall be a ProblemDetails with a cause from the table of the operation."
+    "why": "A 4xx or 5xx answer must carry a ProblemDetails with a cause from the table of the operation."
    },
    "FiveG.Amf.contextHasItsOnboardingAndTimers": {
     "digest": "7fbed63572db4486b22b",
     "match": true,
     "observable": true,
-    "why": "The UE context shall contain the SNPN onboarding indication and the information of the running slice deregistration inactivity timers."
+    "why": "The context must carry the SNPN onboarding indication when the UE is registered for onboarding and the running slice deregistration inactivity timers."
    },
    "FiveG.Amf.contextHasItsPolicies": {
     "digest": "5b888c48cb5e85f5b010",
     "match": true,
     "observable": true,
-    "why": "The source AMF shall send the AM and UE policy indicators, the UE policy container it stored, the AM policy information and the configured timer values in amPolicyInfoContainer."
+    "why": "The source AMF must put the received AM and UE policy indications, the stored UE policy container and the AM policy information from the PCF in the transferred context, as the clause says."
    },
    "FiveG.Amf.contextHasItsSubscriptions": {
     "digest": "7afe1963a1974b39f9fa",
     "match": true,
     "observable": true,
-    "why": "The UE context shall carry analytics subscriptions when the source has them and both AMFs support ASUC, and event subscriptions of the UE or its group."
+    "why": "The context must carry the analytics subscriptions when the source AMF has them and both AMFs support ASUC, and the event subscriptions of the UE or of its groups."
    },
    "FiveG.Amf.contextHasItsTraceData": {
     "digest": "b914c9a759d4401c0b37",
     "match": true,
     "observable": true,
-    "why": "The UE context shall contain the trace parameters when signalling based trace is active."
+    "why": "The context must contain the trace data when signalling based trace is active."
    },
    "FiveG.Amf.contextMovesWithItsParts": {
-    "digest": "a8e12b50dda13a34d5bc",
+    "digest": "1469a5eb4d0c9c0a6f68",
     "match": false,
     "observable": true,
-    "why": "The first MOBI_REG case makes the source AMF give every MM and PDU session context it has, but the clause lets it give only the 3GPP contexts when the N2 interface for non-3GPP access cannot be relocated, so the rule is stronger than the text."
+    "why": "The clause gives these contents only when the integrity check of the registration request succeeded, and the rule drops that condition, so it demands contexts where the source AMF must refuse."
    },
    "FiveG.Amf.contextOperationsHaveTheirOccasion": {
     "digest": "980884d964cea2ba7d58",
     "match": true,
     "observable": true,
-    "why": "UEContextTransfer is invoked when the target AMF receives a registration request with the 5G-GUTI and the serving AMF changed, or after authentication following a failed integrity check."
+    "why": "The target AMF retrieves the context with UEContextTransfer when it receives a registration with the 5G-GUTI and the serving AMF changed, as the clause describes."
    },
    "FiveG.Amf.contextRequestsHaveTheirContent": {
     "digest": "b8c6285b3aec9ee14a85",
     "match": true,
     "observable": true,
-    "why": "The request content shall be a UeContextTransferReqData (reason and accessType; the other rows come from the other sources)."
+    "why": "The request content must be a UeContextTransferReqData with its mandatory reason and accessType."
    },
    "FiveG.Amf.contextRequestsHaveTheirMethodAndUri": {
     "digest": "90589e30414317d2db80",
     "match": true,
     "observable": true,
-    "why": "The consumer shall use POST with the transfer custom method on the Individual ueContext URI."
+    "why": "The requests of the context operations must use the method and the URI of their resource, here POST on the transfer custom method."
    },
    "FiveG.Amf.contextSuccessHasItsCode": {
     "digest": "baff7aa8a4e170ce3b0a",
     "match": true,
     "observable": true,
-    "why": "A successful UEContextTransfer is answered with 200 OK, as the clause says (other codes come from the other sources)."
+    "why": "Success of the transfer is answered with 200 OK."
    },
    "FiveG.Amf.eventsMayBeSynchronizedWithTheUdm": {
     "digest": "0c82a4dc46ea2bade0be",
     "match": true,
     "observable": true,
-    "why": "In an EPS to 5GS mobility registration over N26 the target AMF may start the ESSYNC synchronization when it and the UDM support the feature."
+    "why": "The target AMF may start the ESSYNC synchronization with the UDM in an EPS to 5GS mobility registration over N26 when both support the feature."
    },
    "FiveG.Amf.groupDetailsFitTheUe": {
     "digest": "a6d5bae3a8616d7903c1",
     "match": true,
     "observable": true,
-    "why": "Group event subscriptions in the UE context shall carry the event details that apply to this UE."
+    "why": "The event subscriptions put in the context for a group shall carry the details that apply to this UE."
    },
    "FiveG.Amf.groupIsNotSubscribedTwice": {
     "digest": "4aeafa81ba7b3f208285",
     "match": true,
     "observable": true,
-    "why": "No event subscription shall be created when one already exists for the group Id, subsChangeNotifyUri and subsChangeNotifyCorrelationId."
+    "why": "No event subscription is created for a group when one with the same group identity, subsChangeNotifyUri and subsChangeNotifyCorrelationId exists."
    },
    "FiveG.Amf.groupSubscriptionOutlivesItsUes": {
     "digest": "e2963c855940d30e115c",
     "match": true,
     "observable": true,
-    "why": "The source AMF shall not delete the group subscription before it expires when the last UE context of the group moves away."
+    "why": "The source AMF shall not delete the group subscription before it expires when the last UE context of the group leaves."
    },
    "FiveG.Amf.inactivityTimersShouldGoOn": {
     "digest": "23ec2d359e33099a4051",
     "match": true,
-    "observable": false,
-    "why": "The target AMF should resume the received inactivity timers for slices allowed in it; resuming a timer shows in no traffic."
+    "observable": true,
+    "why": "The target AMF should resume the received slice deregistration inactivity timers for slices allowed in the target AMF."
    },
    "FiveG.Amf.moreThanTheSupiIsGiven": {
     "digest": "b3f2d58a794ff416818b",
     "match": true,
     "observable": true,
-    "why": "The SUPI-only context is tied to the conditions of case b, so it is excluded for MOBI_REG and for INIT_REG outside them."
+    "why": "The SUPI-only context is allowed only for INIT_REG with the UE in another access type and no possible N2 relocation, so it is excluded elsewhere."
    },
    "FiveG.Amf.movedEventSubscriptionsAreCreated": {
     "digest": "84f83675d1574d051fe7",
     "match": true,
     "observable": true,
-    "why": "The target AMF shall create the UE and group event subscriptions, take the UE details into account, allocate a new subscription Id if necessary and send it."
+    "why": "The target AMF shall create the event subscriptions for the UE or the group, take the UE details into account, allocate a new subscription identity if necessary and send it with the correlation identity."
    },
    "FiveG.Amf.movedSubscriptionsMayBeAuthorized": {
     "digest": "0c2d4f5488b04fc2c7bf",
@@ -8454,49 +8494,49 @@
     "digest": "84ed7fe3319711008dbc",
     "match": true,
     "observable": false,
-    "why": "The target AMF may start an implementation specific timer to deregister a UE whose context has the SNPN onboarding indication; a timer start shows in no traffic."
+    "why": "The target AMF may start an implementation specific timer for an onboarding registered UE; such a timer leaves nothing in the traffic."
    },
    "FiveG.Amf.onlyOnboardedUesAreTimed": {
     "digest": "cd48c6b32be4dd2934c2",
     "match": true,
     "observable": false,
-    "why": "The onboarding timer is tied to a context with the SNPN onboarding indication ('i.e. if'), which excludes it otherwise; starting a timer shows in no traffic."
+    "why": "The onboarding timer is allowed only for a context with the SNPN onboarding indication; an implementation specific timer leaves nothing in the traffic."
    },
    "FiveG.Amf.policyInformationIsStored": {
     "digest": "5b4647d6c321753ed94c",
     "match": true,
     "observable": true,
-    "why": "The clause says the AMF shall store the AM policy information received from the PCF in the UE context."
+    "why": "The AMF shall store the AM policy information received from the PCF in the UE context, which then shows in its transfer."
    },
    "FiveG.Amf.registrationIsToldToTheSource": {
     "digest": "66c61d8969ca714f9018",
     "match": true,
     "observable": true,
-    "why": "For a transfer triggered by a registration the reason is INIT_REG or MOBI_REG and the registration request is included; a validated UE gives MOBI_REG_UE_VALIDATED."
+    "why": "For an initial or mobility registration, including disaster roaming, the consumer sets reason to INIT_REG or MOBI_REG and includes the registration request."
    },
    "FiveG.Amf.registrationNamesTheUeAsItsTargetKnowsIt": {
     "digest": "4e48fc3c9faa011ede79",
     "match": true,
     "observable": true,
-    "why": "The Individual ueContext resource is named by the 5G-GUTI for the transfer and the status update, and by the SUPI after a successful authentication."
+    "why": "The transfer is invoked on the Individual ueContext resource identified by the 5G-GUTI, and by the SUPI only for a UE validated after a failed integrity check."
    },
    "FiveG.Amf.synchronizationNeedsTheFeature": {
     "digest": "048a32d09934a208e66d",
     "match": true,
     "observable": true,
-    "why": "The synchronization is allowed only when both the target AMF and the UDM support ESSYNC, which excludes it otherwise."
+    "why": "The ESSYNC synchronization is allowed only when both the target AMF and the UDM support the feature, so starting it when either lacks it is excluded."
    },
    "FiveG.Amf.theSupiMayBeAllThatIsGiven": {
     "digest": "39589b25033019ba6faa",
     "match": true,
     "observable": true,
-    "why": "Case b is an alternative to case a: with INIT_REG, a UE registered over another access type and no N2 relocation by PLMN, the source may give a context with the SUPI alone."
+    "why": "Case b lets the source AMF give only the SUPI when the UE is registered in another access type and N2 cannot be relocated by the PLMN of the target AMF."
    },
    "FiveG.Amf.traceGoesOn": {
     "digest": "b14ae3224ad509e26f7d",
     "match": true,
     "observable": true,
-    "why": "The target AMF starts tracing with the received parameters, and the UDM trace requirements supersede those of the source AMF."
+    "why": "The target AMF starts tracing with the received parameters and the UDM trace requirements supersede those of the AMF."
    },
    "FiveG.Amf.unauthorizedSubscriptionIsNotActive": {
     "digest": "7ff02b822c1acf1ebe57",
@@ -8508,7 +8548,13 @@
     "digest": "9480cd26f3211c685adb",
     "match": true,
     "observable": true,
-    "why": "The target AMF, supporting STEN, shall notify the termination with SUBSCRIPTION_NOT_AUTHORIZED when it did not authorize a transferred subscription and the consumer asked for it."
+    "why": "With STEN supported and a termination notification requested, the target AMF shall notify the termination with SUBSCRIPTION_NOT_AUTHORIZED."
+   },
+   "FiveG.Amf.uncheckedRequestGetsNoContext": {
+    "digest": "7f257aaab722d1b70c1c",
+    "match": true,
+    "observable": true,
+    "why": "A 200 is given for INIT_REG or MOBI_REG only when the integrity check succeeds."
    },
    "FiveG.Amf.unsupportedSessionsAreNotTransferred": {
     "digest": "8cf93ae4be97b5a1f381",
@@ -8518,10 +8564,8 @@
    }
   },
   "missing": [
-   "For INIT_REG the source AMF must include the PDU session contexts of the other access type when the UE is registered over it, unless it found that the N2 interface for non-3GPP access cannot be relocated (only in the rejected items 31, 46, 84).",
-   "For MOBI_REG the source AMF must give the complete UE context with both access types when the UE is registered over both and the target PLMN is the source PLMN.",
-   "For MOBI_REG the source AMF must give only the MM and PDU session contexts of 3GPP access when the N2 interface for non-3GPP access cannot be relocated to the target AMF.",
-   "The 200 OK with the UE context is tied to a successful integrity check for INIT_REG and MOBI_REG, and no item objects when the source AMF answers 200 OK after a failed integrity check."
+   "For INIT_REG with a successful integrity check, the source AMF must include the PDU session contexts of the other access type when the UE is registered there, unless N2 for non-3GPP access cannot be relocated to the target AMF.",
+   "For MOBI_REG with a successful integrity check, the source AMF must give the complete UE context with its MM and PDU session contexts, both access types when registered for both in the same PLMN, or only those of 3GPP access when N2 for non-3GPP access cannot be relocated."
   ],
   "out": null,
   "failed": 0
@@ -8535,65 +8579,65 @@
     "digest": "dbf04f5f52b9c4dbaefe",
     "match": true,
     "observable": true,
-    "why": "The 200 OK answer carries the UE context."
+    "why": "The 200 answer carries a UeContextTransferRspData with its ueContext."
    },
    "FiveG.Amf.contextMovesWithItsParts": {
-    "digest": "a8e12b50dda13a34d5bc",
+    "digest": "1469a5eb4d0c9c0a6f68",
     "match": false,
     "observable": true,
-    "why": "The first MOBI_REG case makes the source AMF give every MM and PDU session context it has, but the clause lets it give only the 3GPP contexts when the N2 interface for non-3GPP access cannot be relocated, so the rule is stronger than the text."
+    "why": "The rule drops the successful integrity check that the clauses require before the contexts are given for INIT_REG and MOBI_REG, so it demands contexts where the source AMF must refuse."
    },
    "FiveG.Amf.contextOperationsHaveTheirOccasion": {
     "digest": "980884d964cea2ba7d58",
     "match": true,
     "observable": true,
-    "why": "After a successful authentication following an integrity failure the consumer shall retrieve the UE context with UEContextTransfer."
+    "why": "After a successful authentication that followed a failed integrity check the target AMF shall retrieve the context with the transfer operation."
    },
    "FiveG.Amf.contextRequestsHaveTheirMethodAndUri": {
     "digest": "90589e30414317d2db80",
     "match": true,
     "observable": true,
-    "why": "The transfer custom method is invoked on the Individual ueContext URI."
+    "why": "The validated retrieval is a POST on the transfer custom method of the Individual ueContext resource."
    },
    "FiveG.Amf.contextSuccessHasItsCode": {
     "digest": "baff7aa8a4e170ce3b0a",
     "match": true,
     "observable": true,
-    "why": "The source AMF responds 200 OK to the transfer of a validated UE."
+    "why": "The validated retrieval is answered with 200 OK."
    },
    "FiveG.Amf.registrationIsToldToTheSource": {
     "digest": "66c61d8969ca714f9018",
     "match": true,
     "observable": true,
-    "why": "After a successful authentication the reason shall be MOBI_REG_UE_VALIDATED."
+    "why": "The reason shall be MOBI_REG_UE_VALIDATED for the retrieval after authentication, and INIT_REG or MOBI_REG with the registration request otherwise."
    },
    "FiveG.Amf.registrationNamesTheUeAsItsTargetKnowsIt": {
     "digest": "4e48fc3c9faa011ede79",
     "match": true,
     "observable": true,
-    "why": "The ueContextId shall be composed from the SUPI after a successful authentication."
+    "why": "The ueContextId is the SUPI for the validated retrieval and the 5G-GUTI otherwise, as clauses 5.2.2.2.1.1, 5.2.2.2.1.2 and 5.2.2.2.2.1 say."
    },
    "FiveG.Amf.validatedContextHasNoSeaf": {
     "digest": "2e2db29cebbad7c3a066",
     "match": true,
     "observable": true,
-    "why": "For MOBI_REG_UE_VALIDATED the UE context is sent without SeafData."
+    "why": "The UE context of the validated retrieval shall exclude SeafData."
    },
    "FiveG.Amf.validatedUeIsNotCheckedAgain": {
     "digest": "2b86c8eb80f1bddee8b7",
     "match": true,
-    "observable": false,
-    "why": "The source AMF shall skip the integrity check for MOBI_REG_UE_VALIDATED; an integrity check is internal and shows in no traffic."
+    "observable": true,
+    "why": "For MOBI_REG_UE_VALIDATED the source AMF shall skip the integrity check."
    },
    "FiveG.Amf.validatedUeNeedsNoRegistrationRequest": {
     "digest": "cbf40edca1835e83bb18",
     "match": true,
     "observable": true,
-    "why": "The request shall not include the registration request message of the UE."
+    "why": "For the retrieval after a successful authentication the request body shall not include the registration request."
    }
   },
   "missing": [
-   "The answer to a MOBI_REG_UE_VALIDATED transfer must include the available PDU session contexts (only in the rejected items 31, 46, 84)."
+   "For MOBI_REG_UE_VALIDATED the source AMF must answer with a UE context that includes the available PDU session contexts."
   ],
   "out": null,
   "failed": 0
@@ -8713,157 +8757,157 @@
     "digest": "26aed837b44c41720c00",
     "match": true,
     "observable": true,
-    "why": "The target AMF may take over the analytics subscriptions."
+    "why": "The target AMF may take over the analytics subscriptions received."
    },
    "FiveG.Amf.analyticsNotTakenOverAreListed": {
     "digest": "8ed92dce1ccfd635754a",
     "match": true,
     "observable": true,
-    "why": "The target AMF shall list the analytics subscriptions it does not take over in analyticsNotUsedList."
+    "why": "Analytics subscriptions that the target AMF does not take over shall be listed in analyticsNotUsedList."
    },
    "FiveG.Amf.contextAnswersHaveTheirContent": {
     "digest": "dbf04f5f52b9c4dbaefe",
     "match": true,
     "observable": true,
-    "why": "The 201 answer carries a Location header and the created UE context."
+    "why": "A 201 answer carries a Location header and the created UE context with its mandatory attributes."
    },
    "FiveG.Amf.contextFailureHasAListedCode": {
     "digest": "b55e44dfa92f5b5747d6",
     "match": true,
     "observable": true,
-    "why": "On failure or redirection one of the codes of Table 6.1.3.2.3.1-3 shall be returned."
+    "why": "On failure or redirection a code listed in Table 6.1.3.2.3.1-3 or a mandatory code of TS 29.500 is returned."
    },
    "FiveG.Amf.contextFailureIsExplained": {
     "digest": "ce46b66b73e6d585b51c",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx answer carries a UeContextCreateError whose ProblemDetails has a cause from Table 6.1.3.2.3.1-3."
+    "why": "A 4xx or 5xx answer to CreateUEContext must carry a UeContextCreateError whose ProblemDetails has a listed cause."
    },
    "FiveG.Amf.contextHasItsOnboardingAndTimers": {
     "digest": "7fbed63572db4486b22b",
     "match": true,
     "observable": true,
-    "why": "The UE context shall contain the SNPN onboarding indication and the running inactivity timers."
+    "why": "The CreateUEContext request must carry the SNPN onboarding indication and the running slice deregistration inactivity timers."
    },
    "FiveG.Amf.contextHasItsPolicies": {
     "digest": "5b888c48cb5e85f5b010",
     "match": true,
     "observable": true,
-    "why": "The source AMF shall send the AM and UE policy indicators, the stored UE policy container and the AM policy information with the configured timer values."
+    "why": "The source AMF shall send the AM and UE policy indications, the stored UE policy container and the AM policy information with the configured timer values."
    },
    "FiveG.Amf.contextHasItsSubscriptions": {
     "digest": "7afe1963a1974b39f9fa",
     "match": true,
     "observable": true,
-    "why": "The UE context in the request shall contain analytics subscriptions (ASUC) and event subscriptions of the UE or its group."
+    "why": "The context must carry the analytics subscriptions under ASUC and the event subscriptions of the UE or of its groups."
    },
    "FiveG.Amf.contextHasItsTraceData": {
     "digest": "b914c9a759d4401c0b37",
     "match": true,
     "observable": true,
-    "why": "The UE context shall contain the trace parameters when signalling based trace is active."
+    "why": "The context must contain the trace data when signalling based trace is active."
    },
    "FiveG.Amf.contextMovesWithItsParts": {
-    "digest": "a8e12b50dda13a34d5bc",
+    "digest": "1469a5eb4d0c9c0a6f68",
     "match": false,
     "observable": true,
-    "why": "The first MOBI_REG case makes the source AMF give every MM and PDU session context it has, but the clause lets it give only the 3GPP contexts when the N2 interface for non-3GPP access cannot be relocated, so the rule is stronger than the text."
+    "why": "The rule drops the successful integrity check that the transfer clauses require before the contexts are given for INIT_REG and MOBI_REG, so it demands contexts where the source AMF must refuse."
    },
    "FiveG.Amf.contextOperationsHaveTheirOccasion": {
     "digest": "980884d964cea2ba7d58",
     "match": true,
     "observable": true,
-    "why": "CreateUEContext is invoked when the source AMF cannot serve the UE and selects a target AMF during an N2 handover."
+    "why": "The source AMF creates the context in the target AMF with CreateUEContext when it cannot serve the UE and selects a target AMF during the N2 handover."
    },
    "FiveG.Amf.contextRequestsHaveTheirContent": {
     "digest": "b8c6285b3aec9ee14a85",
     "match": true,
     "observable": true,
-    "why": "The PUT content shall be a UeContextCreateData including the N2 notification callback URI."
+    "why": "The PUT content must be a UeContextCreateData with its mandatory attributes, including the N2 notification callback URI."
    },
    "FiveG.Amf.contextRequestsHaveTheirMethodAndUri": {
     "digest": "90589e30414317d2db80",
     "match": true,
     "observable": true,
-    "why": "The consumer shall use PUT on the Individual UeContext URI."
+    "why": "CreateUEContext uses PUT on the Individual ueContext resource."
    },
    "FiveG.Amf.contextSuccessHasItsCode": {
     "digest": "baff7aa8a4e170ce3b0a",
     "match": true,
     "observable": true,
-    "why": "The target AMF responds 201 Created on success."
+    "why": "Success of CreateUEContext is answered with 201 Created."
    },
    "FiveG.Amf.failedHandoverHasItsCause": {
     "digest": "d1bd82b40293e84736aa",
     "match": true,
     "observable": true,
-    "why": "The cause shall be HANDOVER_FAILURE when all PDU sessions failed."
+    "why": "When all the PDU sessions failed, the cause in the error attribute shall be HANDOVER_FAILURE."
    },
    "FiveG.Amf.groupDetailsFitTheUe": {
     "digest": "a6d5bae3a8616d7903c1",
     "match": true,
     "observable": true,
-    "why": "Group event subscriptions in the UE context shall carry the event details of this UE."
+    "why": "The event subscriptions put in the context for a group shall carry the details that apply to this UE."
    },
    "FiveG.Amf.groupIsNotSubscribedTwice": {
     "digest": "4aeafa81ba7b3f208285",
     "match": true,
     "observable": true,
-    "why": "No event subscription shall be created when one already exists for the group Id, URI and correlation Id."
+    "why": "No event subscription is created for a group when one exists with the same identity, URI and correlation identity."
    },
    "FiveG.Amf.groupSubscriptionOutlivesItsUes": {
     "digest": "e2963c855940d30e115c",
     "match": true,
     "observable": true,
-    "why": "The source AMF shall not delete the group subscription until it expires."
+    "why": "The source AMF shall not delete the group subscription before it expires when the last UE context of the group leaves."
    },
    "FiveG.Amf.inactivityTimersShouldGoOn": {
     "digest": "23ec2d359e33099a4051",
     "match": true,
-    "observable": false,
-    "why": "The target AMF should resume the inactivity timers for allowed slices; this shows in no traffic."
+    "observable": true,
+    "why": "The target AMF should resume the received slice deregistration inactivity timers for allowed slices."
    },
    "FiveG.Amf.movedEventSubscriptionsAreCreated": {
     "digest": "84f83675d1574d051fe7",
     "match": true,
     "observable": true,
-    "why": "The target AMF shall create the event subscriptions, take the UE details into account and allocate and send new subscription Ids."
+    "why": "The target AMF shall create the transferred event subscriptions, take the UE details into account and handle new subscription identities as the clause says."
    },
    "FiveG.Amf.movedSubscriptionsMayBeAuthorized": {
     "digest": "0c2d4f5488b04fc2c7bf",
     "match": true,
     "observable": true,
-    "why": "The target AMF may authorize the transferred subscriptions and may consider those without a valid token not authorized."
+    "why": "The target AMF may authorize the transferred subscriptions and by local policy consider those without a valid token not authorized."
    },
    "FiveG.Amf.newPcfIsTold": {
     "digest": "0ccd10de3344bf6053c9",
     "match": true,
     "observable": true,
-    "why": "The target AMF shall set pcfReselectedInd to true when it selects a new PCF for the AM policy."
+    "why": "The target AMF shall set pcfReselectedInd to true when it selects another PCF for the AM policy."
    },
    "FiveG.Amf.oldAmPolicyAssociationEnds": {
     "digest": "adc93ba5c3b57a417db8",
     "match": true,
     "observable": true,
-    "why": "When pcfReselectedInd is true the source AMF shall terminate the AM Policy Association to the old PCF."
+    "why": "If pcfReselectedInd is true, the source AMF shall terminate the AM policy association to the old PCF."
    },
    "FiveG.Amf.onboardedUeMayBeTimed": {
     "digest": "84ed7fe3319711008dbc",
     "match": true,
     "observable": false,
-    "why": "The target AMF may start a timer to deregister an onboarding UE; a timer start shows in no traffic."
+    "why": "The target AMF may start an implementation specific timer for an onboarding registered UE, which leaves nothing in the traffic."
    },
    "FiveG.Amf.onboardingNeedsATargetThatSupportsIt": {
     "digest": "9a9e7372e3039faf853e",
     "match": true,
-    "observable": false,
-    "why": "The target AMF shall support SNPN onboarding when the UE is registered for onboarding; a capability shows in no traffic."
+    "observable": true,
+    "why": "The target AMF shall support SNPN onboarding when the UE is registered for onboarding in an SNPN."
    },
    "FiveG.Amf.onlyOnboardedUesAreTimed": {
     "digest": "cd48c6b32be4dd2934c2",
     "match": true,
     "observable": false,
-    "why": "The onboarding timer is tied to a context with the SNPN onboarding indication; a timer start shows in no traffic."
+    "why": "The onboarding timer is allowed only when the SNPN onboarding indication was received; an implementation specific timer leaves nothing in the traffic."
    },
    "FiveG.Amf.policyInformationIsStored": {
     "digest": "5b4647d6c321753ed94c",
@@ -8875,48 +8919,48 @@
     "digest": "88f43510062a8a0f3e0b",
     "match": true,
     "observable": true,
-    "why": "The UeContextCreateError includes the NGAP cause if available and the failure container if received and the source supports NPN."
+    "why": "The error body includes the NGAP cause if available and the Target to Source Failure Transparent Container if received and the source AMF supports NPN."
    },
    "FiveG.Amf.srvccDataAreInTheRequest": {
     "digest": "3368eb2c6362898ef28f",
     "match": true,
     "observable": true,
-    "why": "For a UE supporting 5G-SRVCC the request shall include MS Classmark 2, STN-SR, C-MSISDN and the codec list, if available."
+    "why": "For a UE that supports 5G-SRVCC the source AMF shall include MS Classmark 2, STN-SR, C-MSISDN and the supported codec list when available."
    },
    "FiveG.Amf.traceGoesOn": {
     "digest": "b14ae3224ad509e26f7d",
     "match": true,
     "observable": true,
-    "why": "The target AMF starts tracing, and the UDM trace requirements supersede those received."
+    "why": "The target AMF starts tracing with the received parameters and the UDM trace requirements supersede them."
    },
    "FiveG.Amf.unauthorizedSubscriptionIsNotActive": {
     "digest": "7ff02b822c1acf1ebe57",
     "match": true,
     "observable": true,
-    "why": "Unauthorized transferred subscriptions shall not be regarded active."
+    "why": "Transferred subscriptions that were not authorized shall not be regarded active."
    },
    "FiveG.Amf.unauthorizedSubscriptionIsReported": {
     "digest": "9480cd26f3211c685adb",
     "match": true,
     "observable": true,
-    "why": "The target AMF supporting STEN shall notify SUBSCRIPTION_NOT_AUTHORIZED when asked."
+    "why": "With STEN and a requested termination notification, the target AMF shall notify SUBSCRIPTION_NOT_AUTHORIZED."
    },
    "FiveG.Amf.unsupportedSessionsAreReleased": {
     "digest": "628ea0af8cf5eb3799af",
     "match": true,
     "observable": true,
-    "why": "The source AMF shall release the PDU sessions not supported by the target AMF."
+    "why": "The source AMF shall release the PDU sessions that were not transferred because the target AMF does not support them."
    },
    "FiveG.Amf.unusedAnalyticsMayEnd": {
     "digest": "841ce672d6796b03d1be",
     "match": true,
     "observable": true,
-    "why": "Here the source AMF may unsubscribe the analytics subscriptions in analyticsNotUsedList."
+    "why": "The source AMF may unsubscribe the analytics subscriptions listed in analyticsNotUsedList."
    }
   },
   "missing": [
-   "The source AMF must transfer the complete UE context with both access types when the UE is registered over both and the target PLMN is the source PLMN (only in the rejected items 31, 46, 84).",
-   "The source AMF must transfer only the UE context for 3GPP access when the N2 interface for non-3GPP access cannot be relocated to the target AMF (only in the rejected items 31, 46, 84)."
+   "The source AMF must transfer the complete UE context of both access types when the UE is registered for both and the target PLMN is the source PLMN.",
+   "The source AMF must transfer only the UE context of 3GPP access when the N2 interface for non-3GPP access cannot be relocated to the target AMF."
   ],
   "out": null,
   "failed": 0
@@ -9398,65 +9442,71 @@
     "digest": "b32ff96401ac7d9726a8",
     "match": true,
     "observable": true,
-    "why": "With a notification URI given, the AMF shall notify in the four listed failure cases."
+    "why": "With a notification URI given, the AMF shall notify when the paging or NAS notification failed, the non-3GPP session may not move, the UE rejected the page or the N1 delivery failed."
+   },
+   "FiveG.Amf.failedTransferIsToldWithAKnownCause": {
+    "digest": "d3f629569ce0701e34f0",
+    "match": true,
+    "observable": true,
+    "why": "The cause must be one of the values that clause 6.1.5.6.3.1 lists."
    },
    "FiveG.Amf.failureNoticeHasItsCause": {
     "digest": "36ced3fd4e6eee86f915",
     "match": true,
     "observable": true,
-    "why": "The AMF shall include the transfer cause in the notification."
+    "why": "The AMF shall include the N1/N2 message transfer cause in the body."
    },
    "FiveG.Amf.failureNoticeIsAcknowledged": {
     "digest": "5a98c0e66be86b43bf43",
     "match": true,
     "observable": true,
-    "why": "The consumer shall respond 204 No Content."
+    "why": "The consumer answers the notification with 204 No Content."
    },
    "FiveG.Amf.failureNoticeMayAddTimes": {
     "digest": "e5bec21fb8cc9daccd12",
     "match": true,
     "observable": true,
-    "why": "The AMF may include retryAfter, and maxWaitingTime after a failed paging with extBufSupport true."
+    "why": "The AMF may add retryAfter, and maxWaitingTime when the paging failed and extBufSupport was true."
    },
    "FiveG.Amf.failureNoticeNamesItsTransfer": {
     "digest": "3015ee85d612108cd3bf",
     "match": true,
     "observable": true,
-    "why": "The notification shall carry the Location URI of the transfer answer if any, otherwise a dummy URI."
+    "why": "The body carries the N1N2MessageTransfer resource URI returned earlier, or a dummy URI when none was returned."
    },
    "FiveG.Amf.notifiedConsumerForgetsTheUri": {
     "digest": "432896992f9601c3a461",
     "match": true,
-    "observable": false,
-    "why": "The consumer shall delete the stored representation of the URI on receiving the notification; this shows in no traffic."
+    "observable": true,
+    "why": "The consumer shall delete the stored N1N2MessageTransfer resource URI on receiving the notification; a later use of it would show a breach."
    },
    "FiveG.Amf.refusedFailureNoticeHasAListedCode": {
     "digest": "827daf8690c4a1c617da",
     "match": true,
     "observable": true,
-    "why": "On failure or redirection one of the codes of Table 6.1.5.6.3.1-2 shall be returned."
+    "why": "On failure or redirection the consumer returns a code of Table 6.1.5.6.3.1-2 or a mandatory code of TS 29.500."
    },
    "FiveG.Amf.refusedFailureNoticeIsExplained": {
     "digest": "28f7cae808d4d5a73a5e",
     "match": true,
     "observable": true,
-    "why": "Failure answers carry the body the table gives, a ProblemDetails for the mandatory 4xx/5xx codes."
+    "why": "A 4xx or 5xx answer to the notification carries the ProblemDetails body that the table asks for."
    },
    "FiveG.Amf.ueMessageRequestsHaveTheirMethodAndUri": {
     "digest": "119b6d1bc94be4bad825",
     "match": true,
     "observable": true,
-    "why": "The notification shall use POST on the callback URI given by the consumer."
+    "why": "The failure notification is a POST on the notification URI that the consumer gave in N1N2MessageTransfer."
    },
    "FiveG.Amf.waitingTimeNeedsExtendedBuffering": {
     "digest": "6a9af562339eb43c344b",
     "match": true,
     "observable": true,
-    "why": "maxWaitingTime is allowed only after a failed paging with extBufSupport true, which excludes it otherwise."
+    "why": "maxWaitingTime is allowed only when the AMF paged the UE, the paging failed and extBufSupport was true, so it is excluded otherwise."
    }
   },
   "missing": [
-   "The cause of the notification must take one of the values that clause 6.1.5.6.3.1 allows; item 188 only checks that a cause is present."
+   "The AMF sends the failure notification only when the consumer gave a notification URI and one of the listed failures happened; no item objects to a notification sent otherwise."
   ],
   "out": null,
   "failed": 0
@@ -9568,48 +9618,52 @@
     "digest": "dc0572df1d53465c437f",
     "match": true,
     "observable": true,
-    "why": "A 204 answer to the notification must have an empty body."
+    "why": "On success with 204 the response content shall be empty."
    },
    "FiveG.Amf.messageNoticesAreAcknowledged": {
     "digest": "c3276426416ecdba1e16",
     "match": true,
     "observable": true,
-    "why": "Success is 204, or 200 with secondary RAT usage data for N2InfoNotify from the other source."
+    "why": "Success is answered with 204, or for N2InfoNotify with 200 and N2InfoNotificationRspData where the table allows it."
    },
    "FiveG.Amf.messageNoticesAreSentToTheirUri": {
     "digest": "a465fc568320145a551c",
     "match": true,
     "observable": true,
-    "why": "The AMF must POST the notification to the notification URI given at subscription."
+    "why": "The notifications are POSTed to the notification URI given at subscription."
    },
    "FiveG.Amf.messageNoticesHaveTheirContent": {
     "digest": "04ef541e8cc37558e97d",
     "match": true,
     "observable": true,
-    "why": "The request must carry an N1MessageNotification with the N1 message container and its content."
+    "why": "The N1MessageNotify body must carry the N1 message, and the N2InfoNotify body the subscription identity and the N2 information."
    },
    "FiveG.Amf.messagesArePassedOnInTheirProcedures": {
     "digest": "db0c4d0f00adf44806ef",
+    "match": false,
+    "observable": true,
+    "why": "The clause only lists the procedures that use the operation and obliges nothing; in a registration with AMF re-allocation the message may also be rerouted through the access network."
+   },
+   "FiveG.Amf.noticeHasTheClassSubscribedTo": {
+    "digest": "ee7eddc972271a0f50b0",
     "match": true,
     "observable": true,
-    "why": "The AMF notifies the N1 message received from the UE with N1MessageNotify in the listed procedures (and N2 information with N2InfoNotify)."
+    "why": "The notified N1 message, or N2 information, is of the class that was subscribed to."
    },
    "FiveG.Amf.refusedMessageNoticeHasAListedCode": {
     "digest": "f7922245aba082b20bb1",
     "match": true,
     "observable": true,
-    "why": "The failure status code must be one of Table 6.1.5.4.3.1-3."
+    "why": "On failure or redirection the status code must be one listed in the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.refusedMessageNoticeIsExplained": {
     "digest": "0e3163efecf1a46b381b",
     "match": true,
     "observable": true,
-    "why": "A failure answer must carry a ProblemDetails whose cause is one of the listed application errors."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails, the table listing no particular cause."
    }
   },
-  "missing": [
-   "The N1 message notified must be the subscribed one, of the N1 message class the consumer subscribed to; no item checks the class against the subscription."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -9826,48 +9880,52 @@
     "digest": "dc0572df1d53465c437f",
     "match": true,
     "observable": true,
-    "why": "A 204 answer must have an empty body."
+    "why": "On success with 204 the response content shall be empty."
    },
    "FiveG.Amf.messageNoticesAreAcknowledged": {
     "digest": "c3276426416ecdba1e16",
     "match": true,
     "observable": true,
-    "why": "Success is 204, or 200 with secondary RAT usage data in the handover case."
+    "why": "Success is answered with 204, or with 200 and N2InfoNotificationRspData where the table allows it."
    },
    "FiveG.Amf.messageNoticesAreSentToTheirUri": {
     "digest": "a465fc568320145a551c",
     "match": true,
     "observable": true,
-    "why": "The AMF must POST the notification to the n2NotifyCallbackUri given at subscription."
+    "why": "The N2 notification is POSTed to the n2NotifyCallbackUri given at subscription."
    },
    "FiveG.Amf.messageNoticesHaveTheirContent": {
     "digest": "04ef541e8cc37558e97d",
     "match": true,
     "observable": true,
-    "why": "The request must carry an N2InformationNotification with the subscription ID and, except for handover completion, the N2 information container."
+    "why": "The N2InformationNotification carries the subscription identity and the subscribed N2 information."
    },
    "FiveG.Amf.messagesArePassedOnInTheirProcedures": {
     "digest": "db0c4d0f00adf44806ef",
+    "match": false,
+    "observable": true,
+    "why": "The clause only lists the procedures that use the operation and obliges nothing; in a registration with AMF re-allocation the message may also be rerouted through the access network."
+   },
+   "FiveG.Amf.noticeHasTheClassSubscribedTo": {
+    "digest": "ee7eddc972271a0f50b0",
     "match": true,
     "observable": true,
-    "why": "The AMF notifies N2 information with N2InfoNotify in the three listed procedures."
+    "why": "The N2 information notified is of the class subscribed to."
    },
    "FiveG.Amf.refusedMessageNoticeHasAListedCode": {
     "digest": "f7922245aba082b20bb1",
     "match": true,
     "observable": true,
-    "why": "The failure status code must be one of Table 6.1.5.5.3.1-3."
+    "why": "On failure or redirection the status code must be one listed in the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.refusedMessageNoticeIsExplained": {
     "digest": "0e3163efecf1a46b381b",
     "match": true,
     "observable": true,
-    "why": "A failure answer must carry a ProblemDetails with a listed cause."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails."
    }
   },
-  "missing": [
-   "The N2 information notified must be the one the consumer subscribed to, of the subscribed N2 information class; no item checks the class against the subscription."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -10272,46 +10330,50 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.Amf.laterTimingResponseHasItsPlace": {
+    "digest": "128f958d70c6ce92475b",
+    "match": true,
+    "observable": true,
+    "why": "The later information is carried in the TssRspPerNgran of the NonUeN2InfoNotify."
+   },
    "FiveG.Amf.laterTimingResponsesAreNotified": {
     "digest": "d76ee6f5c47a8c3920f7",
     "match": true,
     "observable": true,
-    "why": "Later failures or responses with criticality diagnostics go to the subscribed TSCTSF in NonUeN2InfoNotify."
+    "why": "After the 200, further failures or responses with criticality diagnostics that need to reach a subscribed TSCTSF shall be sent in NonUeN2InfoNotify."
    },
    "FiveG.Amf.nonUeTransferFitsItsProcedure": {
     "digest": "756e2d3beb348bc3e048",
     "match": true,
     "observable": true,
-    "why": "The TSS request must carry the Timing Synchronization Status Request, class TSS and nfId."
+    "why": "The TSS request carries the class TSS, the Timing Synchronization Status Request and the nfId of the consumer, like the other procedures with their contents."
    },
    "FiveG.Amf.nonUeTransferHasItsOccasions": {
     "digest": "597de6dfd49a55518a56",
     "match": true,
     "observable": true,
-    "why": "A TSCTSF shall invoke the transfer for clock quality reporting control information."
+    "why": "A TSCTSF shall invoke NonUeN2MessageTransfer to transfer the clock quality reporting control information, as the other cases do in their clauses."
    },
    "FiveG.Amf.timingAnswerMayTellTheFailures": {
     "digest": "a2a221f6bce1eecabba0",
     "match": true,
     "observable": true,
-    "why": "The 200 answer may carry TssRspPerNgran entries in the listed cases."
+    "why": "The 200 answer may carry tssRspPerNgranList when a RAN node failed, answered with criticality diagnostics or could not be reached."
    },
    "FiveG.Amf.timingAnswerTellsNoOtherResponse": {
     "digest": "1762aca4efe05a0d0159",
     "match": true,
     "observable": true,
-    "why": "The list of TssRspPerNgran is allowed only in the listed cases, so it is absent otherwise."
+    "why": "The list of TssRspPerNgran is allowed only for failures, criticality diagnostics or unreachable nodes, so it is excluded otherwise."
    },
    "FiveG.Amf.warningAndTimingNameTheirNodes": {
     "digest": "b6b3a04e7ea54abc79e8",
     "match": true,
     "observable": true,
-    "why": "The TSS request must carry a list of TAIs or of NG-RAN node IDs."
+    "why": "A TSS transfer names its targets by a list of TAIs or of NG-RAN node identities, and a PWS one by globalRanNodeList or ratSelector, as clauses 5.2.2.4.1.7 and 5.2.2.4.1.3 say."
    }
   },
-  "missing": [
-   "The further information sent to the TSCTSF after the 200 answer must be carried in TssRspPerNgran; no item requires that place."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -10376,31 +10438,25 @@
     "digest": "05b666d029db6bf7b48f",
     "match": true,
     "observable": true,
-    "why": "Only a duplicate (same consumer, same class) may be removed, so other subscriptions must stay."
-   },
-   "FiveG.Amf.singleConsumerIsNotNamed": {
-    "digest": "d5577c13e72ff3b2de61",
-    "match": false,
-    "observable": true,
-    "why": "Neither the clause nor Table 6.1.6.2.10-1 forbids nfId with a single CBCF/PWS-IWF; the table allows it for PWS in any case."
+    "why": "Only a duplicate, from the same consumer for the same class, may be removed, so other subscriptions are kept."
    },
    "FiveG.Amf.warningInformationIsSubscribedTo": {
     "digest": "ec64bbd59c4cee9c01dd",
     "match": true,
     "observable": true,
-    "why": "A CBCF or PWS-IWF shall invoke NonUeN2InfoSubscribe for the PWS classes."
+    "why": "A CBCF or PWS-IWF shall invoke NonUeN2InfoSubscribe to be notified of the PWS, PWS-BCAL or PWS-RF classes."
    },
    "FiveG.Amf.warningSubscriptionMayNameItsConsumer": {
     "digest": "82cd38ca53d5c2455dab",
     "match": true,
     "observable": true,
-    "why": "The request may carry the consumer NF instance ID when several CBCF/PWS-IWF are deployed."
+    "why": "The subscription may carry the NF instance identity of the consumer when more than one CBCF or PWS-IWF is deployed."
    },
    "FiveG.Amf.warningSubscriptionsMayBeKeptApart": {
     "digest": "c06fc576ba6f9229ade7",
     "match": true,
     "observable": true,
-    "why": "The AMF may store the NF instance ID, use it to check the subscription on a transfer, and remove duplicates."
+    "why": "The AMF may store the NF instance identity, use it to check the subscriber of a transfer, and remove an older subscription of the same consumer for the same class."
    }
   },
   "missing": [],
@@ -10456,48 +10512,52 @@
     "digest": "0d47611abf09121a545d",
     "match": true,
     "observable": true,
-    "why": "A 204 answer must have an empty body."
+    "why": "On success with 204 the response content shall be empty."
    },
    "FiveG.Amf.nonUeInformationIsNotified": {
     "digest": "edb6f564b3bfff7efa27",
     "match": true,
     "observable": true,
-    "why": "The AMF notifies subscribed non-UE N2 information received from the 5G-AN with NonUeN2InfoNotify."
+    "why": "The AMF notifies a subscribed consumer of the non-UE N2 information received from the access network."
    },
    "FiveG.Amf.nonUeNoticeHasItsInformation": {
     "digest": "70dd140ae451bc0c0343",
     "match": true,
     "observable": true,
-    "why": "The request carries an N2InformationNotification with subscription ID and container, NRPPa for location and PWS information for warnings."
+    "why": "The N2InformationNotification carries the subscription identity and the subscribed N2 information."
    },
    "FiveG.Amf.nonUeNoticeIsAcknowledged": {
     "digest": "7ae6338d40b1386e25a7",
     "match": true,
     "observable": true,
-    "why": "Success is 204 No Content."
+    "why": "The consumer answers the notification with 204 No Content."
    },
    "FiveG.Amf.nonUeRequestsHaveTheirMethodAndUri": {
     "digest": "40d6b0a8b20bb38a80fd",
     "match": true,
     "observable": true,
-    "why": "The AMF must POST the notification to the URI given in NonUeN2InfoSubscribe."
+    "why": "The notification is a POST on the N2Info notification URI given with NonUeN2InfoSubscribe."
+   },
+   "FiveG.Amf.noticeHasTheClassSubscribedTo": {
+    "digest": "ee7eddc972271a0f50b0",
+    "match": true,
+    "observable": true,
+    "why": "The N2 information notified is of the class that was subscribed to."
    },
    "FiveG.Amf.refusedNonUeNoticeHasAListedCode": {
     "digest": "052ca7d7a0af385260c3",
     "match": true,
     "observable": true,
-    "why": "The failure status code must be one of Table 6.1.5.3.3.1-3."
+    "why": "On failure or redirection the status code must be one listed in the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.refusedNonUeNoticeIsExplained": {
     "digest": "29a84dba48c95c6a45d4",
     "match": true,
     "observable": true,
-    "why": "A failure answer must carry a ProblemDetails with a listed cause."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails."
    }
   },
-  "missing": [
-   "The non-UE N2 information notified must be of the class the consumer subscribed to; no item checks it against the subscription."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -10616,49 +10676,49 @@
     "digest": "7611d1af7bb173def08d",
     "match": true,
     "observable": true,
-    "why": "A 201 answer must carry the Location header; a 200 to PUT carries the subscription representation."
+    "why": "A successful creation carries a Location header with the 201."
    },
    "FiveG.Amf.amfStatusOperationsHaveTheirUse": {
     "digest": "bef3b4ec07a0c6980964",
     "match": true,
     "observable": true,
-    "why": "The consumer uses the status operations for their purposes."
+    "why": "A consumer subscribes to the status changes of the AMF with this operation, as the clause describes."
    },
    "FiveG.Amf.amfStatusRequestsHaveTheirContent": {
-    "digest": "8f3215e8cedd0ee13f2f",
-    "match": false,
+    "digest": "f1fd8edbf083ee1a710d",
+    "match": true,
     "observable": true,
-    "why": "It requires guamiList in every AMFStatusChangeSubscribe, but Table 6.1.6.2.2-1 says it shall be absent for a subscription to all GUAMIs."
+    "why": "The subscription carries the GUAMIs of interest and the callback URI, and the notification the GUAMIs with their status change."
    },
    "FiveG.Amf.amfStatusRequestsHaveTheirMethodAndUri": {
     "digest": "6f0ae032c28b7d8e9a2d",
     "match": true,
     "observable": true,
-    "why": "Creation is a POST on the subscriptions collection URI (and the other operations on theirs)."
+    "why": "Creation is a POST on the subscriptions collection, with the other status operations on their own resources."
    },
    "FiveG.Amf.amfStatusSuccessHasItsCode": {
     "digest": "34d855b77bfb9e687c3d",
     "match": true,
     "observable": true,
-    "why": "Success codes are 201 for creation, 200/204 for replacement, 204 for unsubscription and notification."
+    "why": "The success codes are 201 for creation, 200 or 204 for replacement, and 204 for removal and for the notification."
    },
    "FiveG.Amf.consumerIsReadyForTheStatus": {
     "digest": "2a2281d953fd50d71c28",
     "match": true,
     "observable": true,
-    "why": "The consumer shall be prepared to receive notifications at its callback URI."
+    "why": "The consumer shall be prepared to receive the notifications at the callback URI of its subscription."
    },
    "FiveG.Amf.failedStatusRequestHasAListedCode": {
     "digest": "cc0761db47914d6bf9ea",
     "match": true,
     "observable": true,
-    "why": "The failure status code must be one of the listed table."
+    "why": "On failure or redirection the status code must be one listed in the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.failedStatusRequestIsExplained": {
     "digest": "1bf512ee679f32d225c8",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx answer carries a ProblemDetails with a listed cause."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails with a listed cause."
    }
   },
   "missing": [],
@@ -10674,61 +10734,61 @@
     "digest": "7611d1af7bb173def08d",
     "match": true,
     "observable": true,
-    "why": "A 200 answer to PUT carries the representation of the replaced subscription."
+    "why": "A 200 carries the representation of the replaced subscription."
    },
    "FiveG.Amf.amfStatusOperationsHaveTheirUse": {
     "digest": "bef3b4ec07a0c6980964",
     "match": true,
     "observable": true,
-    "why": "The consumer uses the status operations for their purposes."
+    "why": "A consumer updates its subscription with a PUT of AMFStatusChangeSubscribe, as the clause describes."
    },
    "FiveG.Amf.amfStatusRequestsHaveTheirContent": {
-    "digest": "8f3215e8cedd0ee13f2f",
-    "match": false,
+    "digest": "f1fd8edbf083ee1a710d",
+    "match": true,
     "observable": true,
-    "why": "It requires guamiList in every AMFStatusChangeSubscribe, but Table 6.1.6.2.2-1 says it shall be absent for a subscription to all GUAMIs."
+    "why": "The PUT carries a whole SubscriptionData with its mandatory amfStatusUri."
    },
    "FiveG.Amf.amfStatusRequestsHaveTheirMethodAndUri": {
     "digest": "6f0ae032c28b7d8e9a2d",
     "match": true,
     "observable": true,
-    "why": "Replacement uses PUT on the individual subscription URI."
+    "why": "Replacement is a PUT on the Individual subscription resource."
    },
    "FiveG.Amf.amfStatusSuccessHasItsCode": {
     "digest": "34d855b77bfb9e687c3d",
     "match": true,
     "observable": true,
-    "why": "Success of the replacement is 200 or 204."
+    "why": "Replacement succeeds with 200, or 204 when the AMF accepts the representation entirely."
    },
    "FiveG.Amf.failedStatusRequestHasAListedCode": {
     "digest": "cc0761db47914d6bf9ea",
     "match": true,
     "observable": true,
-    "why": "The failure status code must be one of Table 6.1.3.7.3.2-3."
+    "why": "On failure or redirection the status code must be one listed in the table or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.failedStatusRequestIsExplained": {
     "digest": "1bf512ee679f32d225c8",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx answer must carry a ProblemDetails with a listed cause."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails with a listed cause."
    },
    "FiveG.Amf.partialReplacementIsShown": {
     "digest": "bfeb1120adeb948f9516",
     "match": true,
     "observable": true,
-    "why": "Unless it accepts the data entirely (204 allowed), the AMF must answer 200."
+    "why": "When the AMF does not accept the representation entirely, 204 is not allowed and 200 with the replaced resource is returned."
    },
    "FiveG.Amf.statusSubscriptionIsReplacedWhole": {
     "digest": "07e615bea4b9d6fffece",
     "match": true,
     "observable": true,
-    "why": "The update replaces the whole subscription data."
+    "why": "The update shall replace the whole subscription data."
    },
    "FiveG.Amf.wholeReplacementMayHaveNoContent": {
     "digest": "63b1fdbb1ae172fe5523",
     "match": true,
     "observable": true,
-    "why": "The AMF may answer 204 when it accepts the new data entirely."
+    "why": "204 may be returned when the AMF accepts the new representation entirely."
    }
   },
   "missing": [],
@@ -10793,52 +10853,52 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Amf.amfStatusRequestsHaveTheirContent": {
-    "digest": "8f3215e8cedd0ee13f2f",
-    "match": false,
+    "digest": "f1fd8edbf083ee1a710d",
+    "match": true,
     "observable": true,
-    "why": "It requires guamiList in every AMFStatusChangeSubscribe, but Table 6.1.6.2.2-1 says it shall be absent for a subscription to all GUAMIs."
+    "why": "The notification carries the GUAMIs and their status change."
    },
    "FiveG.Amf.amfStatusRequestsHaveTheirMethodAndUri": {
     "digest": "6f0ae032c28b7d8e9a2d",
     "match": true,
     "observable": true,
-    "why": "The notification is a POST to the callback URI of the subscription."
+    "why": "The notification is a POST on the callback URI given in the subscription."
    },
    "FiveG.Amf.amfStatusSuccessHasItsCode": {
     "digest": "34d855b77bfb9e687c3d",
     "match": true,
     "observable": true,
-    "why": "The consumer answers 204 on success."
+    "why": "The consumer answers the notification with 204 No Content."
    },
    "FiveG.Amf.everySubscriberLearnsTheStatus": {
     "digest": "87faaa9bd9e367b1f9ff",
     "match": true,
     "observable": true,
-    "why": "The AMF notifies each subscribed consumer of a status change of a subscribed GUAMI."
+    "why": "Each subscribed consumer is notified of a status change of the GUAMIs it subscribed to."
    },
    "FiveG.Amf.failedStatusRequestHasAListedCode": {
     "digest": "cc0761db47914d6bf9ea",
     "match": true,
     "observable": true,
-    "why": "The failure status code must be one of Table 6.1.5.2.3.1-2."
+    "why": "On failure or redirection the consumer returns a code listed in Table 6.1.5.2.3.1-2 or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.failedStatusRequestIsExplained": {
     "digest": "1bf512ee679f32d225c8",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx answer must carry a ProblemDetails with a listed cause."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails with a listed cause."
    },
    "FiveG.Amf.statusIsOfAGuamiAskedFor": {
     "digest": "7ee55a02054cb3dd7517",
     "match": true,
     "observable": true,
-    "why": "The notified GUAMIs are those indicated by the consumer at subscription."
+    "why": "The GUAMIs notified are those that the consumer indicated in its subscription."
    },
    "FiveG.Amf.targetAmfIsNamedWithoutUdsf": {
     "digest": "7b4448f8e5b22c59de5c",
     "match": true,
     "observable": true,
-    "why": "Without UDSF the target AMF name is included (targetAmfRemoval or targetAmfFailure)."
+    "why": "Without UDSF the notification names the target AMF that is to serve the users of the GUAMIs."
    }
   },
   "missing": [],
@@ -10976,19 +11036,25 @@
     "digest": "3856b60249581e21caba",
     "match": true,
     "observable": true,
-    "why": "Changes of location, time zone, access type, registration state and connection state are reported when the AMF becomes aware of them."
+    "why": "With continuous reporting the AMF reports the changes of location, time zone, access types, registration state and connection state it becomes aware of."
    },
    "FiveG.Amf.continuousReportsShouldBeAskedFor": {
     "digest": "19d07b4d6d1ab923b856",
     "match": true,
     "observable": true,
-    "why": "Continuous Report should be requested for Presence-In-AOI and UE Reachability Status Change unless only the current state is needed."
+    "why": "Continuous Report should be requested for the presence in an area and for UE Reachability Status Change unless only the current state is needed."
    },
    "FiveG.Amf.countIsTheOneAskedFor": {
     "digest": "b4748d1b6cd16d733761",
     "match": true,
     "observable": true,
-    "why": "For UEs-In-Area the count uses Last Known Location with the immediateFlag and an active search by Current Location without it."
+    "why": "The UEs in the area are counted by last known location with the immediateFlag and by an active search otherwise."
+   },
+   "FiveG.Amf.crossingOfTheAreaIsReported": {
+    "digest": "eef8861d9569a977eed0",
+    "match": true,
+    "observable": true,
+    "why": "With continuous reports the AMF notifies when a UE of the subscription enters or leaves the area."
    },
    "FiveG.Amf.directReachabilityMayBeContinuous": {
     "digest": "6eb3a9547adb7899f6a7",
@@ -10997,150 +11063,170 @@
     "why": "Continuous Report may be requested for UE Reachable for DL Traffic with direct reporting."
    },
    "FiveG.Amf.emptyAreaIsReportedForAnyUe": {
-    "digest": "728f025e79247ee88cc2",
-    "match": false,
+    "digest": "6220c9b87d4d820d436a",
+    "match": true,
     "observable": true,
-    "why": "It checks for 'ueIdExt' although the IE is ueIdExtList, and its condition does not limit it to the first or one-time report of a subscription targeting any UE."
+    "why": "When no UE is IN the area the first report carries only the AnyUe indication and the area with the status IN."
    },
    "FiveG.Amf.eventsAreAskedForTheirTargets": {
     "digest": "546336129e305e57f91b",
     "match": true,
     "observable": true,
-    "why": "The subscription target must be one of the UE types listed for each event type."
+    "why": "A subscription targets one UE, a group or any UE only as the UE type of its event allows."
    },
    "FiveG.Amf.eventsAreReportedInTheirWays": {
     "digest": "a1e56179ed5344fa6d0b",
     "match": true,
     "observable": true,
-    "why": "The requested trigger must be one of the report types listed for each subscribed event type."
+    "why": "The report type asked for must be one that the event supports."
    },
    "FiveG.Amf.eventsHaveTheirInput": {
     "digest": "44657b3aed0b1452a2ba",
     "match": true,
     "observable": true,
-    "why": "Each event carries the inputs the clause lists as required for its type, such as the area, expiry time, dispersion area or trajectory."
+    "why": "Each event must come with the inputs that its description lists, such as the area of interest, the expiry time or the trajectory."
    },
    "FiveG.Amf.eventsMayHaveTheirFilters": {
     "digest": "9a1135913e94a1164d69",
     "match": true,
     "observable": true,
-    "why": "The optional filters listed per event type may be included in the subscription."
+    "why": "The consumer may add the optional filters that each event lists."
    },
    "FiveG.Amf.firstPresenceReportHasItsUes": {
     "digest": "245c0f0299fce8a4dd54",
     "match": true,
     "observable": true,
-    "why": "The first or one-time presence report gives the status of each target UE, only the UEs IN the AOI for any UE, or a report without UE identity when none is IN."
+    "why": "The first report gives the current state of each target UE, or for any UE the UEs IN the area, or a report without UE identity."
    },
    "FiveG.Amf.indirectReachabilityIsReportedOnce": {
     "digest": "98721d31bc8f865c21c4",
     "match": true,
     "observable": true,
-    "why": "One-Time Report shall be requested for UE Reachable for DL Traffic with indirect reporting via the UDM, and absent options means ONE_TIME."
+    "why": "One-Time Report shall be requested for UE Reachable for DL Traffic with indirect reporting through the UDM."
    },
    "FiveG.Amf.keyUsersAreCounted": {
     "digest": "8ac81354b2a0ac580700",
     "match": true,
     "observable": true,
-    "why": "Under OBGAD the AMF reports the number of UEs subscribed to the ciphering keys and, with a threshold, reports when the count matches, exceeds or goes below it."
+    "why": "With OBGAD the AMF shall count the UEs subscribed to the ciphering keys and, with a threshold, report when the number reaches, exceeds or falls below it."
    },
    "FiveG.Amf.listsOfUesAreForAnyUe": {
     "digest": "a3d6a6bf5f5bb377a220",
     "match": true,
     "observable": true,
-    "why": "notifyForSupiList and notifyForGroupList may only be included in a subscription request targeting Any UE."
+    "why": "notifyForSupiList and notifyForGroupList may only be included in a subscription targeting any UE."
    },
    "FiveG.Amf.locationIsTheOneAskedFor": {
     "digest": "a597d0e0650394009a38",
     "match": true,
     "observable": true,
-    "why": "Last Known Location is reported when the immediateFlag is set and the Current Location when it is not."
+    "why": "The AMF reports the last known location when the immediateFlag is set and the current location otherwise."
    },
    "FiveG.Amf.lossOfConnectivityIsReported": {
     "digest": "7cb733cac83f709c3e26",
     "match": true,
     "observable": true,
-    "why": "The loss-of-connectivity conditions, the immediate report when the UE is already unreachable and the report at the start of a signalled unavailability period are those of the clause."
+    "why": "The AMF reports the loss of connectivity on the listed conditions, at the start of a given unavailability period, and at once when the UE is already unreachable."
    },
    "FiveG.Amf.otherEventsAreReportedWhenTheyHappen": {
     "digest": "2103c82a46f6b82c9409",
     "match": true,
     "observable": true,
-    "why": "Communication failures, trajectory deviations and segment changes, altitude conditions and availability after DDN failure are described as triggering reports."
+    "why": "The AMF reports communication failures, trajectory deviations and segment changes, altitude conditions and availability after a DDN failure when they happen."
+   },
+   "FiveG.Amf.otherUesShouldBeTakenAsOutside": {
+    "digest": "e6d915536b228120fc38",
+    "match": true,
+    "observable": false,
+    "why": "For any UE the consumer should consider the UEs not reported as OUT or UNKNOWN, a judgement inside the consumer that no traffic shows."
    },
    "FiveG.Amf.positioningCapabilitiesAreReported": {
     "digest": "c493578cd28a11d61e89",
     "match": true,
     "observable": true,
-    "why": "With uePosCapRequestedInd the AMF shall report the positioning and user plane positioning capabilities, if available, of each UE in the AOI."
+    "why": "With uePosCapRequestedInd the AMF shall report the positioning and user plane positioning capabilities of each UE in the area, if available."
    },
    "FiveG.Amf.presenceIsOnlyReportedForListedUes": {
     "digest": "d30d432e5a84cfc12057",
     "match": true,
     "observable": true,
-    "why": "With notifyForSupiList/notifyForGroupList or notifyForSnssaiDnnList the AMF under AOIEF notifies only UEs that fulfil every provided condition."
+    "why": "With AOIEF the AMF notifies only UEs of the listed SUPIs or groups and only UEs with a PDU session for the listed DNNs and S-NSSAIs."
    },
    "FiveG.Amf.presenceIsReportedAsItsAreaAsks": {
     "digest": "dfe06afa634bf877c9aa",
     "match": true,
     "observable": true,
-    "why": "The S-NSSAI area reporting, the AOIEF adjustment to the registration area and the RAN timing synchronization case are reported as the clause says."
+    "why": "The presence is reported for the S-NSSAI area, the adjusted registration area or the most recent N2 connection as the clause says."
    },
    "FiveG.Amf.presenceReportsLeaveOthersOut": {
     "digest": "51fc3bf9590a75f540bb",
     "match": true,
     "observable": true,
-    "why": "Not reporting UEs outside the AOI in the first any-UE report, nor UEs whose presence status did not change in later reports, is what the clause demands."
+    "why": "For any UE the first report gives only the UEs IN the area, and later reports only the UEs whose presence changed."
    },
    "FiveG.Amf.reachabilityChangesAreReported": {
     "digest": "38bc0b64e23103e11b3b",
     "match": true,
     "observable": true,
-    "why": "The first notification with the current reachability state and the UNREACHABLE, REGULATORY_ONLY and REACHABLE reports follow the listed conditions."
+    "why": "The AMF reports the current reachability first, then UNREACHABLE, REGULATORY_ONLY or REACHABLE on the listed changes."
    },
    "FiveG.Amf.reachabilityForDataIsReported": {
     "digest": "6ef91f290a8866059897",
     "match": true,
     "observable": true,
-    "why": "The immediate report when the UE is reachable at subscription time and the detection on CM-CONNECTED, reachability for paging or RRC-Inactive paging reachability follow the clause."
+    "why": "The AMF reports at once a UE reachable at subscription, and otherwise when the UE enters CM-CONNECTED or becomes reachable for paging."
    },
    "FiveG.Amf.reachableForDataNamesItsAccess": {
     "digest": "0fa3742c6c7362b93a57",
     "match": true,
     "observable": true,
-    "why": "When reporting UE Reachable for DL Traffic the AMF reports REACHABLE and shall indicate the access types (accessTypeList) through which the UE is reachable."
+    "why": "A report of UE Reachable for DL Traffic gives REACHABLE and the access types through which the UE is reachable."
    },
    "FiveG.Amf.remainingUnavailabilityIsReported": {
     "digest": "ca6ecae4d1cd75381fe1",
     "match": true,
     "observable": true,
-    "why": "The immediate loss-of-connectivity report for a UE already unavailable shall include the remaining Unavailability Period Duration when applicable."
+    "why": "A loss of connectivity reported for a UE already unavailable includes the remaining unavailability period duration when applicable."
    },
    "FiveG.Amf.reportsHaveWhatTheEventTells": {
     "digest": "e66e930a79a700f7c550",
     "match": true,
     "observable": true,
-    "why": "Each report carries the information listed under Notification for its event type and names the UE where the event identifies UEs."
+    "why": "Each report carries the notification contents that its event lists, with the UE identity where the event names one."
+   },
+   "FiveG.Amf.sliceMayFilterThePresence": {
+    "digest": "0b6d3d600b22b5d08cec",
+    "match": true,
+    "observable": true,
+    "why": "The S-NSSAI, alone or with the NSI ID, may be used as event filtering information."
    },
    "FiveG.Amf.transactionsAreCounted": {
     "digest": "b6f425f74ab9d355905c",
     "match": true,
     "observable": true,
-    "why": "The total number of MM transactions is incremented at completion of Authentication, Registration, De-Registration, Service Request and UE Configuration Update NAS transactions."
+    "why": "The AMF counts a transaction when the NAS transaction of an authentication, registration, deregistration, service request or UE configuration update is completed."
+   },
+   "FiveG.Amf.uesInTheAreaAreNamed": {
+    "digest": "f65128484d21d949f271",
+    "match": false,
+    "observable": true,
+    "why": "The rule demands the UE identities whenever eNA is supported, while the input may ask to omit the UE identities from the reports."
    },
    "FiveG.Amf.unavailabilityIsNotReportedEarly": {
     "digest": "3ef0ab7095f6b9fc3fdf",
     "match": true,
     "observable": true,
-    "why": "When the UE signalled a start of the unavailability period the event is reported when the period starts, so not before."
+    "why": "With a start of unavailability given by the UE, the event is reported when the period starts and not before."
+   },
+   "FiveG.Amf.unchangedReachabilityIsNotReported": {
+    "digest": "a488ae5d669ead9006ab",
+    "match": true,
+    "observable": true,
+    "why": "After the first notification, reachability reports are sent only when the state changes."
    }
   },
   "missing": [
-   "For a Presence-In-AOI subscription targeting any UE, the NF consumer should consider the other UEs served by the AMF as OUT of the AOI or UNKNOWN.",
-   "With continuous Presence-In-AOI reporting, the AMF notifies when a target UE enters or leaves the area of interest. No item requires this later report.",
-   "The S-NSSAI, or the S-NSSAI with the NSI ID, may be used as event filtering information for Presence-In-AOI. No item gives this permission.",
-   "After the first notification for UE Reachability Status Change, the AMF sends reports only when the reachability state changes. No item objects to a report (e.g. UNREACHABLE on entering eDRX, PSM or MICO) without such a change.",
-   "UEs-In-Area notifications also carry the UE IDs when eNA is supported."
+   "When eNA is supported, the UEs-In-Area report must also give the identities of the UEs in the area, unless the subscription asks to omit them."
   ],
   "out": null,
   "failed": 0
@@ -11300,19 +11386,19 @@
     "digest": "6cd9bcdd618bf4278a36",
     "match": true,
     "observable": true,
-    "why": "The termination notification for a conflicting subscription carries the termination cause CONFLICT_SUBSCRIPTION."
+    "why": "The termination notification for a conflicting subscription carries the cause CONFLICT_SUBSCRIPTION."
    },
    "FiveG.Amf.conflictingSubscriptionIsTerminated": {
     "digest": "ecc3adbd0a1524d76f2e",
     "match": true,
     "observable": true,
-    "why": "A conflicting trajectory or altitude configuration terminates the existing subscription, with a termination notification under STEN when requested."
+    "why": "For a trajectory or altitude subscription that conflicts with an existing one, the AMF terminates the existing one and, with STEN and a request for it, notifies the termination."
    },
    "FiveG.Amf.eventAnswersHaveTheirContent": {
     "digest": "f9b435d81ac95ca643af",
     "match": true,
     "observable": true,
-    "why": "The 201 carries the Location header and the created subscription with its events, and the 200 of a modification carries the modified subscription."
+    "why": "A 201 carries a Location header and the successfully subscribed events in AmfEventSubscription."
    },
    "FiveG.Amf.eventExpiryTimesAreSpread": {
     "digest": "9768e725bcc6ae059748",
@@ -11324,174 +11410,178 @@
     "digest": "6f1247516b1fe0d56f51",
     "match": true,
     "observable": true,
-    "why": "Each operation uses its HTTP method and URI: POST to the collections, PATCH and DELETE to the individual resources, POST to the notification URI."
+    "why": "Creation is a POST on the subscriptions collection or on the AMF Set level bulk subscription collection."
    },
    "FiveG.Amf.eventSubscriptionsHaveTheirOperations": {
     "digest": "cbbc2b36427ee02ef475",
     "match": true,
     "observable": true,
-    "why": "The consumer uses Subscribe to create or modify a subscription and Unsubscribe to remove it."
+    "why": "A consumer that needs to monitor an event of the AMF creates a subscription with Subscribe."
    },
    "FiveG.Amf.eventSuccessHasItsCode": {
     "digest": "6485b3f43f9c710d0aa9",
     "match": true,
     "observable": true,
-    "why": "Success codes are 201 for creation, 200 for modification and 204 for deletion."
+    "why": "Creation succeeds with 201."
    },
    "FiveG.Amf.expiredSubscriptionIsMadeAnew": {
     "digest": "186e52ea11e0a9dc3290",
     "match": true,
     "observable": true,
-    "why": "After expiry the consumer creates a new subscription to keep notifications, and without expiry in the response it considers the subscription valid without expiry."
+    "why": "After expiry a consumer that wants notifications shall create a new subscription, and without an expiry in the answer it considers the subscription valid without one."
    },
    "FiveG.Amf.failedEventRequestHasAListedCode": {
     "digest": "53173442a2f6c3a54ff6",
     "match": true,
     "observable": true,
-    "why": "Failures use the status codes of Tables 6.2.3.2.3.1-3, 6.2.3.3.3.1-3 and 6.2.3.3.3.2-3 or the mandatory 29.500 codes."
+    "why": "On failure or redirection the status code must be one of Table 6.2.3.2.3.1-3 or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.failedEventRequestIsExplained": {
     "digest": "327a8ae9d195b9853ed7",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx response carries a ProblemDetails whose cause is one of the listed application errors."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails with a cause of Table 6.2.3.2.3.1-3."
+   },
+   "FiveG.Amf.failedEventsAreNotConfirmed": {
+    "digest": "fcb8110874dcb63f4a70",
+    "match": true,
+    "observable": true,
+    "why": "When some events fail, the AMF accepts the request and gives only the successfully subscribed events in AmfEventSubscription."
    },
    "FiveG.Amf.lastKnownLocationShowsItsAge": {
     "digest": "fff2736c4df7d8217eaf",
     "match": true,
     "observable": true,
-    "why": "In the listed last-known-location cases the notification shall carry ageOfLocationInformation set to a value other than 0."
+    "why": "A first location notification with the last known location, for an idle UE that does not answer the paging or a UE over non-3GPP access, sets ageOfLocationInformation other than 0."
    },
    "FiveG.Amf.mutedEventsAreStored": {
     "digest": "3daddda15e838332011c",
     "match": true,
     "observable": true,
-    "why": "Muting and storing on DEACTIVATE, sending the stored events on RETRIEVAL and ACTIVATE, re-muting after RETRIEVAL and stopping muting on ACTIVATE follow both clauses."
+    "why": "With EneNA and notifFlag DEACTIVATE the AMF shall mute the notifications and store the available events."
    },
    "FiveG.Amf.mutingInstructionsMayBeRefused": {
     "digest": "9249173d4c887cca26ac",
     "match": true,
     "observable": true,
-    "why": "When the AMF cannot accept the muting exception instructions it may reject with 403 MUTING_EXC_INSTR_NOT_ACCEPTED."
+    "why": "The AMF may reject with 403 MUTING_EXC_INSTR_NOT_ACCEPTED muting instructions that it cannot accept."
    },
    "FiveG.Amf.mutingInstructionsShouldBeWeighed": {
     "digest": "8464657957ae3e56939f",
     "match": true,
     "observable": false,
-    "why": "With EneNA and ENAPH3 the AMF should evaluate the received muting instructions against configured local actions."
+    "why": "With EneNA, ENAPH3 and muting instructions the AMF should evaluate them against configured local actions, an evaluation inside the AMF."
    },
    "FiveG.Amf.mutingNeedsItsFeature": {
     "digest": "cd2ce5dadb681e52077f",
     "match": true,
     "observable": true,
-    "why": "notifFlag may be included only if EneNA is supported and muting exception instructions only if ENAPH3 is supported."
+    "why": "notifFlag may be included only with EneNA supported and muting exception instructions only with ENAPH3, so they are excluded otherwise."
    },
    "FiveG.Amf.mutingSettingsMayBeTold": {
     "digest": "cc918e5924e2449dd611",
     "match": true,
     "observable": true,
-    "why": "With ENAPH3 on both sides and muting instructions, the AMF may indicate the muting settings in the response."
+    "why": "With EneNA and ENAPH3 and muting instructions, the AMF may indicate the number of notifications it can store and for how long."
    },
    "FiveG.Amf.mutingSettingsNeedTheirFeature": {
     "digest": "c6e7336a4e32c4252b96",
     "match": true,
     "observable": true,
-    "why": "The muting settings may be indicated only when ENAPH3 is supported on both sides and muting instructions were sent, so they are absent otherwise."
+    "why": "The muting settings may be indicated only when ENAPH3 is supported and instructions were given, so they are excluded otherwise."
    },
    "FiveG.Amf.newEventSubscriptionHasItsContent": {
     "digest": "1b189504420cfe83c4f4",
     "match": true,
     "observable": true,
-    "why": "The request body shall contain the NF ID, the notification URI, the notification correlation ID and the list of events with their types."
+    "why": "The body carries the NF ID, the notification URI, the correlation ID and the list of events with their types."
    },
    "FiveG.Amf.newEventSubscriptionHasOneTarget": {
     "digest": "bd4472d70742a0546d5a",
     "match": true,
     "observable": true,
-    "why": "The Subscription Target is exactly one of a specific UE, a group identity or the anyUE flag."
+    "why": "The subscription targets one UE, a group of UEs or any UE, one of these types."
    },
    "FiveG.Amf.newEventSubscriptionMayHaveOptions": {
     "digest": "c7b3d444f5afcb60ab4e",
     "match": true,
     "observable": true,
-    "why": "The optional immediate flag, trigger, maxReports, expiry, sampling, partitioning, period, filters, refId, notifFlag, muting instructions, uePosCapRequestedInd and udrRestartInd may be included."
+    "why": "The consumer may include the immediate flag, trigger, maximum reports, expiry, sampling, periods, filters, Reference Id, notifFlag, muting instructions and the other options listed."
    },
    "FiveG.Amf.otherUesAreNotReported": {
     "digest": "a27ab5b6121252395dea",
     "match": true,
     "observable": true,
-    "why": "With a sampling ratio the AMF only reports the events of the selected subset of UEs."
+    "why": "With sampRatio the AMF reports only the events of the selected subset of UEs."
    },
    "FiveG.Amf.presentLocationIsNotified": {
     "digest": "da3debfb6ef96ade96a9",
     "match": true,
     "observable": true,
-    "why": "Without the immediate flag the AMF sends a location notification after the subscription, then on location change or period for CONTINUOUS and PERIODIC."
+    "why": "Without the immediateFlag the AMF notifies the current location after the subscription, then changes or periods for CONTINUOUS or PERIODIC."
    },
    "FiveG.Amf.presentStateGoesToTheThirdParty": {
     "digest": "a437e647bd70be88fe1a",
     "match": true,
     "observable": true,
-    "why": "For a subscription on behalf of a third NF without IERSR, or immediate events added by modification, the current status is sent directly to the third NF."
+    "why": "On behalf of a third NF without IERSR, the AMF sends the current status of the events directly to the third NF in a notification."
    },
    "FiveG.Amf.presentStateIsInTheAnswer": {
     "digest": "8fa96492167a657879a3",
     "match": true,
     "observable": true,
-    "why": "With immediateFlag true the AMF shall include the available current status in the 201 or 200 response when the consumer subscribed directly or indicated IERSR."
+    "why": "With the immediateFlag true the AMF includes the current status of the events in the response, if available."
    },
    "FiveG.Amf.presentStateIsNotForTheIntermediary": {
     "digest": "d4df877ab0f85ad269f3",
     "match": true,
     "observable": true,
-    "why": "For immediate events subscribed on behalf of a third NF without IERSR, or added by a consumer that subscribed on behalf, the status is not in the response."
+    "why": "For a subscription on behalf of a third NF without IERSR, the current status shall not be included in the response."
    },
    "FiveG.Amf.referenceIdentityIsInTheReport": {
     "digest": "7a364b005837647e6589",
     "match": true,
     "observable": true,
-    "why": "If provided, the Reference Id shall be included in the reports triggered by the event."
+    "why": "A Reference Id given for an event shall be included in the reports that the event triggers."
    },
    "FiveG.Amf.refusalOfASubscriptionIsTrue": {
     "digest": "857b9195375fefdae7f1",
     "match": true,
     "observable": true,
-    "why": "UE_NOT_SERVED_BY_AMF and MUTING_EXC_INSTR_NOT_ACCEPTED are tied to their conditions and so must not be given when those conditions fail."
+    "why": "An AMF that serves the UE does not refuse with UE_NOT_SERVED_BY_AMF, and one that can accept the instructions does not refuse with MUTING_EXC_INSTR_NOT_ACCEPTED."
    },
    "FiveG.Amf.sampleOfTheUesIsReported": {
     "digest": "f6469d279128d1acddce",
     "match": true,
     "observable": true,
-    "why": "The AMF selects a random subset by the sampling ratio, or applies the ratio to the UEs given by the partitioning criteria."
+    "why": "With sampRatio the AMF selects a random subset of the target UEs, after the partitioning criteria when given, and reports only for it."
    },
    "FiveG.Amf.singleReportIsNotRepeated": {
     "digest": "9000c8c4422d14f8ecae",
     "match": true,
     "observable": true,
-    "why": "With ONE_TIME and the current status in the response, the AMF shall not send any subsequent notification for these events."
+    "why": "With ONE_TIME and the current status in the response, no further notification is sent for these events."
    },
    "FiveG.Amf.subscriptionsAreAcceptedInTheseCases": {
     "digest": "d0d818674bc445ef59b5",
     "match": true,
     "observable": true,
-    "why": "The AMF shall accept a request with partly failed events and a group or any-UE request even when it serves no UE of the target, unless other reasons exist."
+    "why": "The AMF accepts a request where only some events fail, and one for a group or any UE when it serves none of them, unless other reasons exist."
    },
    "FiveG.Amf.synchronizedSubscriptionsAreMarked": {
     "digest": "755438dad3990b69f5f0",
     "match": true,
     "observable": true,
-    "why": "With ESSYNC on both sides the AMF stores that a UDM subscription for one UE with Reference Ids is subject to synchronization, and the source AMF sets eventSyncInd."
+    "why": "With ESSYNC, a UDM subscription for one UE with reference identities is marked, and the source AMF sets eventSyncInd to true in the UE context."
    },
    "FiveG.Amf.unservedUeIsRefused": {
     "digest": "39a67dbcce45eff0ee0b",
     "match": true,
     "observable": true,
-    "why": "A request for a specific UE not served by the AMF is rejected with 403 UE_NOT_SERVED_BY_AMF unless redirected, and redirections are left out of the check."
+    "why": "A subscription for one UE not served by the AMF is rejected with 403 UE_NOT_SERVED_BY_AMF, unless redirected."
    }
   },
-  "missing": [
-   "When some of several events fail to be subscribed, the AMF shall give only the successfully subscribed events in the AmfEventSubscription of the response."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -11940,120 +12030,124 @@
     "digest": "6c387b5fd2a35d69a8f6",
     "match": true,
     "observable": true,
-    "why": "Failures use the codes of Table 6.3.3.2.3.1-3 or the mandatory 29.500 codes."
+    "why": "On failure or redirection the status code must be one of Table 6.3.3.2.3.1-3 or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.failedReachabilityRequestIsExplained": {
     "digest": "42f613b3dc200df27bf6",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx response carries a ProblemDetails or ProblemDetailsEnableUeReachability with a listed cause."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails or ProblemDetailsEnableUeReachability with a listed cause."
    },
    "FiveG.Amf.flowsAreKeptForPaging": {
     "digest": "d3ed3fd6214e81989e30",
     "match": true,
-    "observable": true,
-    "why": "Before the UE is reachable the AMF shall store or update the QoS flow information received in the requests."
+    "observable": false,
+    "why": "The AMF shall store or update the QoS flow information of each request before the UE is reachable; storing leaves nothing in the traffic, since passing it to the NG-RAN is optional."
    },
    "FiveG.Amf.flowsMayBeGivenToTheRan": {
     "digest": "5619afd7f9064d9fa6c8",
     "match": true,
     "observable": true,
-    "why": "The AMF may give the stored QoS flow information to the NG-RAN when paging, based on local configuration."
+    "why": "Based on local configuration the AMF may give the received QoS flow information to the NG-RAN when paging."
    },
    "FiveG.Amf.otherDataMayBeAskedForAgain": {
     "digest": "5dbe77c7e700212502ce",
     "match": true,
     "observable": true,
-    "why": "Based on local configuration the SMF may send a new request for another QoS flow of the same or lower priority."
+    "why": "Based on local configuration the SMF may send a new request for another QoS flow of the same or a lower priority."
    },
    "FiveG.Amf.otherRequestsDescribeNoFlows": {
     "digest": "0a94876bcf0d6d3c5297",
     "match": true,
     "observable": true,
-    "why": "The QoS flow information and PDU session identifier belong to the Network Triggered Connection Resume only."
+    "why": "The QoS flow information and the PDU session identity belong to the network triggered connection resume, so they are excluded otherwise."
    },
    "FiveG.Amf.priorityServiceIsNotRefusedForItsArea": {
     "digest": "c2b26c0e0030f0d95793",
     "match": true,
     "observable": true,
-    "why": "403 UE_IN_NON_ALLOWED_AREA is tied to a request that is not for a regulatory prioritized service."
+    "why": "A request for a regulatory prioritized service is not refused with UE_IN_NON_ALLOWED_AREA."
    },
    "FiveG.Amf.reachabilityAnswerHasItsContent": {
     "digest": "bdf553ac57a47f43eecb",
     "match": true,
     "observable": true,
-    "why": "The 200 response contains an EnableUeReachabilityRspData with its mandatory reachability."
+    "why": "The 200 answer carries an EnableUeReachabilityRspData with its reachability."
+   },
+   "FiveG.Amf.reachabilityAnswerWaitsForTheUe": {
+    "digest": "1da5e29f26b9168242ea",
+    "match": true,
+    "observable": true,
+    "why": "After paging an idle UE the AMF answers 200 only when the UE is connected and has not rejected the page."
    },
    "FiveG.Amf.reachabilityHasItsOccasions": {
     "digest": "6e750785b54723b82e81",
     "match": true,
     "observable": true,
-    "why": "The consumer invokes EnableUEReachability in the listed procedures to enable the reachability of the UE."
+    "why": "The consumer invokes EnableUEReachability for MT SMS over NAS, UPF anchored MT data in the control plane and the network triggered connection resume."
    },
    "FiveG.Amf.reachabilityRequestsHaveTheirContent": {
     "digest": "6b13bf4b14910b7aad74",
     "match": true,
     "observable": true,
-    "why": "The request carries an EnableUeReachabilityReqData with its mandatory reachability."
+    "why": "The PUT content must be an EnableUeReachabilityReqData with its mandatory reachability."
    },
    "FiveG.Amf.reachabilityRequestsHaveTheirMethodAndUri": {
     "digest": "3a4d7ca60c441c62e32a",
     "match": true,
     "observable": true,
-    "why": "EnableUEReachability uses PUT on the ueReachInd resource, and the other operations their methods and URIs."
+    "why": "EnableUEReachability is a PUT on the ueReachInd resource."
    },
    "FiveG.Amf.reachabilitySuccessHasItsCode": {
     "digest": "4423f4e3a8e72720d9e1",
     "match": true,
     "observable": true,
-    "why": "A successful EnableUEReachability returns 200 OK."
+    "why": "Success is answered with 200 OK."
    },
    "FiveG.Amf.refusedUeIsReachedLater": {
     "digest": "90e5082d712f4567c405",
     "match": true,
     "observable": true,
-    "why": "After 504 UE_NOT_REACHABLE, the AMF sends RAN paging with the request information for eDRX RRC-Inactive or CN paging for eDRX CM-IDLE once the UE is reachable."
+    "why": "After a 504 the AMF sends the N2 RAN paging for a UE in eDRX for RRC inactive, or pages a UE in eDRX in CM-IDLE, when it finds the UE reachable."
    },
    "FiveG.Amf.restrictedUeIsNotPaged": {
     "digest": "10edb1d663792495e588",
     "match": true,
     "observable": true,
-    "why": "Paging happens only when not restricted by Paging Restriction Information, so a restricted UE is not paged."
+    "why": "The AMF does not page an idle UE whose Paging Restriction Information restricts the request from causing paging."
    },
    "FiveG.Amf.resumeMayDescribeItsFlows": {
     "digest": "59dd882061fc06bc8b75",
     "match": true,
     "observable": true,
-    "why": "In the Network Triggered Connection Resume the SMF may include ppi, arp, qfi, 5qi and DL data size per QoS flow with the PDU session identifier."
+    "why": "In the network triggered connection resume the SMF may include ppi, arp, qfi, 5qi and DL data size per QoS flow with the PDU session identity."
    },
    "FiveG.Amf.ueIsMadeReachable": {
     "digest": "0c58833af4d7446c34bc",
     "match": true,
     "observable": true,
-    "why": "The AMF answers 200, pages or sends RAN paging in the situations of step 2a."
+    "why": "The AMF answers 200 at once for a connected UE, pages an idle UE over 3GPP access without paging restriction, and answers 200 once the UE is connected or reported reachable."
    },
    "FiveG.Amf.unreachableUeHasItsWaitingTime": {
     "digest": "157f5115e9deaaa08d66",
     "match": true,
     "observable": true,
-    "why": "The 504 UE_NOT_REACHABLE response shall include an Estimated Maximum Wait time (maxWaitingTime)."
+    "why": "A 504 UE_NOT_REACHABLE includes the Estimated Maximum Wait time."
    },
    "FiveG.Amf.unreachableUeIsRefused": {
     "digest": "14ff179f183d1be03e4c",
     "match": true,
     "observable": true,
-    "why": "403 UE_IN_NON_ALLOWED_AREA, 409 REJECTION_DUE_TO_PAGING_RESTRICTION and 504 UE_NOT_REACHABLE are given in their stated conditions."
+    "why": "The AMF answers 403 UE_IN_NON_ALLOWED_AREA, 409 REJECTION_DUE_TO_PAGING_RESTRICTION or 504 UE_NOT_REACHABLE in the cases that the clause gives."
    },
    "FiveG.Amf.urgentDataAreAskedForAgain": {
     "digest": "3e8a825d907dcaf2f47d",
     "match": true,
     "observable": true,
-    "why": "The SMF shall send a new request with higher priority or different PPI in the three listed cases while waiting or after a reject with a wait time."
+    "why": "The SMF shall send a new request with a higher priority or another PPI when data of a higher priority flow arrive or the PPI changes while it waits or after a reject with a wait time."
    }
   },
-  "missing": [
-   "For a UE in CM-IDLE that is paged, the AMF returns 200 only once the UE is CM-CONNECTED and has not rejected the page. No item objects to a 200 sent before."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -12130,54 +12224,58 @@
     "digest": "f34ec3824617a6ddd915",
     "match": true,
     "observable": true,
-    "why": "When a UE of the list is CM-CONNECTED the 200 answer lists the connected UEs in ueConnectedList."
+    "why": "When a UE of the list is connected, the 200 carries the list of connected UEs."
    },
    "FiveG.Amf.domainSelectionAndGroupsHaveTheirOperations": {
     "digest": "180d87d7ebf14115cdae",
     "match": true,
     "observable": true,
-    "why": "The consumer invokes EnableGroupReachability to make the UEs of the MBS session reachable."
+    "why": "The consumer invokes EnableGroupReachability to make the UEs of an MBS session reachable, with the other operation in its own clause."
    },
    "FiveG.Amf.failedReachabilityRequestHasAListedCode": {
     "digest": "6c387b5fd2a35d69a8f6",
     "match": true,
     "observable": true,
-    "why": "EnableGroupReachability failures use 307, 308, 404, 503 of Table 6.3.3.4.4.2.2-2 or a mandatory code."
+    "why": "On failure or redirection the status code must be one of Table 6.3.3.4.4.2.2-2 or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.failedReachabilityRequestIsExplained": {
     "digest": "42f613b3dc200df27bf6",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx answer carries a ProblemDetails whose cause is one of the errors of the table, when the table lists any."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails with a listed cause."
+   },
+   "FiveG.Amf.idleUesAreNotListedAsConnected": {
+    "digest": "6ff71b8489bd4077210e",
+    "match": true,
+    "observable": true,
+    "why": "When all the UEs are idle the 200 carries no list of connected UEs."
    },
    "FiveG.Amf.idleUesOfTheGroupArePaged": {
     "digest": "5e3f39718d4d05f89755",
     "match": true,
     "observable": true,
-    "why": "The AMF pages the UEs of the request that are in CM-IDLE."
+    "why": "The AMF shall page the UEs of the list that are in CM-IDLE."
    },
    "FiveG.Amf.reachabilityRequestsHaveTheirContent": {
     "digest": "6b13bf4b14910b7aad74",
     "match": true,
     "observable": true,
-    "why": "The POST carries EnableGroupReachabilityReqData, with its mandatory ueInfoList and tmgi."
+    "why": "The POST content must be an EnableGroupReachabilityReqData with its mandatory list of UEs and TMGI."
    },
    "FiveG.Amf.reachabilityRequestsHaveTheirMethodAndUri": {
     "digest": "3a4d7ca60c441c62e32a",
     "match": true,
     "observable": true,
-    "why": "EnableGroupReachability is a POST to the enable-group-reachability custom operation of the UeContexts collection."
+    "why": "EnableGroupReachability is a POST on the enable-group-reachability custom operation of the UeContexts resource."
    },
    "FiveG.Amf.reachabilitySuccessHasItsCode": {
     "digest": "4423f4e3a8e72720d9e1",
     "match": true,
     "observable": true,
-    "why": "Success is answered with 200 OK, whether UEs are connected or all idle."
+    "why": "Success is answered with 200 OK."
    }
   },
-  "missing": [
-   "No item objects to a ueConnectedList in the 200 answer when all UEs of the request are in CM-IDLE, where the clause gives a plain 200 OK."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -12242,19 +12340,19 @@
     "digest": "711261df3fa7563e820b",
     "match": true,
     "observable": true,
-    "why": "The AMF notifies the GMLC with EventNotify of emergency session events and of deferred location activation and reports."
+    "why": "The AMF notifies the GMLC of the emergency session events and of the deferred location events, as the service provides."
    },
    "FiveG.Amf.locationIsAskedForInItsProcedures": {
     "digest": "edcacb5e39acff6b20ec",
     "match": true,
     "observable": true,
-    "why": "The consumer invokes ProvidePositioningInfo in the listed procedures to request the current or deferred location of the UE."
+    "why": "To request the current or deferred location of a UE in these procedures the consumer invokes ProvidePositioningInfo, as clause 5.5.2.2.1 says it shall."
    },
-   "FiveG.Amf.otherLocationOperationsHaveTheirUse": {
-    "digest": "2dd2b6208bb7c7741b34",
-    "match": false,
+   "FiveG.Amf.networkLocationMayBeAskedFor": {
+    "digest": "d8acd123bc643e0a7f38",
+    "match": true,
     "observable": true,
-    "why": "ProvideLocationInfo only allows a consumer to request the NPLI (5.5.2.4.1), so a must to invoke it is stronger than the text."
+    "why": "The service allows NFs to request the network provided location information of a UE, so a consumer may invoke ProvideLocationInfo."
    }
   },
   "missing": [],
@@ -12286,102 +12384,106 @@
     "digest": "a55522c7c86ff4bd0aeb",
     "match": true,
     "observable": true,
-    "why": "The 204 that accepts a deferred location has no content."
+    "why": "The 204 acknowledging a deferred location has no content."
    },
    "FiveG.Amf.directReportIsNotToldInVain": {
     "digest": "eb518d1674aad41b2c66",
     "match": true,
     "observable": true,
-    "why": "directReportInd set to true belongs only to the case where the LMF sends the location determination to the GMLC directly."
+    "why": "directReportInd is tied to the LMF reporting directly to the GMLC, so it is excluded otherwise."
    },
    "FiveG.Amf.failedLocationRequestHasAListedCode": {
     "digest": "efd0553b7b7f7a2af0c5",
     "match": true,
     "observable": true,
-    "why": "Failures use the codes of Table 6.4.3.2.4.2.2-2 or a mandatory code."
+    "why": "On failure or redirection the status code must be one of Table 6.4.3.2.4.2.2-2 or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.failedLocationRequestIsExplained": {
     "digest": "cf88a35e444d7d5833f7",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx answer carries a ProblemDetails with a cause listed in Table 6.4.3.2.4.2.2-2."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails with a listed cause."
    },
    "FiveG.Amf.lmfIsAskedForTheLocation": {
     "digest": "9ae9e9652c233cd7da86",
     "match": true,
     "observable": true,
-    "why": "The operation triggers the AMF to invoke the service towards the LMF."
+    "why": "The operation triggers the AMF to invoke the location service of the LMF."
+   },
+   "FiveG.Amf.lmfOfTheRequestShouldBeTaken": {
+    "digest": "f405ef92afedb5874324",
+    "match": true,
+    "observable": true,
+    "why": "The LMF ID given in the request should be used for selecting the LMF."
    },
    "FiveG.Amf.locationAnswerMayHaveItsResults": {
     "digest": "76ceffeade843b1c24fc",
     "match": true,
     "observable": true,
-    "why": "The 200 answer may carry the location estimate, its age, the accuracy indication and the positioning methods."
+    "why": "The 200 content may carry the location estimate, its age and accuracy, and the positioning method information."
    },
    "FiveG.Amf.locationAnswerNamesWhatFollows": {
     "digest": "dcdf85a9f532b3c3aff5",
     "match": true,
     "observable": true,
-    "why": "The 200 answer names the target serving node during a handover, and directReportInd with supportedFeatures when the LMF reports directly."
+    "why": "During a handover the 200 includes the target node identifier, and with direct reporting by the LMF it includes directReportInd and supportedFeatures."
    },
    "FiveG.Amf.locationIsAskedForInItsProcedures": {
     "digest": "edcacb5e39acff6b20ec",
     "match": true,
     "observable": true,
-    "why": "The consumer invokes ProvidePositioningInfo in the listed procedures to request the current or deferred location of the UE."
+    "why": "To request the current or deferred location of a UE in these procedures the consumer shall invoke ProvidePositioningInfo."
    },
    "FiveG.Amf.locationRequestMayHaveItsOptions": {
     "digest": "c1dfa7d0d472f9a37430",
     "match": true,
     "observable": true,
-    "why": "The request may carry the listed optional contents: client type, QoS, mapped EPS QoS, GAD shapes, scheduled time, reliable request, UE unaware, LMF ID, reporting indication, integrity, ranging results and related UEs."
+    "why": "The request may contain the client type, QoS, GAD shapes, scheduled time, reliability, unaware indication, LMF ID, reporting indication, integrity and ranging requirements and related UEs."
    },
    "FiveG.Amf.locationRequestsHaveTheirMethodAndUri": {
     "digest": "842267a51442d830500f",
     "match": true,
     "observable": true,
-    "why": "ProvidePositioningInfo is a POST to the provide-pos-info custom operation of the Individual UE Context."
+    "why": "The consumer sends a POST to the provide-pos-info custom operation of the Individual UE context resource."
    },
    "FiveG.Amf.locationSuccessHasItsCode": {
     "digest": "d97955695ab9564e5842",
     "match": true,
     "observable": true,
-    "why": "200 OK answers a request for the location now and 204 No Content an accepted deferred location."
+    "why": "A request for the current location succeeds with 200, an accepted deferred location with 204."
    },
    "FiveG.Amf.missingLmfIsNotToldOtherwise": {
     "digest": "90fa91b3e2ee006a423c",
     "match": true,
     "observable": true,
-    "why": "Outside the case of a missing requested LMF without backup, the cause is another application error of the table."
+    "why": "REQUESTED_LMF_NOT_AVAILABLE is the cause only for a requested LMF that is missing without backup; other failures take other causes of the table."
    },
    "FiveG.Amf.missingLmfShouldBeTold": {
     "digest": "f2cb172811ec8d7773c6",
     "match": true,
     "observable": true,
-    "why": "With an LMF ID that the AMF cannot find and no backup LMF, the AMF should answer 403 with REQUESTED_LMF_NOT_AVAILABLE."
+    "why": "When the requested LMF is not found and no backup LMF is configured, the AMF should answer 403 with REQUESTED_LMF_NOT_AVAILABLE."
    },
    "FiveG.Amf.severalLocationsMayBeAskedFor": {
     "digest": "1243fe758891ec93fb06",
     "match": true,
     "observable": true,
-    "why": "In the multiple location procedure for regulatory service the request may carry intermediateLocationInd, maxRespTime, the GMLC callback URI and the LIR reference."
+    "why": "In the 5GC-MT-LR multiple location procedure the request may carry the intermediate response indication, the maximum response time, the GMLC callback address and the LIR reference."
    },
    "FiveG.Amf.singleLocationHasNoIntermediateOnes": {
     "digest": "7cd0ce1107ebf386f311",
     "match": true,
     "observable": true,
-    "why": "The acceptance of intermediate responses belongs to the 5GC-MT-LR multiple location procedure for regulatory service only."
+    "why": "The intermediate response indication belongs to the multiple location procedure, so it is excluded otherwise."
    },
    "FiveG.Amf.wantedLocationEventsHaveTheirUri": {
     "digest": "a0468094e5d5d5d4c20e",
     "match": true,
     "observable": true,
-    "why": "A consumer that wants location change or deferred location notifications provides the callback URI, locationNotificationUri."
+    "why": "A consumer that wants location change or deferred location notifications provides the callback URI."
    }
   },
-  "missing": [
-   "No item states that the AMF should select the LMF with the LMF ID given in the request."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -12476,66 +12578,70 @@
     "digest": "e35ffdcea345ee23a001",
     "match": true,
     "observable": true,
-    "why": "With reqCurrentLoc true the AMF pages a CM-IDLE UE and asks NG-RAN for a direct report for a CM-CONNECTED UE, over 3GPP access."
+    "why": "With reqCurrentLoc true the AMF pages an idle UE over 3GPP access, and for a connected UE triggers a single standalone report with the event type direct."
    },
    "FiveG.Amf.failedLocationRequestHasAListedCode": {
     "digest": "efd0553b7b7f7a2af0c5",
     "match": true,
     "observable": true,
-    "why": "Failures use the codes of Table 6.4.3.2.4.3.2-2 or a mandatory code."
+    "why": "On failure or redirection the status code must be one of table 6.4.3.2.4.3.2-2 or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.failedLocationRequestIsExplained": {
     "digest": "cf88a35e444d7d5833f7",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx answer carries a ProblemDetails with a cause listed in Table 6.4.3.2.4.3.2-2."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails with a listed cause."
    },
    "FiveG.Amf.locationInformationIsGiven": {
     "digest": "b4ddbefbdfdbee6c054e",
     "match": true,
     "observable": true,
-    "why": "The 200 answer to a request for 5GS location carries the location information of the UE."
+    "why": "The 200 content carries the NPLI of the target UE."
    },
    "FiveG.Amf.locationInformationIsNamed": {
     "digest": "8cdf2972bf1481252c61",
     "match": true,
     "observable": true,
-    "why": "The POST carries a RequestLocInfo that indicates the desired type of location information."
+    "why": "The request indicates the desired type of location information."
    },
    "FiveG.Amf.locationInformationSuccessHasItsCode": {
     "digest": "bbcb023129e30436c2ad",
     "match": true,
     "observable": true,
-    "why": "Success of ProvideLocationInfo is 200 OK, and of CancelLocation 204 No Content."
+    "why": "Success is answered with 200 OK."
    },
    "FiveG.Amf.locationRequestsHaveTheirMethodAndUri": {
     "digest": "842267a51442d830500f",
     "match": true,
     "observable": true,
-    "why": "ProvideLocationInfo is a POST to the provide-loc-info custom operation of the Individual UE Context."
+    "why": "The consumer sends a POST to the provide-loc-info custom operation."
    },
    "FiveG.Amf.locationSaysIfItIsCurrent": {
     "digest": "d05e4aff27bea5b82741",
     "match": true,
     "observable": true,
-    "why": "The answer carries the location with currentLoc true after a successful paging or a current NG-RAN report, and false with the last known location."
+    "why": "With reqCurrentLoc true, currentLoc is true with the location after a successful paging or a current report of the NG-RAN, and false with the last known location otherwise."
+   },
+   "FiveG.Amf.networkLocationMayBeAskedFor": {
+    "digest": "d8acd123bc643e0a7f38",
+    "match": true,
+    "observable": true,
+    "why": "A consumer may request the NPLI of a UE with ProvideLocationInfo."
    },
    "FiveG.Amf.otherAccessLocationIsGiven": {
     "digest": "decfa79e48d03c7ab6a2",
     "match": true,
     "observable": true,
-    "why": "For a UE registered over non-3GPP access the AMF includes the latest non-3GPP access location."
+    "why": "For a UE registered over non-3GPP access the AMF includes the latest non-3GPP access location information."
    },
-   "FiveG.Amf.otherLocationOperationsHaveTheirUse": {
-    "digest": "2dd2b6208bb7c7741b34",
-    "match": false,
+   "FiveG.Amf.storedLocationNeedsNoPaging": {
+    "digest": "fcf44e5cc39fdc974c37",
+    "match": true,
     "observable": true,
-    "why": "ProvideLocationInfo only allows a consumer to request the NPLI, so a must to invoke it is stronger than the text."
+    "why": "Paging and the standalone report are tied to reqCurrentLoc set to true, so they are excluded for the sake of other requests."
    }
   },
-  "missing": [
-   "No item objects to the AMF paging the UE or triggering an NG-RAN location report for a ProvideLocationInfo request without reqCurrentLoc set to true."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -12548,54 +12654,52 @@
     "digest": "272a2de28dcb1d4539b3",
     "match": true,
     "observable": true,
-    "why": "The 204 No Content answer to CancelLocation has no content."
+    "why": "The 204 answer has no content."
    },
    "FiveG.Amf.cancellationNamesItsReports": {
     "digest": "cd8808583a8a60efe795",
     "match": true,
     "observable": true,
-    "why": "The POST carries the cancellation data, with the SUPI, the H-GMLC callback URI and the LDR reference."
+    "why": "The request carries the data structure that identifies the location session to cancel, with its mandatory attributes."
    },
    "FiveG.Amf.failedLocationRequestHasAListedCode": {
     "digest": "efd0553b7b7f7a2af0c5",
     "match": true,
     "observable": true,
-    "why": "Failures use the codes of the CancelLocation table or a mandatory code."
+    "why": "On failure or redirection the status code must be one of the table of the operation or a mandatory one of TS 29.500."
    },
    "FiveG.Amf.failedLocationRequestIsExplained": {
     "digest": "cf88a35e444d7d5833f7",
     "match": true,
     "observable": true,
-    "why": "A 4xx/5xx answer carries a ProblemDetails with a cause of the CancelLocation table."
+    "why": "A 4xx or 5xx answer carries a ProblemDetails with an application error."
    },
    "FiveG.Amf.locationInformationSuccessHasItsCode": {
     "digest": "bbcb023129e30436c2ad",
     "match": true,
     "observable": true,
-    "why": "Success of CancelLocation is 204 No Content."
+    "why": "Success is answered with 204 No Content."
    },
    "FiveG.Amf.locationRequestsHaveTheirMethodAndUri": {
     "digest": "842267a51442d830500f",
     "match": true,
     "observable": true,
-    "why": "CancelLocation is a POST to the cancel-pos-info custom operation of the Individual UE Context."
+    "why": "The consumer sends a POST to the cancel-pos-info custom operation."
    },
    "FiveG.Amf.networkMeasurementsAreCancelledWithoutTheUe": {
     "digest": "821574c354b175628159",
     "match": true,
     "observable": true,
-    "why": "With nrppaPeriodicInd true the AMF does not start the cancel procedures towards the UE."
+    "why": "With nrppaPeriodicInd true the AMF shall skip the cancel location procedures towards the UE."
    },
-   "FiveG.Amf.otherLocationOperationsHaveTheirUse": {
-    "digest": "2dd2b6208bb7c7741b34",
-    "match": false,
+   "FiveG.Amf.unwantedLocationReportsAreCancelled": {
+    "digest": "99aa7406b94944dc4513",
+    "match": true,
     "observable": true,
-    "why": "Its ProvideLocationInfo part turns an allowance into a must, although its CancelLocation part matches this clause."
+    "why": "A consumer that wants the periodic or event triggered location reports cancelled invokes CancelLocation."
    }
   },
-  "missing": [
-   "No accepted item states that the NF service consumer invokes CancelLocation to cancel periodic or event triggered location reporting."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
