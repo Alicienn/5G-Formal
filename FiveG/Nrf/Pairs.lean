@@ -18,9 +18,9 @@ theorem occasionOrNot {x : NrfDecided .notifies} (h : isOccasion x = true) (k : 
 
 theorem intermediateNrfHandsOver_or_unknownNextHopEndsTheRequest : Apart intermediateNrfHandsOver unknownNextHopEndsTheRequest := ⟨fun _ h k => notBoth h.2.2 k.2.2⟩
 theorem oneUnknownSharedDataIsRead_or_severalUnknownSharedDataAreRead : Apart oneUnknownSharedDataIsRead severalUnknownSharedDataAreRead := ⟨fun _ h k => by have a := k.1; rw [h.1] at a; revert a; decide⟩
-theorem registeredNfIsDiscoverable_or_suspendedNfIsNotDiscoverable : Apart registeredNfIsDiscoverable suspendedNfIsNotDiscoverable := ⟨fun _ h k => notBoth h.2.2 k.2.2⟩
+theorem registeredNfIsDiscoverable_or_suspendedNfIsNotDiscoverable : Apart registeredNfIsDiscoverable suspendedNfIsNotDiscoverable := ⟨fun _ h k => nomatch h.2.2.symm.trans k.2.2⟩
 theorem sharedDataOperationsAreSupported_or_configuredSharedDataNeedNoOperation : Apart sharedDataOperationsAreSupported configuredSharedDataNeedNoOperation := ⟨fun _ h k => notBoth k.2.2.2 h.2.2.2⟩
-theorem silentNfIsSuspended_or_nfIsNotSuspendedTooEarly : Apart silentNfIsSuspended nfIsNotSuspendedTooEarly := ⟨fun _ h k => notBoth h.2 k.2⟩
+theorem silentNfIsSuspended_or_nfIsNotSuspendedTooEarly : Apart silentNfIsSuspended nfIsNotSuspendedTooEarly := ⟨fun _ h k => notBoth h.2 k.2.2⟩
 theorem unauthorizedSubscriptionIsRejected_or_partlyAuthorizedSetMayBeAccepted : Apart unauthorizedSubscriptionIsRejected partlyAuthorizedSetMayBeAccepted := ⟨fun _ h k => notBoth h.2 k.2.2.2⟩
 theorem sameQueryReusesTheResult_or_otherQueriesMayReuseTheResult : Apart sameQueryReusesTheResult otherQueriesMayReuseTheResult := ⟨fun _ h k => notBoth h.1 k.2.2⟩
 theorem cachedCompleteProfilesMayServe_or_unauthorizedRequesterIsNotServed : Apart cachedCompleteProfilesMayServe unauthorizedRequesterIsNotServed := ⟨fun _ h k => notBoth h.2.2 k.2.2⟩

@@ -24883,7 +24883,20 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.assistRepairSubject": {
+   "title": "UEAssistanceInformation: bearer, ranges, and the lowest limit",
+   "rules": [
+    "FiveG.NrRrc.assistTransport",
+    "FiveG.NrRrc.assistWithinRanges",
+    "FiveG.NrRrc.assistLowestCounts"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -25327,6 +25340,33 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NrRrc.failRepairInformationSubject": {
+   "title": "Type of a failure of an SCG of E-UTRA, and start of the failure information",
+   "rules": [
+    "FiveG.NrRrc.failEutraTypeTold",
+    "FiveG.NrRrc.failInformationBegins"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.failRepairSubject": {
+   "title": "Failures of the MCG beside an SCG in change, and without a way to report",
+   "rules": [
+    "FiveG.NrRrc.failMcgBesideScgSync",
+    "FiveG.NrRrc.failMcgWithoutWay",
+    "FiveG.NrRrc.failMcgStillRecovers",
+    "FiveG.NrRrc.failCauseBesideScgSync",
+    "FiveG.NrRrc.failReportOfLostSource"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NrRrc.failReportChoSubject": {
    "title": "What VarRLF-Report holds on conditional handovers",
    "rules": [
@@ -25380,7 +25420,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 8,
+   "pairs": 9,
    "open": [],
    "conflicts": []
   },
@@ -25562,7 +25602,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 45,
+   "pairs": 46,
    "open": [],
    "conflicts": []
   },
@@ -25579,6 +25619,22 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.generalRepairSubject": {
+   "title": "Logical channels, ciphering, fields of SIB1",
+   "rules": [
+    "FiveG.NrRrc.generalChannelOfSrb",
+    "FiveG.NrRrc.generalIntegrityWithCiphering",
+    "FiveG.NrRrc.sib1BarringForOthers",
+    "FiveG.NrRrc.sib1OffsetValues",
+    "FiveG.NrRrc.sib1AssistancePerNetwork",
+    "FiveG.NrRrc.sib1MusimOnlyIfAllowed"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -26985,6 +27041,21 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NrRrc.reportRepairSubject": {
+   "title": "Reports of the UE: failures, logs, idle measurements",
+   "rules": [
+    "FiveG.NrRrc.ueInfoLastPCellTold",
+    "FiveG.NrRrc.ueInfoFrequencyOfBand",
+    "FiveG.NrRrc.ueInfoFailedInARow",
+    "FiveG.NrRrc.ueInfoWholeEntries",
+    "FiveG.NrRrc.ueInfoDiscardsIdleResults"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NrRrc.resumeCompleteReportsSubject": {
    "title": "RRCResumeComplete: reports, gaps, predictions and locations",
    "rules": [
@@ -27369,6 +27440,19 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NrRrc.timersRepairSubject": {
+   "title": "Timers that an event does not concern",
+   "rules": [
+    "FiveG.NrRrc.timersStartOnlyThen",
+    "FiveG.NrRrc.timersStopOnlyThen",
+    "FiveG.NrRrc.timersKeepScg"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NrRrc.timersTableSubject": {
    "title": "Timers",
    "rules": [
@@ -27382,7 +27466,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -27931,6 +28015,17 @@
    "rules": [
     "FiveG.Nrf.mbSmfServesTheAreaSession",
     "FiveG.Nrf.smfGivesThePlmnOfTheChf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.heartBeatRepairSubject": {
+   "title": "5G NRF: resource of a heart-beat",
+   "rules": [
+    "FiveG.Nrf.heartBeatIsForTheSender"
    ],
    "level": "no conflict",
    "captures": [],
@@ -28646,6 +28741,20 @@
     "FiveG.Nssf.mappingsAreTrue",
     "FiveG.Nssf.homeInstanceIsPassedOn",
     "FiveG.Nssf.nsagOnlyForUesThatSupportIt"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nssf.selectionRepairSubject": {
+   "title": "5G NSSF: least content of a request, refusals and conditional attributes",
+   "rules": [
+    "FiveG.Nssf.sliceRequestSaysWhoAsks",
+    "FiveG.Nssf.sessionRequestHasItsSlice",
+    "FiveG.Nssf.failureHasTheListedBody",
+    "FiveG.Nssf.conditionalAttributesStayInTheirCase"
    ],
    "level": "no conflict",
    "captures": [],
@@ -31400,6 +31509,20 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Sbi.sbiRepairSubject": {
+   "title": "5G services: headers out of their case, and the relay of a redirection",
+   "rules": [
+    "FiveG.Sbi.callbackPrefixStaysInItsCase",
+    "FiveG.Sbi.targetApiRootNeedsASelectedInstance",
+    "FiveG.Sbi.firstVersionIsNotInTheCallbackHeader",
+    "FiveG.Sbi.redirectionCauseNamesTheRelay"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -39313,6 +39436,1123 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Smf.proceduresAnchorReportsSubject1": {
+   "title": "5G SMF procedures: local anchors that an I-SMF controls",
+   "rules": [
+    "FiveG.Smf.localAnchorsAreNotForHomeRouting",
+    "FiveG.Smf.localAnchorIsDescribed",
+    "FiveG.Smf.changedAnchorIsDescribedTwice",
+    "FiveG.Smf.classifierGivesItsTunnel",
+    "FiveG.Smf.newPrefixComesFromTheLocalSide",
+    "FiveG.Smf.usageIsReportedOverN4",
+    "FiveG.Smf.usageTravelsInPfcp"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresAnchorReportsSubject2": {
+   "title": "5G SMF procedures: report of a backhaul or of a service request",
+   "rules": [
+    "FiveG.Smf.changedBackhaulIsReported",
+    "FiveG.Smf.backhaulHasItsCategory",
+    "FiveG.Smf.serviceRequestUpdatesTheAnchor",
+    "FiveG.Smf.serviceRequestTellsTheState",
+    "FiveG.Smf.serviceRequestIsFollowedAtTheAnchor",
+    "FiveG.Smf.monitoredStateIsReported",
+    "FiveG.Smf.monitoredStateIsNamed",
+    "FiveG.Smf.monitoringMayFollowTheState"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresAnchorReportsSubject3": {
+   "title": "5G SMF procedures: other news for the anchor SMF",
+   "rules": [
+    "FiveG.Smf.otherNewsReachTheAnchor",
+    "FiveG.Smf.otherNewsAreUsedAtTheAnchor",
+    "FiveG.Smf.anchorResynchronizesOnlyWhenPending"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresAnchorUpdatesSubject1": {
+   "title": "5G SMF procedures: request to update a PDU session at its anchor",
+   "rules": [
+    "FiveG.Smf.anchorUpdateHasItsOccasion",
+    "FiveG.Smf.anchorUpdateGoesToItsSession",
+    "FiveG.Smf.anchorUpdateSaysWhatItIsFor",
+    "FiveG.Smf.anchorUpdateHasItsChanges",
+    "FiveG.Smf.endOfPreparationHasItsPlace",
+    "FiveG.Smf.anchorUpdateMayContainMore",
+    "FiveG.Smf.pendingChangesShouldWait",
+    "FiveG.Smf.pendingChangesMayTravelAlong"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresAnchorUpdatesSubject2": {
+   "title": "5G SMF procedures: answer to the update of a PDU session at its anchor",
+   "rules": [
+    "FiveG.Smf.updatedAnchorHasItsCode",
+    "FiveG.Smf.updatedAnchorIsDescribed",
+    "FiveG.Smf.changedConnectionIsInTheAnswer",
+    "FiveG.Smf.newConnectionReplacesTheOld",
+    "FiveG.Smf.updatedAnchorMayTellMore",
+    "FiveG.Smf.anchorUpdateFailureHasAListedCode",
+    "FiveG.Smf.anchorUpdateFailureIsExplained",
+    "FiveG.Smf.refusedAnchorUpdateAnswersTheUe",
+    "FiveG.Smf.needlessIndicationIsIgnored"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresAnchorUpdatesSubject3": {
+   "title": "5G SMF procedures: modification or release of a PDU session at its anchor (1)",
+   "rules": [
+    "FiveG.Smf.ueModificationReachesTheAnchor",
+    "FiveG.Smf.visitedNetworkReportsToTheAnchor",
+    "FiveG.Smf.qosNotificationHasItsCause",
+    "FiveG.Smf.currentProfileMayBeReported",
+    "FiveG.Smf.vplmnQosNeedsTheFeature",
+    "FiveG.Smf.anchorMayCheckTheAdmission",
+    "FiveG.Smf.reactivationReleaseHasItsCause",
+    "FiveG.Smf.ranReleaseMayEndTheSession",
+    "FiveG.Smf.keptSessionSendsNothingToTheUe",
+    "FiveG.Smf.releaseCommandIsInTheAnswer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresAnchorUpdatesSubject4": {
+   "title": "5G SMF procedures: modification or release of a PDU session at its anchor (2)",
+   "rules": [
+    "FiveG.Smf.ranReleaseLeavesAChoice",
+    "FiveG.Smf.revokedIdentitiesAreNamed",
+    "FiveG.Smf.revokedIdentitiesAreFreed"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresAnchorUpdatesSubject5": {
+   "title": "5G SMF procedures: update of the anchor in a handover (1)",
+   "rules": [
+    "FiveG.Smf.handoverEndsThePreparation",
+    "FiveG.Smf.handoverGivesItsTunnel",
+    "FiveG.Smf.failedFlowsAreToldToTheAnchor",
+    "FiveG.Smf.missedSecurityIsNotified",
+    "FiveG.Smf.anchorFollowsTheHandover",
+    "FiveG.Smf.unkeptSessionShouldBeReleased",
+    "FiveG.Smf.connectionOutlivesAFailedHandover",
+    "FiveG.Smf.accessHandoverNamesItsTarget",
+    "FiveG.Smf.targetAccessHasItsFlows",
+    "FiveG.Smf.targetAccessMayHaveItsSecurity"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresAnchorUpdatesSubject6": {
+   "title": "5G SMF procedures: update of the anchor in a handover (2)",
+   "rules": [
+    "FiveG.Smf.targetAccessReplacesTheSource",
+    "FiveG.Smf.identitiesMayBeAskedForFirst",
+    "FiveG.Smf.xnSecurityReachesTheAnchor",
+    "FiveG.Smf.anchorComparesTheSecurity"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresAnchorUpdatesSubject7": {
+   "title": "5G SMF procedures: update of the anchor by a new I-SMF or V-SMF",
+   "rules": [
+    "FiveG.Smf.newPartPresentsItself",
+    "FiveG.Smf.newPartMayNameItsInstance",
+    "FiveG.Smf.anchorTurnsToTheNewPart",
+    "FiveG.Smf.anchorTellsItsFeatures"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresContextRetrievalSubject1": {
+   "title": "5G SMF procedures: the request for an SM context",
+   "rules": [
+    "FiveG.Smf.contextIsRetrievedOnItsOccasion",
+    "FiveG.Smf.retrievalGoesToItsContext",
+    "FiveG.Smf.retrievalMayTellWhatItNeeds",
+    "FiveG.Smf.retrievalDoesNotSayMore"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresContextRetrievalSubject2": {
+   "title": "5G SMF procedures: answer to the retrieval of an SM context (1)",
+   "rules": [
+    "FiveG.Smf.retrievedContextHasItsCode",
+    "FiveG.Smf.retrievedContextIsTheOneAskedFor",
+    "FiveG.Smf.pdnTypeFitsTheMme",
+    "FiveG.Smf.excludedBearersStayOut",
+    "FiveG.Smf.bufferedDataAreAnnounced",
+    "FiveG.Smf.bufferedDataGetATunnel",
+    "FiveG.Smf.chargingStaysInTheNetwork",
+    "FiveG.Smf.insertedPartShouldBeRecognized",
+    "FiveG.Smf.securityPolicyGoesToEps",
+    "FiveG.Smf.retrievedAnchorPrevails"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresContextRetrievalSubject3": {
+   "title": "5G SMF procedures: answer to the retrieval of an SM context (2)",
+   "rules": [
+    "FiveG.Smf.breakoutInformationMayBeGiven",
+    "FiveG.Smf.offloadingIsGivenOnce",
+    "FiveG.Smf.monitoringGoesOnAtTheTarget"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresContextRetrievalSubject4": {
+   "title": "5G SMF procedures: refused retrievals",
+   "rules": [
+    "FiveG.Smf.retrievalFailureHasAListedCode",
+    "FiveG.Smf.retrievalFailureIsExplained",
+    "FiveG.Smf.retrievalIsRefusedForItsReason"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresContextStatusSubject1": {
+   "title": "5G SMF procedures: release of an SM context (1)",
+   "rules": [
+    "FiveG.Smf.contextReleaseHasItsOccasion",
+    "FiveG.Smf.contextReleaseGoesToItsContext",
+    "FiveG.Smf.contextReleaseIsSilent",
+    "FiveG.Smf.localReleaseIsIndicated",
+    "FiveG.Smf.wholeReleaseHasNoIndication",
+    "FiveG.Smf.contextReleaseGivesItsCause",
+    "FiveG.Smf.contextReleasePassesTheData",
+    "FiveG.Smf.releasedContextHasItsCode",
+    "FiveG.Smf.releasedContextIsDescribed",
+    "FiveG.Smf.releaseWithoutContentIsEmpty"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresContextStatusSubject2": {
+   "title": "5G SMF procedures: release of an SM context (2)",
+   "rules": [
+    "FiveG.Smf.localReleaseStaysLocal",
+    "FiveG.Smf.localReleaseIsNotToldToTheAnchor",
+    "FiveG.Smf.contextReleaseFailureHasAListedCode",
+    "FiveG.Smf.contextReleaseFailureIsExplained"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresContextStatusSubject3": {
+   "title": "5G SMF procedures: notification of the status of an SM context",
+   "rules": [
+    "FiveG.Smf.statusIsNotified",
+    "FiveG.Smf.statusMayBeNotified",
+    "FiveG.Smf.someStatusesNeedAFeature",
+    "FiveG.Smf.statusGoesToTheGivenUri"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresContextStatusSubject4": {
+   "title": "5G SMF procedures: notified status of an SM context",
+   "rules": [
+    "FiveG.Smf.statusFitsItsOccasion",
+    "FiveG.Smf.transferTellsItsCause",
+    "FiveG.Smf.statusHasItsDetails",
+    "FiveG.Smf.unusedDnaiHasNoTarget",
+    "FiveG.Smf.oldSessionMayBeNamed",
+    "FiveG.Smf.oldGuamiShouldBeNamed"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresContextStatusSubject5": {
+   "title": "5G SMF procedures: answer to the notification of a status",
+   "rules": [
+    "FiveG.Smf.notifiedStatusHasItsCode",
+    "FiveG.Smf.notifiedStatusHasAnEmptyAnswer",
+    "FiveG.Smf.amfFollowsTheStatus",
+    "FiveG.Smf.handedOverSessionStaysInTheAmf",
+    "FiveG.Smf.exhaustedSmfShouldWait",
+    "FiveG.Smf.contextStatusFailureHasAListedCode",
+    "FiveG.Smf.contextStatusFailureIsExplained",
+    "FiveG.Smf.notificationMayBeRedirected",
+    "FiveG.Smf.redirectedNotificationIsSentAgain"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresCreationSubject1": {
+   "title": "5G SMF procedures: request to create an SM context",
+   "rules": [
+    "FiveG.Smf.creationHasItsOccasion",
+    "FiveG.Smf.creationGoesToTheCollection",
+    "FiveG.Smf.creationHasWhatItAlwaysNeeds",
+    "FiveG.Smf.creationTellsWhatTheUeAsked",
+    "FiveG.Smf.multiAccessRequestHasNoRequestType",
+    "FiveG.Smf.requestTypeMayBeGivenOtherwise",
+    "FiveG.Smf.creationTellsWhatTheAmfKnows",
+    "FiveG.Smf.creationTellsOfCiot",
+    "FiveG.Smf.creationMayContainMore",
+    "FiveG.Smf.creationOptionsNeedTheirCase"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresCreationSubject2": {
+   "title": "5G SMF procedures: anchor SMF of a new PDU session",
+   "rules": [
+    "FiveG.Smf.establishmentNamesTheAnchor",
+    "FiveG.Smf.establishmentMayNameMoreAnchors",
+    "FiveG.Smf.anchorIsTriedAtItsUri",
+    "FiveG.Smf.otherWaysToTheAnchorMayBeTried",
+    "FiveG.Smf.otherAnchorNeedsAReason",
+    "FiveG.Smf.thirdNarrowbandSessionMayGoOn",
+    "FiveG.Smf.thirdNarrowbandSessionIsForTheControlPlane"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresCreationSubject3": {
+   "title": "5G SMF procedures: answer to the creation of an SM context",
+   "rules": [
+    "FiveG.Smf.createdContextHasItsCode",
+    "FiveG.Smf.createdContextHasItsLocation",
+    "FiveG.Smf.createdContextIsDescribed",
+    "FiveG.Smf.createdUriMayHaveAnotherRoot",
+    "FiveG.Smf.knownGpsiIsInTheAnswer",
+    "FiveG.Smf.existingSessionKeepsItsContext",
+    "FiveG.Smf.existingSessionGetsNoNewContext",
+    "FiveG.Smf.collisionIsSeen",
+    "FiveG.Smf.collisionIsNotSeenElsewhere",
+    "FiveG.Smf.collidingRequestIsANewOne",
+    "FiveG.Smf.collidedContextShouldGo",
+    "FiveG.Smf.creationIsFollowedByItsActs"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresCreationSubject4": {
+   "title": "5G SMF procedures: refused creation of an SM context",
+   "rules": [
+    "FiveG.Smf.creationFailureHasAListedCode",
+    "FiveG.Smf.creationFailureIsExplained",
+    "FiveG.Smf.refusedCreationAnswersTheUe",
+    "FiveG.Smf.creationIsRefusedForItsReason",
+    "FiveG.Smf.rejectionOfTheAmfIsCarriedOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresCreationSubject5": {
+   "title": "5G SMF procedures: creation of an SM context in a move from EPS",
+   "rules": [
+    "FiveG.Smf.moveFromEpsGivesTheConnection",
+    "FiveG.Smf.moveFromEpsAsksForEachConnection",
+    "FiveG.Smf.movedSessionIsDescribed",
+    "FiveG.Smf.movedSessionIsAccepted",
+    "FiveG.Smf.inactiveConnectionIsNotMoved",
+    "FiveG.Smf.preparedMoveMayNameGroups",
+    "FiveG.Smf.amfStoresWhatWasCreated",
+    "FiveG.Smf.userPlaneFollowsTheCreation",
+    "FiveG.Smf.refusedCreationEndsTheSteps",
+    "FiveG.Smf.refusedPreparationLeavesNoHandover",
+    "FiveG.Smf.forwardingFromEpsIsTold",
+    "FiveG.Smf.forwardingFollowsTheBearers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresCreationSubject6": {
+   "title": "5G SMF procedures: creation of an SM context when the I-SMF or the V-SMF changes",
+   "rules": [
+    "FiveG.Smf.movedContextIsNamed",
+    "FiveG.Smf.movedContextIsTheRightOne",
+    "FiveG.Smf.movedContextMayNameItsSmf",
+    "FiveG.Smf.newPartLearnsTheAnchor",
+    "FiveG.Smf.newPartMayLearnWhoTheAnchorIs",
+    "FiveG.Smf.handoverGivesN2InformationToTheNewPart",
+    "FiveG.Smf.newPartLearnsOfTheUserPlane",
+    "FiveG.Smf.newPartAsksTheAccessNetwork",
+    "FiveG.Smf.newPartGivesItsTunnel",
+    "FiveG.Smf.failedPathSwitchIsTold",
+    "FiveG.Smf.transferNamesTheOldSmf",
+    "FiveG.Smf.admissionMayPrecedeTheMove"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresHandoversSubject1": {
+   "title": "5G SMF procedures: the requests of these procedures",
+   "rules": [
+    "FiveG.Smf.handoverUpdatesGoToTheirContext",
+    "FiveG.Smf.handoverUpdatesHaveTheirCode",
+    "FiveG.Smf.handoverUpdateFailureHasAListedCode",
+    "FiveG.Smf.handoverUpdateFailureIsExplained"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresHandoversSubject2": {
+   "title": "5G SMF procedures: the state of the handover",
+   "rules": [
+    "FiveG.Smf.handoverStateTellsWhereItIs",
+    "FiveG.Smf.handoverStateIsNotFalse"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresHandoversSubject3": {
+   "title": "5G SMF procedures: preparation of a handover (1)",
+   "rules": [
+    "FiveG.Smf.preparationIsAskedFor",
+    "FiveG.Smf.preparationNamesTheTargetAmf",
+    "FiveG.Smf.preparationAsksTheTarget",
+    "FiveG.Smf.preparationIsKeptInTheContext",
+    "FiveG.Smf.targetAmfDoesNotServeYet",
+    "FiveG.Smf.failedPreparationEnds",
+    "FiveG.Smf.failedPreparationTellsTheSource",
+    "FiveG.Smf.targetWithoutResourcesIsNamed",
+    "FiveG.Smf.refusedPreparationIsNoHandover",
+    "FiveG.Smf.targetAnswerIsPassedOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresHandoversSubject4": {
+   "title": "5G SMF procedures: preparation of a handover (2)",
+   "rules": [
+    "FiveG.Smf.preparationIsCarriedThrough",
+    "FiveG.Smf.preparedHandoverIsAnswered",
+    "FiveG.Smf.preparedMoveFromEpsHasNoCommand",
+    "FiveG.Smf.preparedForwardingHasItsTunnels",
+    "FiveG.Smf.moveFromEpsFollowsTheN2Handover"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresHandoversSubject5": {
+   "title": "5G SMF procedures: execution of a handover",
+   "rules": [
+    "FiveG.Smf.executionIsAskedFor",
+    "FiveG.Smf.executionIsForTheSessionsThatMadeIt",
+    "FiveG.Smf.executionIsNotForTheOthers",
+    "FiveG.Smf.executionIsAnswered",
+    "FiveG.Smf.executionIsCarriedOut",
+    "FiveG.Smf.handoverOutOfTheLadn",
+    "FiveG.Smf.lateSessionIsReported",
+    "FiveG.Smf.lateSessionsAreAllReported",
+    "FiveG.Smf.lateSessionIsDeactivated",
+    "FiveG.Smf.lateSessionLeavesAChoice",
+    "FiveG.Smf.lateSessionFromEpsIsForgotten"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresHandoversSubject6": {
+   "title": "5G SMF procedures: cancellation of a handover",
+   "rules": [
+    "FiveG.Smf.cancellationIsAskedFor",
+    "FiveG.Smf.cancellationIsAnswered",
+    "FiveG.Smf.cancellationIsCarriedOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresHandoversSubject7": {
+   "title": "5G SMF procedures: change of the access or of the AMF, and move of QoS flows",
+   "rules": [
+    "FiveG.Smf.accessHandoverIsSupported",
+    "FiveG.Smf.targetAmfMayBeInEitherNetwork",
+    "FiveG.Smf.accessHandoverGivesTheTarget",
+    "FiveG.Smf.accessHandoverKeepsTheVsmf",
+    "FiveG.Smf.anchorMayControlTheAdmission",
+    "FiveG.Smf.newAmfIntroducesItself",
+    "FiveG.Smf.newAmfTellsTheSmf",
+    "FiveG.Smf.newAmfMayAskForMore",
+    "FiveG.Smf.newAmfIsAnswered",
+    "FiveG.Smf.movedFlowsAreNegotiated",
+    "FiveG.Smf.movedFlowsAreListed"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresHandoversSubject8": {
+   "title": "5G SMF procedures: handover to EPS",
+   "rules": [
+    "FiveG.Smf.forwardingToEpsIsManaged",
+    "FiveG.Smf.forwardingToEpsShouldBePossible",
+    "FiveG.Smf.forwardingToEpsIsAskedFor",
+    "FiveG.Smf.forwardingToEpsPassesTheEndpoints",
+    "FiveG.Smf.forwardingToEpsIsAnswered",
+    "FiveG.Smf.forwardingToEpsHasItsTunnels",
+    "FiveG.Smf.forwardingWithoutEndpointIsRefused",
+    "FiveG.Smf.handoverGoesOnWithoutForwarding",
+    "FiveG.Smf.endOfTheMoveToEpsIsTold",
+    "FiveG.Smf.failedMoveToEpsIsSilentOnForwarding",
+    "FiveG.Smf.endOfTheMoveToEpsIsCarriedOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresNasSubject1": {
+   "title": "5G SMF procedures: PDU session service of the SMF",
+   "rules": [
+    "FiveG.Smf.sessionServiceHasItsFunctions",
+    "FiveG.Smf.sessionServiceHasItsOperations",
+    "FiveG.Smf.sharedNetworksActAsHomeRouted"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresNasSubject2": {
+   "title": "5G SMF procedures: N1 SM information through a V-SMF or an I-SMF",
+   "rules": [
+    "FiveG.Smf.visitedSidePassesN1On",
+    "FiveG.Smf.n1InformationHasItsAttribute",
+    "FiveG.Smf.visitedSideBuildsTheNasMessage",
+    "FiveG.Smf.anchorTreatsUnknownN1",
+    "FiveG.Smf.anchorDoesNotUseWhatItShouldDrop",
+    "FiveG.Smf.newN1InformationShouldNotMatter"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresNasSubject3": {
+   "title": "5G SMF procedures: requests that come late",
+   "rules": [
+    "FiveG.Smf.creationHasItsOriginationTime",
+    "FiveG.Smf.originationTimeIsForwarded",
+    "FiveG.Smf.laterRequestIsAccepted",
+    "FiveG.Smf.lateRequestIsNotAccepted",
+    "FiveG.Smf.lateRequestIsRefused",
+    "FiveG.Smf.timedRequestMayHaveItsHeaders",
+    "FiveG.Smf.responseTimeIsCounted",
+    "FiveG.Smf.intermediateMayTimeItsRequest"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresNasSubject4": {
+   "title": "5G SMF procedures: the location of the UE",
+   "rules": [
+    "FiveG.Smf.locationHasItsParts",
+    "FiveG.Smf.locationMayHaveMore"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresOtherUpdatesSubject1": {
+   "title": "5G SMF procedures: the requests of these procedures",
+   "rules": [
+    "FiveG.Smf.otherUpdatesGoToTheirContext",
+    "FiveG.Smf.otherUpdatesHaveTheirCode",
+    "FiveG.Smf.otherUpdateFailureHasAListedCode",
+    "FiveG.Smf.otherUpdateFailureIsExplained",
+    "FiveG.Smf.whatCannotBeDoneIsAnError"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresOtherUpdatesSubject2": {
+   "title": "5G SMF procedures: releases that the AMF asks for",
+   "rules": [
+    "FiveG.Smf.releaseIsAskedForWithItsCause",
+    "FiveG.Smf.duplicatedSessionIsReleased",
+    "FiveG.Smf.initialRequestWaitsForTheRelease",
+    "FiveG.Smf.duplicatedSessionShouldLeaveTheRan",
+    "FiveG.Smf.unavailableSliceEndsItsSessions",
+    "FiveG.Smf.replacedSliceMayEndASession",
+    "FiveG.Smf.ranReleaseMayBeSkipped",
+    "FiveG.Smf.failedPartMayEndTheSession",
+    "FiveG.Smf.otherPartIsAskedOnlyAfterAFailure"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresOtherUpdatesSubject3": {
+   "title": "5G SMF procedures: tunnels for forwarding",
+   "rules": [
+    "FiveG.Smf.forwardingTunnelsAreAskedFor",
+    "FiveG.Smf.bufferedDataGoToEps",
+    "FiveG.Smf.forwardingTunnelsAreGiven",
+    "FiveG.Smf.forwardingFollowsTheHandover",
+    "FiveG.Smf.forwardingIsCarriedOut",
+    "FiveG.Smf.bufferedDataGoToEpsInIdleMode"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresOtherUpdatesSubject4": {
+   "title": "5G SMF procedures: suspension and resumption of the user plane connection",
+   "rules": [
+    "FiveG.Smf.suspensionIsAskedFor",
+    "FiveG.Smf.suspensionHasItsOccasion",
+    "FiveG.Smf.suspensionNeedsItsFeature",
+    "FiveG.Smf.suspensionIsConfirmed",
+    "FiveG.Smf.suspensionKeepsTheTunnel",
+    "FiveG.Smf.resumptionIsAskedFor",
+    "FiveG.Smf.resumptionHasItsOccasion",
+    "FiveG.Smf.resumptionIsConfirmed",
+    "FiveG.Smf.refusedResumptionTellsTheState",
+    "FiveG.Smf.resumptionIsCarriedOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresOtherUpdatesSubject5": {
+   "title": "5G SMF procedures: other things that the AMF tells",
+   "rules": [
+    "FiveG.Smf.otherNewsHaveTheirContent",
+    "FiveG.Smf.otherNewsAreUsed",
+    "FiveG.Smf.resynchronizationNeedsAPendingOne"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionCreationSubject1": {
+   "title": "5G SMF procedures: request to create a PDU session at its anchor",
+   "rules": [
+    "FiveG.Smf.sessionCreationHasItsOccasion",
+    "FiveG.Smf.sessionCreationGoesToTheCollection",
+    "FiveG.Smf.sessionCreationHasWhatItAlwaysNeeds",
+    "FiveG.Smf.sessionCreationTellsTheWishesOfTheUe",
+    "FiveG.Smf.multiAccessCreationHasNoRequestType",
+    "FiveG.Smf.sessionRequestTypeMayBeGivenOtherwise",
+    "FiveG.Smf.sessionCreationTellsOfCiot",
+    "FiveG.Smf.sessionCreationHasItsTunnels",
+    "FiveG.Smf.sessionCreationTellsWhatIsKnown",
+    "FiveG.Smf.sessionCreationMayContainMore",
+    "FiveG.Smf.sessionCreationOptionsNeedTheirCase"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionCreationSubject2": {
+   "title": "5G SMF procedures: request to create a PDU session in a given procedure",
+   "rules": [
+    "FiveG.Smf.moveFromEpsNamesItsConnection",
+    "FiveG.Smf.creationFitsTheHandover",
+    "FiveG.Smf.downlinkStaysWhileAHandoverIsPrepared",
+    "FiveG.Smf.securityPolicyIsCompared",
+    "FiveG.Smf.differentPolicyIsAnswered",
+    "FiveG.Smf.activationAtCreationFollows23502"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionCreationSubject3": {
+   "title": "5G SMF procedures: created PDU session",
+   "rules": [
+    "FiveG.Smf.createdSessionHasItsCode",
+    "FiveG.Smf.createdSessionHasItsLocation",
+    "FiveG.Smf.createdSessionIsDescribed",
+    "FiveG.Smf.createdSessionHasItsParameters",
+    "FiveG.Smf.createdSessionMayHaveMore",
+    "FiveG.Smf.alternativeProfilesMayBeGiven",
+    "FiveG.Smf.sessionUriMayHaveAnotherRoot",
+    "FiveG.Smf.movedSessionHasItsIdentity",
+    "FiveG.Smf.groupsMayHelpTheTargetAmf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionCreationSubject4": {
+   "title": "5G SMF procedures: PDU session at its anchor (1)",
+   "rules": [
+    "FiveG.Smf.consumerUsesTheCreatedSession",
+    "FiveG.Smf.callbackUrisAreBuilt",
+    "FiveG.Smf.earlyUpdateNamesTheSameSession",
+    "FiveG.Smf.existingSessionIsUpdated",
+    "FiveG.Smf.existingSessionIsNotDoubled",
+    "FiveG.Smf.sessionCollisionIsSeen",
+    "FiveG.Smf.sessionCollisionIsNotSeenElsewhere",
+    "FiveG.Smf.collidingCreationIsANewOne",
+    "FiveG.Smf.collidedSessionShouldGo",
+    "FiveG.Smf.duplicateIsNotToldToTheAmf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionCreationSubject5": {
+   "title": "5G SMF procedures: PDU session at its anchor (2)",
+   "rules": [
+    "FiveG.Smf.creationIsFollowedAtTheAnchor",
+    "FiveG.Smf.unsupportedSessionEndsAfterTheMove",
+    "FiveG.Smf.foundSessionIsCreated"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionCreationSubject6": {
+   "title": "5G SMF procedures: refused creation of a PDU session at its anchor",
+   "rules": [
+    "FiveG.Smf.sessionCreationFailureHasAListedCode",
+    "FiveG.Smf.sessionCreationFailureIsExplained",
+    "FiveG.Smf.refusedSessionAnswersTheUe",
+    "FiveG.Smf.sessionCreationIsRefusedForItsReason"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionStatusSubject1": {
+   "title": "5G SMF procedures: release of a PDU session at its anchor (1)",
+   "rules": [
+    "FiveG.Smf.sessionReleaseHasItsOccasion",
+    "FiveG.Smf.sessionReleaseGoesToItsSession",
+    "FiveG.Smf.sessionReleaseIsSilent",
+    "FiveG.Smf.sessionReleaseReportsTheUsage",
+    "FiveG.Smf.sessionReleasePassesTheData",
+    "FiveG.Smf.unfitQosMayEndTheSession",
+    "FiveG.Smf.fitQosIsNoReasonToEndIt",
+    "FiveG.Smf.releasedSessionHasItsCode",
+    "FiveG.Smf.releasedSessionIsDescribed",
+    "FiveG.Smf.sessionReleaseWithoutContentIsEmpty"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionStatusSubject2": {
+   "title": "5G SMF procedures: release of a PDU session at its anchor (2)",
+   "rules": [
+    "FiveG.Smf.srvccIsToldToThePcf",
+    "FiveG.Smf.sessionReleaseFailureHasAListedCode",
+    "FiveG.Smf.sessionReleaseFailureIsExplained"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionStatusSubject3": {
+   "title": "5G SMF procedures: notification of the status of a PDU session",
+   "rules": [
+    "FiveG.Smf.sessionStatusIsNotified",
+    "FiveG.Smf.newAnchorMayTellItself",
+    "FiveG.Smf.sessionStatusGoesToItsConsumer",
+    "FiveG.Smf.sessionStatusFitsItsOccasion",
+    "FiveG.Smf.sessionStatusHasItsDetails",
+    "FiveG.Smf.unusedDnaiIsNotNamed",
+    "FiveG.Smf.oldSessionMayBeNamedToTheVisitedSide"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionStatusSubject4": {
+   "title": "5G SMF procedures: answer to the status of a PDU session",
+   "rules": [
+    "FiveG.Smf.notifiedSessionStatusHasItsCode",
+    "FiveG.Smf.notifiedSessionStatusHasAnEmptyAnswer",
+    "FiveG.Smf.visitedSideFollowsTheStatus",
+    "FiveG.Smf.duplicateReleaseStaysInside",
+    "FiveG.Smf.sessionStatusFailureHasAListedCode",
+    "FiveG.Smf.sessionStatusFailureIsExplained"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionStatusSubject5": {
+   "title": "5G SMF procedures: mobile originated and terminated data",
+   "rules": [
+    "FiveG.Smf.dataTravelWithTheirOperation",
+    "FiveG.Smf.dataGoToTheirResource",
+    "FiveG.Smf.dataAreInTheRequest",
+    "FiveG.Smf.exceptionCounterMayBeSent",
+    "FiveG.Smf.exceptionCounterNeedsItsCase",
+    "FiveG.Smf.dataAreAnsweredWithoutContent",
+    "FiveG.Smf.dataAreFollowedByTheirActs",
+    "FiveG.Smf.dataTransferFailureHasAListedCode",
+    "FiveG.Smf.failedSendingIsExplained",
+    "FiveG.Smf.failedTransferMayBeExplained",
+    "FiveG.Smf.waitingTimeIsPassedOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresSessionStatusSubject6": {
+   "title": "5G SMF procedures: retrieval from a PDU session context",
+   "rules": [
+    "FiveG.Smf.sessionInformationIsRetrieved",
+    "FiveG.Smf.sessionRetrievalGoesToItsContext",
+    "FiveG.Smf.sessionRetrievalMaySayWhatItNeeds",
+    "FiveG.Smf.sessionRetrievalNeedsItsCase",
+    "FiveG.Smf.retrievedSessionHasItsCode",
+    "FiveG.Smf.retrievedSessionHasItsRateStatus",
+    "FiveG.Smf.sessionRetrievalFailureHasAListedCode",
+    "FiveG.Smf.failedRetrievalMayBeExplained"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresUserPlaneSubject1": {
+   "title": "5G SMF procedures: any update of an SM context (1)",
+   "rules": [
+    "FiveG.Smf.updateHasItsOccasion",
+    "FiveG.Smf.updateGoesToItsContext",
+    "FiveG.Smf.updateSaysSomething",
+    "FiveG.Smf.updateTellsTheWishesOfOthers",
+    "FiveG.Smf.updateGivesItsInformation",
+    "FiveG.Smf.updatedContextHasItsCode",
+    "FiveG.Smf.updatedContextIsDescribed",
+    "FiveG.Smf.updateWithoutContentIsEmpty",
+    "FiveG.Smf.smfActsOnAnUpdate",
+    "FiveG.Smf.updateMayReleaseBearerIdentities"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresUserPlaneSubject2": {
+   "title": "5G SMF procedures: any update of an SM context (2)",
+   "rules": [
+    "FiveG.Smf.updateFailureHasAListedCode",
+    "FiveG.Smf.updateFailureIsExplained",
+    "FiveG.Smf.refusedUpdateAnswersTheUeAndTheRan"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresUserPlaneSubject3": {
+   "title": "5G SMF procedures: the state of the user plane connection",
+   "rules": [
+    "FiveG.Smf.userPlaneStateTellsTheTunnel",
+    "FiveG.Smf.userPlaneStateIsNotFalse",
+    "FiveG.Smf.smfMovesTheUserPlaneThroughTheAmf",
+    "FiveG.Smf.smfMayAddAnN1Container",
+    "FiveG.Smf.amfBringsTheAnswerBack"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresUserPlaneSubject4": {
+   "title": "5G SMF procedures: activation of the user plane connection (1)",
+   "rules": [
+    "FiveG.Smf.activationIsAskedFor",
+    "FiveG.Smf.activationNamesTheAccessOfTheUe",
+    "FiveG.Smf.activationAsksTheAccessNetwork",
+    "FiveG.Smf.activationHasItsCode",
+    "FiveG.Smf.activationIsPrepared",
+    "FiveG.Smf.activationConcernsOneAccess",
+    "FiveG.Smf.otherAccessStaysAsItIs",
+    "FiveG.Smf.exceptionCounterGoesToTheAnchor",
+    "FiveG.Smf.silenceOnTheLadnMeansOutside",
+    "FiveG.Smf.activationOutsideOfTheLadnIsRefused"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresUserPlaneSubject5": {
+   "title": "5G SMF procedures: activation of the user plane connection (2)",
+   "rules": [
+    "FiveG.Smf.whatCannotGoOnIsAnError",
+    "FiveG.Smf.refusedActivationLeavesItDeactivated",
+    "FiveG.Smf.accessNetworkAnswerIsPassedOn",
+    "FiveG.Smf.activationIsCarriedThrough",
+    "FiveG.Smf.activationEndsWithItsState"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresUserPlaneSubject6": {
+   "title": "5G SMF procedures: deactivation of the user plane connection, and change of its access",
+   "rules": [
+    "FiveG.Smf.deactivationIsAskedFor",
+    "FiveG.Smf.deactivationReleasesTheTunnel",
+    "FiveG.Smf.deactivationIsConfirmed",
+    "FiveG.Smf.releasedResourcesLeaveAChoice",
+    "FiveG.Smf.answerToReleasedResourcesIsShort",
+    "FiveG.Smf.accessChangeIsAllowed",
+    "FiveG.Smf.accessChangeReachesTheAnchor",
+    "FiveG.Smf.admissionMayPrecedeTheAccessChange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresUserPlaneSubject7": {
+   "title": "5G SMF procedures: xn based handover",
+   "rules": [
+    "FiveG.Smf.switchIsAskedFor",
+    "FiveG.Smf.switchIsAnswered",
+    "FiveG.Smf.switchGivesTheUplinkTunnel"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresVisitedUpdatesSubject1": {
+   "title": "5G SMF procedures: request to update a PDU session at its V-SMF or I-SMF",
+   "rules": [
+    "FiveG.Smf.visitedUpdateHasItsOccasion",
+    "FiveG.Smf.visitedUpdateGoesToItsSession",
+    "FiveG.Smf.visitedUpdateSaysWhatItIsFor",
+    "FiveG.Smf.visitedUpdateHasItsChanges",
+    "FiveG.Smf.earlyUpdateNamesItsSession",
+    "FiveG.Smf.visitedUpdateMayContainMore",
+    "FiveG.Smf.storedConnectionIsReplaced",
+    "FiveG.Smf.changedOffloadingReachesEachInstance"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresVisitedUpdatesSubject2": {
+   "title": "5G SMF procedures: answer to the update of a PDU session at its V-SMF or I-SMF",
+   "rules": [
+    "FiveG.Smf.visitedUpdateHasItsCode",
+    "FiveG.Smf.visitedUpdateIsDescribed",
+    "FiveG.Smf.visitedUpdateFailureHasAListedCode",
+    "FiveG.Smf.visitedUpdateFailureIsExplained",
+    "FiveG.Smf.refusedVisitedUpdatePassesTheUeOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresVisitedUpdatesSubject3": {
+   "title": "5G SMF procedures: modification of a PDU session at its V-SMF or I-SMF",
+   "rules": [
+    "FiveG.Smf.networkModificationMayChangeTheSession",
+    "FiveG.Smf.modificationOptionsNeedTheirCase",
+    "FiveG.Smf.alternativesMayGoToTheVisitedSide",
+    "FiveG.Smf.breakoutInformationIsWhole",
+    "FiveG.Smf.visitedSideFollowsTheModification",
+    "FiveG.Smf.unsentPrioritiesShouldBeReported",
+    "FiveG.Smf.flowsMayBeAcceptedInPart",
+    "FiveG.Smf.answerListsTheFlows",
+    "FiveG.Smf.answerMayDetailTheFlows",
+    "FiveG.Smf.modificationMayBeTriedAgain",
+    "FiveG.Smf.keptSessionAndLocationAreAskedFor",
+    "FiveG.Smf.keptSessionAndLocationHaveTheirActs"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresVisitedUpdatesSubject4": {
+   "title": "5G SMF procedures: release or EPS bearer identities at the V-SMF or I-SMF",
+   "rules": [
+    "FiveG.Smf.handedOverSessionHasItsCause",
+    "FiveG.Smf.handedOverSessionIsReleasedQuietly",
+    "FiveG.Smf.visitedSideReleasesItsResources",
+    "FiveG.Smf.visitedSideKeepsItsContext",
+    "FiveG.Smf.identitiesMayBeAskedFor",
+    "FiveG.Smf.identitiesComeFromTheAmf",
+    "FiveG.Smf.assignedIdentitiesAreListed"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.proceduresVisitedUpdatesSubject5": {
+   "title": "5G SMF procedures: N4 information for a local anchor of an I-SMF",
+   "rules": [
+    "FiveG.Smf.localAnchorHasItsN4Information",
+    "FiveG.Smf.localRulesTravelInN4",
+    "FiveG.Smf.removedAnchorMayBeLeftOut",
+    "FiveG.Smf.removedAnchorIsNotLeftOutOtherwise",
+    "FiveG.Smf.continuityMayBeSupported",
+    "FiveG.Smf.policyUpdateMayChangeTheRules",
+    "FiveG.Smf.n4InformationIsAnswered"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Smf.redirectionsInSessionsSubject": {
    "title": "5G SMF PDU sessions: redirections",
    "rules": [
@@ -39325,6 +40565,59 @@
     "FiveG.Smf.sessionRedirectionMayHaveABody",
     "FiveG.Smf.bodyOfASessionRedirectionHasItsType",
     "FiveG.Smf.scpNamesTheReselectedSmf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.repairedMessagesSubject": {
+   "title": "5G SMF PDU sessions: visited sessions, origins and timers",
+   "rules": [
+    "FiveG.Smf.visitedSessionHasTwoOperations",
+    "FiveG.Smf.newContextHasItsUriWithinTheNetwork",
+    "FiveG.Smf.commonTypesComeFromTheirSpecification",
+    "FiveG.Smf.visitedSmfMayUseTheseTimers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.repairedPresenceSubject": {
+   "title": "5G SMF PDU sessions: attributes free otherwise, true flags and causes",
+   "rules": [
+    "FiveG.Smf.attributesMayBeThereOtherwise",
+    "FiveG.Smf.tunnelMayHaveBothAddresses",
+    "FiveG.Smf.amfMayTellThatEpsIsNotPossible",
+    "FiveG.Smf.furtherNeededFlagsSayTrue",
+    "FiveG.Smf.sessionErrorsGiveACause",
+    "FiveG.Smf.missedSecurityIsNamed",
+    "FiveG.Smf.ladnPresenceIsInOrOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Smf.repairedValuesSubject": {
+   "title": "5G SMF PDU sessions: values for a case",
+   "rules": [
+    "FiveG.Smf.causeForTheUeIsTwoDigits",
+    "FiveG.Smf.smfBindingIsWrittenAsInItsHeader",
+    "FiveG.Smf.furtherAnchorsHaveTheirSets",
+    "FiveG.Smf.otherPriorityLevelIsGiven",
+    "FiveG.Smf.requestForMultiAccessBecomesAFlag",
+    "FiveG.Smf.pairWithoutRsnGivesNone",
+    "FiveG.Smf.unknownSupportStaysBetweenSmfs",
+    "FiveG.Smf.updatedNeedsAFeature",
+    "FiveG.Smf.decisionsStayWithinTheirCase",
+    "FiveG.Smf.silenceOnBitRateChangesNothing",
+    "FiveG.Smf.elementsForTheUeKeepTheirLayout",
+    "FiveG.Smf.dnsSecurityIsALongContainer"
    ],
    "level": "no conflict",
    "captures": [],
@@ -40661,7 +41954,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 38465,
+ "pairs": 38476,
  "skipped": [
   [
    "5G-AN, N3IWF, TNGF, TWIF",

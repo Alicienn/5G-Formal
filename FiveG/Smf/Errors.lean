@@ -184,17 +184,17 @@ From: 29.502 6.1.3 -/
 def listedCauses : List (SmfOp × List Nat × List Nat) := [(.createContext, [400, 403, 404, 500, 502, 503, 504], [400, 500, 502, 503]), (.updateContext, [400, 403, 404, 500, 502, 503, 504], [400, 500, 502, 503]), (.retrieveContext, [403], []),
   (.createSession, [400, 403, 404, 500, 503, 504], [400, 500, 503]), (.updateSession, [400, 403, 404, 500, 503], [400, 500, 503]), (.updateVisited, [400, 403, 404, 500, 503, 504], [400, 500, 503])]
 def causeIsListed {a : String} (x : AmfSent a) : Bool := listedCauses.any fun (o, l, _) => isAbout x [o] && l.contains x.status
-/-- The cause is in the row of the table of its operation. PEER_NOT_RESPONDING passes for a 504 to the update of an SM context too: 6.1.7.1 asks for it there, although the table does not list it. -/
+def peerUnreachable : String := "the H-SMF or the SMF, or the AMF, cannot be reached, even at other addresses"
+/-- The cause is in the row of the table of its operation. -/
 def causeIsInItsRow {a : String} (x : AmfSent a) : Bool := (sessionFailures.any fun f => isAbout x f.ops && f.status == x.status && errorGiven x == some f.cause) ||
-  (isAbout x [.updateContext] && x.status == 504 && errorGiven x == some "PEER_NOT_RESPONDING") ||
   listedCauses.any fun (o, _, l) => isAbout x [o] && l.contains x.status && serverCauses.any fun r => errorGiven x == some r.cause && r.codes.contains x.status
 
-/-- With the codes of `listedCauses`, an error of an SMF that has a body gives a cause, which is one of those that the table of the operation lists for the code: an application error of this service, or, with 400, 500, 502 and 503, one of 29.500 table 5.2.7.2-1. The two errors of `unlistedFailures`, which no table of an operation has, are left aside. -/
+/-- With the codes of `listedCauses`, an error of an SMF that has a body gives a cause, which is one of those that the table of the operation lists for the code: an application error of this service, or, with 400, 500, 502 and 503, one of 29.500 table 5.2.7.2-1. The two errors of `unlistedFailures`, which no table of an operation has, are left aside. So is the answer to the update of an SM context by an SMF that cannot reach the other one: 6.1.7.1 asks for a cause there that the table does not list. -/
 abbrev sessionCauseIsOneOfItsRow : Rule (AmfSent "session cause is one of its row") where
   sources := [⟨"29.502", "6.1.3.2.3.1"⟩, ⟨"29.502", "6.1.3.3.4.2.2"⟩, ⟨"29.502", "6.1.3.3.4.4.2"⟩, ⟨"29.502", "6.1.3.5.3.1"⟩, ⟨"29.502", "6.1.3.6.4.2.2"⟩, ⟨"29.502", "6.1.3.7.4.2.2"⟩]
   strength := .must
   actors := ["SMF"]
-  applies x := !x.isRequest && isSentBy x "SMF" && causeIsListed x && !x.sent.body.isEmpty && !(unlistedFailures.any fun f => errorGiven x == some f.cause)
+  applies x := !x.isRequest && isSentBy x "SMF" && causeIsListed x && !x.sent.body.isEmpty && !(unlistedFailures.any fun f => errorGiven x == some f.cause) && !(isAbout x [.updateContext] && x.is peerUnreachable)
   demands x := causeIsInItsRow x
   respected := { sent := sessionAnswer .updateSession 503 "{\"error\":{\"cause\":\"DNN_CONGESTION\"}}" (headers := [("content-type", "application/json")]) }
   broken := { sent := sessionAnswer .updateSession 403 "{\"error\":{\"cause\":\"DNN_DENIED\"}}" (headers := [("content-type", "application/json")]) }
@@ -418,7 +418,6 @@ def undeliveredDataTellTheWait.watch : Watch undeliveredDataTellTheWait where re
 def remoteErrorIn {a : String} (x : AmfSent a) : Option String := (if x.json.has "error" then (x.json.values "error").head? else some x.json).bind fun j => if j.has "remoteError" then some (textIn j "remoteError") else none
 def errorOfTheAnchor : String := "the H-SMF or the SMF behind it originated the error"
 def errorOfItsOwn : String := "the V-SMF or the I-SMF originated the error"
-def peerUnreachable : String := "the H-SMF or the SMF, or the AMF, cannot be reached, even at other addresses"
 
 /-- A V-SMF or an I-SMF that returns to the AMF an error of the H-SMF or the SMF sets `remoteError` to true in the Problem Details. -/
 abbrev errorFromTheAnchorIsToldAsRemote : Rule (AmfSent "error from the anchor is told as remote") where

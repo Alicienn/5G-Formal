@@ -79,7 +79,7 @@ def confinedHeadersStayInPlace.watch : Watch confinedHeadersStayInPlace where re
 
 /-- A response has 3gpp-Sbi-Target-apiRoot only if it has no Location header, and if its sender is an SCP not known not to have selected or reselected the server, or carries on a response that had the header. -/
 abbrev newApiRootComesFromTheSelectingScp : Rule (About "3gpp-sbi-target-apiroot in a response") where
-  sources := [⟨"29.500", "5.2.3.2.4"⟩]
+  sources := [⟨"29.500", "5.2.3.2.1"⟩, ⟨"29.500", "5.2.3.2.4"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := x.sent.isRequest = false ∧ x.sent.hasHeader "3gpp-sbi-target-apiroot" = true

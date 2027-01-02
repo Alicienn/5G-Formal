@@ -66,12 +66,17 @@ abbrev sessionOperationsHaveTheirMethodAndUri : Rule (AmfSent "session operation
   broken_ok := by decide +kernel
 def sessionOperationsHaveTheirMethodAndUri.watch : Watch sessionOperationsHaveTheirMethodAndUri where read := amfMessages "session operations have their method and uri"
 
-/-- A request to the service is for a method or a custom operation that the tables give for its resource (`sessionRows`): POST on the two collections, which have no custom operation, and the custom operations on an SM context or a PDU session, which have no standard method in the SMF; there is no custom operation without a resource. OPTIONS is left aside, since 29.500 has a use for it that is common to all services. -/
+/-- The request goes to a URI that its receiver gave before, such as that of the PDU session in a V-SMF: its sender says so, or the exchange before has a URI with which the path begins. This URI may well stand under the name of the API.
+From: 29.502 6.1.3.7.2, 29.502 6.1.5.2.2 -/
+def goesToAGivenUri {a : String} (x : AmfSent a) : Bool := (callbackOf x.sent.asked).isSome || (opIn x).any SmfOp.isCallback ||
+  (urisGivenFor x .notifyStatus ++ urisGivenFor x .notifyContextStatus).any fun u => (Http.Uri.read u).any fun v => v.path.isPrefixOf x.request.path
+
+/-- A request to the service is for a method or a custom operation that the tables give for its resource (`sessionRows`): POST on the two collections, which have no custom operation, and the custom operations on an SM context or a PDU session, which have no standard method in the SMF; there is no custom operation without a resource. OPTIONS is left aside, since 29.500 has a use for it that is common to all services, and so are the requests to a URI that the receiver gave, which have other tables (`goesToAGivenUri`). -/
 abbrev sessionResourcesHaveOnlyTheirOperations : Rule (AmfSent "session resources have only their operations") where
   sources := [⟨"29.502", "6.1.3.1"⟩, ⟨"29.502", "6.1.3.2.4"⟩, ⟨"29.502", "6.1.3.3.3"⟩, ⟨"29.502", "6.1.3.3.4.1"⟩, ⟨"29.502", "6.1.3.5.4.1"⟩, ⟨"29.502", "6.1.3.6.3"⟩, ⟨"29.502", "6.1.3.6.4.1"⟩]
   strength := .must
   actors := ["AMF", "SMF"]
-  applies x := x.isRequest && x.byNf && (afterSegment sessionService.api x.request.path).isSome && x.request.method != "OPTIONS"
+  applies x := x.isRequest && x.byNf && (afterSegment sessionService.api x.request.path).isSome && x.request.method != "OPTIONS" && !goesToAGivenUri x
   demands x := (sessionService.opOf x.request []).isSome
   respected := { sent := sessionAsk .releaseContext }
   broken := { sent := { sessionAsk .releaseContext with request := { (sessionAsk .releaseContext).request with method := "DELETE", path := ["nsmf-pdusession", "v1", "sm-contexts", "r7"] } } }

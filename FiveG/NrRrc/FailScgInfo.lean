@@ -82,13 +82,16 @@ abbrev failScgType : Rule (RrcDeed [submission scgFailureInformation]) where
   broken_ok := by decide +kernel
 def failScgType.watch : Watch failScgType where read := rrcDeeds [submission scgFailureInformation]
 
-/-- In (NG)EN-DC, the type in SCGFailureInformationNR is the same, but where NR says other, failureType has any value, and failureType-v1610 tells the failure; for a random access initiated for beam failure recovery, failureType is randomAccessProblem. -/
+/-- SCGFailureInformationNR, a message of 36.331, spells the value for a reconfiguration failure its own way: scg-reconfigFailure, where NR has scg-ReconfigFailure. -/
+def failScgTypeNrRight {l : List Act} (x : RrcDeed l) : Bool := if x.didEarlier (initiates "5.7.3" failScgConfigError) then x.sent.says "failureType" "scg-reconfigFailure" && !x.sent.has "failureType-v1610" else failScgTypeRight x true
+/-- The type of the failure in SCGFailureInformationNR, in (NG)EN-DC: t310-Expiry; synchReconfigFailureSCG for a reconfiguration with sync failure; randomAccessProblem for a random access problem, and then also beamFailureRecoveryFailure in failureType-v1610 if the random access was initiated for beam failure recovery; rlc-MaxNumRetx; srb3-IntegrityFailure; scg-reconfigFailure for a configuration that the UE cannot comply with.
+    For four failures failureType has any value, and failureType-v1610 tells the failure: t312-Expiry; scg-lbtFailure; bh-RLF, for an IAB-node; beamFailure, with the SCG deactivated. In the other cases failureType-v1610 is absent. -/
 abbrev failScgTypeNr : Rule (RrcDeed [submission scgFailureInformationNr]) where
   sources := [⟨"38.331", "5.7.3.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := failScgStarted (x.retag []) = true ∧ x.done = true
-  demands x := failScgTypeRight x true = true
+  demands x := failScgTypeNrRight x = true
   respected := siAfterDeeds (siOn (failRandomAccess "SCG") (submitsRrc { name := scgFailureInformationNr, fields := [("failureType", "randomAccessProblem"), ("failureType-v1610", "beamFailureRecoveryFailure")] }) [generalNrScgOfLte, failForBeams]) [initiates "5.7.3" reestRlfScg]
   broken := siAfterDeeds (siOn (failRandomAccess "SCG") (submitsRrc { name := scgFailureInformationNr, fields := [("failureType", "randomAccessProblem")] }) [generalNrScgOfLte, failForBeams]) [initiates "5.7.3" reestRlfScg]
   respected_ok := by decide +kernel

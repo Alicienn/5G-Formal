@@ -78,13 +78,19 @@ From: 29.502 6.1.2.4 -/
 def mostParts : List (List SmfOp × List (String × Nat)) := [([.createContext, .updateContext, .releaseContext], [("application/vnd.3gpp.5gnas", 1), ("application/vnd.3gpp.ngap", 2), ("application/vnd.3gpp.pfcp", 0)]),
   ([.createSession, .updateSession, .updateVisited], [("application/vnd.3gpp.5gnas", 2), ("application/vnd.3gpp.ngap", 0), ("application/vnd.3gpp.pfcp", 3)])]
 
-/-- A multipart message has the payloads that its interface takes (`mostParts`): over N11 one N1 payload, one or two N2 payloads, or some of both; over N16 and N16a one or two N1 payloads, and over N16a one to three N4 payloads. The text gives one or two as the number of binary parts of a message, but three N4 payloads too, so that only the number for each sort is checked. -/
+/-- One or two binary parts, or three N4 payloads, each of a media type that carries N1, N2 or N4 information.
+From: 29.502 6.1.2.4, 29.502 6.1.2.2.2 -/
+def hasAllowedParts {a : String} (x : AmfSent a) : Bool :=
+  let n := (x.parts.drop 1).length
+  1 ≤ n && (n ≤ 2 || (n == 3 && partsOfType x "application/vnd.3gpp.pfcp" == n)) && partsOfType x "application/vnd.3gpp.5gnas" + partsOfType x "application/vnd.3gpp.ngap" + partsOfType x "application/vnd.3gpp.pfcp" == n
+
+/-- A multipart message has the payloads that its interface takes (`mostParts`): over N11 one N1 payload, one or two N2 payloads, or some of both; over N16 and N16a one or two N1 payloads, and over N16a one to three N4 payloads. There are one or two binary parts in all, and three only when all of them are N4 payloads; each has one of the three media types. -/
 abbrev multipartHasThePayloadsOfItsInterface : Rule (AmfSent "multipart has the payloads of its interface") where
   sources := [⟨"29.502", "6.1.2.2.2"⟩, ⟨"29.502", "6.1.2.4"⟩, ⟨"29.502", "6.1.6.4.5"⟩]
   strength := .must
   actors := ["AMF", "SMF"]
   applies x := x.byNf && x.isMultipart && mostParts.any (fun (l, _) => isAbout x l)
-  demands x := (x.parts.drop 1).length ≥ 1 && mostParts.any fun (l, m) => isAbout x l && m.all fun (t, n) => partsOfType x t ≤ n
+  demands x := hasAllowedParts x && mostParts.any fun (l, m) => isAbout x l && m.all fun (t, n) => partsOfType x t ≤ n
   respected := { sent := sessionAsk .updateContext "--b\r\nContent-Type: application/json\r\n\r\n{\"n1SmMsg\":{\"contentId\":\"n1\"}}\r\n--b\r\nContent-Type: application/vnd.3gpp.5gnas\r\nContent-Id: n1\r\n\r\n0\r\n--b--" (headers := [("content-type", "multipart/related; boundary=b; type=\"application/json\"")]) }
   broken := { sent := sessionAsk .updateContext "--b\r\nContent-Type: application/json\r\n\r\n{\"n1SmMsg\":{\"contentId\":\"n1\"},\"n2SmInfo\":{\"contentId\":\"n2\"}}\r\n--b\r\nContent-Type: application/vnd.3gpp.5gnas\r\nContent-Id: n1\r\n\r\n0\r\n--b\r\nContent-Type: application/vnd.3gpp.5gnas\r\nContent-Id: n2\r\n\r\n0\r\n--b--" (headers := [("content-type", "multipart/related; boundary=b; type=\"application/json\"")]) }
   respected_ok := by decide +kernel
@@ -365,15 +371,16 @@ abbrev originationTimestampIsTrue : Rule (AmfSent "origination timestamp is true
   broken_ok := by decide +kernel
 def originationTimestampIsTrue.watch : Watch originationTimestampIsTrue where read := amfMessages "origination timestamp is true"
 
-/-- Every header of a message of the service whose name begins with `3gpp-sbi-` is one that 29.500 5.2.3 defines, or 3gpp-Sbi-Origination-Timestamp, the one that the service adds. -/
+def addedHeader : String := "custom header that the service adds to those of 29.500"
+/-- A custom header that a node takes for one of those that this service adds to the ones of 29.500 5.2.3 is 3gpp-Sbi-Origination-Timestamp: the service specifies no other. Custom headers from elsewhere are not ruled out. `known`: the name of the header that is meant to be one of this service. -/
 abbrev noOtherCustomHeader : Rule (AmfSent "no other custom header") where
   sources := [⟨"29.502", "6.1.2.3.1"⟩]
   strength := .must
   actors := ["AMF", "SMF"]
-  applies x := (opIn x).isSome && x.byNf && x.sent.headers.any fun (n, _) => isCustom n
-  demands x := x.sent.headers.all fun (n, _) => !isCustom n || sameText n originationTimestamp || isDiscovery n || mandatoryCustomHeaders.contains n || optionalCustomHeaders.contains n
-  respected := { sent := sessionAsk .createContext "{}" (headers := [("3gpp-sbi-origination-timestamp", "Sun, 04 Aug 2019 08:49:37.845 GMT")]) }
-  broken := { sent := sessionAsk .createContext "{}" (headers := [("3gpp-sbi-session", "5")]) }
+  applies x := (opIn x).isSome && x.byNf && !(x.known addedHeader).isEmpty
+  demands x := (x.known addedHeader).all fun n => sameText n originationTimestamp
+  respected := { sent := sessionAsk .createContext "{}" (headers := [("3gpp-sbi-origination-timestamp", "Sun, 04 Aug 2019 08:49:37.845 GMT")]) (facts := [.known addedHeader "3gpp-Sbi-Origination-Timestamp"]) }
+  broken := { sent := sessionAsk .createContext "{}" (headers := [("3gpp-sbi-session", "5")]) (facts := [.known addedHeader "3gpp-Sbi-Session"]) }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noOtherCustomHeader.watch : Watch noOtherCustomHeader where read := amfMessages "no other custom header"
@@ -382,13 +389,13 @@ def sentAgain : String := "this is a request that failed before and that is sent
 /-- A timestamp of a request that is sent again is not that of the request on which it rests. -/
 def isRenewed {a : String} (x : AmfSent a) (name : String) : Bool := x.follows.any fun t => x.header name != headerIn t.request.headers name
 
-/-- When the AMF sends the same request again, it sets 3gpp-Sbi-Origination-Timestamp, and 3gpp-Sbi-Sender-Timestamp if it is there, to the time at which it sends this message, so that they are not those of the first request. -/
+/-- When the AMF sends the same request again, each of the headers 3gpp-Sbi-Origination-Timestamp and 3gpp-Sbi-Sender-Timestamp that is there gives the time at which it sends this message, and so not that of the first request. -/
 abbrev repeatedRequestHasNewTimestamps : Rule (AmfSent "repeated request has new timestamps") where
   sources := [⟨"29.502", "6.1.2.5"⟩]
   strength := .must
   actors := ["AMF"]
-  applies x := x.isRequest && x.byAmf && (opIn x).isSome && x.is sentAgain && x.follows.isSome
-  demands x := (x.header originationTimestamp).isSome && isRenewed x originationTimestamp && ((x.header "3gpp-sbi-sender-timestamp").isNone || isRenewed x "3gpp-sbi-sender-timestamp")
+  applies x := x.isRequest && x.byAmf && (opIn x).isSome && x.is sentAgain && x.follows.isSome && [originationTimestamp, "3gpp-sbi-sender-timestamp"].any x.sent.hasHeader
+  demands x := [originationTimestamp, "3gpp-sbi-sender-timestamp"].all fun n => !x.sent.hasHeader n || isRenewed x n
   respected := { sent := sessionAsk .createContext "{}" (headers := [("3gpp-sbi-origination-timestamp", "Sun, 04 Aug 2019 08:49:38.845 GMT")]), told := [(sentAgain, true)], follows := some (⟨sessionRequest .createContext "{}" [("3gpp-sbi-origination-timestamp", "Sun, 04 Aug 2019 08:49:37.845 GMT")], none⟩) }
   broken := { sent := sessionAsk .createContext "{}" (headers := [("3gpp-sbi-origination-timestamp", "Sun, 04 Aug 2019 08:49:37.845 GMT")]), told := [(sentAgain, true)], follows := some (⟨sessionRequest .createContext "{}" [("3gpp-sbi-origination-timestamp", "Sun, 04 Aug 2019 08:49:37.845 GMT")], none⟩) }
   respected_ok := by decide +kernel

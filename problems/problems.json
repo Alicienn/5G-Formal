@@ -18044,6 +18044,525 @@
   "why": ""
  },
  {
+  "id": "29.502/101",
+  "kind": "reference",
+  "clauses": [
+   "29.502 5.2.2.3.8.3",
+   "29.502 5.2.2.8.2.3",
+   "29.502 5.2.2.8.2.4"
+  ],
+  "problem": "The execution of a handover from EPS refers to the Update of a release that the UE asks for; the clause of this execution is 5.2.2.8.2.4.",
+  "quotes": [
+   [
+    "29.502 5.2.2.3.8.3",
+    "in order to switch the PDU session towards the V-UPF (see clause 5.2.2.8.2.3)"
+   ]
+  ],
+  "reading": "The Update is tied to the handover, as 5.2.2.8.2.4 describes it.",
+  "rules": [],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/102",
+  "kind": "reference",
+  "clauses": [
+   "29.502 5.2.2.3.4.4",
+   "29.502 5.2.2.3.8.4",
+   "29.502 5.2.2.3.8.5",
+   "29.502 5.2.2.3.2.3"
+  ],
+  "problem": "Two figures have the number of the clause before theirs: the cancellation of an N2 handover is figure 5.2.2.3.4.3-1 again, and the deactivation of the user plane figure 5.2.2.3.2.2-1. The clauses on the move from EPS cite the first one as figure 5.2.2.3.4.4-1, which does not exist.",
+  "quotes": [
+   [
+    "29.502 5.2.2.3.8.4",
+    "In step 2 of Figure 5.2.2.3.4.4-1"
+   ]
+  ],
+  "reading": "The citation is read as the figure of the cancellation.",
+  "rules": [],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/103",
+  "kind": "reference",
+  "clauses": [
+   "29.502 5.2.2.5.1",
+   "29.502 6.1.5.2.2",
+   "29.502 6.1.3.7.3.1"
+  ],
+  "problem": "The failures of the notification of the status of an SM context are tied to table 6.1.3.7.3.1-2, which is that of the status of a PDU session; the table of this notification is 6.1.5.2.2-3.",
+  "quotes": [
+   [
+    "29.502 5.2.2.5.1",
+    "one of the HTTP status code listed in Table 6.1.3.7.3.1-2 shall be returned"
+   ]
+  ],
+  "reading": "The table of the notification itself is used.",
+  "rules": [
+   "FiveG.Smf.contextStatusFailureHasAListedCode",
+   "FiveG.Smf.contextStatusFailureIsExplained"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/104",
+  "kind": "reference",
+  "clauses": [
+   "29.502 5.2.2.10.1"
+  ],
+  "problem": "The handover of a PDU session to untrusted non-3GPP access cites clause 4.2.9.4.2 of TS 23.502; the list of procedures of the same clause has 4.9.2.4.2.",
+  "quotes": [
+   [
+    "29.502 5.2.2.10.1",
+    "as specified in clause 4.2.9.4.2 of TS 23.502"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/105",
+  "kind": "contradiction",
+  "clauses": [
+   "29.502 5.2.2.5.1",
+   "29.502 5.2.2.10.1",
+   "29.502 A.2"
+  ],
+  "problem": "The access type after a failed handover is written \"3GPP\" or \"NON_3GPP\", while the type AccessType has the values 3GPP_ACCESS and NON_3GPP_ACCESS.",
+  "quotes": [
+   [
+    "29.502 5.2.2.5.1",
+    "the anType IE with the value \"3GPP\" or \"NON_3GPP\""
+   ],
+   [
+    "29.502 5.2.2.10.1",
+    "the anType IE with the value \"3GPP\" or \"NON_3GPP\""
+   ]
+  ],
+  "reading": "The values of the type are demanded.",
+  "rules": [
+   "FiveG.Smf.statusHasItsDetails",
+   "FiveG.Smf.sessionStatusHasItsDetails"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/106",
+  "kind": "wording",
+  "clauses": [
+   "29.502 5.2.2.2.2"
+  ],
+  "problem": "The state of the user plane connection is called upConnectionState; the attribute is upCnxState.",
+  "quotes": [
+   [
+    "29.502 5.2.2.2.2",
+    "with the upConnectionState set to ACTIVATING"
+   ]
+  ],
+  "reading": "The attribute of the OpenAPI file is used.",
+  "rules": [],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/107",
+  "kind": "contradiction",
+  "clauses": [
+   "29.502 5.2.2.7.2",
+   "29.502 6.1.3.5.3.1",
+   "29.502 6.1.7.3"
+  ],
+  "problem": "The anchor SMF refuses a Create with the cause DEFAULT_EPS_BEARER_INACTIVE, which the table of the errors of Create does not list, although the cause is to be one of this table.",
+  "quotes": [
+   [
+    "29.502 5.2.2.7.2",
+    "structure to \"DEFAULT_EPS_BEARER_INACTIVE\""
+   ]
+  ],
+  "reading": "The cause is demanded with 403, the code that it has for Create SM Context, and is accepted as an explanation of a refused Create.",
+  "rules": [
+   "FiveG.Smf.sessionCreationIsRefusedForItsReason",
+   "FiveG.Smf.sessionCreationFailureIsExplained"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/108",
+  "kind": "gap",
+  "clauses": [
+   "29.502 5.2.2.14.1",
+   "29.502 6.1.6.2.57"
+  ],
+  "problem": "A Retrieve can ask for the coordination information of the AF, and the text says only for the small data rate status what the answer has.",
+  "quotes": [
+   [
+    "29.502 5.2.2.14.1",
+    "shall contain the small data rate control status if this is a request for retrieving"
+   ]
+  ],
+  "reading": "Nothing is demanded of the answer on the coordination information here.",
+  "rules": [
+   "FiveG.Smf.retrievedSessionHasItsRateStatus"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/109",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.502 5.2.2.8.3.1",
+   "29.502 6.1.6.3.6"
+  ],
+  "problem": "Every Update towards the V-SMF or the I-SMF has NW_REQ_PDU_SES_MOD, and no later clause gives another value for a secondary authentication, while the enumeration has NW_REQ_PDU_SES_AUTH for it.",
+  "quotes": [
+   [
+    "29.502 5.2.2.8.3.1",
+    "indicating the request type, which is set to NW_REQ_PDU_SES_MOD"
+   ]
+  ],
+  "reading": "The value is demanded for the procedures whose clauses name it, and nothing is said on a secondary authentication.",
+  "rules": [
+   "FiveG.Smf.visitedUpdateSaysWhatItIsFor"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/110",
+  "kind": "reference",
+  "clauses": [
+   "29.502 5.2.2.8.2.10"
+  ],
+  "problem": "The answer to the Update of a new I-SMF or V-SMF is called the same as step 1 of the figure; step 2 is meant.",
+  "quotes": [
+   [
+    "29.502 5.2.2.8.2.10",
+    "Same as step 1 of Figure 5.2.2.8.2-1, the SMF shall replace"
+   ]
+  ],
+  "reading": "Step 2 is read.",
+  "rules": [
+   "FiveG.Smf.anchorTurnsToTheNewPart",
+   "FiveG.Smf.anchorTellsItsFeatures"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/111",
+  "kind": "reference",
+  "clauses": [
+   "29.502 5.2.2.8.3.1",
+   "29.502 5.2.2.13.1",
+   "29.502 6.1.3.7.4.2.2"
+  ],
+  "problem": "The errors of this Update are tied to table 6.1.3.7.4.2.2-1, the one of the request body; the codes of the answer are in 6.1.3.7.4.2.2-2.",
+  "quotes": [
+   [
+    "29.502 5.2.2.8.3.1",
+    "one of the HTTP status code listed in Table 6.1.3.7.4.2.2-1 shall be returned"
+   ]
+  ],
+  "reading": "The table of the answers is used.",
+  "rules": [
+   "FiveG.Smf.visitedUpdateFailureHasAListedCode",
+   "FiveG.Smf.visitedUpdateFailureIsExplained"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/112",
+  "kind": "gap",
+  "clauses": [
+   "29.502 5.2.3.3.1.2"
+  ],
+  "problem": "A colliding request is accepted only if its time stamp is more recent, and refused if it is less recent: for two equal time stamps the code and the cause of the refusal are not given.",
+  "quotes": [
+   [
+    "29.502 5.2.3.3.1.2",
+    "only if it contains a more recent time stamp than the time stamp stored"
+   ]
+  ],
+  "reading": "An equal time stamp does not let the request be accepted; the code is demanded only for a less recent one.",
+  "rules": [
+   "FiveG.Smf.lateRequestIsNotAccepted",
+   "FiveG.Smf.lateRequestIsRefused"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/113",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.502 5.2.2.7.1",
+   "29.502 5.2.2.10.1"
+  ],
+  "problem": "In the notification of a release after a collision, the cause REL_DUE_TO_DUPLICATE_SESSION_ID should be there according to Create, and shall be there according to Notify Status.",
+  "quotes": [
+   [
+    "29.502 5.2.2.7.1",
+    "The SMF should include a cause IE with value \"REL_DUE_TO_DUPLICATE_SESSION_ID\""
+   ],
+   [
+    "29.502 5.2.2.10.1",
+    "the request body shall include the cause IE with the value \"REL_DUE_TO_DUPLICATE_SESSION_ID\""
+   ]
+  ],
+  "reading": "Each clause has its rule with its own strength.",
+  "rules": [
+   "FiveG.Smf.collidedSessionShouldGo",
+   "FiveG.Smf.sessionStatusFitsItsOccasion"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/114",
+  "kind": "wording",
+  "clauses": [
+   "29.502 5.2.2.7.1",
+   "29.502 5.2.2.8.2.1",
+   "29.502 5.2.2.8.3.1",
+   "29.502 A.2"
+  ],
+  "problem": "The 5GSM cause of a refusal is called n1SmCause in the procedures and n1smCause in the OpenAPI file.",
+  "quotes": [
+   [
+    "29.502 5.2.2.7.1",
+    "the n1SmCause IE with the 5GSM cause"
+   ]
+  ],
+  "reading": "The spelling of the OpenAPI file is used.",
+  "rules": [
+   "FiveG.Smf.refusedSessionAnswersTheUe",
+   "FiveG.Smf.refusedAnchorUpdateAnswersTheUe",
+   "FiveG.Smf.refusedVisitedUpdatePassesTheUeOn"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/115",
+  "kind": "wording",
+  "clauses": [
+   "29.502 5.2.2.8.3.5",
+   "29.502 A.2"
+  ],
+  "problem": "The list of priorities without EPS bearer identity is called failedtoAssignEbiList, and failedToAssignEbiList in the OpenAPI file.",
+  "quotes": [
+   [
+    "29.502 5.2.2.8.3.5",
+    "the failedtoAssignEbiList IE and/or the releasedEbiList IE"
+   ]
+  ],
+  "reading": "The spelling of the OpenAPI file is used.",
+  "rules": [
+   "FiveG.Smf.assignedIdentitiesAreListed"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/116",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.502 5.2.2.2.12",
+   "29.502 5.2.2.2.6",
+   "29.502 6.1.6.2.2"
+  ],
+  "problem": "The request of an I-SMF or V-SMF selected for a DNAI is that of step 1 of figure 5.2.2.2.6-1, whose upCnxState is ACTIVATING; the table of the attribute does not list this procedure. The clause also names smfUri alone for a change of the V-SMF, where the table has hSmfUri.",
+  "quotes": [
+   [
+    "29.502 5.2.2.2.12",
+    "a POST request as defined in step 1 of Figure 5.2.2.2.6-1"
+   ]
+  ],
+  "reading": "No state is demanded in this procedure, and either URI is accepted for a V-SMF.",
+  "rules": [],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/117",
+  "kind": "reference",
+  "clauses": [
+   "29.502 5.2.2.2.12",
+   "29.502 5.2.2.5.1",
+   "29.502 5.2.2.6.1",
+   "29.502 2"
+  ],
+  "problem": "TS 23.548 is cited as reference [74], which the list of references does not have; it is [39].",
+  "quotes": [
+   [
+    "29.502 5.2.2.6.1",
+    "clause 6.7.3.2 of TS 23.548 [74]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/118",
+  "kind": "gap",
+  "clauses": [
+   "29.502 5.2.2.3.15",
+   "29.502 5.2.2.3.24"
+  ],
+  "problem": "The suspension of the user plane connection by the AMF has no step for a failure of the SMF, unlike the same request for an inactive UE.",
+  "quotes": [
+   [
+    "29.502 5.2.2.3.15",
+    "Upon receipt of such a request, the SMF shall deactivate the N3 tunnel"
+   ]
+  ],
+  "reading": "The general rules on a failed update apply.",
+  "rules": [
+   "FiveG.Smf.otherUpdateFailureHasAListedCode",
+   "FiveG.Smf.otherUpdateFailureIsExplained"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/119",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.502 5.2.2.3.8.3",
+   "29.502 5.2.2.3.4.3"
+  ],
+  "problem": "It is not clear whether the message on a PDU session that came too late, with HO_FAILURE, is also sent in the execution of a handover from EPS, for which the clause gives only what the AMF does itself.",
+  "quotes": [
+   [
+    "29.502 5.2.2.3.8.3",
+    "In step 2 of Figure 5.2.2.3.4.3-1, for a Home Routed PDU session"
+   ]
+  ],
+  "reading": "Only the acts of the AMF are demanded.",
+  "rules": [
+   "FiveG.Smf.lateSessionFromEpsIsForgotten"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/120",
+  "kind": "contradiction",
+  "clauses": [
+   "29.502 5.2.2.8.3.4",
+   "29.502 A.2"
+  ],
+  "problem": "The cause of the quiet release after a handover is written out in words; the value of the enumeration is REL_DUE_TO_HO.",
+  "quotes": [
+   [
+    "29.502 5.2.2.8.3.4",
+    "the Cause IE indicating \"Release due to Handover\""
+   ]
+  ],
+  "reading": "REL_DUE_TO_HO is demanded.",
+  "rules": [
+   "FiveG.Smf.handedOverSessionHasItsCause"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/121",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.502 5.2.2.3.12"
+  ],
+  "problem": "The release for a slice that is not available has one of two causes, and the text does not say which goes with a congestion and which with a slice taken out of service.",
+  "quotes": [
+   [
+    "29.502 5.2.2.3.12",
+    "the cause IE set to S_NSSAI_CONGESTION or REL_DUE_TO_SLICE_NOT_AVAILABLE"
+   ]
+  ],
+  "reading": "Either cause is accepted in each case.",
+  "rules": [],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/122",
+  "kind": "reference",
+  "clauses": [
+   "29.502 5.2.2.3.8.2",
+   "29.502 5.2.2.3.4.2"
+  ],
+  "problem": "Step 4b of the preparation of a handover from EPS is called the same as step 2b of the figure of the N2 based handover; the failure of the second request is its step 4b.",
+  "quotes": [
+   [
+    "29.502 5.2.2.3.8.2",
+    "4b. Same as step 2b of figure 5.2.2.3.4.2-1."
+   ]
+  ],
+  "reading": "The refusal of the second request is read.",
+  "rules": [],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/123",
+  "kind": "gap",
+  "clauses": [
+   "29.502 5.2.2.3.2.1",
+   "29.502 5.2.2.3.15"
+  ],
+  "problem": "The list of the values that the state of the user plane connection may take has three values; other clauses set it to SUSPENDED.",
+  "quotes": [
+   [
+    "29.502 5.2.2.3.2.1",
+    "The upCnxState attribute may take the following values"
+   ],
+   [
+    "29.502 5.2.2.3.15",
+    "upCnxState attribute set to SUSPENDED"
+   ]
+  ],
+  "reading": "SUSPENDED is a state of its own, asked for where its clauses say so.",
+  "rules": [
+   "FiveG.Smf.userPlaneStateIsNotFalse"
+  ],
+  "found_by": "author of the procedures of 29.502, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.509/1",
   "kind": "contradiction",
   "clauses": [
@@ -26998,6 +27517,33 @@
   "reading": "",
   "rules": [],
   "found_by": "reader of 29.531, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/23",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 5.2.2.2.3",
+   "29.531 5.2.2.2.4",
+   "29.531 6.1.3.2.3.1"
+  ],
+  "problem": "On failure or redirection the NSSF is to return a status code together with the body that the table of the GET lists, but this table makes the RedirectResponse and the ProblemDetails optional.",
+  "quotes": [
+   [
+    "29.531 5.2.2.2.3",
+    "return one of the HTTP status codes together with the response body"
+   ],
+   [
+    "29.531 6.1.3.2.3.1",
+    "RedirectResponse O 0..1 307 Temporary Redirect"
+   ]
+  ],
+  "reading": "An answer without body is accepted; a body that is there is the one that the table lists.",
+  "rules": [
+   "FiveG.Nssf.failureHasTheListedBody"
+  ],
+  "found_by": "formalizer, repairs of 29.531",
   "check": "reported",
   "why": ""
  },
