@@ -5928,5 +5928,4094 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "4.2.2.1": {
+  "text": "26f2b4876a4cde5f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.burstVolumeFitsTheFeaturesOfTheSmf": {
+    "digest": "b24ded5fdf186eb72903",
+    "match": true,
+    "observable": true,
+    "why": "It keeps maxDataBurstVol up to 4095, extMaxDataBurstVol alone above it when EMDBV is used, and maxDataBurstVol 4095 otherwise, as the three sentences say."
+   },
+   "FiveG.SmPolicy.creationServesItsProcedures": {
+    "digest": "2a432d3cf8d0a9fa4a97",
+    "match": true,
+    "observable": true,
+    "why": "The thirty procedures listed match the text's list of procedures supported by the Create operation."
+   },
+   "FiveG.SmPolicy.servicesAreUsedForTheirTask": {
+    "digest": "ca6c7d89bb370ecc2851",
+    "match": true,
+    "observable": true,
+    "why": "It ties the wish for a policy association to the Create operation and the other purposes to their operations, as the clause describes."
+   }
+  },
+  "missing": [
+   "For values of 4095 bytes or less the PCF shall use maxDataBurstVol, and no item objects to it sending extMaxDataBurstVol for such a value."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.2": {
+  "text": "92d304ac55963807",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.addressDomainMayBeGiven": {
+    "digest": "1134a4ea1b3a114312b4",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may give ipDomain, as the text allows."
+   },
+   "FiveG.SmPolicy.associationIsAskedForPerSession": {
+    "digest": "e7f19cd2d67916d96024",
+    "match": true,
+    "observable": true,
+    "why": "On CreateSMContext, unless told not to interact with the PCF, the SMF must POST to create an Individual SM Policy."
+   },
+   "FiveG.SmPolicy.authorizedAssociationIsCreated": {
+    "digest": "7ba56f8ec954ba1e1d05",
+    "match": true,
+    "observable": true,
+    "why": "On a successful authorization the PCF answers 201 with a Location header to the new resource and a policy decision body."
+   },
+   "FiveG.SmPolicy.bsfIsAskedForAnotherPcf": {
+    "digest": "c1e9fb81b39a1e787bcf",
+    "match": true,
+    "observable": true,
+    "why": "With SamePcf, no association yet and non-roaming or home-routed, the PCF determines the BSF's support and then asks the BSF, as the text says."
+   },
+   "FiveG.SmPolicy.creationCarriesTheSessionContext": {
+    "digest": "1647ee0d8f2707197c75",
+    "match": true,
+    "observable": true,
+    "why": "The creation POST must carry SmPolicyContextData."
+   },
+   "FiveG.SmPolicy.creationGivesWhatTheSmfKnows": {
+    "digest": "4b3773037b1578a5877e",
+    "match": true,
+    "observable": true,
+    "why": "The attributes to pass on and their feature conditions match the text's list for a non-emergency session."
+   },
+   "FiveG.SmPolicy.creationIsAPostOnThePolicies": {
+    "digest": "62e4d19e1c243d3c049e",
+    "match": true,
+    "observable": true,
+    "why": "The creation is an HTTP POST on the SM policies collection, as step 1 says."
+   },
+   "FiveG.SmPolicy.creationMayBeRefused": {
+    "digest": "18a504da8c5777d4600a",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may reject with 400 ERROR_INITIAL_PARAMETERS or 403 POLICY_CONTEXT_DENIED in the situations the text names."
+   },
+   "FiveG.SmPolicy.deniedSessionIsLeftToTheSmf": {
+    "digest": "1ba1db291a97f605876e",
+    "match": true,
+    "observable": true,
+    "why": "On POLICY_CONTEXT_DENIED the SMF may reject or allow the session by its local policies."
+   },
+   "FiveG.SmPolicy.laterRequestsUseTheUriOfThePolicy": {
+    "digest": "91803e7d4d7e3746b457",
+    "match": true,
+    "observable": true,
+    "why": "Later requests must address the resource named in the Location header of the 201, as the clause asks of the consumer."
+   },
+   "FiveG.SmPolicy.originationTimestampIsPassedOn": {
+    "digest": "5a05697bb6bc4ba623a6",
+    "match": true,
+    "observable": true,
+    "why": "Under the three stated conditions the SMF must forward the received 3gpp-Sbi-Origination-Timestamp header to the PCF."
+   },
+   "FiveG.SmPolicy.pcfFollowsUpTheCreation": {
+    "digest": "091e486db052cd999356",
+    "match": true,
+    "observable": true,
+    "why": "The PCF must perform trace procedures on traceReq and apply the error handling of 5.7 on errors."
+   },
+   "FiveG.SmPolicy.pcfIsLeftOutWhenAsked": {
+    "digest": "c50a6de6f7bdb562ee48",
+    "match": true,
+    "observable": true,
+    "why": "When told not to interact with the PCF the SMF must neither interact nor send the creation POST."
+   },
+   "FiveG.SmPolicy.pcfMayUseWhatTheRequestOffers": {
+    "digest": "74900f5f796a51f59b35",
+    "match": true,
+    "observable": true,
+    "why": "The three permissions (select NWDAF instances, VPLMN offloading policy on hrsboInd, local offloading policy on locOffloadInd) are those of the text."
+   },
+   "FiveG.SmPolicy.policiesAreAuthorizedFromWhatIsKnown": {
+    "digest": "50d56166418c83fc3697",
+    "match": true,
+    "observable": false,
+    "why": "The PCF must base its authorization on what the SMF gave and, when available, the AMF, CHF, AF, UDR, NWDAF and operator policies; the basis of a decision cannot be seen in traffic."
+   },
+   "FiveG.SmPolicy.refusedCreationSaysWhy": {
+    "digest": "2b0c87bfff2666ee5105",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF does reject for these reasons it must use the status and cause the text gives."
+   },
+   "FiveG.SmPolicy.sessionAmbrComesFromTheRightSource": {
+    "digest": "fe30d583a52d7a0f7ef8",
+    "match": true,
+    "observable": true,
+    "why": "subsSessAmbr must carry the DN-AAA authorized value when DN-Authorization applies and it exists, otherwise the UDM subscribed value."
+   },
+   "FiveG.SmPolicy.sessionIsRejectedAfterAnError": {
+    "digest": "7f75af418d72fee65255",
+    "match": true,
+    "observable": true,
+    "why": "After USER_UNKNOWN or ERROR_INITIAL_PARAMETERS the SMF must reject the PDU session establishment, as the text says."
+   },
+   "FiveG.SmPolicy.smfIsSentToTheOtherPcf": {
+    "digest": "ca2d0e221bad89f5d6ef",
+    "match": true,
+    "observable": true,
+    "why": "After the BSF's 403 EXISTING_BINDING_INFO_FOUND the PCF answers 308 with a Location on the other PCF's sm-policies URI."
+   },
+   "FiveG.SmPolicy.smfTurnsToTheOtherPcf": {
+    "digest": "f71d90b9fac6582c17fc",
+    "match": true,
+    "observable": true,
+    "why": "On the 308 the consumer must send a new POST to the returned URI."
+   },
+   "FiveG.SmPolicy.someFactsOfTheSessionAreAlwaysGiven": {
+    "digest": "3543e81d4839362b35ba",
+    "match": true,
+    "observable": true,
+    "why": "The conditional contents (accNetChId, atsssCapab or atsssCapabs, dynamic satellite category, sscMode, ueReqDnn, ueReqPduSessionType) are those the list obliges when available."
+   },
+   "FiveG.SmPolicy.unknownUserIsRefused": {
+    "digest": "5841bebeefa08f53b915",
+    "match": true,
+    "observable": true,
+    "why": "An unknown SUPI must be refused with 400 USER_UNKNOWN, emergency sessions aside as 4.2.2.9 allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.3.1": {
+  "text": "3365373f097f1f2b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.chargingInformationHasItsSources": {
+    "digest": "f0f918a15ea98596bf34",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may obtain the charging information from the UDR, local configuration or the NRF."
+   },
+   "FiveG.SmPolicy.chargingInformationMayBeProvided": {
+    "digest": "34a85b2f2390f5cb2902",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may give chargingInfo, and the CHF group ID with the feature, in the initial answer according to operator policy."
+   },
+   "FiveG.SmPolicy.chargingInformationOfTheSmfHasAnOrder": {
+    "digest": "236cc71c4f56401071cb",
+    "match": true,
+    "observable": true,
+    "why": "Without charging information from the PCF the SMF uses UDM charging characteristics, then NRF discovery, then local configuration."
+   },
+   "FiveG.SmPolicy.chargingIsNotModifiedLater": {
+    "digest": "97900f3de5800445cb43",
+    "match": true,
+    "observable": true,
+    "why": "Once charging information or the default charging method was given initially, the PCF must not modify it later."
+   },
+   "FiveG.SmPolicy.chargingWithoutRulesIsNoError": {
+    "digest": "8f537fb50c19481b66d3",
+    "match": true,
+    "observable": true,
+    "why": "Charging information without PCC rules for charged flows must not be treated as an error."
+   },
+   "FiveG.SmPolicy.chfAddressesAreComplete": {
+    "digest": "e072022c72f164ca851c",
+    "match": true,
+    "observable": true,
+    "why": "chargingInfo, chfGroupId, both addresses without CHFsetSupport, the secondary if available and the set triple with NF sets are those the text obliges."
+   },
+   "FiveG.SmPolicy.chfGroupMayServeTheDiscovery": {
+    "digest": "8c7074a8768477f9a957",
+    "match": true,
+    "observable": true,
+    "why": "With the CHF group feature and a provided group ID, the SMF may use it to discover the CHF at the NRF."
+   },
+   "FiveG.SmPolicy.laterSourcesOfChargingWait": {
+    "digest": "9564d8c64bcddbd8a83b",
+    "match": true,
+    "observable": true,
+    "why": "A lower source in the precedence order is not used while a higher one (PCF, then UDM, then NRF) gives information."
+   },
+   "FiveG.SmPolicy.secondaryChfMayCompleteTheSet": {
+    "digest": "10aab03bdd49474a72c3",
+    "match": true,
+    "observable": true,
+    "why": "With CHFsetSupport and NF-set redundancy the set information may be complemented by secondaryChfAddress."
+   },
+   "FiveG.SmPolicy.smfUsesTheChargingInformationOfThePcf": {
+    "digest": "4fa8f9c94c720d9083d2",
+    "match": true,
+    "observable": true,
+    "why": "The charging addresses from the PCF overwrite the predefined ones at the SMF."
+   }
+  },
+  "missing": [
+   "The charging address information is provided during the initial interaction, and no item objects to the PCF first providing chargingInfo or chfGroupId in a later interaction."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.3.2": {
+  "text": "b3629361aa27c769",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.chargingIsNotModifiedLater": {
+    "digest": "97900f3de5800445cb43",
+    "match": true,
+    "observable": true,
+    "why": "Once the default charging method was given initially, the PCF must not modify it later."
+   },
+   "FiveG.SmPolicy.configuredChargingMethodIsGiven": {
+    "digest": "1c9156ecb91142cc1354",
+    "match": true,
+    "observable": true,
+    "why": "The SMF must give its pre-configured default method in offline and/or online of SmPolicyContextData."
+   },
+   "FiveG.SmPolicy.defaultChargingMethodMayBeProvided": {
+    "digest": "330627bff91f6bb44002",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may give the default charging method in the answer to the POST."
+   },
+   "FiveG.SmPolicy.defaultChargingMethodServesTheOtherRules": {
+    "digest": "d7757ff90bfce6e529dc",
+    "match": true,
+    "observable": true,
+    "why": "PCC rules whose charging method is omitted, as the text defines it, use the default charging method."
+   },
+   "FiveG.SmPolicy.offlineOnlyExcludesOnline": {
+    "digest": "0a79688b142404bd987b",
+    "match": true,
+    "observable": true,
+    "why": "With offlineChOnly true, online and offline are not given and online is never set for the default method or in ChargingData, as 4.2.2.3.3 requires."
+   },
+   "FiveG.SmPolicy.offlineOnlyMayBeIndicated": {
+    "digest": "eee1ff6a242ceb3bbf05",
+    "match": true,
+    "observable": true,
+    "why": "With OfflineChOnly the PCF may give offlineChOnly true in the answer."
+   },
+   "FiveG.SmPolicy.providedChargingMethodIsTrue": {
+    "digest": "4b51f4c0cee887cad3b5",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF gives the default method it sets offline or online to true for the method that applies."
+   },
+   "FiveG.SmPolicy.smfMayHaveADefaultChargingMethod": {
+    "digest": "bdf02487e76f06399447",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may have a pre-configured default charging method."
+   },
+   "FiveG.SmPolicy.smfTakesTheChargingMethodOfThePcf": {
+    "digest": "2ea9d55344ef7bc42b9a",
+    "match": true,
+    "observable": true,
+    "why": "The PCF's default method overwrites the predefined one, and offlineChOnly true makes offline the default."
+   }
+  },
+  "missing": [
+   "The default charging method is provided in the response to the HTTP POST, and no item objects to the PCF first providing it in a later interaction."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.3.3": {
+  "text": "f3a42cf0bf0bc8cd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.offlineOnlyExcludesOnline": {
+    "digest": "0a79688b142404bd987b",
+    "match": true,
+    "observable": true,
+    "why": "With offlineChOnly true, online and offline are not provisioned and online is never configured, as the text says."
+   },
+   "FiveG.SmPolicy.offlineOnlyMayBeIndicated": {
+    "digest": "eee1ff6a242ceb3bbf05",
+    "match": true,
+    "observable": true,
+    "why": "With OfflineChOnly the PCF may give offlineChOnly in the answer to the POST."
+   },
+   "FiveG.SmPolicy.smfTakesTheChargingMethodOfThePcf": {
+    "digest": "2ea9d55344ef7bc42b9a",
+    "match": true,
+    "observable": true,
+    "why": "The SMF takes the PCF's default method and offline charging when offlineChOnly is true."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.4": {
+  "text": "11bf00650ec46686",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.revalidationMayBeAskedFor": {
+    "digest": "8682ecf40f6bd634805f",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may give revalidationTime with RE_TIMEOUT to have the SMF ask again."
+   },
+   "FiveG.SmPolicy.revalidationTimeComesWithItsTrigger": {
+    "digest": "e30e073f4fab5bf97483",
+    "match": true,
+    "observable": true,
+    "why": "revalidationTime and RE_TIMEOUT are given together, as the single permission describes them."
+   },
+   "FiveG.SmPolicy.smfAsksBeforeTheRevalidationTime": {
+    "digest": "3542fa014128d0798a1a",
+    "match": true,
+    "observable": true,
+    "why": "The SMF must start a timer and ask for PCC rules before the revalidation time."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.5": {
+  "text": "54df070e25e21bbc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.limitsOfTheVplmnAreGiven": {
+    "digest": "bffdf80c0406c661585f",
+    "match": true,
+    "observable": true,
+    "why": "In home-routed roaming with VPLMN-QoS-Control the SMF gives the VPLMN constraints in vplmnQos when available."
+   },
+   "FiveG.SmPolicy.pcfAuthorizesAmbrAndQos": {
+    "digest": "905664501cfe8e7f1f4f",
+    "match": true,
+    "observable": true,
+    "why": "The authorization duties (operator policy, VPLMN limits, slice data rate, answer, emergency per 4.2.2.9) match the clause."
+   },
+   "FiveG.SmPolicy.sessionAmbrComesFromTheRightSource": {
+    "digest": "fe30d583a52d7a0f7ef8",
+    "match": true,
+    "observable": true,
+    "why": "subsSessAmbr must carry the DN-AAA value when it takes precedence, otherwise the UDM value."
+   },
+   "FiveG.SmPolicy.smfEnforcesAmbrAndQos": {
+    "digest": "cf37d69471a2c0bc324d",
+    "match": true,
+    "observable": true,
+    "why": "On receiving the authorized Session-AMBR or default QoS the SMF applies the procedures towards the access network, the UE and the UPF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.6": {
+  "text": "ca38083ea25a1478",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.limitsOfTheVplmnAreGiven": {
+    "digest": "bffdf80c0406c661585f",
+    "match": true,
+    "observable": true,
+    "why": "In home-routed roaming with VPLMN-QoS-Control the SMF gives the VPLMN default QoS constraints in vplmnQos when available."
+   },
+   "FiveG.SmPolicy.pcfAuthorizesAmbrAndQos": {
+    "digest": "905664501cfe8e7f1f4f",
+    "match": true,
+    "observable": true,
+    "why": "The default QoS authorization duties (operator policy, 5QI, ARP, MBR/GBR, priority level supported by the VPLMN) match the clause."
+   },
+   "FiveG.SmPolicy.smfEnforcesAmbrAndQos": {
+    "digest": "cf37d69471a2c0bc324d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF must apply the procedures towards the access network, the UE and the UPF to enforce the authorized default QoS."
+   },
+   "FiveG.SmPolicy.subscribedQosIsGiven": {
+    "digest": "2fb9e3c122440f449c41",
+    "match": true,
+    "observable": true,
+    "why": "The SMF must give the subscribed default QoS in subsDefQos when available."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.7": {
+  "text": "bf26b3f526dd9a8b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.detectionRuleReachesTheUpf": {
+    "digest": "95f9de631c35a0674f51",
+    "match": true,
+    "observable": true,
+    "why": "On an ADC PCC rule the SMF must instruct the UPF to detect the application traffic."
+   },
+   "FiveG.SmPolicy.pcfMayAddPolicies": {
+    "digest": "0c12e10b326ddea7562a",
+    "match": true,
+    "observable": true,
+    "why": "With ADC supported and required by the subscription the PCF may provision ADC rules."
+   },
+   "FiveG.SmPolicy.policiesWaitForTheirFeature": {
+    "digest": "b7b9e683ff18f11406b2",
+    "match": true,
+    "observable": true,
+    "why": "Without the ADC feature or the subscription asking for it, the PCF does not provision ADC rules."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.8": {
+  "text": "d851a8ad35dac8e6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.activeDataOffIsReported": {
+    "digest": "cf4d7aea40d6f10de7ca",
+    "match": true,
+    "observable": true,
+    "why": "With the feature and Data Off active the SMF must give 3gppPsDataOffStatus true."
+   },
+   "FiveG.SmPolicy.dataOffBlocksOtherServices": {
+    "digest": "51c02001f72db7bba508",
+    "match": true,
+    "observable": true,
+    "why": "With Data Off active over 3GPP access the PCF blocks downlink non-exempt flows, subscribes to AC_TY_CH when non-3GPP is allowed, and for an MA PDU session forwards exempt services per the ATSSS policy."
+   },
+   "FiveG.SmPolicy.dataOffLeavesAChoice": {
+    "digest": "ec4ab4c199152e121a58",
+    "match": true,
+    "observable": true,
+    "why": "Uplink blocking, PCC rules for exempt services, and steering non-exempt traffic to non-3GPP access are the options the text leaves."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.9": {
+  "text": "6b531ce691ccb7f6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.emergencyNeedsNoSubscription": {
+    "digest": "dd9910cf7cf640d0e722",
+    "match": true,
+    "observable": true,
+    "why": "For an emergency session the PCF does not check the subscription or obtain the authorized QoS from the UDR."
+   },
+   "FiveG.SmPolicy.emergencyQosMayBeProvisioned": {
+    "digest": "15e8f4ed7ad51810ecc0",
+    "match": true,
+    "observable": true,
+    "why": "For an emergency session the PCF may give authDefQos in a session rule and the authorized Session-AMBR."
+   },
+   "FiveG.SmPolicy.emergencySessionMayGiveMore": {
+    "digest": "83cabad61cd006edcc1e",
+    "match": true,
+    "observable": true,
+    "why": "For an emergency session the SMF may give the rest of the 4.2.2.2 attributes and the GPSI when available."
+   },
+   "FiveG.SmPolicy.emergencySessionNamesItsDnn": {
+    "digest": "5bbb943591a65a9cdf1f",
+    "match": true,
+    "observable": true,
+    "why": "For an IMS emergency session the dnn must be the Emergency DNN."
+   },
+   "FiveG.SmPolicy.emergencyWithoutSupiGivesThePei": {
+    "digest": "c96d3c735ca63a215bd9",
+    "match": true,
+    "observable": true,
+    "why": "Without an available or authenticated SUPI the SMF must give pei and invalidSupi true."
+   },
+   "FiveG.SmPolicy.failedRulesAreHandledAsErrors": {
+    "digest": "9bf9038ac76b56e85a04",
+    "match": true,
+    "observable": true,
+    "why": "When provisioning of PCC rules fails the SMF performs PCC rule error handling."
+   },
+   "FiveG.SmPolicy.pcfDetectsEmergencySessions": {
+    "digest": "7097bd2cf08bfbcd7778",
+    "match": true,
+    "observable": true,
+    "why": "Detection by Emergency DNN, local policies, restricting PCC rules and ARP values by local policy match the clause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.10": {
+  "text": "e53b867b64ee2dd1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAddPolicies": {
+    "digest": "0c12e10b326ddea7562a",
+    "match": true,
+    "observable": true,
+    "why": "With UMC supported the PCF may provision usage monitoring control."
+   },
+   "FiveG.SmPolicy.policiesWaitForTheirFeature": {
+    "digest": "b7b9e683ff18f11406b2",
+    "match": true,
+    "observable": true,
+    "why": "Without UMC the PCF does not provision usage monitoring control."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.11": {
+  "text": "5c04cda8a3af5cc7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.chargingIdentifierHasItsAttribute": {
+    "digest": "9a4dd7bab628aafffe5c",
+    "match": true,
+    "observable": true,
+    "why": "accNetChaIdValue with sessionChScope true for a Uint32 identifier, accNetChargId for a long one with known support."
+   },
+   "FiveG.SmPolicy.chargingIdentifierMayBeGiven": {
+    "digest": "ba8bd541c1fbb72ecb70",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may give accNetChId for a Uint32 identifier and chargEntityAddr."
+   },
+   "FiveG.SmPolicy.longChargingIdentifierNeedsSupport": {
+    "digest": "a52e8883837412a1091a",
+    "match": true,
+    "observable": true,
+    "why": "A long identifier is not given while the SMF does not know that the PCF supports AccNetChargId_String."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.12": {
+  "text": "87852cb01d7db867",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAddPolicies": {
+    "digest": "0c12e10b326ddea7562a",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may ask the SMF to confirm resource allocation of a PCC rule."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.13": {
+  "text": "cc5dd588f302e96d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAddPolicies": {
+    "digest": "0c12e10b326ddea7562a",
+    "match": true,
+    "observable": true,
+    "why": "With PRA or ePRA the PCF may provision presence reporting area information."
+   },
+   "FiveG.SmPolicy.policiesWaitForTheirFeature": {
+    "digest": "b7b9e683ff18f11406b2",
+    "match": true,
+    "observable": true,
+    "why": "Without PRA or ePRA the PCF does not provision presence reporting areas."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.14": {
+  "text": "96921316d81c1ad9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.ipIndexMayBeProvided": {
+    "digest": "48f4c515dae7c2d7c61d",
+    "match": true,
+    "observable": true,
+    "why": "For an IP session without the corresponding address the PCF may give ipv4Index and/or ipv6Index."
+   },
+   "FiveG.SmPolicy.ipIndexStaysInItsCase": {
+    "digest": "b8e99709ba8276eea168",
+    "match": true,
+    "observable": true,
+    "why": "No IP index when the corresponding address or prefix was received or the session type is not IP."
+   },
+   "FiveG.SmPolicy.smfMayUseTheIpIndex": {
+    "digest": "6df106ea92c360fc7593",
+    "match": true,
+    "observable": false,
+    "why": "The SMF may use the IP index to select the allocation method or instance; this choice is internal and cannot be seen in traffic."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.15": {
+  "text": "ab72fd804c1a93f4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.imsSignallingHasItsQosFlow": {
+    "digest": "874f44dd94785aa14224",
+    "match": true,
+    "observable": true,
+    "why": "When IMS_SIG is accepted the PCF restricts the default QoS flow to IMS signalling with its 5QI."
+   },
+   "FiveG.SmPolicy.otherFlowsKeepOffTheImsQos": {
+    "digest": "82ce5b399efbee6016f2",
+    "match": true,
+    "observable": true,
+    "why": "When IMS_SIG was asked but not granted, PCC rules must not have the IMS signalling 5QI."
+   },
+   "FiveG.SmPolicy.usageOfTheQosFlowIsAnswered": {
+    "digest": "1bd8d269a46ce4ed3460",
+    "match": true,
+    "observable": true,
+    "why": "The PCF returns qosFlowUsage when the SMF gave it, IMS_SIG when accepted."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.16": {
+  "text": "b01da8e8f3be9868",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayCleanUp": {
+    "digest": "368d444837ad79a155e8",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may supervise the SMF with smfId, clean up on status change, and use smfId and recoveryTime per 23.527."
+   },
+   "FiveG.SmPolicy.smfMayIdentifyItself": {
+    "digest": "7d9ea74e66ceb2597f45",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may give smfId and recoveryTime."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.17": {
+  "text": "fb32628fd57bb09e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.atsssCapabilityComesWithTheIndication": {
+    "digest": "942b26d10e135a39cb07",
+    "match": true,
+    "observable": true,
+    "why": "With ATSSS or EnATSSS_v3 the SMF gives the ATSSS capability and maPduInd for an MA PDU session."
+   },
+   "FiveG.SmPolicy.atsssCapabilityIsThatOfTheSession": {
+    "digest": "b9289450012fb19d5485",
+    "match": true,
+    "observable": true,
+    "why": "The atsssCapab values match the combinations of UE capabilities, DNN configuration and UPF support listed."
+   },
+   "FiveG.SmPolicy.maPduIndicationFollowsTheUe": {
+    "digest": "aad944adb7a68c67f075",
+    "match": true,
+    "observable": true,
+    "why": "maPduInd is MA_PDU_REQUEST or MA_PDU_NETWORK_UPGRADE_ALLOWED under the conditions the text sets."
+   },
+   "FiveG.SmPolicy.pcfMayAddPolicies": {
+    "digest": "0c12e10b326ddea7562a",
+    "match": true,
+    "observable": true,
+    "why": "With ATSSS the PCF may provide ATSSS PCC and session rules."
+   },
+   "FiveG.SmPolicy.policiesWaitForTheirFeature": {
+    "digest": "b7b9e683ff18f11406b2",
+    "match": true,
+    "observable": true,
+    "why": "Without ATSSS the PCF does not provide ATSSS PCC or session rules."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.18": {
+  "text": "a1598240f07d5668",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.dnnSelectionModeIsPassedOn": {
+    "digest": "b013ceab6330bdeffb37",
+    "match": true,
+    "observable": true,
+    "why": "With DNNSelectionMode the SMF passes the DNN selection mode from the AMF in dnnSelMode."
+   },
+   "FiveG.SmPolicy.dnnSelectionModeSaysWhoVerified": {
+    "digest": "dc90af9071af66a6bcb9",
+    "match": true,
+    "observable": true,
+    "why": "dnnSelMode says VERIFIED for a subscribed DNN, and which side provided a non-subscribed one."
+   },
+   "FiveG.SmPolicy.subscribedDnnHasTheUsualProcedures": {
+    "digest": "ed7cfa5b0088cd688f4f",
+    "match": true,
+    "observable": true,
+    "why": "For an explicitly subscribed DNN the PCF proceeds with the usual procedures."
+   },
+   "FiveG.SmPolicy.unsubscribedDnnMayHaveLocalPolicies": {
+    "digest": "24a9957dae3321ed3b65",
+    "match": true,
+    "observable": true,
+    "why": "For a non-subscribed DNN the PCF may provision PCC and session rules from local configuration."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.19": {
+  "text": "08377a2abe649676",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.tscAssociationIsDetected": {
+    "digest": "05f29d84ad11ec484e5a",
+    "match": true,
+    "observable": true,
+    "why": "With the feature the PCF detects a TSC association from the DNN and S-NSSAI."
+   },
+   "FiveG.SmPolicy.tscInformationMayBeAskedFor": {
+    "digest": "8b128f1d3c19fa883427",
+    "match": true,
+    "observable": true,
+    "why": "With TimeSensitiveNetworking and a TSC association the PCF may give TSN_BRIDGE_INFO."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.20": {
+  "text": "0deda12cd1a07663",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.ordinarySessionIsNotRedundant": {
+    "digest": "55d1b4fb32aef9bd0606",
+    "match": true,
+    "observable": true,
+    "why": "redSessIndication true is not given for a session not found redundant."
+   },
+   "FiveG.SmPolicy.redundancyIsDetermined": {
+    "digest": "9d5434a7068d1ff204d4",
+    "match": true,
+    "observable": true,
+    "why": "With the feature the PCF determines redundancy from operator policy at the initial interaction."
+   },
+   "FiveG.SmPolicy.redundancyIsNotModified": {
+    "digest": "d3dc4bd2f02813d404b4",
+    "match": true,
+    "observable": true,
+    "why": "The PCF must not modify the redundancy indication during the session."
+   },
+   "FiveG.SmPolicy.redundantPathsAreSetUp": {
+    "digest": "b8323d929d521b71ae78",
+    "match": true,
+    "observable": true,
+    "why": "On redSessIndication true the SMF applies the procedures of 23.501 5.33.2.1 towards the access network and the UPF."
+   },
+   "FiveG.SmPolicy.redundantSessionIsIndicated": {
+    "digest": "3f8cfc04ef224e05e1bf",
+    "match": true,
+    "observable": true,
+    "why": "For a redundant session the PCF gives redSessIndication true in the creation answer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.21": {
+  "text": "190c5e1e0b686cd5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.failedRulesAreHandledAsErrors": {
+    "digest": "9bf9038ac76b56e85a04",
+    "match": true,
+    "observable": true,
+    "why": "When provisioning of PCC rules fails the SMF performs PCC rule error handling."
+   },
+   "FiveG.SmPolicy.onboardingIsIndicated": {
+    "digest": "50d68906a69ce3fe23a6",
+    "match": true,
+    "observable": true,
+    "why": "For an ON-SNPN with PvsSupport the SMF gives onboardInd true and pvsInfo when available."
+   },
+   "FiveG.SmPolicy.onboardingMayBeRestricted": {
+    "digest": "38762c8ee79df3c4897d",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may restrict the onboarding session and create SDF templates for the DNS servers."
+   },
+   "FiveG.SmPolicy.onboardingRulesComeFirst": {
+    "digest": "3f491441dc4d3b417293",
+    "match": true,
+    "observable": true,
+    "why": "The installed onboarding PCC rules take precedence over the locally stored ones in the SMF."
+   },
+   "FiveG.SmPolicy.onboardingSkipsTheSubscription": {
+    "digest": "5b297c3e58fdbee46598",
+    "match": true,
+    "observable": true,
+    "why": "With onboardInd true the PCF omits the subscription check at the UDR."
+   },
+   "FiveG.SmPolicy.pcfDecidesForOnboarding": {
+    "digest": "9c23e8af5c246c24e753",
+    "match": true,
+    "observable": true,
+    "why": "Onboarding duties (onboarding configuration, SDF templates from pvsInfo or configuration, QoS, installing the rules) match the clause."
+   },
+   "FiveG.SmPolicy.provisioningServersMayHaveAddressesOrNames": {
+    "digest": "9760b073d90ab22777cd",
+    "match": true,
+    "observable": true,
+    "why": "pvsInfo may carry IP addresses and/or FQDNs of each provisioning server."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.22": {
+  "text": "1128224d19f9035e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.sliceControlMayBeChecked": {
+    "digest": "20b109f190f02abb50d0",
+    "match": true,
+    "observable": true,
+    "why": "On a Create request the PCF may check slice data rate control, and slice usage control with the feature."
+   },
+   "FiveG.SmPolicy.sliceDataRateIsControlled": {
+    "digest": "cd15724ffa0c998fe175",
+    "match": true,
+    "observable": true,
+    "why": "When the S-NSSAI is subject to slice data rate control the PCF applies it as in 4.2.6.8."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.23": {
+  "text": "3d6a4327fa95ddcb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAddPolicies": {
+    "digest": "0c12e10b326ddea7562a",
+    "match": true,
+    "observable": true,
+    "why": "On a Create request the PCF may apply group data rate control."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.24": {
+  "text": "0250677b0f9df253",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.sliceControlMayBeChecked": {
+    "digest": "20b109f190f02abb50d0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may check whether the S-NSSAI is subject to slice usage control."
+   },
+   "FiveG.SmPolicy.sliceUsageControlMayBeProvided": {
+    "digest": "0b117bf33a85cb47e4af",
+    "match": true,
+    "observable": true,
+    "why": "With the feature and usage control of the S-NSSAI the PCF may give sliceUsgCtrlInfo."
+   },
+   "FiveG.SmPolicy.sliceUsageControlStaysInItsCase": {
+    "digest": "ed922bddbf9ea4eb2e1b",
+    "match": true,
+    "observable": true,
+    "why": "sliceUsgCtrlInfo is not given without the feature or without usage control of the S-NSSAI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.25": {
+  "text": "05e86e8cd1c7a300",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.offloadingPoliciesMayBeProvisioned": {
+    "digest": "c261e5c4b7944ae9e4a3",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may provision the VPLMN offloading policy on hrsboInd and the local one on locOffloadInd."
+   },
+   "FiveG.SmPolicy.offloadingPolicyHasItsAttributes": {
+    "digest": "6f58e7e24a0b742df885",
+    "match": true,
+    "observable": true,
+    "why": "A provided VPLMN policy comes in vplmnOffloadInfos and/or vplmnDlAmbr with PLMN_CH subscribed."
+   },
+   "FiveG.SmPolicy.offloadingPolicyStaysInItsCase": {
+    "digest": "2709a760148430ebd832",
+    "match": true,
+    "observable": true,
+    "why": "The offloading attributes are not given outside their scenario, feature and indication."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.26": {
+  "text": "9a88d87afb8e5b97",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.knownOffloadingPolicyIsOnlyNamed": {
+    "digest": "de507b168cbb1effbac5",
+    "match": true,
+    "observable": true,
+    "why": "For a policy preconfigured at the I-SMF only offloadIdentifier is given."
+   },
+   "FiveG.SmPolicy.offloadingPoliciesMayBeProvisioned": {
+    "digest": "c261e5c4b7944ae9e4a3",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may provision the local offloading policy under the text's conditions."
+   },
+   "FiveG.SmPolicy.offloadingPolicyHasItsAttributes": {
+    "digest": "6f58e7e24a0b742df885",
+    "match": true,
+    "observable": true,
+    "why": "A provided local offloading policy comes in locOffloadInfos."
+   },
+   "FiveG.SmPolicy.offloadingPolicyStaysInItsCase": {
+    "digest": "2709a760148430ebd832",
+    "match": true,
+    "observable": true,
+    "why": "locOffloadInfos is not given outside non-roaming, the feature and locOffloadInd true."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2.27": {
+  "text": "0e6573ec83537e3e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.multiplexedMediaAreControlled": {
+    "digest": "c8698bb665504f8ab0c9",
+    "match": true,
+    "observable": true,
+    "why": "With MpxMedia and mpxMediaInd true the PCF applies multiplexed media control per 4.2.6.10.5."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.1": {
+  "text": "12f90ce2db0a2254",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.endIsAskedForAtTheSmf": {
+    "digest": "c3044104d881c4a4934c",
+    "match": true,
+    "observable": true,
+    "why": "The termination notification is a POST to the callback with TerminationNotification carrying the cause and resourceUri."
+   },
+   "FiveG.SmPolicy.notificationServesItsProcedures": {
+    "digest": "0cd569e5c8f9155b675f",
+    "match": true,
+    "observable": true,
+    "why": "The thirty-three procedures listed match the text's list for UpdateNotify."
+   },
+   "FiveG.SmPolicy.servicesAreUsedForTheirTask": {
+    "digest": "ca6c7d89bb370ecc2851",
+    "match": true,
+    "observable": true,
+    "why": "Each purpose uses its operation, the PCF's update and termination going through UpdateNotify."
+   },
+   "FiveG.SmPolicy.updateIsNotifiedToTheSmf": {
+    "digest": "ee40e2783f74d07f4b86",
+    "match": true,
+    "observable": true,
+    "why": "The update notification is a POST to the callback with SmPolicyNotification carrying the decision and resourceUri."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.26.1": {
+  "text": "c1b193e217daa385",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.failedDecisionsAreReportedAlone": {
+    "digest": "9cfc2d835a17eb562066",
+    "match": true,
+    "observable": true,
+    "why": "With PolicyDecisionErrorHandling only and nothing else to report, the SMF answers 200 with PolicyDecisionFailureCode values only, as the first bullet says."
+   },
+   "FiveG.SmPolicy.failedDecisionsComeWithAPartialSuccess": {
+    "digest": "f67533f36838e62de00e",
+    "match": true,
+    "observable": true,
+    "why": "When the SMF reports partial success it answers 200 with a PartialSuccessReport carrying failureCause POL_DEC_ERROR and policyDecFailureReports, as the second bullet says."
+   },
+   "FiveG.SmPolicy.failedDecisionsRefuseTheRequest": {
+    "digest": "d9b52511b79be114fbcd",
+    "match": true,
+    "observable": true,
+    "why": "A rejection is a 400 Bad Request whose ErrorReport carries polDecFailureReports, as the third bullet says."
+   },
+   "FiveG.SmPolicy.pcfDrawsTheConsequences": {
+    "digest": "51bc499d24bccb5ba192",
+    "match": true,
+    "observable": true,
+    "why": "The PCF considers the reported decisions and condition data as removed, and all of them when a 400 has no polDecFailureReports, as the clause says."
+   },
+   "FiveG.SmPolicy.removalNeverFails": {
+    "digest": "e3dc0cedbeeb9e6c4414",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may never let the removal of a policy decision type or condition data fail, as the clause says, the other removals coming from the other sources."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.26.2": {
+  "text": "bb3a1000830312d6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.failedDecisionsAloneHaveTheirError": {
+    "digest": "6bf512360b7dcb248ce4",
+    "match": true,
+    "observable": true,
+    "why": "With Ext2PolicyDecisionErrorHandling, when only decisions or condition data were sent and all failed, the ErrorReport error cause is POL_DEC_ERROR in a 400."
+   },
+   "FiveG.SmPolicy.failedDecisionsComeWithAPartialSuccess": {
+    "digest": "f67533f36838e62de00e",
+    "match": true,
+    "observable": true,
+    "why": "Without the need to reject, the SMF answers 200 with a PartialSuccessReport carrying failureCause POL_DEC_ERROR and policyDecFailureReports."
+   },
+   "FiveG.SmPolicy.failedDecisionsRefuseTheRequest": {
+    "digest": "d9b52511b79be114fbcd",
+    "match": true,
+    "observable": true,
+    "why": "A rejection is a 400 with an ErrorReport that carries polDecFailureReports, as the second bullet says."
+   },
+   "FiveG.SmPolicy.invalidParametersMayBeDetailed": {
+    "digest": "af8f49ffebf049e1f9b2",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may add invalidPolicyDecs to the PartialSuccessReport or to the ErrorReport, as both bullets allow."
+   },
+   "FiveG.SmPolicy.pcfDrawsTheConsequences": {
+    "digest": "51bc499d24bccb5ba192",
+    "match": true,
+    "observable": true,
+    "why": "The table gives the PCF the consequences a, b for decisions and condition data and a, b, c for other policy decisions, as the clause says."
+   },
+   "FiveG.SmPolicy.removalNeverFails": {
+    "digest": "e3dc0cedbeeb9e6c4414",
+    "match": true,
+    "observable": true,
+    "why": "The removal of a policy decision type or condition data shall not fail (point c); the deed is letting it fail, which must not happen."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.27": {
+  "text": "f60c69f45dedc23d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.sliceControlMayBeCheckedLater": {
+    "digest": "87a8e8784635616fc33b",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may check whether the S-NSSAI is subject to slice data rate control when the Session-AMBR changes or GBR PCC rules are provisioned."
+   },
+   "FiveG.SmPolicy.sliceDataRateIsControlledLater": {
+    "digest": "b91753e4cd31e37e9ddf",
+    "match": true,
+    "observable": true,
+    "why": "When the S-NSSAI is subject to slice data rate control, the PCF shall apply it as clause 4.2.6.8 says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.28": {
+  "text": "4080f3ac0eee25c3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may apply group data rate control as clause 4.2.6.9 says when the Session-AMBR changes or GBR PCC rules are provisioned."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.29": {
+  "text": "b6d90937913b7348",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.measuredParametersHaveTheirReport": {
+    "digest": "8262c31158174e328ff6",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF sends reqTrafficParas it gives the notification methods in repFreqs, the second part of the same provisioning (point b)."
+   },
+   "FiveG.SmPolicy.periodicityIsPassedOn": {
+    "digest": "2a4dd19aa3bbdabe040b",
+    "match": true,
+    "observable": true,
+    "why": "The PCF shall send the periodUl and periodDl it received from the AF or NEF in traffParaData of the PCC rule."
+   },
+   "FiveG.SmPolicy.smfServesPowerSaving": {
+    "digest": "2e7b9e72438ac5836624",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall ask the UPF to measure and send the DL periodicity when reqTrafficParas is given; the TSCAI steps are the procedure the clause describes by pointing at 29.502."
+   },
+   "FiveG.SmPolicy.trafficParametersMayBeMeasured": {
+    "digest": "c5dff4b6519c3e0ee9e2",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may send reqTrafficParas (N6 jitter, and the periodicities when none came from the AF), repPeriod for periodic and dlN6JitterThr for event triggered reporting."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.30": {
+  "text": "f30ad92fad587d19",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.laterPoliciesStayInTheirCase": {
+    "digest": "703fd119429f7bf6681e",
+    "match": true,
+    "observable": true,
+    "why": "sliceUsgCtrlInfo is sent only with NetSliceUsageCtrl and an S-NSSAI subject to usage control; the clause allows it only then."
+   },
+   "FiveG.SmPolicy.sliceControlMayBeCheckedLater": {
+    "digest": "87a8e8784635616fc33b",
+    "match": true,
+    "observable": true,
+    "why": "With NetSliceUsageCtrl, at a PCF-initiated change, the PCF may check whether the S-NSSAI is subject to slice usage control."
+   },
+   "FiveG.SmPolicy.sliceUsageControlMayChange": {
+    "digest": "cb168cd68073e75fbb05",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may provision, update or remove sliceUsgCtrlInfo in the SmPolicyDecision of the notification when the S-NSSAI is subject to usage control."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.31": {
+  "text": "ab1bf143c65288d2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.laterPoliciesStayInTheirCase": {
+    "digest": "703fd119429f7bf6681e",
+    "match": true,
+    "observable": true,
+    "why": "vplmnOffloadInfos and vplmnDlAmbr are sent only in HR-SBO scenarios with the feature and hrsboInd true; the clause allows them only then."
+   },
+   "FiveG.SmPolicy.offloadingPoliciesMayChange": {
+    "digest": "a7ad3f0693844c852dea",
+    "match": true,
+    "observable": true,
+    "why": "The H-PCF may provision, update or remove vplmnOffloadInfos or vplmnDlAmbr in the notification for HR-SBO with hrsboInd true for the serving VPLMN."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.32": {
+  "text": "edc0bd9870dab3c8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.laterPoliciesStayInTheirCase": {
+    "digest": "703fd119429f7bf6681e",
+    "match": true,
+    "observable": true,
+    "why": "locOffloadInfos is sent only for non-roaming sessions with LocalOffloading and locOffloadInd true; the clause allows it only then."
+   },
+   "FiveG.SmPolicy.offloadingPoliciesMayChange": {
+    "digest": "a7ad3f0693844c852dea",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may provision, update or remove locOffloadInfos in the notification under the conditions of the clause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.33": {
+  "text": "cce7b9f3480d5275",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.deviceChangesReachTheRules": {
+    "digest": "8b69ffc26975066953e3",
+    "match": true,
+    "observable": true,
+    "why": "With Non3gppDevice, on updated or removed device information from the UDR, the PCF shall check the related PCC rules and update or remove them by notification."
+   },
+   "FiveG.SmPolicy.smfFollowsTheDeviceRules": {
+    "digest": "010076248672b5e5de23",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall update or remove the QoS rule information towards the UE and the N4 rules in the UPF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.34": {
+  "text": "da2ada96312025c9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.healthOfTheCoreIsAnswered": {
+    "digest": "9297ffb08f580fe9955b",
+    "match": true,
+    "observable": true,
+    "why": "The UeCampingRep gives REST_TRIGGERED when the session is being restored and REST_NOT_TRIGGERED when it exists and is not."
+   },
+   "FiveG.SmPolicy.healthOfTheCoreIsAskedFor": {
+    "digest": "d6583bc98cbee82778d7",
+    "match": true,
+    "observable": true,
+    "why": "With CnHealthMonitor, when a consumer asked for the health check, the notification carries sessionRecovStatus REST_REQUEST."
+   },
+   "FiveG.SmPolicy.lostSessionIsReported": {
+    "digest": "b19d290cb5b48e5c2236",
+    "match": true,
+    "observable": true,
+    "why": "When the session is not found, the SMF answers 404 with the cause POLICY_CONTEXT_NOT_FOUND."
+   },
+   "FiveG.SmPolicy.recoveryIsCheckedAndPutFirst": {
+    "digest": "2e03c2467b68820d4dc6",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall check whether the session is being recovered and prioritize its recovery."
+   }
+  },
+  "missing": [
+   "No item requires the PCF to invoke the Npcf_SMPolicyControl_UpdateNotify request towards the SMF when a consumer asks for the health check; item 37 only judges notifications already sent.",
+   "No item requires the SMF to return a UeCampingRep with sessionRecovStatus in the UpdateNotify response when the session exists; item 39 only judges a UeCampingRep that is present."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.1": {
+  "text": "ad2d719f9d18b2f8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.servicesAreUsedForTheirTask": {
+    "digest": "ca6c7d89bb370ecc2851",
+    "match": true,
+    "observable": true,
+    "why": "A met policy control request trigger is reported with the Update operation, as the clause describes it and 4.2.4.2 requires."
+   },
+   "FiveG.SmPolicy.updateServesItsProcedures": {
+    "digest": "79efa713a20bc1e6c8c8",
+    "match": true,
+    "observable": true,
+    "why": "The 32 procedures of the list are the ones the clause says are supported with the Update operation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.2": {
+  "text": "c477f4c9cafab55d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.errorsOfLaterRequestsAreAnswered": {
+    "digest": "9def315da1ddcdf1c7f3",
+    "match": true,
+    "observable": true,
+    "why": "On an error in processing the POST the PCF shall send an HTTP error response as clause 5.7 says."
+   },
+   "FiveG.SmPolicy.laterRequestsAreRedirected": {
+    "digest": "46abd73857c9477e93db",
+    "match": true,
+    "observable": true,
+    "why": "With ES3XX, a redirection is a 307 or 308 with a Location header, as 29.500 6.10.9 says."
+   },
+   "FiveG.SmPolicy.metTriggerStartsAnUpdate": {
+    "digest": "6ec33b1a204f450ca594",
+    "match": true,
+    "observable": true,
+    "why": "When a policy control request trigger is met, the SMF shall send a POST to update the Individual SM Policy."
+   },
+   "FiveG.SmPolicy.modificationIsRejectedAfterAnError": {
+    "digest": "ee4f70a11c312815da99",
+    "match": true,
+    "observable": true,
+    "why": "After a response with these codes the SMF shall reject the PDU session modification that initiated the request."
+   },
+   "FiveG.SmPolicy.pcfMayUseTheUpdate": {
+    "digest": "618e293600aa3393d078",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may select NWDAF instances from the new list and may provide the VPLMN Specific Offloading Policy as 4.2.4.32 says."
+   },
+   "FiveG.SmPolicy.refusalBringsNoPccRules": {
+    "digest": "d76b633a6f7d3850ab3a",
+    "match": true,
+    "observable": true,
+    "why": "A rejection may not carry PCC rule operations."
+   },
+   "FiveG.SmPolicy.refusedUpdateSaysWhy": {
+    "digest": "fef65e889a175e20e56b",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF does reject for these reasons, the status and the cause must be those the clause gives (400, 400, 403)."
+   },
+   "FiveG.SmPolicy.returnToTheInitialSliceHasOnlyItsTrigger": {
+    "digest": "0290057be380dfa8d44b",
+    "match": true,
+    "observable": true,
+    "why": "A return to the initial S-NSSAI carries only the trigger, without altSliceInfo."
+   },
+   "FiveG.SmPolicy.successfulUpdateBringsThePolicies": {
+    "digest": "9bfbb0c45b3353dd46a5",
+    "match": true,
+    "observable": true,
+    "why": "A successful update is answered 200 OK with the SmPolicyDecision."
+   },
+   "FiveG.SmPolicy.unacceptedFiltersAreRefused": {
+    "digest": "4d3fbf21c4074046164a",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF does not accept a traffic mapping filter it shall reject with 403 and ERROR_TRAFFIC_MAPPING_INFO_REJECTED."
+   },
+   "FiveG.SmPolicy.updateBringsWhatChanged": {
+    "digest": "bda7dfba66cd866abacb",
+    "match": true,
+    "observable": true,
+    "why": "The rows give the attributes of the list, each with its trigger, its feature and the availability of the information."
+   },
+   "FiveG.SmPolicy.updateIsAPostOnThePolicy": {
+    "digest": "26fb9f4d9585de384c42",
+    "match": true,
+    "observable": true,
+    "why": "The update is a POST on the Individual SM Policy with an SmPolicyUpdateContextData body."
+   },
+   "FiveG.SmPolicy.updateMayBeRefused": {
+    "digest": "e51aec677946ac912ad4",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may reject the update with ERROR_INITIAL_PARAMETERS, ERROR_TRIGGER_EVENT or ERROR_CONFLICTING_REQUEST and the status the clause gives."
+   },
+   "FiveG.SmPolicy.updateMayBringMore": {
+    "digest": "866520890e20b34af020",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may include ipDomain, hrsboInd and n3gDevInfos (traceReq comes from the other source)."
+   },
+   "FiveG.SmPolicy.updateNamesEveryMetTrigger": {
+    "digest": "62d2b26cfd492ef978b1",
+    "match": true,
+    "observable": true,
+    "why": "Every met trigger is named in repPolicyCtrlReqTriggers."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.3": {
+  "text": "f8d69d2fe591efe3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.answerMayAskForRevalidation": {
+    "digest": "48674e9c78ad7c1ab2af",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may include revalidationTime in the SmPolicyDecision of the POST response."
+   },
+   "FiveG.SmPolicy.answerMayDisableRevalidation": {
+    "digest": "8621609e7e9210871734",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may disable revalidation by removing RE_TIMEOUT in the POST response."
+   },
+   "FiveG.SmPolicy.disabledRevalidationHasNoTimer": {
+    "digest": "145fe220c2fea99c6cf8",
+    "match": true,
+    "observable": true,
+    "why": "With revalidation disabled the SMF shall not start the timer."
+   },
+   "FiveG.SmPolicy.revalidationComesInTime": {
+    "digest": "8e1320b83de6997d0d61",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall ask before the revalidation time and stop the timer once it sends the POST."
+   },
+   "FiveG.SmPolicy.revalidationHasItsTrigger": {
+    "digest": "90a4489ae7dad35c2b9f",
+    "match": true,
+    "observable": true,
+    "why": "A request for PCC rules because of the revalidation time carries RE_TIMEOUT in repPolicyCtrlReqTriggers."
+   },
+   "FiveG.SmPolicy.revalidationTimerIsStarted": {
+    "digest": "816b99c5f99d1a068885",
+    "match": true,
+    "observable": true,
+    "why": "The SMF starts the revalidation timer when RE_TIMEOUT is provisioned and ignores the revalidation time otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.4": {
+  "text": "ebc879862f914f02",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.changedAmbrAndQosAreAuthorized": {
+    "digest": "8d9155e2ff2c7568136b",
+    "match": true,
+    "observable": true,
+    "why": "The PCF shall keep the authorized Session-AMBR within the VPLMN one and provision it in the response."
+   },
+   "FiveG.SmPolicy.changesOfAmbrAndQosAreNotified": {
+    "digest": "8f13747f13c933d67565",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall notify changes of the Session-AMBR, of the default QoS and, with VPLMN-QoS-Control, of the VPLMN constraints, as 4.2.4.2 says."
+   },
+   "FiveG.SmPolicy.changesOfAmbrAndQosHaveTheirAttributes": {
+    "digest": "49961d5c51fd1d43ee93",
+    "match": true,
+    "observable": true,
+    "why": "The update carries subsSessAmbr with SE_AMBR_CH, vplmnQos with VPLMN_QOS_CH, or vplmnQosNotApp true with VPLMN_QOS_CH."
+   },
+   "FiveG.SmPolicy.dnAaaAmbrComesFirst": {
+    "digest": "cbbdd1c9ca988f95a0f6",
+    "match": true,
+    "observable": true,
+    "why": "With DN-Authorization, the DN-AAA Session-AMBR takes precedence over the UDM subscribed one."
+   },
+   "FiveG.SmPolicy.smfEnforcesAmbrAndQos": {
+    "digest": "cf37d69471a2c0bc324d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall apply the procedures towards the access network, the UE and the UPF to enforce the authorized Session-AMBR."
+   },
+   "FiveG.SmPolicy.splitSessionsEnforceTheAmbr": {
+    "digest": "54b8497f631c46118498",
+    "match": true,
+    "observable": true,
+    "why": "For UL classifier or multi-homing sessions the SMF provisions the session AMBR to the branching point and the DL AMBR to all anchors, as the clause describes."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.5": {
+  "text": "80aae7ef623b1a36",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.changedAmbrAndQosAreAuthorized": {
+    "digest": "8d9155e2ff2c7568136b",
+    "match": true,
+    "observable": true,
+    "why": "The PCF shall authorize a 5QI and ARP the VPLMN supports and provision the authorized default QoS in the response."
+   },
+   "FiveG.SmPolicy.changesOfAmbrAndQosAreNotified": {
+    "digest": "8f13747f13c933d67565",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall notify changes of the subscribed default QoS and, with VPLMN-QoS-Control, of the VPLMN default QoS constraints."
+   },
+   "FiveG.SmPolicy.changesOfAmbrAndQosHaveTheirAttributes": {
+    "digest": "49961d5c51fd1d43ee93",
+    "match": true,
+    "observable": true,
+    "why": "The update carries subsDefQos with DEF_QOS_CH, vplmnQos with VPLMN_QOS_CH, or vplmnQosNotApp true with VPLMN_QOS_CH."
+   },
+   "FiveG.SmPolicy.smfEnforcesAmbrAndQos": {
+    "digest": "cf37d69471a2c0bc324d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall apply the procedures towards the access network, the UE and the UPF to enforce the authorized default QoS."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.6": {
+  "text": "885e743b4b48cd84",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.detectionReportHasItsContent": {
+    "digest": "e0e3cb29888d2b61ab22",
+    "match": true,
+    "observable": true,
+    "why": "Start and stop reports carry appDetectionInfos with APP_STA or APP_STO, appId, the instanceId on stop when given at start, and flowDescription and flowDirection in sdfDescriptions."
+   },
+   "FiveG.SmPolicy.mutedStartIsNotReported": {
+    "digest": "f4334dd2a8e558205075",
+    "match": true,
+    "observable": true,
+    "why": "The SMF does not report the start when muted or when APP_STA was not provisioned."
+   },
+   "FiveG.SmPolicy.mutingOfAnApplicationStays": {
+    "digest": "121e42a9593ae2a0053c",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may not change the mute indication of a provisioned PCC rule."
+   },
+   "FiveG.SmPolicy.pcfMayDecideOnApplications": {
+    "digest": "7a21cbfc88e2946f2d46",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may make policy decisions on the reported applications and send updated PCC rules."
+   },
+   "FiveG.SmPolicy.smfActsOnDetectionRules": {
+    "digest": "f9d390c81273c1374ff5",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall instruct the UPF to detect the application traffic and reject an update of the mute indication."
+   },
+   "FiveG.SmPolicy.startAndStopAreReported": {
+    "digest": "99d7800f116a5f2d7b9b",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall report the start when APP_STA is provisioned and not muted, and the stop when it reported the start."
+   },
+   "FiveG.SmPolicy.startMayComeWithItsFlows": {
+    "digest": "45709d531a84c4d6d0a2",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may include sdfDescriptions and instanceId when it received them."
+   },
+   "FiveG.SmPolicy.upfReportsApplications": {
+    "digest": "851dd03957b09a3d953c",
+    "match": true,
+    "observable": true,
+    "why": "With ADC, the SMF shall instruct the UPF to report the start and stop of the application traffic."
+   }
+  },
+  "missing": [
+   "No item objects when the SMF reports the stop of an application whose start it did not report to the PCF."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.7": {
+  "text": "db8353bfc752e833",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.availableAccessInformationIsGiven": {
+    "digest": "be3b31191140bb7169e6",
+    "match": true,
+    "observable": true,
+    "why": "With RAN-NAS-Cause, the report carries userLocationInfo, userLocationInfoTime and ueTimeZone when available."
+   },
+   "FiveG.SmPolicy.lostQosFlowHasItsReport": {
+    "digest": "44221cc212454ddb7e53",
+    "match": true,
+    "observable": true,
+    "why": "The update carries ruleReports with pccRuleIds, ruleStatus INACTIVE and failureCode RES_ALLO_FAIL."
+   },
+   "FiveG.SmPolicy.lostQosFlowIsReported": {
+    "digest": "abb146b5042b9d3e002e",
+    "match": true,
+    "observable": true,
+    "why": "When a dedicated QoS flow cannot be activated or ends, the SMF removes the PCC rules and reports them to the PCF."
+   },
+   "FiveG.SmPolicy.releaseCausesArePassedOn": {
+    "digest": "a76ede81f38bfd200e86",
+    "match": true,
+    "observable": true,
+    "why": "With RAN-NAS-Cause, received RAN or NAS causes go in ranNasRelCauses of the RuleReport."
+   },
+   "FiveG.SmPolicy.requestedAccessInformationIsGiven": {
+    "digest": "b2d082f7fb6a119c3372",
+    "match": true,
+    "observable": true,
+    "why": "With NetLoc and the PCC rule in refPccRuleIds, the SMF gives the location, its time, the serving network, the time zone and the satellite as the clause says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.8": {
+  "text": "7fba99793c99e838",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.changedDataOffHasItsTrigger": {
+    "digest": "7779d5f2b25e135ca763",
+    "match": true,
+    "observable": true,
+    "why": "A changed PS Data Off status comes with PS_DA_OFF in repPolicyCtrlReqTriggers."
+   },
+   "FiveG.SmPolicy.dataOffHasItsStatus": {
+    "digest": "a4ba5d4c3fce7c502b2d",
+    "match": true,
+    "observable": true,
+    "why": "3gppPsDataOffStatus is set to the value the UE indicated."
+   },
+   "FiveG.SmPolicy.dataOffIsActiveOnlyThen": {
+    "digest": "62cc818ceffae70ca669",
+    "match": true,
+    "observable": true,
+    "why": "PS Data Off is not handled as active outside the conditions of the clause (if, and only if)."
+   },
+   "FiveG.SmPolicy.dataOffIsReportedToThePcf": {
+    "digest": "d06bfc8407c61432f87d",
+    "match": true,
+    "observable": true,
+    "why": "When informed of a change of the PS Data Off status, the SMF shall send a POST to the PCF."
+   },
+   "FiveG.SmPolicy.onlyExemptServicesStay": {
+    "digest": "5c5e01f4879e46888d2f",
+    "match": true,
+    "observable": true,
+    "why": "Only exempt services go over 3GPP access; other downlink packets are discarded or, in an MA PDU session with non-3GPP access, forwarded over it."
+   },
+   "FiveG.SmPolicy.pcfDeterminesWhetherDataOffIsActive": {
+    "digest": "e2f25ede8fe321801a64",
+    "match": true,
+    "observable": true,
+    "why": "On PS_DA_OFF or AC_TY_CH the PCF determines whether PS Data Off is active, with the conditions of the clause for non-MA and MA sessions."
+   },
+   "FiveG.SmPolicy.servicesComeBackAfterDataOff": {
+    "digest": "e6d2dd65de36e74436af",
+    "match": true,
+    "observable": true,
+    "why": "When PS Data Off becomes inactive the PCF shall provision PCC rules allowing the services of the subscription and operator policy."
+   },
+   "FiveG.SmPolicy.uplinkMayFollowTheDownlink": {
+    "digest": "9d0d5d8c0f4a77a75e70",
+    "match": true,
+    "observable": true,
+    "why": "The uplink packets may also be discarded, or forwarded only over non-3GPP access in an MA PDU session."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.9": {
+  "text": "795432c9340edb05",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.accessInformationIsReportedOnce": {
+    "digest": "e03676bc219d59ca00e8",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall not report later access network updates without new provisioning or removal of related PCC rules or a release."
+   },
+   "FiveG.SmPolicy.accessInformationIsSought": {
+    "digest": "7112cd8a07ece87975bb",
+    "match": true,
+    "observable": true,
+    "why": "The SMF checks whether the information is available and otherwise uses Namf_EventExposure or Nsmf_PDUSession, then reports it."
+   },
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "With NetLoc the PCF may ask for access network information as 4.2.6.5.4 says."
+   },
+   "FiveG.SmPolicy.requestedAccessInformationIsGiven": {
+    "digest": "b2d082f7fb6a119c3372",
+    "match": true,
+    "observable": true,
+    "why": "The SMF gives userLocationInfo, userLocationInfoTime, servingNetwork, ueTimeZone, servSatId and the AN_INFO trigger as the clause says."
+   },
+   "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+    "digest": "b043f722c79dc00ec750",
+    "match": true,
+    "observable": true,
+    "why": "Without NetLoc the PCF does not ask for access network information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.10.1": {
+  "text": "c0b0b597f3cc4d82",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.goingOnMonitoringHasNewThresholds": {
+    "digest": "6e9369427bd83da13708",
+    "match": true,
+    "observable": true,
+    "why": "When monitoring goes on for a level, the PCF gives its new threshold with the same attribute."
+   },
+   "FiveG.SmPolicy.pcfAnswersTheUsage": {
+    "digest": "53269031c47ba82929a3",
+    "match": true,
+    "observable": true,
+    "why": "The PCF shall indicate whether monitoring goes on, give no thresholds or remove the reference when it stops, and deduct the usage."
+   },
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "With UMC the PCF may provision usage monitoring control as 4.2.6.5.3 says."
+   },
+   "FiveG.SmPolicy.pcfMayDecideOnTheUsage": {
+    "digest": "fcc91e9304bc8d97a6a0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may update PCC rules on the usage and apply other decisions when the remaining usage is zero or less."
+   },
+   "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+    "digest": "b043f722c79dc00ec750",
+    "match": true,
+    "observable": true,
+    "why": "Without UMC the PCF does not provision usage monitoring control."
+   },
+   "FiveG.SmPolicy.stoppedLevelHasNoThreshold": {
+    "digest": "c09fc6b88c93eb143e62",
+    "match": true,
+    "observable": true,
+    "why": "The PCF shall not include the thresholds of a level whose monitoring stops."
+   },
+   "FiveG.SmPolicy.usageIsReportedToThePcf": {
+    "digest": "296da189ed11ceae3f2d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall report the accumulated usage in the five conditions and send a POST when the UPF reports it."
+   },
+   "FiveG.SmPolicy.usageReportHasItsContent": {
+    "digest": "ca003b55dc1711233dd9",
+    "match": true,
+    "observable": true,
+    "why": "The report carries accuUsageReports with US_RE, refUmIds, the usage before and, with two reports, after the monitoring time, and both measurements when one threshold is reached."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.10.2": {
+  "text": "d877132bedcad8db",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.inactiveLastRuleComesWithTheUsage": {
+    "digest": "cd7e5fff07e6059a86e2",
+    "match": true,
+    "observable": true,
+    "why": "When ruleReports says the last PCC rule of a key is inactive, the same POST carries the accumulated usage."
+   },
+   "FiveG.SmPolicy.lastRuleOfAKeyEndsInAReport": {
+    "digest": "a68c0b952a33be5b148a",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall send a new update with the usage in the three cases of the clause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.11": {
+  "text": "8f0e0c011f2c6a30",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.anchorsMayBeAdded": {
+    "digest": "c326d9d1846016f7fe62",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may insert an additional PDU session anchor by IPv6 multi-homing."
+   },
+   "FiveG.SmPolicy.morePrefixesMayBeReported": {
+    "digest": "cdacbe5272709df5ac3c",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may add addIpv6AddrPrefixes, addRelIpv6AddrPrefixes or multiIpv6Prefixes, multiRelIpv6Prefixes with their features."
+   },
+   "FiveG.SmPolicy.multihomedPoliciesAreSpread": {
+    "digest": "0fcd19261dec9f2e7b32",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall derive policies and provision them to the UPF, the access network and the UE, where applicable."
+   },
+   "FiveG.SmPolicy.pcfFollowsThePrefixes": {
+    "digest": "ea50e6aa0c3593f17b0b",
+    "match": true,
+    "observable": true,
+    "why": "The PCF shall determine, provision, consider, remove or update the rules of the new or released prefixes and remove the released prefixes."
+   },
+   "FiveG.SmPolicy.prefixReportHasItsContent": {
+    "digest": "caaec141d53b26049325",
+    "match": true,
+    "observable": true,
+    "why": "The report carries UE_IP_CH with ipv6AddressPrefix for a new anchor or relIpv6AddressPrefix for a released one."
+   },
+   "FiveG.SmPolicy.prefixesOfAnchorsAreReported": {
+    "digest": "780ad2f14ad6828a35ae",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall inform the PCF of the new prefix of an added anchor and of the released prefix of a removed one."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.12": {
+  "text": "01e62ad1a662da83",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.availableAccessInformationIsGiven": {
+    "digest": "be3b31191140bb7169e6",
+    "match": true,
+    "observable": true,
+    "why": "The SMF gives userLocationInfo, userLocationInfoTime, ueTimeZone and, with UeSatUeComm, servSatId when available."
+   },
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "With RAN-NAS-Cause the PCF may ask for the result of the PCC rule removal."
+   },
+   "FiveG.SmPolicy.releaseCausesArePassedOn": {
+    "digest": "a76ede81f38bfd200e86",
+    "match": true,
+    "observable": true,
+    "why": "Received RAN or NAS release causes go in ruleReports."
+   },
+   "FiveG.SmPolicy.releaseIsReported": {
+    "digest": "c185349a781f36345b4e",
+    "match": true,
+    "observable": true,
+    "why": "When the QoS flow ends because of the removal, the SMF reports the completion with RES_RELEASE."
+   },
+   "FiveG.SmPolicy.releaseReportHasItsContent": {
+    "digest": "45e03d67b5416f5aee74",
+    "match": true,
+    "observable": true,
+    "why": "The report carries RES_RELEASE and ruleReports with the affected pccRuleIds and ruleStatus INACTIVE."
+   },
+   "FiveG.SmPolicy.releasedRulesAreInOneReport": {
+    "digest": "4b47c492a7808b09e5fc",
+    "match": true,
+    "observable": true,
+    "why": "The affected rules are in one instance of ruleReports."
+   },
+   "FiveG.SmPolicy.removedRulesAreKeptForTheirResult": {
+    "digest": "54d920fcfcf94aabfb7f",
+    "match": true,
+    "observable": true,
+    "why": "The SMF keeps the removed PCC rules until it receives the outcome of the resource release."
+   },
+   "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+    "digest": "b043f722c79dc00ec750",
+    "match": true,
+    "observable": true,
+    "why": "Without RAN-NAS-Cause the PCF does not ask for the result of the PCC rule removal."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.13": {
+  "text": "e12ad3fa09cb2db2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.chargingIdentifierHasItsPlace": {
+    "digest": "f40f36f852e40bf5cf40",
+    "match": true,
+    "observable": true,
+    "why": "The identifier goes in accNetChaIdValue within Uint32, or in accNetChargId with AccNetChargId_String, with sessionChScope true."
+   },
+   "FiveG.SmPolicy.chargingIdentifierIsReported": {
+    "digest": "1dc10d46de5e2ab8e1fa",
+    "match": true,
+    "observable": true,
+    "why": "With AN_CH_COR provided and CH_ID asked, the SMF shall report the access network charging identifier."
+   },
+   "FiveG.SmPolicy.chargingIdentifierMayBeAskedFor": {
+    "digest": "57dd282370a0d0d0199d",
+    "match": true,
+    "observable": true,
+    "why": "Without the charging identifier of the session, the PCF may ask for it in the response as 4.2.6.5.1 says."
+   },
+   "FiveG.SmPolicy.oneChargingIdentifierIsGiven": {
+    "digest": "ba77911454fbde770d20",
+    "match": true,
+    "observable": true,
+    "why": "The SMF includes one AccNetChId instance in accNetChIds."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.14": {
+  "text": "7dd612f2658f85a0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.allocationIsReported": {
+    "digest": "cf72a04d404f5b4d5b33",
+    "match": true,
+    "observable": true,
+    "why": "With SUCC_RES_ALLO provided and asked, the SMF reports that the resources were allocated."
+   },
+   "FiveG.SmPolicy.allocationReportHasItsContent": {
+    "digest": "0f037cca457d6488acfd",
+    "match": true,
+    "observable": true,
+    "why": "The report carries SUCC_RES_ALLO, ruleReports, pccRuleIds, ruleStatus ACTIVE, altQosParamId and contVers under their conditions."
+   },
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may ask the SMF to confirm the allocation of the resources as 4.2.6.5.5 says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.2": {
+  "text": "518218185fee70d4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.campingReportMayComeWithAPartialSuccess": {
+    "digest": "94d80e632e84fa6261e6",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF provisioned triggers and a partial success is reported, the SMF may put ueCampingRep in the PartialSuccessReport."
+   },
+   "FiveG.SmPolicy.collidingUpdateIsRefused": {
+    "digest": "13db383ac8b97bc03b6e",
+    "match": true,
+    "observable": true,
+    "why": "A colliding procedure the SMF cannot handle safely gives a 400 with the cause PENDING_TRANSACTION."
+   },
+   "FiveG.SmPolicy.errorsOfNotificationsAreAnswered": {
+    "digest": "2417dc511587270e6f00",
+    "match": true,
+    "observable": true,
+    "why": "Errors while processing the update notification call for an HTTP error response as clause 5.7 says."
+   },
+   "FiveG.SmPolicy.failedDecisionsAloneHaveTheirError": {
+    "digest": "6bf512360b7dcb248ce4",
+    "match": true,
+    "observable": true,
+    "why": "With Ext2PolicyDecisionErrorHandling, no rules and all decisions failed, the SMF answers 400 with the error cause POL_DEC_ERROR."
+   },
+   "FiveG.SmPolicy.failedDecisionsAreReportedAlone": {
+    "digest": "9cfc2d835a17eb562066",
+    "match": true,
+    "observable": true,
+    "why": "With PolicyDecisionErrorHandling only and nothing else to report, the SMF answers 200 with PolicyDecisionFailureCode values, as 4.2.3.26.1 to which the clause sends says."
+   },
+   "FiveG.SmPolicy.failedDecisionsComeWithAPartialSuccess": {
+    "digest": "f67533f36838e62de00e",
+    "match": true,
+    "observable": true,
+    "why": "When decisions failed and a partial success is reported (or ExtPolicyDecisionErrorHandling is used), a PartialSuccessReport has POL_DEC_ERROR and policyDecFailureReports, as 4.2.3.26 says."
+   },
+   "FiveG.SmPolicy.failedDecisionsRefuseTheRequest": {
+    "digest": "d9b52511b79be114fbcd",
+    "match": true,
+    "observable": true,
+    "why": "When the request is rejected, polDecFailureReports is also given in the 400 ErrorReport."
+   },
+   "FiveG.SmPolicy.invalidParametersMayBeDetailed": {
+    "digest": "af8f49ffebf049e1f9b2",
+    "match": true,
+    "observable": true,
+    "why": "With ExtPolicyDecisionErrorHandling the SMF may also give invalidPolicyDecs beside the failure reports of the decisions."
+   },
+   "FiveG.SmPolicy.notificationsAreRedirected": {
+    "digest": "22e1e46ae277dd5f5057",
+    "match": true,
+    "observable": true,
+    "why": "With ES3XX the SMF redirects as 29.500 6.10.9 says, which is a 307 or 308 with a Location header."
+   },
+   "FiveG.SmPolicy.oneReportHasTheCampingReport": {
+    "digest": "331677ab4e5c7be4b8b7",
+    "match": true,
+    "observable": true,
+    "why": "With several PartialSuccessReport instances only one of them carries ueCampingRep."
+   },
+   "FiveG.SmPolicy.partialSuccessIsReported": {
+    "digest": "267ef1aaf93fb009e944",
+    "match": true,
+    "observable": true,
+    "why": "When only some rules failed the SMF answers 200 with a PartialSuccessReport whose failureCause fits the feature and which reports the rules."
+   },
+   "FiveG.SmPolicy.pcfMayUpdateWithoutARequest": {
+    "digest": "eef1d5ccde341fffc059",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may provision policies for an Individual SM Policy without a request of the consumer."
+   },
+   "FiveG.SmPolicy.successfulUpdateIsAnswered": {
+    "digest": "e487170659d7fa1dd67d",
+    "match": true,
+    "observable": true,
+    "why": "A successful update gets 200 with UeCampingRep when provisioned triggers have values to report, otherwise 204."
+   },
+   "FiveG.SmPolicy.temporalInvalidityIsEvaluated": {
+    "digest": "c928065a48d350e272c4",
+    "match": true,
+    "observable": true,
+    "why": "The PCF shall evaluate the temporal invalidity conditions it received with the QoS requested by the AF."
+   },
+   "FiveG.SmPolicy.temporalInvalidityMayChangePolicies": {
+    "digest": "9b9fe902afa21d1154a2",
+    "match": true,
+    "observable": true,
+    "why": "After evaluating the temporal invalidity conditions the PCF may inform the SMF to install, modify or remove the decisions concerned."
+   },
+   "FiveG.SmPolicy.updateIsNotifiedToTheSmf": {
+    "digest": "ee40e2783f74d07f4b86",
+    "match": true,
+    "observable": true,
+    "why": "The PCF sends a POST to {notificationUri}/update with an SmPolicyNotification carrying smPolicyDecision and resourceUri."
+   },
+   "FiveG.SmPolicy.updateIsRefusedWhenEveryRuleFails": {
+    "digest": "d0a9d8aea99f1c4e805f",
+    "match": true,
+    "observable": true,
+    "why": "The clause requires a 400 with an ErrorReport whose cause is PCC_RULE_EVENT/PCC_QOS_FLOW_EVENT or RULE_PERMANENT_ERROR/RULE_TEMPORARY_ERROR by feature, with ruleReports and/or sessRuleReports, when every rule failed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.3": {
+  "text": "68b5459557bd5b01",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.acceptedEndIsAnswered": {
+    "digest": "8c173993abe128cc3a8d",
+    "match": true,
+    "observable": true,
+    "why": "An accepted termination request is answered with 204 No Content."
+   },
+   "FiveG.SmPolicy.acceptedEndIsCarriedOut": {
+    "digest": "a9549a026d81026aa5c4",
+    "match": true,
+    "observable": true,
+    "why": "After processing the termination request the SMF invokes the Delete operation and initiates the termination of the PDU session."
+   },
+   "FiveG.SmPolicy.endIsAskedForAtTheSmf": {
+    "digest": "c3044104d881c4a4934c",
+    "match": true,
+    "observable": true,
+    "why": "The PCF sends a POST to {notificationUri}/terminate with a TerminationNotification holding resourceUri and cause."
+   },
+   "FiveG.SmPolicy.errorsOfNotificationsAreAnswered": {
+    "digest": "2417dc511587270e6f00",
+    "match": true,
+    "observable": true,
+    "why": "Errors while processing the termination request call for an HTTP error response as clause 5.7 says."
+   },
+   "FiveG.SmPolicy.notificationsAreRedirected": {
+    "digest": "22e1e46ae277dd5f5057",
+    "match": true,
+    "observable": true,
+    "why": "With ES3XX the SMF redirects the termination request with a 307 or 308 and Location, as 29.500 6.10.9 says."
+   },
+   "FiveG.SmPolicy.pcfMayAskForTheEnd": {
+    "digest": "c11359216808b631acf2",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may ask for the termination upon an internal or UDR trigger, or a POST from the consumer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.4": {
+  "text": "ac32ccb8769c6b86",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.revalidationMayBeAskedForLater": {
+    "digest": "d098245cb807d2ae267e",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may provide revalidationTime and the RE_TIMEOUT trigger in the SmPolicyDecision of its notification."
+   },
+   "FiveG.SmPolicy.revalidationMayBeDisabled": {
+    "digest": "f63279f9e53c29948e29",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may remove a previously provided RE_TIMEOUT trigger."
+   },
+   "FiveG.SmPolicy.revalidationTimeMayChange": {
+    "digest": "7a7e0c38352f3331ae90",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may update the revalidation time with a new revalidationTime value."
+   },
+   "FiveG.SmPolicy.smfKeepsTheRevalidationTimer": {
+    "digest": "90d83308b0605d617b2f",
+    "match": true,
+    "observable": true,
+    "why": "The SMF stores the time, starts the timer, asks for PCC rules before it, and stops the timer when RE_TIMEOUT is removed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.5": {
+  "text": "92d8aa058bffe3eb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.modifiedAmbrAndQosFitTheVplmn": {
+    "digest": "2f45bbe2948f616e9b5d",
+    "match": true,
+    "observable": true,
+    "why": "With VPLMN-QoS-Control the PCF keeps the session AMBR within that of the VPLMN and provisions it as 4.2.6.3.1 and 4.2.6.3.2 say."
+   },
+   "FiveG.SmPolicy.pcfMayModifyAmbrAndQos": {
+    "digest": "09372ce8aaf607ce899f",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may modify the authorized session AMBR and provision it by the procedure of 4.2.3.2."
+   },
+   "FiveG.SmPolicy.smfEnforcesAmbrAndQos": {
+    "digest": "cf37d69471a2c0bc324d",
+    "match": true,
+    "observable": true,
+    "why": "Upon the authorized session AMBR the SMF shall apply the procedures towards the access network, the UE and the UPF."
+   },
+   "FiveG.SmPolicy.splitSessionsEnforceTheAmbr": {
+    "digest": "54b8497f631c46118498",
+    "match": false,
+    "observable": true,
+    "why": "The clause says the SMF 'will' provision the AMBR to the UL Classifier and anchors, a statement and not a shall, so the item is stronger."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.6": {
+  "text": "4d79c25e79383136",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.modifiedAmbrAndQosFitTheVplmn": {
+    "digest": "2f45bbe2948f616e9b5d",
+    "match": true,
+    "observable": true,
+    "why": "With VPLMN-QoS-Control the 5QI, ARP, MBR/GBR and priority level fit the VPLMN, and the default QoS is provisioned as 4.2.6.3.1 and 4.2.6.3.2 say."
+   },
+   "FiveG.SmPolicy.pcfMayModifyAmbrAndQos": {
+    "digest": "09372ce8aaf607ce899f",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may modify the authorized default QoS and provision it by the procedure of 4.2.3.2."
+   },
+   "FiveG.SmPolicy.smfEnforcesAmbrAndQos": {
+    "digest": "cf37d69471a2c0bc324d",
+    "match": true,
+    "observable": true,
+    "why": "Upon the authorized default QoS the SMF shall apply the procedures towards the access network, the UE and the UPF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.7": {
+  "text": "119e3149e9d410b2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.detectionRulesMayComeLater": {
+    "digest": "7dfb431450b0712e3f3f",
+    "match": true,
+    "observable": true,
+    "why": "Under its conditions the PCF may provision PCC rules for application detection and control."
+   },
+   "FiveG.SmPolicy.detectionRulesWaitForTheirReason": {
+    "digest": "03bfe4643238e0252554",
+    "match": true,
+    "observable": true,
+    "why": "The clause ties the provisioning of ADC PCC rules to the feature, the subscription and the need, which excludes it otherwise."
+   },
+   "FiveG.SmPolicy.mutingOfAnApplicationStays": {
+    "digest": "121e42a9593ae2a0053c",
+    "match": true,
+    "observable": true,
+    "why": "The mute indication of an ADC PCC rule shall stay as it was provisioned for the whole PDU session."
+   },
+   "FiveG.SmPolicy.smfActsOnDetectionRules": {
+    "digest": "f9d390c81273c1374ff5",
+    "match": true,
+    "observable": true,
+    "why": "The SMF instructs the UPF to detect the application traffic and rejects a change of the mute indication."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.8": {
+  "text": "5ae6476b24e87410",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.otherServicesWaitDuringDataOff": {
+    "digest": "753bc3c377c47c76936d",
+    "match": true,
+    "observable": true,
+    "why": "The PCF rejects, and does not install rules, when the check fails, and does not reject when it passes."
+   },
+   "FiveG.SmPolicy.serviceIsCheckedDuringDataOff": {
+    "digest": "a0d13e881c4a7aaff735",
+    "match": true,
+    "observable": true,
+    "why": "The PCF shall check whether the service is exempt and permitted, and for an MA PDU session whether non-3GPP access can carry it."
+   },
+   "FiveG.SmPolicy.serviceIsSettledDuringDataOff": {
+    "digest": "cfa5017f379b697fc931",
+    "match": true,
+    "observable": true,
+    "why": "The PCF installs, modifies or deletes the rules (with ATSSS over non-3GPP only for non-exempt services) when the check passes, and rejects otherwise."
+   },
+   "FiveG.SmPolicy.servicesComeBackAfterDataOff": {
+    "digest": "e6d2dd65de36e74436af",
+    "match": true,
+    "observable": true,
+    "why": "When Data Off becomes inactive the PCF provisions PCC rules that allow the services permitted by subscription and policy."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.9.1": {
+  "text": "7f0f7f572169205b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.emergencyServiceGetsItsRules": {
+    "digest": "4ae3ab41bdf9051780f7",
+    "match": true,
+    "observable": true,
+    "why": "The PCF assigns the ARP values by local policy and provisions the PCC rules and their QoS at once."
+   },
+   "FiveG.SmPolicy.failedRulesAreHandledAsErrors": {
+    "digest": "9bf9038ac76b56e85a04",
+    "match": true,
+    "observable": true,
+    "why": "When the provisioning of PCC rules for the emergency service fails, the PCC rule error handling shall be performed."
+   },
+   "FiveG.SmPolicy.smfServesTheEmergencyFlow": {
+    "digest": "34e43b77d75751db7714",
+    "match": true,
+    "observable": true,
+    "why": "The SMF establishes a new QoS flow for the emergency service and cancels a running inactivity timer."
+   },
+   "FiveG.SmPolicy.ueReservationIsRefusedInAnEmergency": {
+    "digest": "1cf2af810097e2b82c15",
+    "match": true,
+    "observable": true,
+    "why": "A request with RES_MO_RE for an IMS emergency service is rejected with 403 and ERROR_TRAFFIC_MAPPING_INFO_REJECTED."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.9.2": {
+  "text": "c95dcee481137429",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.emergencyRulesAreRemoved": {
+    "digest": "d609102f658afda8bf99",
+    "match": true,
+    "observable": true,
+    "why": "Termination of the AF session for an IMS emergency service triggers the removal of its PCC rules by the PCF."
+   },
+   "FiveG.SmPolicy.smfFollowsRemovedEmergencyRules": {
+    "digest": "d32b7b3d78241ac3df15",
+    "match": true,
+    "observable": true,
+    "why": "The SMF terminates or modifies the QoS flow, starts the inactivity timer and terminates the session when it expires."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.10": {
+  "text": "3908f3031f97d3e6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "With NetLoc the PCF may ask for access network information as 4.2.6.5.4 says."
+   },
+   "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+    "digest": "b043f722c79dc00ec750",
+    "match": true,
+    "observable": true,
+    "why": "The request for access network information is allowed only if NetLoc is supported, which excludes it otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.11": {
+  "text": "398ba41c68244688",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "With UMC the PCF may provision usage monitoring control as 4.2.6.5.3 says."
+   },
+   "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+    "digest": "b043f722c79dc00ec750",
+    "match": true,
+    "observable": true,
+    "why": "Usage monitoring control is allowed only if UMC is supported, which excludes it otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.12": {
+  "text": "a981cbf9382a22ae",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.multihomedPoliciesAreSpread": {
+    "digest": "0fcd19261dec9f2e7b32",
+    "match": true,
+    "observable": true,
+    "why": "The SMF derives policies and provisions them to the UPF, the access network and the UE where applicable."
+   },
+   "FiveG.SmPolicy.multihomedSessionHasItsRules": {
+    "digest": "f809827497ef124fbb5e",
+    "match": true,
+    "observable": true,
+    "why": "During a multi-homed PDU session the PCF shall provision PCC rules and session rules."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.13": {
+  "text": "230aabe513519fea",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "With RAN-NAS-Cause the PCF may ask for the result of the removal of PCC rules."
+   },
+   "FiveG.SmPolicy.removedRulesAreKeptForTheirResult": {
+    "digest": "54d920fcfcf94aabfb7f",
+    "match": true,
+    "observable": true,
+    "why": "After the request the SMF keeps the removed PCC rules until it receives the resource release outcome."
+   },
+   "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+    "digest": "b043f722c79dc00ec750",
+    "match": true,
+    "observable": true,
+    "why": "The request for the result of PCC rule removal is allowed only with RAN-NAS-Cause, which excludes it otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.14": {
+  "text": "1c90bb15b55dfba6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may ask for the Access Network Charging Identifier of dynamic PCC rules."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.15": {
+  "text": "87852cb01d7db867",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may ask the SMF to confirm the allocation of the resources of a PCC rule."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.16": {
+  "text": "e3e350e0296c562f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.existingRuleSurvivesAFailedChange": {
+    "digest": "4e0b5560e7885ac89d3d",
+    "match": true,
+    "observable": true,
+    "why": "A failed modification leaves the active PCC rule unmodified unless the failure affects it too, and is reported."
+   },
+   "FiveG.SmPolicy.failedVersionsAreReported": {
+    "digest": "80baf60330c73d716d0b",
+    "match": true,
+    "observable": true,
+    "why": "With RuleVersioning and contVer given, a failed resource allocation is reported with contVers in the RuleReport."
+   },
+   "FiveG.SmPolicy.partialSuccessIsReported": {
+    "digest": "267ef1aaf93fb009e944",
+    "match": true,
+    "observable": true,
+    "why": "When only some PCC rules failed the SMF answers 200 with RuleReport structures in a PartialSuccessReport."
+   },
+   "FiveG.SmPolicy.pcfMayReactToAFailure": {
+    "digest": "29a287b9eec327c56282",
+    "match": true,
+    "observable": true,
+    "why": "Depending on failureCode (and contVer) the PCF may retain, reinstall, modify or remove the old rule or act otherwise."
+   },
+   "FiveG.SmPolicy.removalIsMadeUpForLater": {
+    "digest": "d179b7592264aee9c830",
+    "match": true,
+    "observable": true,
+    "why": "The SMF retains the information on the removal and conducts the PDU session procedures with the UE when possible."
+   },
+   "FiveG.SmPolicy.removalNeverFails": {
+    "digest": "e3dc0cedbeeb9e6c4414",
+    "match": true,
+    "observable": true,
+    "why": "The removal of a rule shall never fail."
+   },
+   "FiveG.SmPolicy.reportNamesTheFailedRules": {
+    "digest": "8f5cb01000a634d1947c",
+    "match": true,
+    "observable": true,
+    "why": "Each report names the rules, gives the failure code and the status, INACTIVE for rules never installed."
+   },
+   "FiveG.SmPolicy.updateIsRefusedWhenEveryRuleFails": {
+    "digest": "d0a9d8aea99f1c4e805f",
+    "match": true,
+    "observable": true,
+    "why": "When all PCC rules failed the SMF rejects with 400 and ruleReports in the ErrorReport."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.17": {
+  "text": "4203b3d9a9113c94",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.signallingFlowsHaveRules": {
+    "digest": "497c591ad07c0fa461ea",
+    "match": true,
+    "observable": true,
+    "why": "The PCF installs the dynamic PCC rules of the AF signalling flows if not installed, and removes them when they are withdrawn."
+   },
+   "FiveG.SmPolicy.signallingRuleHasFlowsAndProtocol": {
+    "digest": "0c90b75085a6d2bd42e3",
+    "match": true,
+    "observable": true,
+    "why": "The rule for the signalling flows carries flowInfos and afSigProtocol."
+   },
+   "FiveG.SmPolicy.signallingRulesAreAcknowledged": {
+    "digest": "31c3967000eced5d1dbc",
+    "match": true,
+    "observable": true,
+    "why": "The SMF answers the notification installing the signalling flow rules with 204 No Content."
+   },
+   "FiveG.SmPolicy.smfServesTheSignallingFlows": {
+    "digest": "c3233a6ffb74f81e3af9",
+    "match": true,
+    "observable": true,
+    "why": "The SMF initiates QoS flow procedures if required, extracts and uses the AF address, and answers the removal notification."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.18": {
+  "text": "a4da052512010cf6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcscfRestorationHasItsIndication": {
+    "digest": "a9fa83d66f82c46cc743",
+    "match": true,
+    "observable": true,
+    "why": "The notification for P-CSCF restoration carries pcscfRestIndication set to true."
+   },
+   "FiveG.SmPolicy.pcscfRestorationIsCarriedOut": {
+    "digest": "7f76e6a4bbf060df545b",
+    "match": true,
+    "observable": true,
+    "why": "The SMF acknowledges the PCF and initiates the QoS flow procedures of 23.380."
+   },
+   "FiveG.SmPolicy.pcscfRestorationIsNotified": {
+    "digest": "fbefd325ebed3cbd8634",
+    "match": true,
+    "observable": true,
+    "why": "On a P-CSCF restoration request the PCF sends the SMF a notification for the PDU session."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.19": {
+  "text": "91f7771206272b6f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "With PRA or ePRA the PCF may provision Presence Reporting Area Information."
+   },
+   "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+    "digest": "b043f722c79dc00ec750",
+    "match": true,
+    "observable": true,
+    "why": "Presence reporting areas are provisioned only with PRA or ePRA, which excludes it otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.20": {
+  "text": "fe580f20631eeae7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.existingRuleSurvivesAFailedChange": {
+    "digest": "4e0b5560e7885ac89d3d",
+    "match": true,
+    "observable": true,
+    "why": "A failed modification leaves the session rule as provisioned unless affected, and the failure is reported."
+   },
+   "FiveG.SmPolicy.partialSuccessIsReported": {
+    "digest": "267ef1aaf93fb009e944",
+    "match": true,
+    "observable": true,
+    "why": "When some session rules failed the SMF answers 200 with sessRuleReports in a PartialSuccessReport."
+   },
+   "FiveG.SmPolicy.pcfMayReactToAFailure": {
+    "digest": "29a287b9eec327c56282",
+    "match": true,
+    "observable": true,
+    "why": "Depending on sessRuleFailureCode the PCF may retain, reinstall, modify or remove the old session rule or act otherwise."
+   },
+   "FiveG.SmPolicy.removalIsMadeUpForLater": {
+    "digest": "d179b7592264aee9c830",
+    "match": true,
+    "observable": true,
+    "why": "The SMF retains the information on the removal and conducts the procedures with the UE when possible."
+   },
+   "FiveG.SmPolicy.removalNeverFails": {
+    "digest": "e3dc0cedbeeb9e6c4414",
+    "match": true,
+    "observable": true,
+    "why": "The removal of a session rule shall never fail."
+   },
+   "FiveG.SmPolicy.reportNamesTheFailedRules": {
+    "digest": "8f5cb01000a634d1947c",
+    "match": true,
+    "observable": true,
+    "why": "Each SessionRuleReport gives ruleIds, sessRuleFailureCode and ruleStatus, INACTIVE for new rules."
+   },
+   "FiveG.SmPolicy.updateIsRefusedWhenEveryRuleFails": {
+    "digest": "d0a9d8aea99f1c4e805f",
+    "match": true,
+    "observable": true,
+    "why": "When all session rules failed the SMF rejects with 400 and sessRuleReports in the ErrorReport."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.21": {
+  "text": "8ddd40da553ea31c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "With ATSSS the PCF may provide PCC rules and/or session rules for the MA PDU session."
+   },
+   "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+    "digest": "b043f722c79dc00ec750",
+    "match": true,
+    "observable": true,
+    "why": "Rules for the MA PDU session are allowed only with ATSSS, which excludes them otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.22": {
+  "text": "21140545f3fddf2c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.alternativeQosHasItsPlaces": {
+    "digest": "36384985df5c4b08df7e",
+    "match": true,
+    "observable": true,
+    "why": "The PCF gives refAltQosParams, qosDecs and, in each alternative QosData, qosId, packetDelayBudget, packetErrorRate, gbrUl and gbrDl."
+   },
+   "FiveG.SmPolicy.alternativeQosIsDerived": {
+    "digest": "dfc0a2d32e175a61a9c4",
+    "match": true,
+    "observable": true,
+    "why": "With AuthorizationWithRequiredQoS the PCF derives, updates and provisions alternative QoS parameter sets and enables QoS notification control."
+   },
+   "FiveG.SmPolicy.alternativeQosIsInOrder": {
+    "digest": "473f22418da501fa118a",
+    "match": true,
+    "observable": true,
+    "why": "refAltQosParams is ordered so that a lower index means a higher priority."
+   },
+   "FiveG.SmPolicy.pduSetQosMayBeGiven": {
+    "digest": "34e1c657e8a5766552a1",
+    "match": true,
+    "observable": true,
+    "why": "With PDUSetHandling the PCF may give pduSetQosDl and/or pduSetQosUl in the QosData of the rule."
+   },
+   "FiveG.SmPolicy.requiredQosIsDerived": {
+    "digest": "f10e32272d8dfac75c51",
+    "match": true,
+    "observable": true,
+    "why": "The PCF authorizes the service information, derives the QoS parameters, and updates them on a modification."
+   },
+   "FiveG.SmPolicy.smfDerivesTheQosProfiles": {
+    "digest": "e1e07b4b8e1e75c2820d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF enforces the rules, derives the alternative QoS profiles and adds the PDU Set QoS parameters to the QoS profile."
+   },
+   "FiveG.SmPolicy.ueStaysUninformedWhenDecided": {
+    "digest": "2251f64ce4577a6ffa31",
+    "match": true,
+    "observable": true,
+    "why": "Under its conditions the PCF includes disUeNotif set to true in the PCC rule."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.23": {
+  "text": "d8d604c61f3cd575",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.directTscNotificationHasItsTarget": {
+    "digest": "051afeeed2f0a5d992c0",
+    "match": true,
+    "observable": true,
+    "why": "With ExposureToTSC the PCF sets tscNotifUri and tscNotifCorreId to the values of the TSCTSF or TSN AF."
+   },
+   "FiveG.SmPolicy.managementInformationHasItsAttribute": {
+    "digest": "dd989f72d1383586452c",
+    "match": true,
+    "observable": true,
+    "why": "The UMIC goes in tsnBridgeManCont, the DS-TT PMIC in tsnPortManContDstt, NW-TT PMICs in tsnPortManContNwtts, with portManCont, portNum and bridgeManCont."
+   },
+   "FiveG.SmPolicy.managementInformationIsForwarded": {
+    "digest": "4023a1050eb8ac988ade",
+    "match": true,
+    "observable": true,
+    "why": "With the feature the PCF sends the SMF an UpdateNotify carrying the UMIC and PMICs."
+   },
+   "FiveG.SmPolicy.smfForwardsTheManagementInformation": {
+    "digest": "36a2326edf9184aee7a2",
+    "match": true,
+    "observable": true,
+    "why": "The SMF forwards PMICs to the DS-TT or NW-TT port, the UMIC to the UPF/NW-TT, and the direct notification information to the UPF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.24": {
+  "text": "206d035c3d6aba4d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.batAdaptationReachesTheNetwork": {
+    "digest": "284012061a4c5c6a5598",
+    "match": true,
+    "observable": true,
+    "why": "The SMF sets capBatAdaptation in the TSCAI when BAT is given, and enables notification control when it is not."
+   },
+   "FiveG.SmPolicy.batOffsetIsAskedFor": {
+    "digest": "ffdabe8b8644e5dbb8b2",
+    "match": true,
+    "observable": true,
+    "why": "With EnTSCAC, on a BAT offset subscription, the PCF includes BAT_OFFSET_INFO if not provisioned yet."
+   },
+   "FiveG.SmPolicy.clockDriftMayBeWatched": {
+    "digest": "5940ff593bba6e99abf6",
+    "match": true,
+    "observable": true,
+    "why": "With TimeSensitiveCommunication the SMF may provision clock drift reporting by domain and may adjust the TSCAI when the domain matches or is absent."
+   },
+   "FiveG.SmPolicy.clockDriftUsesN4": {
+    "digest": "aea45785c3cbd5dc604a",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall use the N4 Association Setup or Update procedures to provision the UPF to report the clock drift."
+   },
+   "FiveG.SmPolicy.otherNetworksMayGiveTheGbr": {
+    "digest": "81d06914c70d8bcc2361",
+    "match": true,
+    "observable": true,
+    "why": "For other time sensitive networks the PCF may derive the GBR from the TSCTSF input with the mapping of 29.513 7.3.3."
+   },
+   "FiveG.SmPolicy.tscQosIsDerived": {
+    "digest": "e2499d26d09be925c18a",
+    "match": true,
+    "observable": true,
+    "why": "The PCF derives the delay-critical GBR QoS, MDBV and PDB, ARP, GBR/MBR and the alternative sets, and provisions them as 4.2.6.2.1 says."
+   },
+   "FiveG.SmPolicy.tscRuleHasItsInformation": {
+    "digest": "9afae9d738b961c85e54",
+    "match": true,
+    "observable": true,
+    "why": "With the features the PCC rule has refQosData, tscaiInputUl/Dl, tscaiTimeDom and, with EnTSCAC, capBatAdaptation."
+   },
+   "FiveG.SmPolicy.tscaiInputIsPassedOn": {
+    "digest": "148c222487c096c7d1d1",
+    "match": false,
+    "observable": true,
+    "why": "The rows for periodicity and burst arrival time drop the condition that TimeSensitiveNetworking or TimeSensitiveCommunication is supported by both SMF and PCF, so the item is stronger."
+   },
+   "FiveG.SmPolicy.tscaiIsConvertedToThe5gClock": {
+    "digest": "d2ba035c4f4d39e9dd2d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF converts the TSCAI to the 5G clock by the rules of the clause and forwards it per QoS flow."
+   },
+   "FiveG.SmPolicy.tscaiOfAnotherClockStays": {
+    "digest": "103d8400a29d775aff19",
+    "match": false,
+    "observable": true,
+    "why": "The clause only says the SMF 'will not adjust' the TSCAI, a statement and not a shall."
+   },
+   "FiveG.SmPolicy.uncorrectedTscaiStaysAsItIs": {
+    "digest": "4c21b3d518515217e540",
+    "match": true,
+    "observable": true,
+    "why": "Without a cumulative rateRatio measurement the SMF sets periodicity and survival time without correction."
+   }
+  },
+  "missing": [
+   "With TimeSensitiveNetworking or TimeSensitiveCommunication supported by both, the PCF shall pass the TSCAI input as received in tscaiInputUl/tscaiInputDl: periodicity and burst arrival time, the survival time with TimeSensitiveCommunication, and the burst arrival time window and periodicity range with EnTSCAC."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.25.1": {
+  "text": "5ecc8fe52d2b4f30",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.directReportsHaveTheirTarget": {
+    "digest": "2ab1d14b4357cf7e89aa",
+    "match": true,
+    "observable": true,
+    "why": "Direct reports need notifyUri and notifyCorreId, with directNotifInd true for UPF direct notification, and dataCollAppId with UPEAS."
+   },
+   "FiveG.SmPolicy.endedDirectReportsLeaveNoTarget": {
+    "digest": "6deec8a1f2ea0d8cc458",
+    "match": true,
+    "observable": true,
+    "why": "When the direct notification ends, directNotifInd true goes, and notifyUri/notifyCorreId go when the PCF takes the reports."
+   },
+   "FiveG.SmPolicy.monitoringDataSayWhatToMeasure": {
+    "digest": "abd4a79f816831f21c78",
+    "match": true,
+    "observable": true,
+    "why": "Each QosMonitoringData carries qosMonParamType, reqQosMonParams, repFreqs, the thresholds, waitTime and repPeriod under their conditions."
+   },
+   "FiveG.SmPolicy.monitoringHasItsDecision": {
+    "digest": "00471dce783cf9386ef4",
+    "match": true,
+    "observable": true,
+    "why": "The PCF includes qosMonDecs if not provided, QOS_MONITORING when it receives the reports, and refQosMon in the PCC rule."
+   },
+   "FiveG.SmPolicy.monitoringIsTakenBack": {
+    "digest": "42d13cfbd8489c81e156",
+    "match": true,
+    "observable": true,
+    "why": "On a request to disable all the QoS monitoring the PCF sets refQosMon of the PCC rule to null."
+   },
+   "FiveG.SmPolicy.monitoringMayHaveMore": {
+    "digest": "723bcbdd823c2419eb27",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may give avrgWndw, nscSuppFeats and QOS_MON_CAP_REPO under their features."
+   },
+   "FiveG.SmPolicy.monitoringParametersNeedTheirFeature": {
+    "digest": "2b1f9e068cf08e803b01",
+    "match": true,
+    "observable": true,
+    "why": "Congestion and data rate parameters need EnQoSMon, and available bitrate needs EnQoSMon_v2."
+   },
+   "FiveG.SmPolicy.pcfMayHaveQosMonitored": {
+    "digest": "b3a77f91e657cd37d3c7",
+    "match": true,
+    "observable": true,
+    "why": "With QosMonitoring the PCF may authorize monitoring, decide who reports, ask for duplicates, generate a DCAI and, with satellite backhaul, ask for packet delay."
+   },
+   "FiveG.SmPolicy.reportsKeepATarget": {
+    "digest": "945894abe668a4581bf6",
+    "match": true,
+    "observable": true,
+    "why": "Reports that the SMF sends without the PCF keep notifyUri and notifyCorreId."
+   },
+   "FiveG.SmPolicy.reportsToThePcfHaveTheirTrigger": {
+    "digest": "4026294b486fb19af041",
+    "match": false,
+    "observable": true,
+    "why": "The first row provisions QOS_MONITORING when the direct notification ends and the PCF sends the reports, without the clause condition that no other parameter remains in the QosMonitoringData."
+   },
+   "FiveG.SmPolicy.senderOfReportsIsChosenAnew": {
+    "digest": "99e0d77f32eef54f9250",
+    "match": true,
+    "observable": true,
+    "why": "On a request to end the UPF direct notification the PCF shall determine who sends the reports."
+   },
+   "FiveG.SmPolicy.smfEndsTheDirectNotification": {
+    "digest": "c5be47cc3db1fdc3c1f2",
+    "match": true,
+    "observable": true,
+    "why": "The SMF asks the UPF to disable the notification and sends the reports to the PCF or to notifyUri."
+   },
+   "FiveG.SmPolicy.smfHasQosMonitored": {
+    "digest": "e4ef3588d94651b12502",
+    "match": true,
+    "observable": true,
+    "why": "The SMF asks the PSA UPF and NG-RAN for QoS monitoring, asks for duplicates, and associates dataCollAppId."
+   },
+   "FiveG.SmPolicy.triggerGoesWithTheReports": {
+    "digest": "0355df9e2f1cc47324a3",
+    "match": true,
+    "observable": true,
+    "why": "When reports move to the SMF without the PCF, the PCF removes QOS_MONITORING."
+   },
+   "FiveG.SmPolicy.unusedMonitoringDataMayGo": {
+    "digest": "a1987828e8414904278a",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may remove QoS monitoring data that no PCC rule refers to."
+   }
+  },
+  "missing": [
+   "When the UPF direct notification ends, no other parameter remains in the QosMonitoringData and the PCF sends the reports, the PCF shall provision QOS_MONITORING in policyCtrlReqTriggers if not previously provided.",
+   "When the PCF moves the reports from the SMF bypassing the PCF to the SMF towards the PCF, it shall include QOS_MONITORING in policyCtrlReqTriggers if not provisioned yet."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3.25.2": {
+  "text": "f2ed548e25f55627",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.monitoringHasItsDecision": {
+    "digest": "00471dce783cf9386ef4",
+    "match": true,
+    "observable": true,
+    "why": "The PCF includes qosMonDecs, a reference in the PCC rules and QOS_MONITORING if not provisioned yet."
+   },
+   "FiveG.SmPolicy.pcfMayHaveQosMonitored": {
+    "digest": "b3a77f91e657cd37d3c7",
+    "match": true,
+    "observable": true,
+    "why": "With QosMonitoring, EnSatBackhaulCatChg and dynamic satellite backhaul the PCF may request packet delay monitoring."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.15": {
+  "text": "d431a7aff098c937",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.availableAccessInformationIsGiven": {
+    "digest": "be3b31191140bb7169e6",
+    "match": true,
+    "observable": true,
+    "why": "With RAN-NAS-Cause the SMF gives userLocationInfo, userLocationInfoTime, ueTimeZone and, with UeSatUeComm, servSatId when available, as the clause says."
+   },
+   "FiveG.SmPolicy.existingRuleSurvivesAFailedChange": {
+    "digest": "4e0b5560e7885ac89d3d",
+    "match": true,
+    "observable": true,
+    "why": "After a failed modification the SMF keeps the active rule unchanged unless the cause affects it too, and reports the failure to the PCF."
+   },
+   "FiveG.SmPolicy.failedRulesAreInTheUpdate": {
+    "digest": "b367097f6ffd944a4661",
+    "match": true,
+    "observable": true,
+    "why": "An update reporting failed PCC rules or unsuccessful resource allocation must carry ruleReports in SmPolicyUpdateContextData."
+   },
+   "FiveG.SmPolicy.failedVersionsAreReported": {
+    "digest": "80baf60330c73d716d0b",
+    "match": true,
+    "observable": true,
+    "why": "With RuleVersioning, when the PCF gave contVer and resource allocation failed, contVers goes into the RuleReport."
+   },
+   "FiveG.SmPolicy.lostRulesAreInactive": {
+    "digest": "ab72bd6353b31f0c6bb6",
+    "match": true,
+    "observable": true,
+    "why": "A PCC rule that can no longer be enforced gets ruleStatus INACTIVE, as the clause says."
+   },
+   "FiveG.SmPolicy.pcfMayReactToAFailure": {
+    "digest": "29a287b9eec327c56282",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may, depending on failureCode, retain, reinstall, modify, remove the rule or act otherwise, a permission matching the text."
+   },
+   "FiveG.SmPolicy.pcfWaitsForAnUnreachableUe": {
+    "digest": "a6f554479d7359288f8f",
+    "match": true,
+    "observable": true,
+    "why": "With UEUnreachable and UE_TEMPORARILY_UNAVAILABLE plus retryAfter, the PCF should not retry installation, reinstallation or modification before the timer expires or REACHABLE is reported."
+   },
+   "FiveG.SmPolicy.releaseCausesArePassedOn": {
+    "digest": "a76ede81f38bfd200e86",
+    "match": true,
+    "observable": true,
+    "why": "With RAN-NAS-Cause, release causes received from the access network during these procedures go into the RuleReport, as the clause requires."
+   },
+   "FiveG.SmPolicy.removalIsMadeUpForLater": {
+    "digest": "d179b7592264aee9c830",
+    "match": true,
+    "observable": true,
+    "why": "The SMF keeps the information on a removal whose UE procedures failed and carries them out when possible, as the clause says."
+   },
+   "FiveG.SmPolicy.removalNeverFails": {
+    "digest": "e3dc0cedbeeb9e6c4414",
+    "match": true,
+    "observable": true,
+    "why": "The removal of a PCC rule shall not fail, so letting it fail is forbidden."
+   },
+   "FiveG.SmPolicy.reportNamesTheFailedRules": {
+    "digest": "8f5cb01000a634d1947c",
+    "match": true,
+    "observable": true,
+    "why": "The SMF must identify the failed PCC rules in pccRuleIds with failureCode and ruleStatus, and INACTIVE for rules never installed before, as the clause says."
+   }
+  },
+  "missing": [
+   "No item objects when, after a failed modification of an active PCC rule that is retained unchanged, the RuleReport gives ruleStatus INACTIVE for that rule."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.16": {
+  "text": "bb76dee820eef21d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.individualAreaIsReported": {
+    "digest": "923b693ed207217d167f",
+    "match": true,
+    "observable": true,
+    "why": "The individual PRA identifier received in additionalPraId must be reported within praId."
+   },
+   "FiveG.SmPolicy.presenceIsCheckedForThePcf": {
+    "digest": "0228a13d47cbd4ca495d",
+    "match": true,
+    "observable": true,
+    "why": "With PRA or ePRA the SMF checks whether the reported area is relevant for the PCF and reports it when it is."
+   },
+   "FiveG.SmPolicy.presenceReportHasItsContent": {
+    "digest": "d567864a7604327f91b8",
+    "match": true,
+    "observable": true,
+    "why": "A PRA report carries PRA_CH in repPolicyCtrlReqTriggers and repPraInfos with praId and presenceState."
+   },
+   "FiveG.SmPolicy.setOfAreasIsNotReported": {
+    "digest": "a2186ce74497b172d3c9",
+    "match": true,
+    "observable": true,
+    "why": "When praId names a set and additionalPraId the individual area, the SMF gives only the individual area, so the set identity must not appear in praId."
+   }
+  },
+  "missing": [
+   "No item objects when the SMF reports to the PCF presence information for an area that is not relevant for the PCF."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.17": {
+  "text": "fd923c3e4e41da89",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.addedFiltersHaveTheirIdentity": {
+    "digest": "356f34b80cf1c45dd901",
+    "match": true,
+    "observable": true,
+    "why": "For added filters the PCF puts the assigned packet filter identifier in packFiltId of FlowInformation."
+   },
+   "FiveG.SmPolicy.another5qiMayBeAskedFor": {
+    "digest": "6fd6dc6118fb0db7ed27",
+    "match": true,
+    "observable": true,
+    "why": "If the request covers all PCC rules bound to the same QoS flow, the SMF may request a change of the 5QI."
+   },
+   "FiveG.SmPolicy.authorizedRequestBecomesRules": {
+    "digest": "5e0f1b2ec18da11ad80a",
+    "match": true,
+    "observable": true,
+    "why": "An authorized UE request becomes PCC rules with filters created, added, replaced or removed, the rule is removed on a delete request, and QoS is authorized per 4.2.6.6.2."
+   },
+   "FiveG.SmPolicy.conflictingModificationIsIgnored": {
+    "digest": "7c8eb2b407515c339a79",
+    "match": true,
+    "observable": true,
+    "why": "On ERROR_CONFLICTING_REQUEST the SMF ignores the PDU session modification per 24.501 6.3.2.5."
+   },
+   "FiveG.SmPolicy.filtersAreDescribedAsTheUeDid": {
+    "digest": "9a184062b87f80b58c9c",
+    "match": true,
+    "observable": true,
+    "why": "Each PacketFilterInfo for an added or replacing filter carries packFiltCont, tosTrafficClass, spi, flowLabel and flowDirection as the UE gave them."
+   },
+   "FiveG.SmPolicy.modificationIsRejectedAfterAnError": {
+    "digest": "ee4f70a11c312815da99",
+    "match": false,
+    "observable": true,
+    "why": "It makes the SMF reject the PDU session modification after ERROR_CONFLICTING_REQUEST, whereas the clause says the SMF ignores it in that case."
+   },
+   "FiveG.SmPolicy.refusalBringsNoPccRules": {
+    "digest": "d76b633a6f7d3850ab3a",
+    "match": true,
+    "observable": true,
+    "why": "The PCF shall not combine a rejection with PCC rule provisioning in the same response."
+   },
+   "FiveG.SmPolicy.refusedUpdateSaysWhy": {
+    "digest": "fef65e889a175e20e56b",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF does reject a conflicting request, it must give 403 with ERROR_CONFLICTING_REQUEST, as the clause describes the rejection."
+   },
+   "FiveG.SmPolicy.requestedGbrIsCalculated": {
+    "digest": "ec36528294447efa06d9",
+    "match": true,
+    "observable": true,
+    "why": "For a GBR 5QI the SMF computes the requested GBR from the authorized GBR adjusted by the flow GBR change, or takes the UE GBR for a new QoS rule."
+   },
+   "FiveG.SmPolicy.smfDerivesTheQosRule": {
+    "digest": "c081b2f37e419d466aea",
+    "match": true,
+    "observable": true,
+    "why": "The SMF derives the QoS rule, assigns a QoS rule identifier and new packet filter identifiers, and keeps both mappings."
+   },
+   "FiveG.SmPolicy.ueRequestIsChecked": {
+    "digest": "b69cccbf686873ec1376",
+    "match": true,
+    "observable": true,
+    "why": "The PCF checks the allowed services and, if AF-session services are not allowed, whether unknown services are allowed and whether QoS and filters can be authorized."
+   },
+   "FiveG.SmPolicy.ueRequestIsPassedOn": {
+    "digest": "76536095ed115712f6d0",
+    "match": false,
+    "observable": true,
+    "why": "It also demands precedence for a request to delete packet filters, while the text asks for precedence only when creating or modifying a QoS rule by adding, replacing or modifying packet filters."
+   },
+   "FiveG.SmPolicy.unacceptedFiltersAreRefused": {
+    "digest": "4d3fbf21c4074046164a",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF does not accept a traffic mapping filter it must reject with 403 and ERROR_TRAFFIC_MAPPING_INFO_REJECTED."
+   },
+   "FiveG.SmPolicy.unchangedFiltersHaveOneElement": {
+    "digest": "457b0521493792e3adc1",
+    "match": true,
+    "observable": true,
+    "why": "For MODIFY_PCC_RULE_WITHOUT_MODIFY_PACKET_FILTERS and DELETE_PCC_RULE, packFiltInfo holds exactly one PacketFilterInfo instance."
+   },
+   "FiveG.SmPolicy.unknownServicesAreRefused": {
+    "digest": "51ac4729871d360c9630",
+    "match": true,
+    "observable": true,
+    "why": "If the user may access neither AF-session services nor unknown services, the PCF rejects with 403 and POLICY_CONTEXT_DENIED."
+   },
+   "FiveG.SmPolicy.updateMayBeRefused": {
+    "digest": "e51aec677946ac912ad4",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may reject a request whose filters are covered by outstanding PCC rules with 403 and ERROR_CONFLICTING_REQUEST."
+   }
+  },
+  "missing": [
+   "For a UE-initiated resource modification the SMF must include RES_MO_RE in repPolicyCtrlReqTriggers and ueInitResReq.",
+   "The SMF must set ruleOp to the value matching the UE request (CREATE_PCC_RULE, MODIFY_PCC_RULE_AND_ADD_PACKET_FILTERS, MODIFY_ PCC_RULE_AND_REPLACE_PACKET_FILTERS, MODIFY_ PCC_RULE_AND_DELETE_PACKET_FILTERS, MODIFY_PCC_RULE_WITHOUT_MODIFY_PACKET_FILTERS, DELETE_PCC_RULE).",
+   "The SMF must include packFiltInfo in every case, pccRuleId for all modifications and deletion, and reqQos for creation, for modification without filters, and for the other modifications when the UE gave modified QoS.",
+   "For deleting filters, modifying without filters and deleting the rule, each PacketFilterInfo must carry the PCF-assigned packFiltId.",
+   "For creating or modifying a QoS rule by adding or replacing packet filters, the SMF must include precedence.",
+   "For creation, addition and replacement each PacketFilterInfo instance must contain exactly one packet filter.",
+   "On a 403 with ERROR_TRAFFIC_MAPPING_INFO_REJECTED the SMF must reject the PDU session modification that initiated the request.",
+   "No item objects when the PCF rejects with ERROR_CONFLICTING_REQUEST although the packet filters of the request are not covered by outstanding PCC rules."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.18": {
+  "text": "b0f6e355f4d7c092",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.updateMayBringMore": {
+    "digest": "866520890e20b34af020",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may provide traceReq to activate, update or deactivate tracing in the update."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.19": {
+  "text": "20fc294af672b029",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.imsSignallingFlowIsAccepted": {
+    "digest": "a85adfec43ddfed811c7",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF accepts the IMS signalling flow, it returns qosFlowUsage IMS_SIG in the SmPolicyDecision."
+   },
+   "FiveG.SmPolicy.imsSignallingHasIts5qi": {
+    "digest": "09ce7390586c5522639c",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF accepts a dedicated IMS signalling flow, the provided PCC rules have the 5QI for IMS signalling."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.20": {
+  "text": "eb56175f92308c6e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.handoverMayRestoreTheTargets": {
+    "digest": "c002c710fcdf507143ed",
+    "match": true,
+    "observable": true,
+    "why": "During handover a transferred flow may be taken as GFBR guaranteed again if the target NG-RAN gave no contrary notice within the configured time."
+   },
+   "FiveG.SmPolicy.lowestProfileLeavesNoSet": {
+    "digest": "a4f12b9f8e0682c133cb",
+    "match": true,
+    "observable": true,
+    "why": "When the lowest priority alternative profile cannot be fulfilled, the SMF omits altQosParamId."
+   },
+   "FiveG.SmPolicy.missedTargetsAreReported": {
+    "digest": "9da0c9d0872969ddfbf0",
+    "match": true,
+    "observable": true,
+    "why": "The SMF informs the PCF when GBR targets cannot be guaranteed or can be guaranteed again."
+   },
+   "FiveG.SmPolicy.pcfPassesTheTargetsOn": {
+    "digest": "df88da71392ef78befef",
+    "match": true,
+    "observable": true,
+    "why": "The PCF acknowledges with 200 OK and notifies the AF per 29.514 4.2.5.4."
+   },
+   "FiveG.SmPolicy.supportedProfilesAreNotDenied": {
+    "digest": "9ae35d474c11748c9d0e",
+    "match": true,
+    "observable": true,
+    "why": "Where the NG-RAN supports alternative profiles the SMF may only omit altQosNotSuppInd or set it false, so true is excluded."
+   },
+   "FiveG.SmPolicy.targetReportHasItsContent": {
+    "digest": "51ac0665ab68b00fa692",
+    "match": true,
+    "observable": true,
+    "why": "The report has QOS_NOTIF, qncReports with notifType and refPccRuleIds, altQosParamId when applicable, and contVer or extContVers depending on RuleVersioning_Ext."
+   },
+   "FiveG.SmPolicy.ueHearsOfTheProfile": {
+    "digest": "c0c946d62fb084b73cf6",
+    "match": true,
+    "observable": true,
+    "why": "With DisableUENotification and no disUeNotif true, the SMF sends the fulfilled profile to the UE if applicable."
+   },
+   "FiveG.SmPolicy.unsupportedProfilesMayBeReported": {
+    "digest": "f7cdeeb357069b44433d",
+    "match": true,
+    "observable": true,
+    "why": "Under both features, with refAltQosParams and no matching profile or lowest-priority indication, the SMF may set altQosNotSuppInd to true."
+   }
+  },
+  "missing": [
+   "The SMF may include a single content version in contVer for the same PCC rule within one QosNotificationControlInfo when it combined several rule versions into one QoS flow operation."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.21": {
+  "text": "4739f5faa74b6cac",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.existingRuleSurvivesAFailedChange": {
+    "digest": "4e0b5560e7885ac89d3d",
+    "match": true,
+    "observable": true,
+    "why": "A failed modification keeps the provisioned session rule unchanged unless affected, and the failure is reported."
+   },
+   "FiveG.SmPolicy.failedRulesAreInTheUpdate": {
+    "digest": "b367097f6ffd944a4661",
+    "match": true,
+    "observable": true,
+    "why": "With SessionRuleErrorHandling and the session kept, the SMF includes sessRuleReports."
+   },
+   "FiveG.SmPolicy.lostRulesAreInactive": {
+    "digest": "ab72bd6353b31f0c6bb6",
+    "match": true,
+    "observable": true,
+    "why": "A session rule no longer enforceable is INACTIVE without ImmediateTermination, or with it when the session is not terminated."
+   },
+   "FiveG.SmPolicy.lostSessionRuleMayEndTheSession": {
+    "digest": "f8f3738b97210c04c9e3",
+    "match": true,
+    "observable": true,
+    "why": "With ImmediateTermination the SMF evaluates whether to keep the session and triggers deletion of the association if it terminates."
+   },
+   "FiveG.SmPolicy.pcfMayReactToAFailure": {
+    "digest": "29a287b9eec327c56282",
+    "match": true,
+    "observable": true,
+    "why": "Depending on sessRuleFailureCode the PCF may retain, reinstall, modify, remove or act otherwise."
+   },
+   "FiveG.SmPolicy.removalIsMadeUpForLater": {
+    "digest": "d179b7592264aee9c830",
+    "match": true,
+    "observable": true,
+    "why": "A session rule removal whose UE procedures failed is kept in memory and carried out later."
+   },
+   "FiveG.SmPolicy.removalNeverFails": {
+    "digest": "e3dc0cedbeeb9e6c4414",
+    "match": true,
+    "observable": true,
+    "why": "The removal of a session rule shall not fail."
+   },
+   "FiveG.SmPolicy.reportNamesTheFailedRules": {
+    "digest": "8f5cb01000a634d1947c",
+    "match": true,
+    "observable": true,
+    "why": "SessionRuleReport carries ruleIds, sessRuleFailureCode and ruleStatus, INACTIVE for new rules that failed."
+   }
+  },
+  "missing": [
+   "No item objects when, after a failed modification of a provisioned session rule that is retained unchanged, the SessionRuleReport gives ruleStatus INACTIVE for that rule."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.22": {
+  "text": "8a669c3df5b136f9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.answerMayAskForTheEnd": {
+    "digest": "fd693b88a0f7425249d0",
+    "match": true,
+    "observable": true,
+    "why": "With RespBasedSessionRel the PCF may request termination by relCause in the update answer."
+   },
+   "FiveG.SmPolicy.endInTheAnswerHasItsCause": {
+    "digest": "1b4dcce28e217a92bde5",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF asks for termination in the answer, relCause must be in the SmPolicyDecision."
+   },
+   "FiveG.SmPolicy.endInTheAnswerIsCarriedOut": {
+    "digest": "5f32438102b904511d78",
+    "match": true,
+    "observable": true,
+    "why": "After a successful answer with relCause the SMF invokes the Delete operation and initiates PDU session termination."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.23": {
+  "text": "a7947f15dc546888",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.sessionOfTheNodeIsIdentified": {
+    "digest": "89d22a2304164cbc818a",
+    "match": false,
+    "observable": true,
+    "why": "The text only states which address is used as identifier, with no obligation, and it is not the SMF that identifies the session from the report."
+   },
+   "FiveG.SmPolicy.tscContainersArePassedOnUnchanged": {
+    "digest": "d33bad9e66a0b1eb0f5e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF forwards the UMIC and the DS-TT and NW-TT PMICs transparently."
+   },
+   "FiveG.SmPolicy.tscNodeIsReported": {
+    "digest": "09956267350b1e4691c0",
+    "match": true,
+    "observable": true,
+    "why": "With the TSC features and TSN_BRIDGE_INFO provisioned, a new port, UMIC or PMIC leads the SMF to send an update."
+   },
+   "FiveG.SmPolicy.tscReportHasItsContent": {
+    "digest": "b56975be10c363fdc624",
+    "match": true,
+    "observable": true,
+    "why": "tsnBridgeInfo carries the available port number, bridge id, DS-TT address and residence time, MTU sizes, and the containers go in their attributes."
+   }
+  },
+  "missing": [
+   "The update must tell the PCF which condition was met, i.e. carry TSN_BRIDGE_INFO in repPolicyCtrlReqTriggers."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.24": {
+  "text": "3728a636d4a9d948",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.capabilityMayReachTheAf": {
+    "digest": "d2a7638a081c30f8a2db",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may notify the AF of the QoS monitoring capability."
+   },
+   "FiveG.SmPolicy.measurementsAreReported": {
+    "digest": "e43d4cb0448293242df2",
+    "match": true,
+    "observable": true,
+    "why": "With QOS_MONITORING provisioned the SMF informs the PCF of delay, failure, congestion and data rate measurements under their features."
+   },
+   "FiveG.SmPolicy.measurementsHaveTheirPlace": {
+    "digest": "6d7403b5b031dcaa84cc",
+    "match": true,
+    "observable": true,
+    "why": "The report has QOS_MONITORING, the right report attribute per measurement kind, refPccRuleIds and the measured values."
+   },
+   "FiveG.SmPolicy.monitoringCapabilityHasItsContent": {
+    "digest": "a892cdf081cc803f1035",
+    "match": true,
+    "observable": true,
+    "why": "The capability report has QOS_MON_CAP_REPO, qosMonCapRepos with capReport and capType."
+   },
+   "FiveG.SmPolicy.monitoringCapabilityIsReported": {
+    "digest": "57200260913d65478b99",
+    "match": true,
+    "observable": true,
+    "why": "With QoSMonCapRepo and QOS_MON_CAP_REPO, the SMF reports when monitoring becomes impossible or possible again."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.25": {
+  "text": "1b295c16f9effa8a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.accessReportHasItsContent": {
+    "digest": "96d1bd739765e74bbbcb",
+    "match": true,
+    "observable": true,
+    "why": "An access change carries AC_TY_CH and addAccessInfo or relAccessInfo with access type and RAT type if available."
+   },
+   "FiveG.SmPolicy.accessesAreReported": {
+    "digest": "9269af518d009c845596",
+    "match": true,
+    "observable": true,
+    "why": "With ATSSS and AC_TY_CH provisioned, the SMF reports an access added to or released from the MA PDU session."
+   },
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may provide PCC or session rules for the MA PDU session per 4.2.6.2.17 and 4.2.6.3.4."
+   },
+   "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+    "digest": "b043f722c79dc00ec750",
+    "match": true,
+    "observable": true,
+    "why": "Providing rules for the MA PDU session is tied to ATSSS, so doing it without the feature is excluded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.26.1": {
+  "text": "474bf03d0321c7ad",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.failedDecisionsAreInTheUpdate": {
+    "digest": "b7eea5b1da3da5df6758",
+    "match": true,
+    "observable": true,
+    "why": "With PolicyDecisionErrorHandling but not the extended feature, failed storage leads to policyDecFailureReports."
+   },
+   "FiveG.SmPolicy.pcfDrawsTheConsequences": {
+    "digest": "51bc499d24bccb5ba192",
+    "match": true,
+    "observable": true,
+    "why": "On the report the PCF considers the unreferenced decisions and condition data of the reported kinds removed from the SMF."
+   },
+   "FiveG.SmPolicy.removalNeverFails": {
+    "digest": "e3dc0cedbeeb9e6c4414",
+    "match": true,
+    "observable": true,
+    "why": "The removal of a policy decision type or condition data shall not fail."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.26.2": {
+  "text": "5cd1778991456852",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.failedDecisionsAreInTheUpdate": {
+    "digest": "b7eea5b1da3da5df6758",
+    "match": true,
+    "observable": true,
+    "why": "With ExtPolicyDecisionErrorHandling, failed or unenforceable decisions with the session kept lead to policyDecFailureReports."
+   },
+   "FiveG.SmPolicy.failedDecisionsMayBeDetailed": {
+    "digest": "f9f95227a932c827a942",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may add invalidPolicyDecs to detail the failed decisions."
+   },
+   "FiveG.SmPolicy.pcfDrawsTheConsequences": {
+    "digest": "51bc499d24bccb5ba192",
+    "match": true,
+    "observable": true,
+    "why": "The PCF considers unreferenced decisions removed, new ones not installed, modified ones unmodified and removed ones deleted."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.27": {
+  "text": "287f03f449d86413",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.cancelledDetectionIsTakenOut": {
+    "digest": "01e0773eb530825593fd",
+    "match": true,
+    "observable": true,
+    "why": "typesOfNotif is set to NULL when DDD status is removed and ddNotifCtrl2 to NULL when the rule stays for charging and policy control."
+   },
+   "FiveG.SmPolicy.cancelledEventIsNotDetected": {
+    "digest": "baa6183bb6285747bffc",
+    "match": true,
+    "observable": true,
+    "why": "After cancelling one event on a rule used for both, the PCF omits that event's value from notifCtrlInds."
+   },
+   "FiveG.SmPolicy.cancelledSubscriptionChangesItsRule": {
+    "digest": "ac2b773a5e4116a6e97d",
+    "match": true,
+    "observable": true,
+    "why": "On a cancellation the PCF removes a rule used only for that event and asks the SMF to remove it, or removes the control information otherwise."
+   },
+   "FiveG.SmPolicy.ddnReportHasItsContent": {
+    "digest": "31d874c403469f80f3bd",
+    "match": true,
+    "observable": true,
+    "why": "The update carries the trigger, trafficDescriptors, typesOfNotif for DDD status, and pccRuleId for cancellations."
+   },
+   "FiveG.SmPolicy.ddnRuleHasTheReportedTraffic": {
+    "digest": "391c04823861f1cc682c",
+    "match": true,
+    "observable": true,
+    "why": "The new PCC rule carries the reported traffic descriptors in flowInfos."
+   },
+   "FiveG.SmPolicy.ddnRuleSaysWhatToDetect": {
+    "digest": "fb48a54d1cfda2194ca0",
+    "match": true,
+    "observable": true,
+    "why": "DDN rules carry DDN_FAILURE or DDD_STATUS and typesOfNotif in ddNotifCtrl or ddNotifCtrl2, and new rules flowInfos, precedence and defQosFlowIndication when bound to the default flow."
+   },
+   "FiveG.SmPolicy.ddnSubscriptionFindsItsRule": {
+    "digest": "5f52f8ee2779feee389b",
+    "match": true,
+    "observable": true,
+    "why": "The PCF updates the existing detection or charging rule, or makes a new rule with lower precedence and the same settings, and keeps it synchronized."
+   },
+   "FiveG.SmPolicy.ddnSubscriptionsAreReported": {
+    "digest": "a5f6cf7881880cb9a627",
+    "match": true,
+    "observable": true,
+    "why": "With the features and triggers provisioned, subscriptions and cancellations are reported to the PCF, with both cancellation triggers required as the text words it."
+   },
+   "FiveG.SmPolicy.smfDetectsTheEvents": {
+    "digest": "701fc618f7423d81531c",
+    "match": true,
+    "observable": true,
+    "why": "The SMF derives PDRs and FARs for buffered or discarded packets and notifies the NEF or AMF as the clause says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.28": {
+  "text": "59b5387a0a8c65fe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.sliceControlMayBeCheckedLater": {
+    "digest": "87a8e8784635616fc33b",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may check whether the S-NSSAI is subject to slice data rate control."
+   },
+   "FiveG.SmPolicy.sliceDataRateIsControlledLater": {
+    "digest": "b91753e4cd31e37e9ddf",
+    "match": true,
+    "observable": true,
+    "why": "If the S-NSSAI is subject to slice data rate control, the PCF applies it per 4.2.6.8."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.29": {
+  "text": "4c14e9014ede4f3c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may apply group data rate control per 4.2.6.9 on such an update."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.30": {
+  "text": "83a9ded842dde77e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.adjustedPeriodicityMayBeGiven": {
+    "digest": "7672eaf76b7b38033f2e",
+    "match": true,
+    "observable": true,
+    "why": "The adjusted periodicity is optionally given in adjPeriod."
+   },
+   "FiveG.SmPolicy.batOffsetHasItsContent": {
+    "digest": "42bce3e13610ed4c34a9",
+    "match": true,
+    "observable": true,
+    "why": "The report carries BAT_OFFSET_INFO and batOffsetInfo with refPccRuleIds and ranBatOffsetNotif, also alongside QOS_NOTIF."
+   },
+   "FiveG.SmPolicy.batOffsetIsReported": {
+    "digest": "5981a9f55c6250d4b7f7",
+    "match": true,
+    "observable": true,
+    "why": "With BAT_OFFSET_INFO set the SMF reports the BAT offset, adjusted by the clock drift report or unadjusted otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.31": {
+  "text": "a4bf512cf69f3363",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.laterPoliciesStayInTheirCase": {
+    "digest": "703fd119429f7bf6681e",
+    "match": true,
+    "observable": true,
+    "why": "sliceUsgCtrlInfo is tied to NetSliceUsageCtrl and a slice subject to usage control, so it must not appear otherwise."
+   },
+   "FiveG.SmPolicy.sliceControlMayBeCheckedLater": {
+    "digest": "87a8e8784635616fc33b",
+    "match": true,
+    "observable": true,
+    "why": "With NetSliceUsageCtrl the PCF may check whether the S-NSSAI is subject to usage control."
+   },
+   "FiveG.SmPolicy.sliceUsageControlMayChange": {
+    "digest": "cb168cd68073e75fbb05",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may provision, update or remove sliceUsgCtrlInfo in the update answer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.32": {
+  "text": "e9a46e3d6ce4e7b4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.newOffloadingMayBeGiven": {
+    "digest": "158ba55bb707cf2af1ad",
+    "match": true,
+    "observable": true,
+    "why": "The H-PCF may provision, update or remove a new or updated VPLMN offloading policy."
+   },
+   "FiveG.SmPolicy.offloadingIsReviewed": {
+    "digest": "ab0d70c081921aea2987",
+    "match": true,
+    "observable": true,
+    "why": "The H-PCF analyzes the offloading policy, removes it when HR-SBO becomes false, and subscribes to PLMN_CH if not done."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4.33": {
+  "text": "4c0100a3676c76d2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.devicePoliciesMayBeGiven": {
+    "digest": "8537cc465ce228d39e5c",
+    "match": true,
+    "observable": true,
+    "why": "With Non3gppDevice the PCF may determine and provision policies for the devices."
+   },
+   "FiveG.SmPolicy.missingDevicesLoseTheirRules": {
+    "digest": "8254c23cf4f72d1701d3",
+    "match": true,
+    "observable": true,
+    "why": "The PCF updates or removes the PCC rules of devices no longer listed."
+   },
+   "FiveG.SmPolicy.missingDevicesNeedNoUdr": {
+    "digest": "32b943476c3b8b4d342c",
+    "match": true,
+    "observable": true,
+    "why": "The PCF updates or removes the rules of missing devices without contacting the UDR."
+   },
+   "FiveG.SmPolicy.unknownDeviceIsRefused": {
+    "digest": "76187a62554f796c120f",
+    "match": true,
+    "observable": true,
+    "why": "If the device information is not received from the UDR, the PCF rejects with 403 and N3G_DEV_ID_UNAVAILABLE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.5.1": {
+  "text": "b2190cb5570d9f7a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.deletionServesItsProcedures": {
+    "digest": "53293b753004f0defca2",
+    "match": true,
+    "observable": true,
+    "why": "The listed procedures are supported with the Delete operation."
+   },
+   "FiveG.SmPolicy.servicesAreUsedForTheirTask": {
+    "digest": "ca6c7d89bb370ecc2851",
+    "match": true,
+    "observable": true,
+    "why": "Ending the policy context of a PDU session uses the Delete operation, as the clause describes."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.5.2": {
+  "text": "2db6c78a6a8fa5b8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.acceptedDeletionIsAnswered": {
+    "digest": "39ed9376c660c971edfa",
+    "match": true,
+    "observable": true,
+    "why": "An accepted deletion is answered with 204 No Content."
+   },
+   "FiveG.SmPolicy.deletedPolicyIsRemoved": {
+    "digest": "09835c41535c3f08c5fe",
+    "match": true,
+    "observable": true,
+    "why": "After accepting the deletion the PCF removes the individual resource."
+   },
+   "FiveG.SmPolicy.deletionIsAPostOnDelete": {
+    "digest": "3c23b6497095fa1ce82c",
+    "match": true,
+    "observable": true,
+    "why": "The deletion is a POST to {apiRoot}/npcf-smpolicycontrol/v1/sm-policies/{smPolicyId}/delete."
+   },
+   "FiveG.SmPolicy.deletionSaysWhatIsKnown": {
+    "digest": "50fa6b2cb39965078723",
+    "match": true,
+    "observable": true,
+    "why": "SmPolicyDeleteData carries the available usage, location, time zone, serving network, release causes and pduSessRelCause as referenced."
+   },
+   "FiveG.SmPolicy.endedPolicyIsDeleted": {
+    "digest": "6672aee4f15049649c58",
+    "match": true,
+    "observable": true,
+    "why": "When the resource has to be deleted, the consumer invokes the Delete operation."
+   },
+   "FiveG.SmPolicy.errorsOfLaterRequestsAreAnswered": {
+    "digest": "9def315da1ddcdf1c7f3",
+    "match": true,
+    "observable": true,
+    "why": "Errors in processing lead to an HTTP error response per clause 5.7."
+   },
+   "FiveG.SmPolicy.laterRequestsAreRedirected": {
+    "digest": "46abd73857c9477e93db",
+    "match": true,
+    "observable": true,
+    "why": "With ES3XX a request to redirect gets a 307 or 308 with a Location header."
+   },
+   "FiveG.SmPolicy.reportsOfTheDeletionAreTyped": {
+    "digest": "517c5eaa1e2da5f1053f",
+    "match": true,
+    "observable": true,
+    "why": "The body of the deletion request is an SmPolicyDeleteData."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.5.3": {
+  "text": "c5c224a79b85de7c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.deletionSaysWhatIsKnown": {
+    "digest": "50fa6b2cb39965078723",
+    "match": true,
+    "observable": true,
+    "why": "The accumulated usage goes into accuUsageReports of SmPolicyDeleteData."
+   },
+   "FiveG.SmPolicy.remainingUsageIsStored": {
+    "digest": "feae5ac5aa2c8e01f4e4",
+    "match": true,
+    "observable": true,
+    "why": "When all sessions of the DNN and S-NSSAI end, the PCF stores the remaining allowed usage in the UDR."
+   },
+   "FiveG.SmPolicy.reportedUsageIsInTheDeletion": {
+    "digest": "f54f3ed3085ede200ef2",
+    "match": true,
+    "observable": true,
+    "why": "The usage reports received from the UPF are included in accuUsageReports."
+   },
+   "FiveG.SmPolicy.usageOfEveryKeyIsReported": {
+    "digest": "b7c4db7320e6d4605e93",
+    "match": true,
+    "observable": true,
+    "why": "With UMC the SMF sends the accumulated usage of all monitoring keys at termination."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.5.4": {
+  "text": "446f6ee52f0e4827",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.deletionSaysWhatIsKnown": {
+    "digest": "50fa6b2cb39965078723",
+    "match": true,
+    "observable": true,
+    "why": "With RAN-NAS-Cause or NetLoc the available location, time, time zone, satellite, serving network and release causes go into SmPolicyDeleteData."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.5.6": {
+  "text": "facf4e936a7e1dea",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.sliceControlMayBeCheckedLater": {
+    "digest": "87a8e8784635616fc33b",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may check slice data rate control on a Delete request."
+   },
+   "FiveG.SmPolicy.sliceDataRateIsControlledLater": {
+    "digest": "b91753e4cd31e37e9ddf",
+    "match": true,
+    "observable": true,
+    "why": "If the S-NSSAI is subject to slice data rate control, the PCF applies it on deletion."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.5.7": {
+  "text": "b553f8eabf422a38",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.pcfMayAskForMore": {
+    "digest": "8773872d3d3a16b58fa0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may apply group data rate control on deletion."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.7": {
+  "text": "8d4037a833c741dc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.collidingRequestHasToBeNewer": {
+    "digest": "9ba5ae945ece43ac4830",
+    "match": true,
+    "observable": true,
+    "why": "A colliding request without a more recent timestamp must not be accepted."
+   },
+   "FiveG.SmPolicy.creationMayHaveAnOriginationTimestamp": {
+    "digest": "89a0913569eecf36e543",
+    "match": true,
+    "observable": true,
+    "why": "A creation request may carry the 3gpp-Sbi-Origination-Timestamp header that the SMF forwards."
+   },
+   "FiveG.SmPolicy.lateRequestIsRefused": {
+    "digest": "7af266c9e63954934ff1",
+    "match": true,
+    "observable": true,
+    "why": "A less recent colliding request is rejected with 403 and LATE_OVERLAPPING_REQUEST."
+   },
+   "FiveG.SmPolicy.requestWithoutTimestampIsTheNewerOne": {
+    "digest": "3af8ce95a88ff049807d",
+    "match": true,
+    "observable": true,
+    "why": "If one of the two lacks the header, the request is taken as more recent and accepted."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.8": {
+  "text": "7b9685110be3bc2e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.addressesOfTheUeMayBeOfEachKind": {
+    "digest": "b5f67b4f56180089bfe8",
+    "match": true,
+    "observable": true,
+    "why": "An IPv4 address and an IPv6 prefix may be given for the session."
+   },
+   "FiveG.SmPolicy.prefixesOfTheUeHaveTheirLength": {
+    "digest": "5796dc3f85177dbf7d2a",
+    "match": true,
+    "observable": true,
+    "why": "A UE prefix is /64 or shorter only when prefix delegation applies."
+   },
+   "FiveG.SmPolicy.sessionMayHaveSeveralAddresses": {
+    "digest": "d4a2bfcb93459edd5ecf",
+    "match": true,
+    "observable": true,
+    "why": "More than one UE IP address may be assigned to a PDU session."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
  }
 }

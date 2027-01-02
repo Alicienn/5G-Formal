@@ -2,31 +2,31 @@
  "5.1": {
   "text": "d79a1db664a7def3",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.nrfOffersItsServices": {
     "digest": "47b5f7623ca9fc4cc83e",
     "match": true,
     "observable": true,
-    "why": "The NRF offers the four services listed in the clause."
+    "why": "The clause lists the services the NRF offers to other NFs."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.requestHasItsMethodAndPath": {
     "digest": "e0290b2dc7f0c71aab0f",
     "match": true,
     "observable": true,
-    "why": "Requests of each operation use the method and resource path the API defines."
+    "why": "The method and path of each Nnrf operation, with the API names of Table 5.1-1 and the version segment, are those the clauses give."
    },
    "FiveG.Nrf.scenarioDecidesTheProcedures": {
     "digest": "848df373e38211af24aa",
     "match": true,
     "observable": true,
-    "why": "The SNPN scenarios of the clause are mapped to same-PLMN or cross-PLMN procedures exactly as listed."
+    "why": "The scenarios and whether they involve NRF services across PLMNs follow the list of SNPN scenarios and the PLMN pairs the clauses name."
    }
   },
   "missing": [],
@@ -36,61 +36,61 @@
  "5.2.1": {
   "text": "f3e514d6d14ca0f3",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.configuredSharedDataNeedNoOperation": {
     "digest": "a9dd0b69973aeddcc913",
     "match": true,
     "observable": true,
-    "why": "Where shared data are configured at the NRF by OAM, supporting their registration, update and removal is not required."
+    "why": "Where shared data are configured at the NRF by OAM, supporting their registration, update and removal through the service is not required, so the NRF may do without it."
    },
    "FiveG.Nrf.everyOwnPlmnIdIsServed": {
     "digest": "d0e3833c584193daf099",
     "match": true,
     "observable": true,
-    "why": "An NRF with several PLMN IDs supports registration, update and deregistration from any of them."
+    "why": "An NRF configured with multiple PLMN IDs shall support registering, updating and deregistering profiles from any of them."
    },
    "FiveG.Nrf.heartBeatsArePeriodic": {
     "digest": "79ae3bc17c591d2d58ac",
     "match": true,
     "observable": true,
-    "why": "A registered NF sends a heart-beat each time its heart-beat interval elapses, which is how the NRF checks it is operative."
+    "why": "A registered NF, SCP or SEPP shall contact the NRF periodically to show that it is still operative."
    },
    "FiveG.Nrf.nrfOffersItsServices": {
     "digest": "47b5f7623ca9fc4cc83e",
     "match": true,
     "observable": true,
-    "why": "The NRF offers the four services of Table 5.1-1."
+    "why": "The clause lists the services the NRF offers to other NFs."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.operationsNeedTheirFeature": {
     "digest": "183562238e531096ba93",
     "match": true,
     "observable": true,
-    "why": "Shared data operations exist only if the corresponding feature is supported."
+    "why": "Shared data operations exist only if the Shared-Data features are supported, and the SCP domain routing operations only if SCPDRI is supported by both ends."
    },
    "FiveG.Nrf.profileMayReferToSharedData": {
     "digest": "dda99f48fe386b759a23",
     "match": true,
     "observable": true,
-    "why": "With Shared-Data-Registration supported, the profile may contain shared data IDs."
+    "why": "With Shared-Data-Registration supported, the profile registered or updated may contain shared data IDs."
    },
    "FiveG.Nrf.sharedDataNeedsItsFeature": {
     "digest": "27d2ecd4755eb8b66489",
     "match": true,
     "observable": true,
-    "why": "Shared data IDs in a profile are tied to support of Shared-Data-Registration, so without it a profile refers to none."
+    "why": "A profile may carry shared data IDs only if Shared-Data-Registration is supported, so without it the profile does not refer to shared data."
    },
    "FiveG.Nrf.sharedDataOperationsAreSupported": {
     "digest": "d988e63227944154781a",
     "match": true,
     "observable": true,
-    "why": "Where the feature is supported and shared data are not configured locally, the shared data operations are part of the feature."
+    "why": "Outside deployments that configure shared data by OAM, support of shared data registration, update and removal is part of the Shared-Data-Registration feature."
    }
   },
   "missing": [],
@@ -106,91 +106,91 @@
     "digest": "c22fc4da0cb2b7bc3545",
     "match": true,
     "observable": true,
-    "why": "The consumer may register with any NRF instance of the NRF Set."
+    "why": "The consumer may register with any NRF instance of the NRF set."
    },
    "FiveG.Nrf.configuredSharedDataNeedNoOperation": {
     "digest": "a9dd0b69973aeddcc913",
     "match": true,
     "observable": true,
-    "why": "Where shared data are locally configured by OAM, support of their registration, update and removal through Nnrf_NFManagement is not required."
+    "why": "Where shared data are configured at the NRF by OAM, supporting their registration, update and removal through the service is not required, so the NRF may do without it."
    },
    "FiveG.Nrf.foreignNrfHasNoAccess": {
     "digest": "f1c3d437dc8d838c25b9",
     "match": true,
     "observable": true,
-    "why": "NFRegister, NFUpdate (heart-beat included), NFDeregister, NFListRetrieval and NFProfileRetrieval are not allowed from an NRF in a different PLMN."
+    "why": "NFRegister, NFUpdate, NFDeregister, NFListRetrieval and NFProfileRetrieval are not allowed to be invoked from an NRF in another PLMN."
    },
    "FiveG.Nrf.noNewRegistrationIsNeeded": {
     "digest": "1a23d3864f3ef44f8c2b",
     "match": true,
     "observable": true,
-    "why": "The consumer needs not re-register when its NRF instance in the set is down."
+    "why": "If the NRF instance of an NRF set where the consumer registered is down, the consumer needs not re-register."
    },
    "FiveG.Nrf.nrfMayGiveABinding": {
     "digest": "8522f498376d0a622975",
     "match": true,
     "observable": true,
-    "why": "The NRF may give a binding indication on registration, update or heart-beat when it is part of an NRF set."
+    "why": "The NRF may give a binding indication when the consumer registers, updates its profile or sends a heart-beat."
    },
    "FiveG.Nrf.onlySubscribersGetStatus": {
     "digest": "7353e097fb8de265bec6",
     "match": true,
     "observable": true,
-    "why": "NFStatusNotify is defined as notifying subscribed NF or SCP instances, so an NRF does not notify a receiver without a subscription."
+    "why": "NFStatusNotify goes to subscribed NF or SCP instances only."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
-    "match": false,
+    "digest": "6d3c9abc45387ef3f02a",
+    "match": true,
     "observable": true,
-    "why": "isAllowed lets an SCP invoke SCPDomainRoutingInfoNotify, which only the NRF sends, so the permission is wider than the text."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.operationsNeedTheirFeature": {
     "digest": "183562238e531096ba93",
     "match": true,
     "observable": true,
-    "why": "Shared data operations need the Shared-Data features and SCP domain routing operations need SCPDRI."
+    "why": "Shared data operations exist only if the Shared-Data features are supported, and the SCP domain routing operations only if SCPDRI is supported by both ends."
    },
    "FiveG.Nrf.ownNrfIsAsked": {
     "digest": "a9f4de8076a1b4669ea8",
     "match": true,
     "observable": true,
-    "why": "An NF in a different PLMN invokes the subscription operations via the local NRF in its own PLMN."
+    "why": "A consumer reaches the NRF of another PLMN via the local NRF, so it sends status and discovery requests to an NRF of its own network."
    },
    "FiveG.Nrf.profileMayReferToSharedData": {
     "digest": "dda99f48fe386b759a23",
     "match": true,
     "observable": true,
-    "why": "With Shared-Data-Registration supported, the registered profile may contain shared data Ids."
+    "why": "With Shared-Data-Registration supported, the profile registered or updated may contain shared data IDs."
    },
    "FiveG.Nrf.relaysHaveAnNfTypeAndIdentity": {
     "digest": "30adb9ddb26eabb6bc54",
     "match": true,
     "observable": true,
-    "why": "SCP and SEPP are designated with a specific NF type and an NF Instance ID."
+    "why": "The SCP and SEPP are designated with a specific NF type and an NF Instance ID."
    },
    "FiveG.Nrf.scenarioDecidesTheProcedures": {
     "digest": "848df373e38211af24aa",
     "match": true,
     "observable": true,
-    "why": "Same-PLMN scenarios use the serving-PLMN description and any pair of PLMNs uses the inter-PLMN description, as the clause demands."
+    "why": "The scenarios and whether they involve NRF services across PLMNs follow the list of SNPN scenarios and the PLMN pairs the clauses name."
    },
    "FiveG.Nrf.scpHasNoServices": {
     "digest": "a54bf1b7463c48a18236",
     "match": true,
     "observable": true,
-    "why": "The SCP does not support services, so it registers no NF services."
+    "why": "The SCP does not support services, so its profile lists none."
    },
    "FiveG.Nrf.scpStatusStaysInThePlmn": {
     "digest": "67a6a582739252aa8033",
     "match": true,
     "observable": true,
-    "why": "The clause forbids status operations by an SCP across PLMNs and SEPP status operations outside the PLMN, and 5.3.2.1 limits SCP and SEPP discovery to the same PLMN."
+    "why": "Status operations cannot be invoked by an SCP in another PLMN, and status operations and discovery about SCP or SEPP instances stay inside the same PLMN."
    },
    "FiveG.Nrf.seppHasNoOtherServices": {
     "digest": "01138c6da78861903d41",
     "match": true,
     "observable": true,
-    "why": "SEPPs do not support services; the only exception allowed is the SEPP telescopic service that the other source names."
+    "why": "The SEPP does not support services other than the one its other source allows (nsepp-telescopic), so its profile lists no other."
    },
    "FiveG.Nrf.setIdentityMayBeLearned": {
     "digest": "d60387848a922e472830",
@@ -202,58 +202,53 @@
     "digest": "34f352958273bcbf4a11",
     "match": true,
     "observable": true,
-    "why": "All NRF instances of an NRF Set share the same context data, such as registered profiles and subscriptions."
+    "why": "All NRF instances of an NRF set share the same context data, such as registered profiles and status subscriptions."
    },
    "FiveG.Nrf.sharedDataNeedsItsFeature": {
     "digest": "27d2ecd4755eb8b66489",
     "match": true,
     "observable": true,
-    "why": "Shared data Ids in the profile are tied to support of the Shared-Data-Registration feature."
+    "why": "A profile may carry shared data IDs only if Shared-Data-Registration is supported, so without it the profile does not refer to shared data."
    },
    "FiveG.Nrf.sharedDataOperationsAreSupported": {
     "digest": "d988e63227944154781a",
     "match": true,
     "observable": true,
-    "why": "With the feature supported and no local OAM configuration, the operations also allow shared data registration, update and removal, so the NRF supports them."
+    "why": "Outside deployments that configure shared data by OAM, support of shared data registration, update and removal is part of the Shared-Data-Registration feature."
    },
    "FiveG.Nrf.statusStaysFromForeignScps": {
     "digest": "628b5d4ba06ab09b2f23",
     "match": true,
     "observable": true,
-    "why": "NFStatusNotify cannot be invoked between the NRF and an SCP in a different PLMN."
+    "why": "NFStatusNotify cannot be invoked between the NRF and an SCP in another PLMN."
    }
   },
-  "missing": [
-   "NF, SCP and SEPP instances may register, update and deregister their own profile in the NRF of their PLMN.",
-   "An NF in a different PLMN may invoke NFStatusSubscribe and NFStatusUnsubscribe via its local NRF, and the NRF may invoke NFStatusNotify directly towards an NF in a different PLMN.",
-   "An SCP may subscribe to, be notified of and unsubscribe from status changes of SCP and SEPP instances in the same PLMN.",
-   "With Shared-Data-Retrieval, consumers may retrieve shared data and lists of shared data and may subscribe to shared data changes."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "5.2.2.2.1": {
   "text": "f05b466920aaa392",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.operationsNeedTheirFeature": {
     "digest": "183562238e531096ba93",
     "match": true,
     "observable": true,
-    "why": "Shared data operations exist only if the corresponding feature is supported."
+    "why": "Shared data operations exist only if the Shared-Data features are supported, and the SCP domain routing operations only if SCPDRI is supported by both ends."
    },
    "FiveG.Nrf.registeredNfIsDiscoverable": {
     "digest": "8ccbd6e5381ec0727e2a",
     "match": true,
     "observable": true,
-    "why": "The NRF marks a registered NF as available to be discovered."
+    "why": "On registration the NRF marks the NF as available to be discovered by other NFs."
    },
    "FiveG.Nrf.registeredNrfIsUsed": {
     "digest": "927c05cfa1df2f7f33bc",
@@ -265,7 +260,7 @@
     "digest": "d988e63227944154781a",
     "match": true,
     "observable": true,
-    "why": "Where the feature is supported and shared data are not configured locally, the shared data operations are part of the feature."
+    "why": "Outside deployments that configure shared data by OAM, support of shared data registration, update and removal is part of the Shared-Data-Registration feature."
    }
   },
   "missing": [],
@@ -539,19 +534,19 @@
  "5.2.2.3.1": {
   "text": "bf931affe4cb1acc",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.operationsNeedTheirFeature": {
     "digest": "183562238e531096ba93",
     "match": true,
     "observable": true,
-    "why": "Shared data operations exist only if the corresponding feature is supported."
+    "why": "Shared data operations exist only if the Shared-Data features are supported, and the SCP domain routing operations only if SCPDRI is supported by both ends."
    }
   },
   "missing": [],
@@ -871,167 +866,169 @@
  "5.2.2.3.2": {
   "text": "b65d11766834c819",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.acceptedUpdateNeedsNoContent": {
     "digest": "53943fc70fa2f09ba0b5",
     "match": true,
     "observable": true,
-    "why": "When all operations are accepted the NRF should answer 204 No Content."
+    "why": "On a successful heart-beat or update the NRF should return 204 No Content, unless it has to return something such as a new interval."
    },
    "FiveG.Nrf.changesAreNotified": {
     "digest": "41305d8f1894e711c35c",
     "match": true,
     "observable": true,
-    "why": "The NRF notifies subscribers on each occasion of change, such as a change of status to SUSPENDED."
+    "why": "The NRF notifies subscribers of registrations, deregistrations and profile or status changes, such as SUSPENDED."
    },
    "FiveG.Nrf.entityTagStaysTheSame": {
     "digest": "c92127ecd879d540085b",
     "match": true,
     "observable": true,
-    "why": "The NRF does not generate a new entity tag in a heart-beat that modifies no attribute."
+    "why": "The NRF shall not generate a new entity tag in a heart-beat that modifies no attribute."
    },
    "FiveG.Nrf.failureHasItsStatus": {
     "digest": "39c53f75e41d5dcd9a4b",
     "match": true,
     "observable": true,
-    "why": "Each failure case returns the status code of the clause, with ProblemDetails where the clause requires it."
+    "why": "Each failure maps to the status the clauses give, such as 404 with ProblemDetails for an unknown instance, 403 for a refused retrieval and 500 with ProblemDetails."
    },
    "FiveG.Nrf.heartBeatHasNoPrecondition": {
     "digest": "b4beffd25391c52c7b43",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "No If-Match header in a heart-beat request, as clause 6.1.2.2.5 states for every heart-beat and this clause for one that modifies nothing."
+    "why": "The clause bans If-Match only in a heart-beat that modifies no attribute, while this item bans it in every heart-beat, even one that changes the load or the status."
    },
    "FiveG.Nrf.heartBeatIntervalIsGiven": {
     "digest": "cb38cd85f91e0a9a380e",
     "match": true,
     "observable": true,
-    "why": "The 201 response to registration returns the heart-beat timer."
+    "why": "The heart-beat interval is returned by the NRF as a result of a successful registration."
    },
    "FiveG.Nrf.heartBeatMayTellTheLoad": {
     "digest": "1b41de7009ac5846159f",
     "match": true,
     "observable": true,
-    "why": "The heart-beat may also carry load information of the NF or its services."
+    "why": "The heart-beat may also carry the load of the NF or of its services."
    },
    "FiveG.Nrf.heartBeatsArePeriodic": {
     "digest": "79ae3bc17c591d2d58ac",
     "match": true,
     "observable": true,
-    "why": "A registered NF sends a heart-beat each time its heart-beat interval elapses, which is how the NRF checks it is operative."
+    "why": "A registered NF, SCP or SEPP shall contact the NRF periodically to show that it is still operative."
    },
    "FiveG.Nrf.minorLoadChangesMayBeWithheld": {
     "digest": "0742985a2f43b0626f35",
     "match": true,
     "observable": true,
-    "why": "The NF may limit load reporting by configuration to avoid notifying minor load changes."
+    "why": "The consumer may limit the load it reports by configuration to avoid notifying minor load changes."
    },
    "FiveG.Nrf.newIntervalIsToldAtTheHeartBeat": {
     "digest": "f6b7a4269ce9a9cbc4e8",
     "match": true,
     "observable": true,
-    "why": "A modified interval is returned in the response to the next heart-beat, which is then a 200 OK carrying heartBeatTimer."
+    "why": "A changed interval is returned in the answer to the next heart-beat, which then carries the profile with the new heartBeatTimer."
    },
    "FiveG.Nrf.newIntervalWaitsUntilItIsTold": {
     "digest": "49931f6a1f8181ad3229",
     "match": true,
     "observable": true,
-    "why": "Until the new interval is returned to the NF, the NRF applies the heart-beat check with the original value."
+    "why": "Until the new interval has been returned, the NRF applies the heart-beat check with the original interval."
    },
    "FiveG.Nrf.nfIsNotSuspendedTooEarly": {
     "digest": "ad0d833f0d846d863b8a",
     "match": true,
     "observable": true,
-    "why": "The NRF suspends an NF only when it has not updated its profile for longer than the configured time."
+    "why": "The NRF changes the status to SUSPENDED when the NF has been silent longer than the configured time, not earlier."
    },
    "FiveG.Nrf.onlyDiscoverableInstancesAreGiven": {
     "digest": "77c409f3769d4d4884d7",
     "match": true,
     "observable": true,
-    "why": "Discovery returns only discoverable instances, not suspended ones."
+    "why": "A suspended NF can no longer be discovered, so discovery returns only discoverable instances."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.redirectionNamesAnotherInstance": {
     "digest": "9c3bce335bd1f2a012eb",
     "match": true,
     "observable": true,
-    "why": "A redirection uses a 3xx status with a Location header pointing to another NRF service instance."
+    "why": "In the case of redirection the NRF returns a 3xx code with a Location header pointing to another NRF service instance."
    },
    "FiveG.Nrf.requestHasItsContent": {
     "digest": "28d8927f6a758495ba49",
     "match": true,
     "observable": true,
-    "why": "The request carries the representation the clause requires."
+    "why": "Each request carries the content the clauses ask, such as a JSON Patch replacing nfStatus with REGISTERED or UNDISCOVERABLE in a heart-beat."
    },
    "FiveG.Nrf.requestHasItsMethodAndPath": {
     "digest": "e0290b2dc7f0c71aab0f",
     "match": true,
     "observable": true,
-    "why": "Requests of each operation use the method and resource path the API defines."
+    "why": "The method and path of each Nnrf operation, with the API names of Table 5.1-1 and the version segment, are those the clauses give."
    },
    "FiveG.Nrf.silentNfIsSuspended": {
     "digest": "7d9f3dcdc9aa6bbbf65b",
     "match": true,
     "observable": true,
-    "why": "When the NF stays silent longer than the configured time, the NRF changes its status to SUSPENDED."
+    "why": "An NF silent for longer than the configured time is set to SUSPENDED by the NRF."
    },
    "FiveG.Nrf.successHasItsContent": {
     "digest": "fbae57d91cb5c304dc0a",
     "match": true,
     "observable": true,
-    "why": "A success response carries the content the clause defines, such as the created representation and Location for 201."
+    "why": "The success body of each operation is the one the clauses give, such as the full NF profile or an empty body with 204."
    },
    "FiveG.Nrf.successHasItsStatus": {
     "digest": "7c17e3dd40fe0e169823",
     "match": true,
     "observable": true,
-    "why": "A success response uses the success code of the operation, 201 Created for a new registration."
+    "why": "The success codes of each operation, 200 or 204 for a heart-beat, 200 for list and profile retrieval, are those the clauses give."
    },
    "FiveG.Nrf.suspendedNfIsNotDiscoverable": {
     "digest": "c00f71d4232064fac2bf",
     "match": true,
     "observable": true,
-    "why": "A suspended NF and its services can no longer be discovered."
+    "why": "A suspended NF and its services can no longer be discovered by other NFs."
    },
    "FiveG.Nrf.updateMayBeAnsweredWithTheResult": {
     "digest": "256b7295b6aaa7c5713c",
     "match": true,
     "observable": true,
-    "why": "The NRF may instead answer 200 OK with the representation of the replaced resource."
+    "why": "The NRF may also answer a heart-beat with 200 OK and the full NF profile."
    }
   },
-  "missing": [],
+  "missing": [
+   "No accepted item states that the NF Service Consumer shall not include If-Match in a heart-beat that modifies no attribute of the profile (item 63 bans it in every heart-beat)."
+  ],
   "out": null,
   "failed": 0
  },
  "5.2.2.4.1": {
   "text": "22e66b4f681aaaab",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.deregistrationRemoves": {
     "digest": "9841c7ba9dfa390f00b7",
     "match": true,
     "observable": true,
-    "why": "A successful deregistration removes the profile or the shared data from the NRF."
+    "why": "The operation removes the profile, or with the feature the shared data, previously registered."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.operationsNeedTheirFeature": {
     "digest": "183562238e531096ba93",
     "match": true,
     "observable": true,
-    "why": "Shared data operations exist only if the corresponding feature is supported."
+    "why": "Shared data operations exist only if the Shared-Data features are supported, and the SCP domain routing operations only if SCPDRI is supported by both ends."
    }
   },
   "missing": [],
@@ -1157,25 +1154,25 @@
  "5.2.2.5.1": {
   "text": "5f96bc8729d94c47",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.operationsNeedTheirFeature": {
     "digest": "183562238e531096ba93",
     "match": true,
     "observable": true,
-    "why": "Shared data operations exist only if the corresponding feature is supported."
+    "why": "Shared data operations exist only if the Shared-Data features are supported, and the SCP domain routing operations only if SCPDRI is supported by both ends."
    },
    "FiveG.Nrf.subscriptionMayNameItsNfs": {
     "digest": "5608120bea26b930ef66",
     "match": true,
     "observable": true,
-    "why": "The consumer may subscribe to a set of NF instances determined by criteria in subscrCond."
+    "why": "A subscription may be to instances following certain filter criteria, given in subscrCond."
    }
   },
   "missing": [],
@@ -1755,37 +1752,37 @@
  "5.2.2.6.1": {
   "text": "8123bafbbee7d257",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.changesAreNotified": {
     "digest": "41305d8f1894e711c35c",
     "match": true,
     "observable": true,
-    "why": "The NRF notifies subscribers on each occasion of change, such as a change of status to SUSPENDED."
+    "why": "The NRF notifies subscribers of registrations, deregistrations and profile or status changes, such as SUSPENDED."
    },
    "FiveG.Nrf.notificationGoesToTheWholeUri": {
     "digest": "2550ac31eff54251d2fd",
     "match": true,
     "observable": true,
-    "why": "The notification is sent to the callback URI given at subscription."
+    "why": "The notification is sent to the callback URI given at subscription, path and query included."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.operationsNeedTheirFeature": {
     "digest": "183562238e531096ba93",
     "match": true,
     "observable": true,
-    "why": "Shared data operations exist only if the corresponding feature is supported."
+    "why": "Shared data operations exist only if the Shared-Data features are supported, and the SCP domain routing operations only if SCPDRI is supported by both ends."
    },
    "FiveG.Sbi.notificationGoesToTheCallbackUri": {
     "digest": "caee87d9b813752d2466",
     "match": true,
     "observable": true,
-    "why": "The notification is sent to the authority of the callback URI provided during the subscription."
+    "why": "The notification is sent to the callback URI that the consumer provided in the subscription."
    }
   },
   "missing": [],
@@ -1993,19 +1990,19 @@
  "5.2.2.7.1": {
   "text": "84e27e2fef9c913e",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.operationsNeedTheirFeature": {
     "digest": "183562238e531096ba93",
     "match": true,
     "observable": true,
-    "why": "Shared data operations exist only if the corresponding feature is supported."
+    "why": "Shared data operations exist only if the Shared-Data features are supported, and the SCP domain routing operations only if SCPDRI is supported by both ends."
    }
   },
   "missing": [],
@@ -2155,61 +2152,61 @@
  "5.2.2.8.1": {
   "text": "6ef4f848f98edac3",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.failureHasItsStatus": {
     "digest": "39c53f75e41d5dcd9a4b",
     "match": true,
     "observable": true,
-    "why": "Each failure case returns the status code of the clause, with ProblemDetails where the clause requires it."
+    "why": "Each failure maps to the status the clauses give, such as 404 with ProblemDetails for an unknown instance, 403 for a refused retrieval and 500 with ProblemDetails."
    },
    "FiveG.Nrf.filtersMayLimitTheList": {
     "digest": "00af32cea512f1d8bbe2",
     "match": true,
     "observable": true,
-    "why": "Filter criteria and pagination parameters may be included as query parameters."
+    "why": "Filter criteria such as nf-type and pagination parameters may be included in the query."
    },
    "FiveG.Nrf.listHasEveryMatch": {
     "digest": "da82c359f2c816029649",
     "match": true,
     "observable": true,
-    "why": "The list holds the URI of each matching registered NF, or is empty when none matches."
+    "why": "The answer lists the URI of each registered NF matching the filter, or an empty list, and no other."
    },
    "FiveG.Nrf.listHasItsCount": {
     "digest": "5e2d687aaf15dd953455",
     "match": true,
     "observable": true,
-    "why": "The total count of matching items should be returned."
+    "why": "The total count of items matching the filter should be returned."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.redirectionNamesAnotherInstance": {
     "digest": "9c3bce335bd1f2a012eb",
     "match": true,
     "observable": true,
-    "why": "A redirection uses a 3xx status with a Location header pointing to another NRF service instance."
+    "why": "In the case of redirection the NRF returns a 3xx code with a Location header pointing to another NRF service instance."
    },
    "FiveG.Nrf.requestHasItsMethodAndPath": {
     "digest": "e0290b2dc7f0c71aab0f",
     "match": true,
     "observable": true,
-    "why": "Requests of each operation use the method and resource path the API defines."
+    "why": "The method and path of each Nnrf operation, with the API names of Table 5.1-1 and the version segment, are those the clauses give."
    },
    "FiveG.Nrf.successHasItsContent": {
     "digest": "fbae57d91cb5c304dc0a",
     "match": true,
     "observable": true,
-    "why": "A success response carries the content the clause defines, such as the created representation and Location for 201."
+    "why": "The success body of each operation is the one the clauses give, such as the full NF profile or an empty body with 204."
    },
    "FiveG.Nrf.successHasItsStatus": {
     "digest": "7c17e3dd40fe0e169823",
     "match": true,
     "observable": true,
-    "why": "A success response uses the success code of the operation, 201 Created for a new registration."
+    "why": "The success codes of each operation, 200 or 204 for a heart-beat, 200 for list and profile retrieval, are those the clauses give."
    }
   },
   "missing": [],
@@ -2219,43 +2216,43 @@
  "5.2.2.9.1": {
   "text": "4dbfe71c8480d1f4",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.failureHasItsStatus": {
     "digest": "39c53f75e41d5dcd9a4b",
     "match": true,
     "observable": true,
-    "why": "Each failure case returns the status code of the clause, with ProblemDetails where the clause requires it."
+    "why": "Each failure maps to the status the clauses give, such as 404 with ProblemDetails for an unknown instance, 403 for a refused retrieval and 500 with ProblemDetails."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.redirectionNamesAnotherInstance": {
     "digest": "9c3bce335bd1f2a012eb",
     "match": true,
     "observable": true,
-    "why": "A redirection uses a 3xx status with a Location header pointing to another NRF service instance."
+    "why": "In the case of redirection the NRF returns a 3xx code with a Location header pointing to another NRF service instance."
    },
    "FiveG.Nrf.requestHasItsMethodAndPath": {
     "digest": "e0290b2dc7f0c71aab0f",
     "match": true,
     "observable": true,
-    "why": "Requests of each operation use the method and resource path the API defines."
+    "why": "The method and path of each Nnrf operation, with the API names of Table 5.1-1 and the version segment, are those the clauses give."
    },
    "FiveG.Nrf.successHasItsContent": {
     "digest": "fbae57d91cb5c304dc0a",
     "match": true,
     "observable": true,
-    "why": "A success response carries the content the clause defines, such as the created representation and Location for 201."
+    "why": "The success body of each operation is the one the clauses give, such as the full NF profile or an empty body with 204."
    },
    "FiveG.Nrf.successHasItsStatus": {
     "digest": "7c17e3dd40fe0e169823",
     "match": true,
     "observable": true,
-    "why": "A success response uses the success code of the operation, 201 Created for a new registration."
+    "why": "The success codes of each operation, 200 or 204 for a heart-beat, 200 for list and profile retrieval, are those the clauses give."
    }
   },
   "missing": [],
@@ -2393,37 +2390,37 @@
  "5.3.1": {
   "text": "c780e59288526fb0",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.nrfOffersItsServices": {
     "digest": "47b5f7623ca9fc4cc83e",
     "match": true,
     "observable": true,
-    "why": "The NRF offers the four services listed in the clause."
+    "why": "The clause lists the services the NRF offers to other NFs."
    },
    "FiveG.Nrf.nrfSetMayBeDiscovered": {
     "digest": "bce4fec796a0039b6774",
     "match": true,
     "observable": true,
-    "why": "The NRF set may be discovered with target-nf-type NRF and target-nf-set-id set to the NRF Set ID."
+    "why": "The consumer may discover the NRF set with target-nf-type set to NRF and target-nf-set-id set to the NRF Set ID."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.ownNrfIsAsked": {
     "digest": "a9f4de8076a1b4669ea8",
     "match": true,
     "observable": true,
-    "why": "A consumer in another PLMN subscribes via the local NRF of its own PLMN."
+    "why": "A consumer reaches the NRF of another PLMN via the local NRF, so it sends status and discovery requests to an NRF of its own network."
    },
    "FiveG.Nrf.scpStatusStaysInThePlmn": {
     "digest": "67a6a582739252aa8033",
     "match": true,
     "observable": true,
-    "why": "Status operations are excluded across PLMNs for SCPs and for SEPP status."
+    "why": "Status operations cannot be invoked by an SCP in another PLMN, and status operations and discovery about SCP or SEPP instances stay inside the same PLMN."
    }
   },
   "missing": [],
@@ -2439,55 +2436,55 @@
     "digest": "bce4fec796a0039b6774",
     "match": true,
     "observable": true,
-    "why": "The consumer may discover the NRF Set with target-nf-type NRF and target-nf-set-id set to the NRF Set ID."
+    "why": "The consumer may discover the NRF set with target-nf-type set to NRF and target-nf-set-id set to the NRF Set ID."
    },
    "FiveG.Nrf.onlySubscribersGetRoutingInfo": {
     "digest": "727538d3fdc0f22b51f2",
     "match": true,
     "observable": true,
-    "why": "SCPDomainRoutingInfoNotify goes to a consumer previously subscribed to changes of the routing information."
+    "why": "SCPDomainRoutingInfoNotify goes to a consumer previously subscribed to these changes."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
-    "match": false,
+    "digest": "6d3c9abc45387ef3f02a",
+    "match": true,
     "observable": true,
-    "why": "isAllowed lets an SCP invoke SCPDomainRoutingInfoNotify, which only the NRF sends, so the permission is wider than the text."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.operationsNeedTheirFeature": {
     "digest": "183562238e531096ba93",
     "match": true,
     "observable": true,
-    "why": "The SCP domain routing operations need the SCPDRI feature on both sides."
+    "why": "Shared data operations exist only if the Shared-Data features are supported, and the SCP domain routing operations only if SCPDRI is supported by both ends."
    },
    "FiveG.Nrf.relaysHaveAnNfTypeAndIdentity": {
     "digest": "30adb9ddb26eabb6bc54",
     "match": true,
     "observable": true,
-    "why": "SCP and SEPP are designated with a specific NF type and NF Instance ID."
+    "why": "The SCP and SEPP are designated with a specific NF type and an NF Instance ID."
    },
    "FiveG.Nrf.scenarioDecidesTheProcedures": {
     "digest": "848df373e38211af24aa",
     "match": true,
     "observable": true,
-    "why": "Same-PLMN scenarios use the serving-PLMN description and any pair of PLMNs uses the inter-PLMN description, as the clause demands."
+    "why": "The scenarios and whether they involve NRF services across PLMNs follow the list of SNPN scenarios and the PLMN pairs the clauses name."
    },
    "FiveG.Nrf.scpHasNoServices": {
     "digest": "a54bf1b7463c48a18236",
     "match": true,
     "observable": true,
-    "why": "The SCP does not support services."
+    "why": "The SCP does not support services, so its profile lists none."
    },
    "FiveG.Nrf.scpStatusStaysInThePlmn": {
     "digest": "67a6a582739252aa8033",
     "match": true,
     "observable": true,
-    "why": "SEPP discovery and SCP discovery of SCPs are limited to the same PLMN, and SCP status operations cannot cross PLMNs."
+    "why": "Status operations cannot be invoked by an SCP in another PLMN, and status operations and discovery about SCP or SEPP instances stay inside the same PLMN."
    },
    "FiveG.Nrf.seppHasNoOtherServices": {
     "digest": "01138c6da78861903d41",
     "match": true,
     "observable": true,
-    "why": "SEPPs do not support services, apart from the telescopic service that the other source names."
+    "why": "The SEPP does not support services other than the one its other source allows (nsepp-telescopic), so its profile lists no other."
    },
    "FiveG.Nrf.setIdentityMayBeLearned": {
     "digest": "d60387848a922e472830",
@@ -2499,77 +2496,76 @@
     "digest": "34f352958273bcbf4a11",
     "match": true,
     "observable": true,
-    "why": "The clause repeats that all NRF instances of an NRF Set share the same context data."
+    "why": "All NRF instances of an NRF set share the same context data, such as registered profiles and status subscriptions."
    }
   },
-  "missing": [
-   "NF service consumers and SCPs may discover NF instances in the same or a different PLMN and SEPP instances in the same PLMN, and an SCP may discover SCP instances in the same PLMN.",
-   "When both sides support SCPDRI, an SCP (or an NRF as consumer, for local information) may get, subscribe to and unsubscribe from SCP domain routing information, and the NRF may notify subscribers."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "5.3.2.2.1": {
   "text": "9cc328a59e68e701",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.cachedAuthorizationIsChecked": {
     "digest": "9831f6622244d293ba42",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "An SCP serving other requesters from cached complete profiles checks their authorization parameters."
+    "why": "The SCP has to check the authorization only if it uses the cached complete profiles to serve a requester with other information; the item drops that condition and applies whenever such profiles are cached."
    },
    "FiveG.Nrf.cachedCompleteProfilesMayServe": {
     "digest": "706018fba1cd67308e8e",
     "match": true,
     "observable": true,
-    "why": "An SCP may use cached complete profiles to serve requesters with different information when they are authorized."
+    "why": "An SCP with cached complete profiles may serve requesters with other information, once they are authorized."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.otherQueriesMayReuseTheResult": {
     "digest": "54f1993e91a9344bcca1",
     "match": true,
     "observable": true,
-    "why": "Cached results may be reused for unrelated or extended queries, subject to operator policy."
+    "why": "A previous result may be reused for a different query, subject to the operator's policy."
    },
    "FiveG.Nrf.reuseIsConsidered": {
     "digest": "c78ec1a8e73355887d0c",
     "match": true,
     "observable": true,
-    "why": "Before invoking discovery the consumer considers whether a previous result can be reused."
+    "why": "Before invoking NFDiscover the consumer shall consider whether a previous result can be reused."
    },
    "FiveG.Nrf.reusedResultIsFiltered": {
     "digest": "4b580c7baf12323c0c66",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "When a previous result is reused for a query with additional attributes, the consumer completes the filtering itself."
+    "why": "The consumer has to filter the result itself only when it reuses the earlier result; the item drops that condition."
    },
    "FiveG.Nrf.sameQueryIsNotSentTwice": {
     "digest": "0906f443d17a281206b9",
     "match": true,
     "observable": true,
-    "why": "The consumer should avoid sending simultaneous discovery requests with the same query parameters."
+    "why": "The consumer should avoid sending multiple discovery requests with the same query parameters simultaneously."
    },
    "FiveG.Nrf.sameQueryReusesTheResult": {
     "digest": "3c03a81c4c4033286228",
     "match": true,
     "observable": true,
-    "why": "With the same query and an unexpired validity period, the consumer should reuse the previous result."
+    "why": "The consumer should reuse the previous result for the same query while it is still valid."
    },
    "FiveG.Nrf.unauthorizedRequesterIsNotServed": {
     "digest": "52e9b01b26ae7e9ea2fd",
     "match": true,
     "observable": true,
-    "why": "An SCP does not serve a requester that the authorization parameters of the cached profile do not authorize."
+    "why": "An SCP serving other requesters from cached complete profiles shall ascertain that they are authorized, so an unauthorized requester is not served from them."
    }
   },
-  "missing": [],
+  "missing": [
+   "No accepted item states that a consumer reusing the result of an earlier query, for a new query that adds attributes, has to complete the filtering itself against the added attributes."
+  ],
   "out": null,
   "failed": 0
  },
@@ -3392,25 +3388,25 @@
  "5.4.1": {
   "text": "7a89ad8f4bda0e8d",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.keyRetrievalMayBeOffered": {
     "digest": "13d1f38d83e3375a3a5a",
     "match": true,
     "observable": true,
-    "why": "The NRF may expose a URI for the Retrieve Key operation."
+    "why": "The NRF may also expose a URI for the key retrieval operation."
    },
    "FiveG.Nrf.nrfOffersItsServices": {
     "digest": "47b5f7623ca9fc4cc83e",
     "match": true,
     "observable": true,
-    "why": "The NRF offers the four services listed in the clause."
+    "why": "The clause lists the services the NRF offers to other NFs."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    }
   },
   "missing": [],
@@ -3420,13 +3416,13 @@
  "5.4.2.1": {
   "text": "de17aabaa7ff68bf",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    }
   },
   "missing": [],
@@ -3794,53 +3790,55 @@
  "5.5.1": {
   "text": "aa4fcaee42b0dc2e",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.bootstrappingMayServeInThePlmn": {
     "digest": "f8c53e465c4b3c31c0de",
     "match": true,
     "observable": true,
-    "why": "Bootstrapping may also be used within the PLMN."
+    "why": "The bootstrapping service may also be used inside the PLMN."
    },
    "FiveG.Nrf.nrfOffersItsServices": {
     "digest": "47b5f7623ca9fc4cc83e",
     "match": true,
     "observable": true,
-    "why": "The NRF offers the four services listed in the clause."
+    "why": "The clause lists the services the NRF offers to other NFs."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    },
    "FiveG.Nrf.setIdentityMayBeLearned": {
     "digest": "d60387848a922e472830",
     "match": true,
     "observable": true,
-    "why": "The consumer may be configured with the NRF set ID or learn it from the bootstrapping response."
+    "why": "The consumer may be configured with the NRF Set ID or may learn it from the bootstrapping response."
    },
    "FiveG.Nrf.unknownVersionsAreBootstrapped": {
     "digest": "01ab703e2cd90ce16fec",
     "match": true,
     "observable": true,
-    "why": "An NRF needing services of an NRF in another PLMN without pre-configured version information uses bootstrapping."
+    "why": "An NRF needing services of an NRF in another PLMN without configured versions shall use bootstrapping."
    }
   },
-  "missing": [],
+  "missing": [
+   "No item asks that the bootstrapping answer lets the consumer know the NRF Instance ID and, if the NRF is part of an NRF set, the NRF Set ID."
+  ],
   "out": null,
   "failed": 0
  },
  "5.5.2.1": {
   "text": "bc24a6e23c777697",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.operationsMayBeUsed": {
-    "digest": "0a15fef264df22e78224",
+    "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The clause lets each kind of NF, SCP, SEPP or NRF invoke the operations it is allowed to."
+    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
    }
   },
   "missing": [],
@@ -5300,61 +5298,61 @@
     "digest": "ad8b9ec166f870699cbe",
     "match": true,
     "observable": true,
-    "why": "Returned profiles contain all registered default notification subscriptions."
+    "why": "The returned profiles contain all registered default notification subscriptions."
    },
    "FiveG.Nrf.allVendorFeaturesAreReturned": {
     "digest": "d990ca7954af421d13d6",
     "match": true,
     "observable": true,
-    "why": "Returned profiles include the full list of vendor-specific features."
+    "why": "The returned profiles include the full list of vendor-specific features."
    },
    "FiveG.Nrf.asManyTaisAsPossibleAreServed": {
     "digest": "6f82e3acd3e2419f6c98",
     "match": true,
     "observable": true,
-    "why": "NOTE 28: the NRF should return NFs that altogether support as many TAIs as possible."
+    "why": "NOTE 28: the NRF should return NFs that together support as many TAIs of the list as possible."
    },
    "FiveG.Nrf.ausfAndUdmAreFoundByUser": {
     "digest": "296a4d6b344f34025b7e",
     "match": true,
     "observable": true,
-    "why": "In roaming, or with subscription-based routing in the HPLMN, the consumer includes supi and/or routing-indicator if available."
+    "why": "For AUSF or UDM in roaming, or with subscription-based routing in the HPLMN, the consumer shall include supi or routing-indicator if available."
    },
    "FiveG.Nrf.backupAmfsReplaceAnAmf": {
     "digest": "1addb6a71b5c720deef8",
     "match": true,
     "observable": true,
-    "why": "NOTE 1: with no AMF for the GUAMI after failure or planned removal, the NRF returns the backup AMFs for this GUAMI."
+    "why": "NOTE 1: if no AMF serves the GUAMI after failure or planned removal, the NRF returns the backup AMFs for it."
    },
    "FiveG.Nrf.bestLocalityIsPreferred": {
     "digest": "60f7748e860643fa6f79",
     "match": true,
     "observable": true,
-    "why": "The NRF shall prefer profiles matching ext-preferred-locality with the highest possible priority."
+    "why": "The NRF shall prefer profiles matching a locality description of the highest possible priority."
    },
    "FiveG.Nrf.centralNsacfIsForTheWholePlmn": {
     "digest": "1d51e8ede8b608d9e643",
     "match": true,
     "observable": true,
-    "why": "nsac-sai ENTIRE_PLMN designates a primary or central NSACF and shall be used in roaming for the HPLMN NSACF."
+    "why": "nsac-sai shall be ENTIRE_PLMN for a primary or central NSACF and for the HPLMN NSACF in roaming."
    },
    "FiveG.Nrf.companionsHaveTheRightContent": {
     "digest": "433dd30319dce82c35e8",
     "match": true,
     "observable": true,
-    "why": "supported-features needs one service name, area-session-id one MBS session, required-features as many entries as service-names, and the classes their notification type."
+    "why": "The companions have the content the rows ask: one service name for supported-features, as many required-features as service names, the right notification type."
    },
    "FiveG.Nrf.completeResultIsReturned": {
-    "digest": "a931e117f43ecbd8f9d3",
-    "match": false,
+    "digest": "12944aefd0672894ff4c",
+    "match": true,
     "observable": true,
-    "why": "NOTE 29 asks the NRF to return as many matching profiles as possible and only allows storage, so returning all or storing is stronger than the text, and limits are ignored."
+    "why": "With complete-search-result all matching profiles are asked for, and NOTE 29 says the NRF should return as many as possible."
    },
    "FiveG.Nrf.completeResultMayBeStoredOrShortened": {
     "digest": "97c5ed552287f8228ea5",
     "match": true,
     "observable": true,
-    "why": "NOTE 29: the NRF may store the complete result or return all NF instance IDs instead of profiles."
+    "why": "NOTE 29: a result that does not fit may be stored for later retrieval or given as instance IDs."
    },
    "FiveG.Nrf.complexQueryMayBeSupported": {
     "digest": "af0f4dabdf6d53cce129",
@@ -5366,25 +5364,25 @@
     "digest": "153ca9ae9e88bd1034e6",
     "match": true,
     "observable": true,
-    "why": "With complexQuery the relationship between parameters follows the complex query expression."
+    "why": "With a complex query the relationship among the parameters is the one it expresses."
    },
    "FiveG.Nrf.discoveryErrorsGiveTheReason": {
     "digest": "8b18eade544a23b5f0d6",
     "match": true,
     "observable": true,
-    "why": "The bodies of 400, 403, 404 and 500 are ProblemDetails."
+    "why": "The 400, 403, 404 and 500 answers carry ProblemDetails."
    },
    "FiveG.Nrf.discoveryFeaturesAreTold": {
     "digest": "0da63dcd5b268811d99f",
     "match": true,
     "observable": true,
-    "why": "requester-features shall be included when the requester supports one of the listed features, numbers 6, 10, 31, 38, 40, 44, 46 and 47 in 6.2.9."
+    "why": "requester-features shall be included if the requester supports one of the listed NFDiscovery features, with the numbers of clause 6.2.9."
    },
    "FiveG.Nrf.discoveryHeadersAreUsable": {
     "digest": "fd0d02560fbdd2805463",
     "match": true,
     "observable": true,
-    "why": "Cache-Control contains max-age and ETag a strong validator."
+    "why": "Cache-Control carries max-age and the ETag is a strong validator."
    },
    "FiveG.Nrf.discoveryNamesBothTypes": {
     "digest": "384676fcc7b8e507d3cb",
@@ -5396,25 +5394,25 @@
     "digest": "12561c659ab7e56be078",
     "match": true,
     "observable": true,
-    "why": "Each parameter shall contain the value it stands for."
+    "why": "Each parameter shall contain what the row says, such as the requester's values."
    },
    "FiveG.Nrf.discoveryParametersHaveTheirCompanions": {
     "digest": "d01dcf55f25f320dbd03",
     "match": true,
     "observable": true,
-    "why": "These parameters may be present only with the other parameter they depend on."
+    "why": "Parameters that may be present only together with another one, such as additional-snssais with snssais, come with it."
    },
    "FiveG.Nrf.discoveryParametersHaveTheirForm": {
     "digest": "6212ada48cf39fba1ecb",
     "match": true,
     "observable": true,
-    "why": "The formats follow the data types, patterns and bounds of the table, each parameter appearing at most once."
+    "why": "Each parameter appears once and has the type, pattern and range of its row."
    },
    "FiveG.Nrf.discoveryParametersSuitTheTarget": {
     "digest": "3c0edef9e2133aff0ac7",
     "match": true,
     "observable": true,
-    "why": "Parameters restricted to target NF types are used only with those types."
+    "why": "Parameters that the table allows only for certain target NF types are used only with them."
    },
    "FiveG.Nrf.discoveryRedirectionTellsItsKind": {
     "digest": "cd200d329bc5b2cd2511",
@@ -5426,73 +5424,73 @@
     "digest": "2ffc93f835b27ef1f186",
     "match": true,
     "observable": true,
-    "why": "The GET request has no body (n/a)."
+    "why": "The GET request has no body."
    },
    "FiveG.Nrf.discoveryRequestMayHaveHeaders": {
     "digest": "d9a91fb13e68e65fa4bc",
     "match": true,
     "observable": true,
-    "why": "If-None-Match and Accept-Encoding are request headers the consumer may send."
+    "why": "If-None-Match and Accept-Encoding may be sent on the GET."
    },
    "FiveG.Nrf.discoveryResultIsASearchResult": {
     "digest": "02a204042d1bae2db64f",
     "match": true,
     "observable": true,
-    "why": "The 200 response carries a SearchResult, whose validityPeriod and nfInstances are mandatory."
+    "why": "A 200 answer carries a SearchResult."
    },
    "FiveG.Nrf.discoveryResultMayBeEncoded": {
     "digest": "33bc4756618bfd8eb5b3",
     "match": true,
     "observable": true,
-    "why": "Content-Encoding is optional in the 200 response."
+    "why": "Content-Encoding may be used in the 200 answer."
    },
    "FiveG.Nrf.discoveryResultMayBeRedirected": {
     "digest": "a7b09444fe18808eb1ee",
     "match": true,
     "observable": true,
-    "why": "The NRF may redirect the discovery with 307 or 308."
+    "why": "The NRF may redirect a discovery with 307 or 308 toward the NRF that is to serve it."
    },
    "FiveG.Nrf.equivalentServiceSetsAreAdded": {
     "digest": "8c69043001530d4db00e",
     "match": true,
     "observable": true,
-    "why": "With both set IDs, the NRF should additionally return equivalent service sets."
+    "why": "The NRF should additionally return equivalent service sets, if any."
    },
    "FiveG.Nrf.everyListedInstanceIsReturned": {
     "digest": "47091572ff6033e3e32e",
     "match": true,
     "observable": true,
-    "why": "The NRF returns the profile of each instance in target-nf-instance-id-list that is available."
+    "why": "With target-nf-instance-id-list the NRF shall return the profile of each listed instance available at the NRF."
    },
    "FiveG.Nrf.everyNamedServiceIsReturned": {
     "digest": "6a3f73ed2ed5704a2731",
     "match": true,
     "observable": true,
-    "why": "Without service filtering the NRF returns the services, and with service-names all those whose name matches."
+    "why": "The services returned in each profile are those whose name matches the service names asked for, all of them."
    },
    "FiveG.Nrf.excludedInstancesAreLeftOut": {
     "digest": "1d04d23401ad3aaf30bf",
     "match": true,
     "observable": true,
-    "why": "The exclude lists name instances, service instances and sets that should not be returned."
+    "why": "Excluded NF instances, service instances, service sets and sets should not be returned."
    },
    "FiveG.Nrf.falseRequesterIsAnInvalidClient": {
     "digest": "1992c3809220a36682e1",
     "match": true,
     "observable": true,
-    "why": "The cause shall be INVALID_CLIENT when requester attributes do not match its certificate."
+    "why": "Requester attributes not matching its certificate give cause INVALID_CLIENT."
    },
    "FiveG.Nrf.featureIsRequiredOrPreferred": {
     "digest": "d9f55f8bd6bb5759f87e",
     "match": true,
     "observable": true,
-    "why": "NOTE 24: a feature shall not be in both required-features and preferred-features."
+    "why": "NOTE 24: a feature is not in both required-features and preferred-features."
    },
    "FiveG.Nrf.firstChoicesComeFirst": {
     "digest": "e29db854a37333deabf5",
     "match": true,
     "observable": true,
-    "why": "preferred-nf-instances, preferred-tai, preferred-serving-scope, preferred-full-plmn, pgw, GUAMI backups, V-SMF/I-SMF, DNS security, client type, tai-list and N3 terminations return others only when no better profile exists."
+    "why": "Where a row says to return some NFs if any exist and others otherwise, the others are not returned while the first exist."
    },
    "FiveG.Nrf.forbiddenDiscoveryGets403": {
     "digest": "59f21b9a71e8f3bd4bb9",
@@ -5504,121 +5502,127 @@
     "digest": "10eff1516a658e4f4624",
     "match": true,
     "observable": true,
-    "why": "nrf-disc-uri shall be included when a target instance ID is present, the URI was received before and the request goes to another NRF."
+    "why": "nrf-disc-uri shall be included when a target instance is named, its NRF URI was received and the request goes to another NRF."
    },
    "FiveG.Nrf.holderOfTheSubscriptionIsNamed": {
     "digest": "e761e69f3af90cc99f49",
     "match": true,
     "observable": true,
-    "why": "The AMF or AUSF populates target-hni with the CH/DCS ID in these cases."
+    "why": "The AMF or AUSF populates target-hni with the CH or DCS ID in those cases."
    },
    "FiveG.Nrf.homeKeyIsForTheOwnPlmn": {
     "digest": "d7b79ac1d0dc2e60104e",
     "match": true,
     "observable": true,
-    "why": "NOTE 17: home-pub-key-id is limited to consumers in the same PLMN as the AUSF/UDM."
+    "why": "NOTE 17 limits the Home Network Public Key identifier to consumers in the same PLMN as the AUSF or UDM."
    },
    "FiveG.Nrf.homeNrfUriIsPassedOn": {
     "digest": "c240bacb65e8faaa9c8a",
     "match": true,
     "observable": true,
-    "why": "hnrf-uri shall be included if the requester has received the home NRF discovery API URI."
+    "why": "hnrf-uri shall be included if the requester previously received that URI."
    },
    "FiveG.Nrf.ignoredParametersExcludeNothing": {
     "digest": "57daa2cb32501f1eab44",
     "match": true,
     "observable": true,
-    "why": "Unsupported parameters are ignored and processing goes on with the supported ones, so they exclude no profile."
+    "why": "Unsupported query parameters shall be ignored and the request processed with the supported ones."
    },
    "FiveG.Nrf.intermediaryMayAskForMore": {
     "digest": "ab83a481372667136498",
     "match": true,
     "observable": true,
-    "why": "complete-profile may be included by an SCP and the ind-com parameters may be present when the requester is an NRF or an SCP."
+    "why": "An SCP may ask for the complete profile, and an SCP or NRF may indicate support of NF selection at the target domain."
    },
    "FiveG.Nrf.intermediateSmfIsInserted": {
     "digest": "8f537d41d3484eecc1a1",
     "match": true,
     "observable": true,
-    "why": "NOTE 5: if only SMF profiles matching dnn and snssais are returned, the AMF shall insert an I-SMF."
+    "why": "NOTE 5: if only SMFs matching DNN and S-NSSAIs are returned, the AMF shall insert an I-SMF."
    },
    "FiveG.Nrf.limitIsKept": {
     "digest": "dbc407ddfb7dc1bc3631",
     "match": true,
     "observable": true,
-    "why": "limit is the maximum number of NF profiles returned."
+    "why": "limit is the maximum number of profiles returned."
    },
    "FiveG.Nrf.localityMayComeFromTheUpf": {
     "digest": "c4146784141f62ad6de4",
     "match": true,
     "observable": true,
-    "why": "NOTE 6 and NOTE 25 let the consumer set preferred-locality to the UPF locality, the configured locality of the target, or its own."
+    "why": "NOTE 6 and NOTE 25 let the preferred locality be the locality of the UPF, a configured locality of the target or the consumer's own."
    },
    "FiveG.Nrf.localityRanksAreCounted": {
     "digest": "fa33214437c51380e605",
     "match": true,
     "observable": true,
-    "why": "The keys of ext-preferred-locality are encoded \"1\" to \"n\"."
+    "why": "The keys of ext-preferred-locality are encoded 1, 2, 3 up to n."
    },
    "FiveG.Nrf.matchingProfilesAreFound": {
-    "digest": "37d0c3f673f9c8952904",
-    "match": false,
+    "digest": "d3d296b46248b33f09e5",
+    "match": true,
     "observable": true,
-    "why": "The clause demands an empty response in some cases where profiles match the other parameters (area-session-id not served, VFL feature IDs not covered), so the rule is too strong."
+    "why": "All provided query parameters shall be matched, so matching profiles are returned unless a parameter makes the result empty."
    },
    "FiveG.Nrf.mbSmfOfTheSessionIsReturned": {
     "digest": "f45b6cafed80032881ee",
     "match": true,
     "observable": true,
-    "why": "For each MBS session the NRF returns a supporting MB-SMF, or an empty response when none exists."
+    "why": "The NRF returns an MB-SMF supporting the MBS session if one exists, and an empty response otherwise."
+   },
+   "FiveG.Nrf.mbSmfServesTheAreaSession": {
+    "digest": "12684fc2982c9427bad4",
+    "match": true,
+    "observable": true,
+    "why": "With area-session-id the NRF returns an MB-SMF serving the MBS session and area session, or an empty response."
    },
    "FiveG.Nrf.missingParameterIsNamed": {
     "digest": "68a8e8d7a79e627b28d7",
     "match": true,
     "observable": true,
-    "why": "A missing authorization parameter gives MANDATORY_QUERY_PARAM_MISSING and the parameter is indicated."
+    "why": "A missing query parameter needed for authorization gives MANDATORY_QUERY_PARAM_MISSING naming the parameter."
    },
    "FiveG.Nrf.namedServicesAreDistinct": {
     "digest": "0f390b53820e3eaf84b1",
     "match": true,
     "observable": true,
-    "why": "The service-names array shall contain unique items."
+    "why": "service-names contains unique items."
    },
    "FiveG.Nrf.notesLetParametersBeUsed": {
     "digest": "864be614f190d22dd186",
     "match": true,
     "observable": true,
-    "why": "The notes of the table allow these parameters for the uses they describe."
+    "why": "The notes of the table let consumers use the parameters they name for their cases."
    },
    "FiveG.Nrf.oneTargetPlmnBetweenNrfs": {
     "digest": "210546fc6bc7c68bd374",
     "match": true,
     "observable": true,
-    "why": "At most one PLMN ID shall be included in inter-PLMN discovery."
+    "why": "For inter-PLMN discovery at most one PLMN ID shall be in target-plmn-list."
    },
    "FiveG.Nrf.onlyAdmittedRequestersFindAnNf": {
     "digest": "ac353783c698161b56da",
     "match": true,
     "observable": true,
-    "why": "The requester parameters restrict the result to NF instances whose authorization attributes allow the requester."
+    "why": "Returned profiles allow the requester by their authorization parameters."
    },
    "FiveG.Nrf.onlyNamedServicesAreReturned": {
     "digest": "bcd4fd74d6ae238b0556",
     "match": true,
     "observable": true,
-    "why": "Returned profiles have a matching service and carry only the services whose name is listed."
+    "why": "The services returned are those matching the names asked, and a profile needs at least one matching service."
    },
    "FiveG.Nrf.onlyTheFirstPlmnCounts": {
     "digest": "eaf23b909eb6f23969d3",
     "match": true,
     "observable": true,
-    "why": "In inter-PLMN discovery, an NRF receiving more than one PLMN ID shall only consider the first."
+    "why": "With more than one PLMN ID in an inter-PLMN discovery the NRF shall only consider the first."
    },
    "FiveG.Nrf.otherClientTypesMayBeServed": {
     "digest": "fb7bd36ab018c4c3af03",
     "match": true,
     "observable": true,
-    "why": "With no profile dedicated to the client type, the NRF may return others."
+    "why": "If no NF dedicated to the client type is found, the NRF may return NFs not dedicated to it."
    },
    "FiveG.Nrf.otherFeaturesMayBeTold": {
     "digest": "6c7823d21c4ac8419051",
@@ -5630,13 +5634,13 @@
     "digest": "12dd821754ddb2996d21",
     "match": true,
     "observable": true,
-    "why": "Additional NFs not matching the preferred locality should have lower priority."
+    "why": "The NRF should give a lower priority to NFs that do not match the preferred locality, and rank by the priority of the matching locality description."
    },
    "FiveG.Nrf.otherPlmnIsNamed": {
     "digest": "2e3ae5d7ab2745c819d2",
     "match": true,
     "observable": true,
-    "why": "For another PLMN exactly one target PLMN ID and the requester PLMN are included in the request to the local NRF."
+    "why": "For services in another PLMN target-plmn-list holds one PLMN ID and requester-plmn-list the requester's."
    },
    "FiveG.Nrf.otherProfilesMayBeReturned": {
     "digest": "0bf99769d76626267c72",
@@ -5648,37 +5652,37 @@
     "digest": "f0c610b255fbe4c46326",
     "match": true,
     "observable": true,
-    "why": "requester-plmn-list and requester-snpn-list may be present for the same PLMN or SNPN."
+    "why": "requester-plmn-list or requester-snpn-list may be present inside the own network."
    },
    "FiveG.Nrf.ownSnpnServesAnExternalHolder": {
     "digest": "660f6aa14e95104b47ee",
     "match": true,
     "observable": true,
-    "why": "With the CH/DCS AAA Server in another domain, the NRF returns the AUSF or NSSAAF of the same SNPN."
+    "why": "For an AUSF or NSSAAF whose CH or DCS with AAA server is in another domain, the NRF returns the one in the same SNPN."
    },
    "FiveG.Nrf.packetInspectionShouldBePreferred": {
     "digest": "a6808e5796f0e24a00e1",
     "match": true,
     "observable": true,
-    "why": "NOTE 34: preferred-upf-packet-inspection-func should be preferred in deployments with such UPFs."
+    "why": "NOTE 34: preferred-upf-packet-inspection-func should be preferred in deployments with UPFs that cannot register these functionalities."
    },
    "FiveG.Nrf.partOfTheTaisMayBeServed": {
     "digest": "d3184467351645986a42",
     "match": true,
     "observable": true,
-    "why": "NOTE 28: the NRF may return NFs each supporting at least one TA of the tai-list."
+    "why": "NOTE 28 lets the NRF return NFs that each support at least one TA of the list."
    },
    "FiveG.Nrf.partnerNrfMayGetTheDiscovery": {
     "digest": "26faa9c73252d8bbdecc",
     "match": true,
     "observable": true,
-    "why": "NOTE 32: the NRF may interact with the NRF of the partner PLMN for AUSF/UDM."
+    "why": "NOTE 32 lets the NRF interact with the NRF of the partner PLMN configured for the SUPI or Routing Indicator."
    },
    "FiveG.Nrf.payloadStaysWithinTheLimit": {
     "digest": "182d785069368d8e498c",
     "match": true,
     "observable": true,
-    "why": "The NRF keeps the content, before compression, within max-payload-size(-ext) kilo octets, 124 by default."
+    "why": "The NRF shall limit the profiles so that the content, before compression, stays within the maximum size, 124 kilo octets by default."
    },
    "FiveG.Nrf.pcscfByUserNeedsTheFeature": {
     "digest": "4d550cd31c376df9f442",
@@ -5690,25 +5694,25 @@
     "digest": "5f1890515ba063462cd7",
     "match": true,
     "observable": true,
-    "why": "NOTE 16: MPTCP and ATSSS_LL need atsss-capability, UEIP upf-ue-ip-addr-ind and RTTL redundant-gtpu."
+    "why": "NOTE 16: a consumer requiring MPTCP, ATSSS_LL, UEIP or RTTL shall also include the matching UPF parameter."
    },
    "FiveG.Nrf.precedenceGivesThePriority": {
     "digest": "725898288f0c7bf339aa",
     "match": true,
     "observable": true,
-    "why": "A candidate matching the higher precedence preference should have higher priority."
+    "why": "Candidates matching the preference of higher precedence should have higher priority."
    },
    "FiveG.Nrf.precedenceOfPreferencesIsUsed": {
-    "digest": "1da524a747953537b779",
-    "match": false,
+    "digest": "e007a72950f72532524e",
+    "match": true,
     "observable": true,
-    "why": "The clause says the precedence is used to prioritize the candidates in the result (with higher priority at should), not that a candidate must be included."
+    "why": "The NRF shall use the indicated precedence to prioritize the candidates."
    },
    "FiveG.Nrf.precedenceOrdersThePreferences": {
     "digest": "2576d20545913f66c2d8",
     "match": true,
     "observable": true,
-    "why": "preferences-precedence may be present when several preference parameters are included and orders these parameters."
+    "why": "preferences-precedence is used with several preference parameters and lists them."
    },
    "FiveG.Nrf.preferredProfilesAreReturned": {
     "digest": "1b9d8d7440cde9dace76",
@@ -5720,73 +5724,73 @@
     "digest": "7577b7ad606893baadcd",
     "match": true,
     "observable": true,
-    "why": "Based on operator policy the NRF may set different priorities by locality."
+    "why": "The NRF may set different priorities by the localities of the NFs, following the operator's policy."
    },
    "FiveG.Nrf.redirectionNamesTheResource": {
     "digest": "d5ed093dad9fea780542",
     "match": true,
     "observable": true,
-    "why": "307 and 308 carry a Location URI pointing to the resource on the redirect target NRF."
+    "why": "The Location of a 307 or 308 from the NRF points to the resource on the redirect target NRF."
    },
    "FiveG.Nrf.requesterDomainStaysInThePlmn": {
     "digest": "44445617c2217e0e84ed",
     "match": true,
     "observable": true,
-    "why": "requester-nf-instance-fqdn may be present for a discovery within the same PLMN as the NRF."
+    "why": "requester-nf-instance-fqdn is for a discovery within the same PLMN as the NRF."
    },
    "FiveG.Nrf.requesterSlicesAreThoseOfTheTarget": {
     "digest": "5760fe9952d4fe992e32",
     "match": true,
     "observable": true,
-    "why": "In a different PLMN the requester provides requester-snssais values of the target PLMN."
+    "why": "Between PLMNs the requester gives the S-NSSAI values of the target PLMN."
    },
    "FiveG.Nrf.requesterTellsWhoItIs": {
     "digest": "84a4672c6ff668b02603",
     "match": true,
     "observable": true,
-    "why": "The requester parameters contain the requester's own type, instance ID and FQDN."
+    "why": "The requester parameters contain the requester's own NF type, instance ID and FQDN."
    },
    "FiveG.Nrf.returnedPlmnSlicesAreThoseAskedFor": {
     "digest": "c9c962853c3bccc9a23b",
     "match": true,
     "observable": true,
-    "why": "The per PLMN S-NSSAIs returned are the intersection of those requested and registered."
+    "why": "The per PLMN S-NSSAIs returned are the intersection of those asked and those registered."
    },
    "FiveG.Nrf.returnedProfilesMatchTheQuery": {
     "digest": "73f1208e6a4535e71b7c",
     "match": true,
     "observable": true,
-    "why": "All supported query parameters shall be matched, except the preference parameters listed."
+    "why": "All supported query parameters shall be matched by the returned profiles."
    },
    "FiveG.Nrf.returnedProfilesSuitTheUser": {
     "digest": "bff07a7fd4b41ca187fe",
     "match": true,
     "observable": true,
-    "why": "User-related parameters are matched like the others, so returned profiles suit the user."
+    "why": "Profiles returned shall match the user identities asked for, such as group identities, IMS identities or UE prefixes."
    },
    "FiveG.Nrf.returnedSlicesAreThoseAskedFor": {
     "digest": "415e545c6519c73c9da8",
     "match": true,
     "observable": true,
-    "why": "Returned S-NSSAIs are the intersection of those requested (plus additional-snssais) and those supported."
+    "why": "The S-NSSAIs returned are the intersection of those asked, with additional ones, and those supported."
    },
    "FiveG.Nrf.roamingProducersAreInOrder": {
     "digest": "b8cf419cbbaac28306f4",
     "match": true,
     "observable": true,
-    "why": "The order of preference for SMSF and SMF with remote-plmn-id-roaming follows the two lists of the table."
+    "why": "The SMSF and SMF candidates for roaming UEs come in the order the row gives."
    },
    "FiveG.Nrf.serviceSetIsReturned": {
     "digest": "53be4666ef4fc8a5fa72",
     "match": true,
     "observable": true,
-    "why": "With both set IDs the NRF shall return service instances of the indicated NF Service Set."
+    "why": "With target-nf-service-set-id and target-nf-set-id the NRF shall return service instances of that service set."
    },
    "FiveG.Nrf.sharedSmfMayBeFoundByPlace": {
     "digest": "3dbcf4ab2a9bc5f28772",
     "match": true,
     "observable": true,
-    "why": "NOTE 31: in indirect network sharing the AMF may include these parameters for H-SMF discovery."
+    "why": "NOTE 31 lets the AMF include these parameters for the H-SMF in indirect network sharing."
    },
    "FiveG.Nrf.sharingValuesAreConfigured": {
     "digest": "661707e06feb031dedbe",
@@ -5798,161 +5802,160 @@
     "digest": "0ae9b9cf0609a1c7d4aa",
     "match": true,
     "observable": true,
-    "why": "NOTE 12: by policy, such a request returns only NF instances whose authorization parameters allow any consumer."
+    "why": "NOTE 12: a request lacking authorization information may get only NFs whose authorization parameters allow any consumer."
    },
    "FiveG.Nrf.silentRequesterMayBeRejected": {
     "digest": "62ff3fcdf58555a7f61c",
     "match": true,
     "observable": true,
-    "why": "NOTE 12: by policy, a request lacking authorization information may be rejected."
+    "why": "NOTE 12: a request without the requester's information needed for authorization may be rejected."
    },
    "FiveG.Nrf.silentUpfsMayBeReturned": {
     "digest": "2b4bc45b45f060c5001d",
     "match": true,
     "observable": true,
-    "why": "NOTE 16: the NRF may also return UPFs without supportedPfcpFeatures."
+    "why": "NOTE 16 lets the NRF return UPF profiles without supportedPfcpFeatures that match the other parameters."
+   },
+   "FiveG.Nrf.smfGivesThePlmnOfTheChf": {
+    "digest": "6810e6a0d4ef2eefe116",
+    "match": true,
+    "observable": true,
+    "why": "An SMF discovering a CHF sets chf-supported-plmn as TS 32.255 clause 5.1.9.2 says."
    },
    "FiveG.Nrf.snpnRequesterIsNamed": {
     "digest": "9f2caa46c7a6a0805daf",
     "match": true,
     "observable": true,
-    "why": "requester-snpn-list shall be included when an SNPN requester discovers services of another SNPN or PLMN."
+    "why": "requester-snpn-list shall be included when the requester belongs to SNPNs and services of another SNPN or PLMN are looked for."
    },
    "FiveG.Nrf.snpnTargetIsNamed": {
     "digest": "aef3fb7181c84d0051a1",
     "match": true,
     "observable": true,
-    "why": "target-snpn is included for a specific SNPN or an SNPN Credentials Holder, target-plmn-list for a PLMN Credentials Holder."
+    "why": "target-snpn shall be included for services of a specific SNPN or a CH that is an SNPN, and target-plmn-list for a CH that is a PLMN."
    },
    "FiveG.Nrf.someParametersAreForIntermediaries": {
     "digest": "b2a1984710fbf521ee67",
     "match": true,
     "observable": true,
-    "why": "complete-profile is for an SCP and the ind-com parameters for an NRF or an SCP."
+    "why": "complete-profile is for an SCP only, and the indirect communication indications for an NRF or SCP only."
    },
    "FiveG.Nrf.someParametersExcludeEachOther": {
     "digest": "46dbe6d46213b0c50335",
     "match": true,
     "observable": true,
-    "why": "NOTE 26 and NOTE 21: these pairs are not present together."
+    "why": "NOTE 26 and NOTE 21 allow only one of target-nf-instance-id and its list, and only one of pgw-ind and preferred-pgw-ind."
    },
    "FiveG.Nrf.targetParametersMayBeGiven": {
     "digest": "1386f5cd9c739da7bbef",
     "match": true,
     "observable": true,
-    "why": "Optional parameters of the table may be given when their conditions hold."
+    "why": "The optional parameters may be included for the target types they apply to."
    },
    "FiveG.Nrf.targetPlmnIsInTheDnn": {
     "digest": "1eaa45caff75cc18b29f",
     "match": true,
     "observable": true,
-    "why": "NOTE 30: the AMF includes targetPlmnId as Operator Identifier in the DNN."
+    "why": "NOTE 30: the AMF shall include the target PLMN ID as Operator Identifier in the DNN."
    },
    "FiveG.Nrf.targetPlmnIsResolved": {
     "digest": "fd1bb1b370eedcca18f9",
     "match": true,
     "observable": true,
-    "why": "With target-nw-resolution true the NRF determines the target PLMN from the GPSI and directs the request there."
+    "why": "With target-nw-resolution true the NRF determines the target PLMN from the MSISDN in gpsi."
    },
    "FiveG.Nrf.targetPlmnMayBeLeftOutBetweenNrfs": {
     "digest": "a1eac57dec293c3c7688",
     "match": true,
     "observable": true,
-    "why": "target-plmn-list may be absent in the request from the source NRF to the target NRF."
+    "why": "target-plmn-list may be absent in the discovery sent from the source NRF to the target NRF."
    },
    "FiveG.Nrf.trackingAreasSuitTheTarget": {
-    "digest": "4fcdb0f376f9852238d9",
-    "match": false,
+    "digest": "48264074cd605690b029",
+    "match": true,
     "observable": true,
-    "why": "The NF type value for MB-SMF is MB_SMF, so the rule refuses an MB-SMF discovery with tai-list that the table allows."
+    "why": "tai-list may be included only for NEF, MB-SMF, AMF, NWDAF, DCCF or MFAF targets."
    },
    "FiveG.Nrf.typeInformationKeepsAllSlices": {
     "digest": "2e140dc929e2045031f3",
     "match": true,
     "observable": true,
-    "why": "NF type specific information keeps the full list of S-NSSAI information."
+    "why": "With snssais, the NF type specific information keeps the full list of S-NSSAI information."
    },
    "FiveG.Nrf.unknownSearchGets404": {
     "digest": "29c8dac612abd71ddca1",
     "match": true,
     "observable": true,
-    "why": "404 shall be returned for an unknown resource URI and when received from the upstream NRF."
+    "why": "404 shall be returned when the resource URI is not found, and when it is received from the upstream NRF."
    },
    "FiveG.Nrf.unneededFeaturesAreZero": {
     "digest": "85a6b6598b0e016b248e",
     "match": true,
     "observable": true,
-    "why": "An entry of required-features for a service with no required feature shall be \"0\"."
+    "why": "A service for which no feature is required is encoded as 0 in required-features."
    },
    "FiveG.Nrf.unroutableDiscoveryMayGet404": {
     "digest": "5e90003562120fab0044",
     "match": true,
     "observable": true,
-    "why": "404 may be sent when the NRF lacks information to forward or redirect the request."
+    "why": "The 404 may be sent when the NRF lacks information to forward or redirect the request to another NRF."
    },
    "FiveG.Nrf.unservedTaisAreListed": {
     "digest": "f79af95debbfee61aa8a",
     "match": true,
     "observable": true,
-    "why": "NOTE 28: the NRF should list in SearchResultInfo the TAIs not supported by the returned NFs."
+    "why": "NOTE 28: when only a subset of the TAIs is served, the NRF should list the unsupported TAIs in SearchResultInfo."
    },
    "FiveG.Nrf.unsupportedComplexQueryIsRejected": {
     "digest": "f2dfd8159c87c946dca8",
     "match": true,
     "observable": true,
-    "why": "An NRF without Complex query support rejects the request with INVALID_QUERY_PARAM and invalidParams naming complexQuery."
+    "why": "An NRF not supporting Complex query rejects it with INVALID_QUERY_PARAM naming complexQuery."
    },
    "FiveG.Nrf.unsupportedParameterIsNoError": {
     "digest": "11c688be11c60c9dcd5c",
     "match": true,
     "observable": true,
-    "why": "Unsupported query parameters are ignored, not rejected."
+    "why": "Unsupported parameters are ignored, so they are not reported as invalid."
    },
    "FiveG.Nrf.vendorFeaturesArePreferred": {
     "digest": "889d13566a76423b67a9",
     "match": true,
     "observable": true,
-    "why": "Profiles supporting the preferred vendor-specific features should be preferentially returned."
+    "why": "Profiles supporting the preferred vendor-specific features should be returned preferentially."
    },
    "FiveG.Nrf.vflClientsTogetherHaveTheFeatures": {
     "digest": "a0c7ad079f71021b68f3",
     "match": true,
     "observable": true,
-    "why": "With featureIds the NRF returns all matching profiles that together support the features, or none when no such set exists."
+    "why": "For featureIds the NRF returns all matching profiles that together support them, and none if no set does."
    },
    "FiveG.Nrf.visitedSmfNeedsOtherCriteria": {
     "digest": "f966612350a042b6086c",
     "match": true,
     "observable": true,
-    "why": "NOTE 15: the AMF shall use other query parameters together with vsmf/ismf-support-ind."
+    "why": "NOTE 15: the AMF shall use other query parameters together with vsmf-support-ind or ismf-support-ind."
    },
    "FiveG.Nrf.wantedPlmnIsNamed": {
     "digest": "2924f33e30501e9eee00",
     "match": true,
     "observable": true,
-    "why": "target-plmn-list shall be included for NF services of specific PLMN IDs in a PLMN with several PLMN IDs."
+    "why": "target-plmn-list shall be included when services of specific PLMN IDs of a PLMN with several PLMN IDs are looked for."
    },
    "FiveG.Sbi.crossPlmnFactorsAreThere": {
     "digest": "7252b6e3ee4da616565c",
     "match": true,
     "observable": true,
-    "why": "Discovery towards a different PLMN shall include target-plmn-list and requester-plmn-list, carried as discovery headers in delegated discovery."
+    "why": "Between PLMNs target-plmn-list and requester-plmn-list shall be included, also as discovery headers."
    },
    "FiveG.Sbi.snpnFactorsAreThere": {
     "digest": "5032b07f2fd48dd0cd5c",
     "match": true,
     "observable": true,
-    "why": "requester-snpn-list is included when an SNPN requester looks elsewhere, and target-snpn when a specific SNPN is targeted."
+    "why": "requester-snpn-list and target-snpn shall be included in the SNPN cases, also when carried as discovery headers."
    }
   },
-  "missing": [
-   "With area-session-id, the NRF shall return an MB-SMF currently serving both the MBS Session ID and the Area Session ID, or an empty response if none does.",
-   "tai-list may be included only if the target NF type is NEF, MB-SMF, AMF, NWDAF, DCCF or MFAF.",
-   "An SMF discovering CHFs for a PDU session shall set chf-supported-plmn as specified in TS 32.255.",
-   "NOTE 29: the NRF should return as many matching NF profiles or NF Instance IDs as possible.",
-   "The NRF shall use the order in preferences-precedence to prioritize the candidates that partially match the preferences.",
-   "When profiles match the query, the NRF shall return them, except where the clause asks for an empty response."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },

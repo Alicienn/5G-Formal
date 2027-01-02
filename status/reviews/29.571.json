@@ -1374,89 +1374,95 @@
     "digest": "49cc7af53ba540f85e87",
     "match": true,
     "observable": true,
-    "why": "AmfId is region (8 bits), set (10 bits), pointer (6 bits) in 24 bits, so its value is region*65536 + set*64 + pointer."
+    "why": "AMF ID is region (8 bits), set (10 bits), pointer (6 bits) as 24 bits in hexadecimal."
+   },
+   "FiveG.CommonData.dnnHasOneOfItsForms": {
+    "digest": "ee409d5468b6a8e6c496",
+    "match": true,
+    "observable": true,
+    "why": "Dnn must be a DNN Network Identifier or NI plus Operator Identifier."
    },
    "FiveG.CommonData.everyUuidIsAcceptedForAnInstance": {
     "digest": "5ad3120cbc28236bd98e",
     "match": true,
     "observable": true,
-    "why": "NOTE 3 says NFs shall be able to receive an NF Instance Id in any UUID format."
+    "why": "NOTE 3: NFs shall be able to receive an NF Instance Id in any UUID format."
    },
    "FiveG.CommonData.groupIdentityNamesItsService": {
     "digest": "2bbebad92676f4580c5a",
     "match": true,
     "observable": true,
-    "why": "In a GroupId, the GroupServiceId (the first, hexadecimal part) shall identify the service for which the IMSI-Group-Id is used."
+    "why": "GroupServiceId part of GroupId must identify the service."
    },
    "FiveG.CommonData.hexadecimalStringsWriteTheirNumber": {
     "digest": "2cbe97370caba034d177",
     "match": true,
     "observable": true,
-    "why": "AmfRegionId and AmfSetId encode their 8-bit and 10-bit numbers as hexadecimal characters, as the clause says."
+    "why": "AmfRegionId and AmfSetId are hexadecimal strings of their number."
    },
    "FiveG.CommonData.identityIsWrittenWithItsKind": {
     "digest": "52381e103c67d1f3b1dc",
     "match": true,
     "observable": true,
-    "why": "Supi, Gpsi and Pei carry the identity with the prefix of its kind (imsi-, nai-, gci-, gli-, msisdn-, extid-, imei-, imeisv-, mac-, eui-), as the clause and NOTE 1 require."
+    "why": "NOTE 1 and the formats require each identity to carry the prefix of its kind."
    },
    "FiveG.CommonData.identitySimpleValuesHaveTheirForm": {
     "digest": "7aebcb02cb136221b409",
     "match": true,
     "observable": true,
-    "why": "The identity types of Table 5.3.2-1 (Dnn, Gpsi, Supi, NfInstanceId as UUID v4, AmfId, GroupId, CagId, Imsi, RfspIndex 1..256 and so on) must have the form and pattern the table gives."
+    "why": "Forms match the patterns and prose of the table (UUID v4, hex lengths, AmfSetId 0-3, RfspIndex 1..256, GroupId, ExternalGroupId, Imsi...)."
    },
    "FiveG.CommonData.instanceShouldBeInLowerCase": {
     "digest": "5aebb9071a2963916f9c",
     "match": true,
     "observable": true,
-    "why": "The hexadecimal letters of an NfInstanceId should be written in lower case by the sender, a recommendation."
+    "why": "Sender should write the hexadecimal letters of an NF Instance Id in lower case."
    },
    "FiveG.CommonData.namesAreComparedWithoutCase": {
     "digest": "2e0f38a7558625d5d836",
     "match": true,
     "observable": true,
-    "why": "DNNs are handled as case-insensitive strings, and the receiver handles NfInstanceId case-insensitively."
+    "why": "DNNs and NF Instance Ids are handled as case-insensitive."
    },
    "FiveG.CommonData.nullMayStandForSimpleValues": {
     "digest": "790d431cbc6b90442a83",
     "match": true,
     "observable": true,
-    "why": "The Rm types of the clause are defined with nullable: true, so null is allowed in their place."
+    "why": "Rm types are nullable, so null may be sent for them."
    },
    "FiveG.CommonData.nullableSimpleValuesHaveTheirForm": {
     "digest": "770fe57234f5b35f197c",
     "match": true,
     "observable": true,
-    "why": "A value of an Rm type that is not null must have the form of its base type, since the type is 'defined in the same way'."
+    "why": "Nullable simple types take null or a value of their base type."
    },
    "FiveG.CommonData.numbersAreUnderstood": {
     "digest": "1f24ff5edd6b0aedb141",
     "match": true,
     "observable": true,
-    "why": "A receiver reads ENTIRE_PLMN in NsacSai as the NSACF serving the entire PLMN."
+    "why": "Receiver must read reserved and numbered values with their meaning."
    },
    "FiveG.CommonData.numbersSayWhatIsMeant": {
     "digest": "9b152a1f94985942dde0",
     "match": true,
     "observable": true,
-    "why": "NsacSai uses the reserved value ENTIRE_PLMN when the NSACF serves the entire PLMN."
+    "why": "Reserved value ENTIRE_PLMN (and GroupServiceId values) must be written for their meaning."
    },
    "FiveG.CommonData.simpleValuesSayWhatIsKnown": {
     "digest": "f6a5e60e865a82fbd9e9",
     "match": true,
     "observable": true,
-    "why": "Dnn, Imsi, CagId, RfspIndex, NfGroupId, MtcProviderInformation, ApplicationlayerId and NsacSai carry the data their descriptions say."
+    "why": "Simple values such as Dnn, CagId, RfspIndex must carry what they represent."
    },
    "FiveG.CommonData.supiFitsInAUri": {
     "digest": "e3c197645e90792af767",
     "match": true,
     "observable": true,
-    "why": "The clause says the Supi string shall only contain characters allowed by lower-with-hyphen, which TS 29.501 clause 5.1.1 defines as lowercase letters, digits and hyphens."
+    "why": "Text says the Supi string shall only contain lower-with-hyphen characters; the item reads this literally."
    }
   },
   "missing": [
-   "A Dnn must be either a DNN Network Identifier (not starting with rac, lac, sgsn or rnc, not ending in the label gprs, not '*', at most 63 octets) or a Network Identifier followed by a three-label Operator Identifier ending in gprs, as TS 23.003 clauses 9.1.1 and 9.1.2 define; the Dnn form only checks dot-separated labels."
+   "ApplicationlayerId shall have the format of the Application layer ID of TS 24.554 clause 11.3.4; no item checks it."
   ],
   "out": null,
   "failed": 0
@@ -5938,53 +5944,60 @@
  "5.4.4.97": {
   "text": "d9bedff58e012f36",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.CommonData.identifierNamesOneThing": {
+    "digest": "086e2d6cdc1dfde65f23",
+    "match": true,
+    "observable": true,
+    "why": "offloadIdentifier must uniquely identify the information within the PLMN."
+   },
    "FiveG.CommonData.networkFlagsAreUnderstood": {
     "digest": "dc0ed6e773470f25917b",
     "match": true,
     "observable": true,
-    "why": "Receivers read the flags with the meaning the tables give them, including the default true of allowedTraffic."
+    "why": "Receiver must read allowedTraffic with its table meaning, absent as true."
    },
    "FiveG.CommonData.networkFlagsSayWhatIsMeant": {
     "digest": "9fe8d3224bf571390eb1",
     "match": true,
     "observable": true,
-    "why": "Senders write the flag or the empty list that means what they want to say, e.g. allowedTraffic true or absent for allowed traffic, an empty commonValidTimePeriodList for no common period."
+    "why": "allowedTraffic true or absent means allowed, false means disallowed."
    },
    "FiveG.CommonData.optionalTrafficAttributesMayBeGiven": {
     "digest": "196e7ab46f4a55782060",
     "match": true,
     "observable": true,
-    "why": "Optional attributes such as allowedTraffic may be present or absent."
+    "why": "allowedTraffic is optional and may be given."
    },
    "FiveG.CommonData.trafficAttributesAgree": {
     "digest": "eb67ecb79af9e88caf76",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "NOTE 2 of 5.4.4.97 asks for at least one of offloadIdentifier and the six traffic lists."
+    "why": "Refuses a null LocalOffloadingManagementInfo, which Annex A (winning place for encoding) declares nullable; otherwise NOTE 2 is right."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Each attribute present carries what its description says it indicates."
+    "why": "Attributes must carry the ranges, FQDNs or identifier they stand for."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
     "digest": "d2c89404e082a78f749e",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "The traffic types, VplmnDlAmbr and LocalOffloadingManagementInfo included, are given their attributes, presence, cardinality and data types as the tables say."
+    "why": "Refuses null for LocalOffloadingManagementInfo although Annex A declares the type nullable."
    },
    "FiveG.CommonData.trafficValuesAreFollowed": {
     "digest": "b8b965b9ca1ea5cea1a5",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 of 5.4.4.97: with no traffic list, offloading is decided by the policy of the offload identifier."
+    "why": "NOTE 1: with no traffic list, offloading is decided by the policy of the offload identifier."
    }
   },
   "missing": [
-   "offloadIdentifier shall identify the Local Offloading Management Information uniquely within a PLMN, and no item objects when two different ones share an identifier."
+   "No accepted item requires at least one of offloadIdentifier and the traffic lists to be included in a non-null LocalOffloadingManagementInfo (NOTE 2).",
+   "No accepted item checks the types and 1..N cardinality of the attributes of LocalOffloadingManagementInfo."
   ],
   "out": null,
   "failed": 0
@@ -9338,30 +9351,34 @@
  "5.9.2": {
   "text": "27f7f8ff1524fc5e",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.CommonData.identifierNamesOneThing": {
+    "digest": "086e2d6cdc1dfde65f23",
+    "match": true,
+    "observable": true,
+    "why": "Area Session ID with the TMGI uniquely identifies the MBS session in the service area."
+   },
    "FiveG.CommonData.mbsSimpleValuesHaveTheirForm": {
     "digest": "4a33a01b7c88b57eb9c4",
     "match": true,
     "observable": true,
-    "why": "The value has the form of its simple type."
+    "why": "AreaSessionId and AreaSessionPolicyId Uint16, MbsFsaId six hex characters, IntendedServiceArea base64."
    },
    "FiveG.CommonData.serviceHexadecimalsWriteTheirNumber": {
     "digest": "39cbdddf2f9440cf6b19",
     "match": true,
     "observable": true,
-    "why": "The hexadecimal string writes its number with the most significant character first."
+    "why": "MbsFsaId is the hexadecimal of its number, most significant character first."
    },
    "FiveG.CommonData.serviceValuesSayWhatIsKnown": {
     "digest": "549bfc0402b67e9931e2",
     "match": true,
     "observable": true,
-    "why": "The simple type carries what its description says it represents."
+    "why": "Area session identifiers and intended service area must carry what they stand for."
    }
   },
-  "missing": [
-   "The Area Session ID together with the TMGI identifies the MBS session uniquely in an MBS service area, yet no item objects to the same Area Session ID given to two sessions of one TMGI in one area."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -10566,41 +10583,49 @@
  "5.11.2": {
   "text": "c7b7efd37ba4021f",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.CommonData.identifierNamesOneThing": {
+    "digest": "086e2d6cdc1dfde65f23",
+    "match": true,
+    "observable": true,
+    "why": "Session ID and Media ID must be unique in their IMS service area or session."
+   },
    "FiveG.CommonData.identitiesAreNotGivenTwice": {
     "digest": "846e702f59466ef7efc8",
     "match": true,
     "observable": true,
-    "why": "A new identifier is not one already given, as the table asks it to be unique."
+    "why": "Media ID uniquely identifies one media flow, so a new one must not reuse one given before."
    },
    "FiveG.CommonData.imsSimpleValuesHaveTheirForm": {
     "digest": "c3a746d4984f538368b4",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "The value has the form of its simple type, including the patterns of Fingerprint and TlsId."
+    "why": "MaxMessageSize is left without upper bound, while Annex A (winning place) sets maximum 64."
    },
    "FiveG.CommonData.nullMayStandForServiceData": {
     "digest": "944fdf686a064d5ce8f5",
     "match": true,
     "observable": true,
-    "why": "The nullable type may carry null."
+    "why": "MediaIdRm is nullable, so null may be sent."
    },
    "FiveG.CommonData.nullableServiceDataHaveTheirForm": {
     "digest": "f9320e525d311eeb9e0d",
     "match": true,
     "observable": true,
-    "why": "The nullable type is its base type or null."
+    "why": "MediaIdRm is MediaId or null."
    },
    "FiveG.CommonData.serviceValuesSayWhatIsKnown": {
     "digest": "549bfc0402b67e9931e2",
     "match": true,
     "observable": true,
-    "why": "The simple type carries what its description says it represents."
+    "why": "Fingerprint, MediaId, MaxMessageSize, SessionId (Call-ID) and TlsId must carry what they stand for."
    }
   },
   "missing": [
-   "A Session ID identifies the IMS session uniquely in an IMS service area, yet no item objects to one Session ID used for two IMS sessions there."
+   "No accepted item checks the Fingerprint pattern of RFC 8122.",
+   "No accepted item checks the TlsId pattern of 20 to 255 characters.",
+   "No accepted item checks that MaxMessageSize is an integer of at most 64 (Annex A)."
   ],
   "out": null,
   "failed": 0
@@ -10608,25 +10633,25 @@
  "5.11.3.1": {
   "text": "e6ff8ae4c8701a89",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
+    "digest": "46bafed57becd5edce40",
     "match": true,
     "observable": true,
-    "why": "The value is one of the enumeration values of the table."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -10636,25 +10661,25 @@
  "5.11.3.2": {
   "text": "795e9c366f2191f9",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
+    "digest": "46bafed57becd5edce40",
     "match": true,
     "observable": true,
-    "why": "The value is one of the enumeration values of the table."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -10664,25 +10689,25 @@
  "5.11.3.3": {
   "text": "d66c34836b874575",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
+    "digest": "46bafed57becd5edce40",
     "match": true,
     "observable": true,
-    "why": "The value is one of the enumeration values of the table."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -10692,25 +10717,25 @@
  "5.11.3.4": {
   "text": "01f83ea0fd8765a3",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
+    "digest": "46bafed57becd5edce40",
     "match": true,
     "observable": true,
-    "why": "The value is one of the enumeration values of the table."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -10720,25 +10745,25 @@
  "5.11.3.5": {
   "text": "8631f27d9b68d9f5",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
+    "digest": "46bafed57becd5edce40",
     "match": true,
     "observable": true,
-    "why": "The value is one of the enumeration values of the table."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -10748,25 +10773,25 @@
  "5.11.3.6": {
   "text": "1d1984807a1219b5",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
-    "match": false,
+    "digest": "46bafed57becd5edce40",
+    "match": true,
     "observable": true,
-    "why": "The NOTE of the clause says event types other than these five can be accepted, so a rule that rejects them is stronger than the text."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -10776,25 +10801,25 @@
  "5.11.3.7": {
   "text": "63954e1a301f9823",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
+    "digest": "46bafed57becd5edce40",
     "match": true,
     "observable": true,
-    "why": "The value is one of the enumeration values of the table."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -10804,25 +10829,25 @@
  "5.11.3.8": {
   "text": "06857b17e42befd5",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
+    "digest": "46bafed57becd5edce40",
     "match": true,
     "observable": true,
-    "why": "The value is one of the enumeration values of the table."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -10832,25 +10857,25 @@
  "5.11.3.9": {
   "text": "c0452b0a27833860",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
+    "digest": "46bafed57becd5edce40",
     "match": true,
     "observable": true,
-    "why": "The value is one of the enumeration values of the table."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -10860,25 +10885,25 @@
  "5.11.3.10": {
   "text": "37fb49a264c4b02f",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues": {
-    "digest": "a8774cd4bd9b00a05063",
+    "digest": "46bafed57becd5edce40",
     "match": true,
     "observable": true,
-    "why": "The value is one of the enumeration values of the table."
+    "why": "Enumeration value must be one of the table, with any non-empty string allowed only for ImsEvent as its NOTE permits."
    },
    "FiveG.CommonData.imsValuesAreUnderstood": {
     "digest": "afa72c193934919572bb",
     "match": true,
     "observable": true,
-    "why": "A value is read with the meaning that the table gives it."
+    "why": "Receiver must take the value to mean what the table says."
    },
    "FiveG.CommonData.imsValuesSayWhatIsMeant": {
     "digest": "88926aef37c30dee8f0b",
     "match": true,
     "observable": true,
-    "why": "A value written is the one whose meaning the table gives for what is meant."
+    "why": "Value written must be the one the table gives for the meaning intended."
    }
   },
   "missing": [],
@@ -11132,49 +11157,49 @@
  "5.11.4.8": {
   "text": "cdc72c4aef42def5",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.channelAndReportSettingsAreUnderstood": {
     "digest": "53edcc1dda2f2c24d27f",
     "match": true,
     "observable": true,
-    "why": "The settings are read as the table defines them, defaults included."
+    "why": "Receiver reads absent reportMode and the flags as tabled."
    },
    "FiveG.CommonData.channelAndReportSettingsSayWhatIsMeant": {
     "digest": "c86359b4502c37c2b723",
     "match": true,
     "observable": true,
-    "why": "The settings are written as the table defines them."
+    "why": "Absent reportMode means ON_EVENT_DETECTION; oneTimeReport and oneTimeNotification true or false/absent as tabled."
    },
    "FiveG.CommonData.expiryIsGivenWhenThePolicyAsks": {
     "digest": "175b03827482bb6248da",
     "match": true,
     "observable": true,
-    "why": "expiry is in the subscription response when operator policy makes the IMS AS include it."
+    "why": "expiry shall be in the subscription response when operator policy makes the IMS AS include one."
    },
    "FiveG.CommonData.expiryMayBeAskedFor": {
     "digest": "5f04f0448e943b5a4967",
     "match": true,
     "observable": true,
-    "why": "expiry may be included in an event subscription request."
+    "why": "expiry may be included in a subscription request."
    },
    "FiveG.CommonData.imsEventAttributesAgree": {
     "digest": "96e0e5da8fccdadf8ceb",
     "match": true,
     "observable": true,
-    "why": "The attributes respect the presence bonds of the table and its notes."
+    "why": "reportMode/oneTimeReport and maxNumOfReports/oneTimeReport exclusive; PERIODIC needs reportPeriod and maxNumOfReports or expiry."
    },
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "When present, each attribute carries what the table says it contains."
+    "why": "Attributes of ImsReportingOptions must carry what they stand for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
-    "digest": "5e6664f6467c63857284",
+    "digest": "119990d09f2814afe095",
     "match": true,
     "observable": true,
-    "why": "The object has its mandatory attributes, no attribute twice, each of the data type and cardinality of the table."
+    "why": "Attributes have the types of the table."
    },
    "FiveG.CommonData.oneReportMayBeAskedFor": {
     "digest": "4b8deef99bfbf1855256",
@@ -11186,31 +11211,31 @@
     "digest": "82b13fb61eed0413c424",
     "match": true,
     "observable": true,
-    "why": "oneTimeReport may be included only if an immediate report is requested."
+    "why": "oneTimeReport may be included only if an immediate report is requested, so it is barred otherwise."
    },
    "FiveG.CommonData.optionalImsEventAttributesMayBeGiven": {
     "digest": "0b5f9520fa3a641ba48e",
     "match": true,
     "observable": true,
-    "why": "The optional attributes of the table may be given."
+    "why": "Optional attributes may be given."
    },
    "FiveG.CommonData.presentStatusIsNoReport": {
     "digest": "9c6f7e3f96ff2adf173a",
     "match": true,
     "observable": true,
-    "why": "The present status is not counted as a report, and monitoring ceases at the expiry time."
+    "why": "Returned current status is not a report (NOTE 1) and monitoring ceases at expiry."
    },
    "FiveG.CommonData.reportingFollowsItsOptions": {
     "digest": "b71f900d95825914885c",
     "match": true,
     "observable": true,
-    "why": "Reports follow maxNumOfReports per UE, expiry and reportPeriod."
+    "why": "Per-UE counting for groups, end at maxNumOfReports or expiry, reportPeriod between periodic reports."
    },
    "FiveG.CommonData.subscriptionWithItsOnlyReportExpiresAtOnce": {
     "digest": "9dddf252c3602ee3e5b6",
     "match": true,
     "observable": true,
-    "why": "With maxNumOfReports 1 and a report in the response, expiry is an immediate timestamp."
+    "why": "With maxNumOfReports 1 and a report in the response, expiry must be an immediate timestamp."
    }
   },
   "missing": [],
@@ -11220,43 +11245,43 @@
  "5.11.4.9": {
   "text": "865d6eadee408df0",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.channelAndReportSettingsAreUnderstood": {
     "digest": "53edcc1dda2f2c24d27f",
     "match": true,
     "observable": true,
-    "why": "The settings are read as the table defines them, defaults included."
+    "why": "Receiver reads reqCurrentStatus as tabled."
    },
    "FiveG.CommonData.channelAndReportSettingsSayWhatIsMeant": {
     "digest": "c86359b4502c37c2b723",
     "match": true,
     "observable": true,
-    "why": "The settings are written as the table defines them."
+    "why": "reqCurrentStatus true asks for current status, false or absent does not."
    },
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "When present, each attribute carries what the table says it contains."
+    "why": "Attributes must carry what they stand for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
-    "digest": "5e6664f6467c63857284",
-    "match": false,
+    "digest": "119990d09f2814afe095",
+    "match": true,
     "observable": true,
-    "why": "imsEvent is of type ImsEvent, whose NOTE accepts event types beyond the listed ones, but the fit check rejects them."
+    "why": "imsEvent mandatory, others optional with their types; non-standard event types tolerated."
    },
    "FiveG.CommonData.optionalImsEventAttributesMayBeGiven": {
     "digest": "0b5f9520fa3a641ba48e",
     "match": true,
     "observable": true,
-    "why": "The optional attributes of the table may be given."
+    "why": "Optional attributes may be given."
    },
    "FiveG.CommonData.presentStatusIsNoReport": {
     "digest": "9c6f7e3f96ff2adf173a",
     "match": true,
     "observable": true,
-    "why": "The present status is not counted as a report, and monitoring ceases at the expiry time."
+    "why": "NOTE 1: the current status shall not be counted as a report."
    }
   },
   "missing": [],
@@ -11266,25 +11291,25 @@
  "5.11.4.10": {
   "text": "b7caf3645b9d8a3a",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "When present, each attribute carries what the table says it contains."
+    "why": "Attribute must carry what it stands for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
-    "digest": "5e6664f6467c63857284",
+    "digest": "119990d09f2814afe095",
     "match": true,
     "observable": true,
-    "why": "The object has its mandatory attributes, no attribute twice, each of the data type and cardinality of the table."
+    "why": "Attribute has its type."
    },
    "FiveG.CommonData.optionalImsEventAttributesMayBeGiven": {
     "digest": "0b5f9520fa3a641ba48e",
     "match": true,
     "observable": true,
-    "why": "The optional attributes of the table may be given."
+    "why": "imsTranspEventConfig is optional and may be given."
    }
   },
   "missing": [],
@@ -11294,31 +11319,31 @@
  "5.11.4.11": {
   "text": "e65e8726e1f958de",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.applicationFilterIsForItsEvents": {
     "digest": "fa0cfd21207943ca187b",
     "match": true,
     "observable": true,
-    "why": "appBindingInfo may be included only for the ADC events."
+    "why": "appBindingInfo may be included only for ADC events, so it is excluded for the others."
    },
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "When present, each attribute carries what the table says it contains."
+    "why": "Attributes must carry what they stand for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
-    "digest": "5e6664f6467c63857284",
+    "digest": "119990d09f2814afe095",
     "match": true,
     "observable": true,
-    "why": "The object has its mandatory attributes, no attribute twice, each of the data type and cardinality of the table."
+    "why": "callingId and calledId follow the SIP/TEL pattern; other attributes have their types."
    },
    "FiveG.CommonData.optionalImsEventAttributesMayBeGiven": {
     "digest": "0b5f9520fa3a641ba48e",
     "match": true,
     "observable": true,
-    "why": "The optional attributes of the table may be given."
+    "why": "Optional attributes may be given."
    }
   },
   "missing": [],
@@ -11328,59 +11353,61 @@
  "5.11.4.12": {
   "text": "34dc926926d8454d",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEventAttributesAgree": {
     "digest": "96e0e5da8fccdadf8ceb",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "The attributes respect the presence bonds of the table and its notes."
+    "why": "Accepts the event under the name imsevent alone, while Annex A, which wins on encoding, requires imsEvent."
    },
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "When present, each attribute carries what the table says it contains."
+    "why": "Attributes must carry what they stand for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
-    "digest": "5e6664f6467c63857284",
-    "match": false,
+    "digest": "119990d09f2814afe095",
+    "match": true,
     "observable": true,
-    "why": "imsevent is of type ImsEvent, whose NOTE accepts event types beyond the listed ones, but the fit check rejects them."
+    "why": "Attributes have their types; presence of the event is left to other rules."
    },
    "FiveG.CommonData.optionalImsEventAttributesMayBeGiven": {
     "digest": "0b5f9520fa3a641ba48e",
     "match": true,
     "observable": true,
-    "why": "The optional attributes of the table may be given."
+    "why": "Optional attributes may be given."
    }
   },
-  "missing": [],
+  "missing": [
+   "No accepted item requires the mandatory event attribute, named imsEvent in Annex A, to be present."
+  ],
   "out": null,
   "failed": 0
  },
  "5.11.4.13": {
   "text": "a23edbfa5ca258df",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "When present, each attribute carries what the table says it contains."
+    "why": "Attributes must carry what they stand for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
-    "digest": "5e6664f6467c63857284",
+    "digest": "119990d09f2814afe095",
     "match": true,
     "observable": true,
-    "why": "The object has its mandatory attributes, no attribute twice, each of the data type and cardinality of the table."
+    "why": "Attributes have their types."
    },
    "FiveG.CommonData.optionalImsEventAttributesMayBeGiven": {
     "digest": "0b5f9520fa3a641ba48e",
     "match": true,
     "observable": true,
-    "why": "The optional attributes of the table may be given."
+    "why": "Optional attributes may be given."
    }
   },
   "missing": [],
@@ -11390,25 +11417,25 @@
  "5.11.4.14": {
   "text": "936a6598b6ac7d09",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEventAttributesAgree": {
     "digest": "96e0e5da8fccdadf8ceb",
     "match": true,
     "observable": true,
-    "why": "The attributes respect the presence bonds of the table and its notes."
+    "why": "callingId shall be contained when the status is ADC_IWK_ESTABLISHED."
    },
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "When present, each attribute carries what the table says it contains."
+    "why": "Attributes must carry what they stand for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
-    "digest": "5e6664f6467c63857284",
+    "digest": "119990d09f2814afe095",
     "match": true,
     "observable": true,
-    "why": "The object has its mandatory attributes, no attribute twice, each of the data type and cardinality of the table."
+    "why": "adcStatus mandatory and callingId in the SIP/TEL pattern."
    }
   },
   "missing": [],
@@ -11418,19 +11445,19 @@
  "5.11.4.15": {
   "text": "f91ede4769e5a569",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "When present, each attribute carries what the table says it contains."
+    "why": "Attribute must carry what it stands for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
-    "digest": "5e6664f6467c63857284",
+    "digest": "119990d09f2814afe095",
     "match": true,
     "observable": true,
-    "why": "The object has its mandatory attributes, no attribute twice, each of the data type and cardinality of the table."
+    "why": "bdcStatus mandatory with its type."
    }
   },
   "missing": [],

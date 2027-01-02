@@ -4178,11 +4178,32 @@
   "failed": 0
  },
  "9.3.1.1": {
-  "text": "",
-  "reader": "",
-  "date": "2027-01-01",
-  "rules": {},
-  "missing": [],
+  "text": "e062d2e60f98a5c3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.F1ap.messageTypeIeComposition": {
+    "digest": "8cc0037f9deebea8b2bd",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.messageTypeIeInEveryMessage": {
+    "digest": "5a95ee475a9806fd98e5",
+    "match": false,
+    "observable": true,
+    "why": "The disjunction of name not empty or type not none is nearly always true, so it does not demand that Message Type be present."
+   },
+   "FiveG.F1ap.messageTypeIeTellsWhichMessage": {
+    "digest": "41fce748a084e8202a12",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   }
+  },
+  "missing": [
+   "The Message Type IE must be present in every F1AP message."
+  ],
   "out": null,
   "failed": 1
  },
@@ -5515,30 +5536,34 @@
  "9.3.1.53": {
   "text": "01c940394c40cf71",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.averagingWindowHasADefault": {
+    "digest": "07a9288c2b8cf4257bf4",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.averagingWindowIeComposition": {
     "digest": "1106e286e112562d1db4",
     "match": true,
     "observable": true,
-    "why": "The table agrees with the clause in presence, types, ranges, list bounds and assigned criticalities, and all checks are joined with 'and'."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.averagingWindowIeSaysWhatIsSo": {
     "digest": "76f3bd5db1d87cf61f3b",
     "match": true,
     "observable": true,
-    "why": "The meanings restate the description and semantics of the clause, without adding or dropping anything."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.averagingWindowIeUse": {
     "digest": "26bd92707ea093ef3b68",
     "match": true,
     "observable": true,
-    "why": "The receiver duties (ignore, use, or not interpret the IE) are those the semantics state."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item states that the Averaging Window has the default value 2000 ms, which applies when the IE is not given."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -6467,30 +6492,34 @@
  "9.3.1.171": {
   "text": "48421e733fbdedda",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.symbolIndexOnlyForRscp": {
+    "digest": "3aa5d8cf883a50c7642f",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.timeStampIeComposition": {
     "digest": "5c95d93cf90148f40722",
     "match": true,
     "observable": true,
-    "why": "The table it checks gives the names, presences, ranges, values and assigned criticalities of the clause (ASN.1 consulted where the tabular text differs), all required together."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.timeStampIeSaysWhatIsSo": {
     "digest": "0e7a3ec7820987a19be3",
     "match": true,
     "observable": true,
-    "why": "The meanings it checks restate the clause's description and semantics column without adding or dropping conditions."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.timeStampIeUse": {
     "digest": "84774186d15803c89bad",
     "match": true,
     "observable": true,
-    "why": "Symbol Index applies to UL RSCP measurements only, and the rule has the receiver not apply it to other measurements."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "Symbol Index applies to UL RSCP measurements only, and no item objects when the sender includes it in the Time Stamp of another measurement."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -7011,24 +7040,28 @@
  "9.3.1.194": {
   "text": "827283047960e2b8",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.hyperSfnOnlyForTheLongestPeriod": {
+    "digest": "d75bde9e2f1975652df9",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.positioningSrsResourceIeComposition": {
     "digest": "fea51523ab59fc5c5210",
     "match": true,
     "observable": true,
-    "why": "The table it checks gives the names, presences, ranges, values and assigned criticalities of the clause (ASN.1 consulted where the tabular text differs), all required together."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.positioningSrsResourceIeSaysWhatIsSo": {
     "digest": "fb61dfaba6f2508894b9",
     "match": true,
     "observable": true,
-    "why": "The meanings it checks restate the clause's description and semantics column without adding or dropping conditions."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "SRS PosPeriodicConfigHyperSFN Index speaks only for the periodicity of 20480 ms, and no item objects when it is sent with another periodicity."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -7101,54 +7134,62 @@
  "9.3.1.198": {
   "text": "7e92a8d48b5ac3fa",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.F1ap.nrPrsBeamInformationIeComposition": {
     "digest": "55c3ad581f1d0bffbb08",
     "match": true,
     "observable": true,
-    "why": "The table it checks gives the names, presences, ranges, values and assigned criticalities of the clause (ASN.1 consulted where the tabular text differs), all required together."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.nrPrsBeamInformationIeSaysWhatIsSo": {
     "digest": "d24600520e83d5cfc933",
     "match": true,
     "observable": true,
-    "why": "The meanings it checks restate the clause's description and semantics column without adding or dropping conditions."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.oneTranslationInThisVersion": {
+    "digest": "72577d2cf7a3ceac2b38",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "The current version supports only one LCS to GCS Translation, and no item objects when the list carries two or three."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "9.3.1.199": {
   "text": "a1d1e3d0c74cb923",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.F1ap.eCidMeasurementResultIeComposition": {
     "digest": "0f15fd3ea0704cb309f8",
     "match": true,
     "observable": true,
-    "why": "The table it checks gives the names, presences, ranges, values and assigned criticalities of the clause (ASN.1 consulted where the tabular text differs), all required together."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.eCidMeasurementResultIeSaysWhatIsSo": {
     "digest": "8eca7afd6ea45af2a0c9",
     "match": true,
     "observable": true,
-    "why": "The meanings it checks restate the clause's description and semantics column without adding or dropping conditions."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.eCidMeasurementResultIeUse": {
     "digest": "5492e088dea2db4b0990",
     "match": true,
     "observable": true,
-    "why": "Geographical Coordinates is not applicable to per-TRP measurements, and the rule has the receiving gNB-CU not apply it there."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.noAntennaPlaceForResultsPerTrp": {
+    "digest": "7b56c22d8675425eadc0",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "Geographical Coordinates is not applicable for per-TRP measurements, and no item objects when the gNB-DU includes it with per-TRP measurement results."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -8183,25 +8224,25 @@
  "9.3.1.89": {
   "text": "fb451678c38d645f",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.F1ap.intendedTddDlUlConfigurationIeComposition": {
-    "digest": "0f692409a233b7e2a884",
-    "match": false,
+    "digest": "3794ea1385d3a8a3942a",
+    "match": true,
     "observable": true,
-    "why": "The table lists the NR SCS value as 'scs 480', but the ASN.1, which wins, and the semantics column of the clause have scs480, so a correct scs480 would be refused as invalid."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.intendedTddDlUlConfigurationIeContentAsSaid": {
     "digest": "e595d051f049faa66dba",
     "match": true,
     "observable": true,
-    "why": "The content restriction is the one the clause states, under the same condition."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.intendedTddDlUlConfigurationIeSaysWhatIsSo": {
-    "digest": "13284c199587defdd3d7",
-    "match": false,
+    "digest": "90bc0872c4240693aede",
+    "match": true,
     "observable": true,
-    "why": "The meaning for 480 kHz is tied to the word 'scs 480', which never matches the value scs480 of the ASN.1, so this case of the semantics is never checked."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
   "missing": [],
@@ -8355,30 +8396,34 @@
  "9.3.1.96": {
   "text": "026235fc28bb1855",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.F1ap.ipToLayer2TrafficMappingInformationListIeComposition": {
     "digest": "1b8733516cec99f6eab5",
     "match": true,
     "observable": true,
-    "why": "The table matches the clause (with the ASN.1 where it overrules it) and all four checks are required together."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.ipToLayer2TrafficMappingInformationListIeIesDiscouraged": {
     "digest": "1095bff377c1c3c434df",
     "match": true,
     "observable": true,
-    "why": "The clause recommends that in UE-associated signalling the BH Information carry nothing but the BAP Routing ID, and the item objects to the other IEs there."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.ipToLayer2TrafficMappingInformationListIeSaysWhatIsSo": {
     "digest": "ff4809c4655ca9f2a004",
     "match": true,
     "observable": true,
-    "why": "The meanings restate the semantics of the clause without adding or dropping anything."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.ueMappingGivesTheBapRoutingId": {
+    "digest": "c67d1c9275189ba29e27",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "In UE-associated F1AP signalling the BH Information IE should contain the BAP Routing ID IE, and no item asks for it to be there."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -9433,31 +9478,31 @@
  "9.3.1.140": {
   "text": "5e357f82f946464b",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.F1ap.nrPrachConfigurationListIeComposition": {
-    "digest": "d2abe67b62da0e65ff00",
-    "match": false,
+    "digest": "9bf6c1b6c0c1af65c1f5",
+    "match": true,
     "observable": true,
-    "why": "The table lists the NR SCS value as 'scs 480', but the ASN.1 type NRSCS, which wins, has scs480, so a correct scs480 would be refused as invalid."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.nrPrachConfigurationListIeIesWhenCalled": {
     "digest": "e24bdb9eedbd2617b0a8",
     "match": true,
     "observable": true,
-    "why": "The clause requires the IE in the case the condition describes, and the item objects when it is then absent."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.nrPrachConfigurationListIeSaysWhatIsAllowed": {
     "digest": "e167b553bc38535a27d8",
     "match": true,
     "observable": true,
-    "why": "The option is the one the clause allows with can or may."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.nrPrachConfigurationListIeSaysWhatIsSo": {
-    "digest": "01a96af56805e98e2841",
-    "match": false,
+    "digest": "7e700e0eb31bc8f76283",
+    "match": true,
     "observable": true,
-    "why": "The meaning for 480 kHz is tied to the word 'scs 480', which never matches the value scs480 of the ASN.1 type NRSCS, so this case is never checked."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
   "missing": [],
@@ -9761,24 +9806,28 @@
  "9.3.1.232": {
   "text": "5fc751035a6e55b1",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
-   "FiveG.F1ap.pdcMeasurementResultIeComposition": {
-    "digest": "4ef21700ca9c162417fb",
+   "FiveG.F1ap.onePdcResultInThisRelease": {
+    "digest": "ab8d93953242ee01bd2c",
     "match": true,
     "observable": true,
-    "why": "The table definition matches the rows, presences, ranges, values and criticalities of 9.3.1.232 (root values of extensible types), all checked together."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.pdcMeasurementResultIeComposition": {
+    "digest": "b0cc60b9960672baa722",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.pdcMeasurementResultIeSaysWhatIsSo": {
-    "digest": "df393e6453c35e734c0d",
-    "match": false,
+    "digest": "c91e330bec143e4d573c",
+    "match": true,
     "observable": true,
-    "why": "The clause gives the unit of NR PDC Timing Advance only as '[64*] ns'; the item adds a unit of 64 Tc that the text does not state."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "The range bound note says at most 1 PDC Measured Results Item in this release, and no item rejects a list with more than one item (the table allows 16)."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -12733,30 +12782,34 @@
  "9.3.1.360": {
   "text": "e8961bac718f979e",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.csiRsReleaseListIsNotSent": {
+    "digest": "e6933d978fa6866477f0",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.csiRsResourceConfigurationIeComposition": {
     "digest": "28c757c31cc381b413f8",
     "match": true,
     "observable": true,
-    "why": "The table definition matches the clause's table (presence, ranges, values, criticality, with the ASN.1 deciding where it overrules the table) and all four checks are required together."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.csiRsResourceConfigurationIeSaysWhatIsSo": {
     "digest": "efc3fd17d5099d4c67ba",
     "match": true,
     "observable": true,
-    "why": "The meanings restate the IE description and the semantics column faithfully, for the sender of the IE."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.csiRsResourceConfigurationIeUse": {
     "digest": "172f6a457393f8231a9a",
     "match": true,
     "observable": true,
-    "why": "The receiver duty matches the 'only applies' / 'not applicable' / 'ignored' / 'not used' wording of the semantics column."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item objects when the gNB-DU sends the CSI-RS Resource Configuration To Release List IE, which the table says is not used in this version of the specification."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -13505,36 +13558,40 @@
     "digest": "b15e74878523cbae524e",
     "match": true,
     "observable": true,
-    "why": "One item per UE association, in the received order, unknown ones included, empty ones omissible, with the received F1AP IDs echoed."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.omitsEmptyConnections": {
     "digest": "0d59ff2237c7c00aae8a",
     "match": true,
     "observable": true,
-    "why": "Empty items received in the RESET may be left out of the RESET ACKNOWLEDGE."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.resetAbortsAtItsSenderToo": {
+    "digest": "b92887f58a6b5aa96b9b",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resetHandling": {
     "digest": "b8b1d775f0c3719e08dc",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU releases F1 and radio resources and the contexts, acknowledges only after the release, uses the IDs of the list and aborts other procedures."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resetHandlingAllowed": {
     "digest": "87c6296d4cee76204189",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU may acknowledge once F1 resources and IDs are released without waiting for the radio resources."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resetOccasions": {
     "digest": "d8c947f6e65fb5421c68",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU must send RESET when its own failure has lost transaction references."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "The abortion of other ongoing procedures for the UE associations concerned applies on the interface as a whole, but no item checks it at the gNB-CU that sent the RESET."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -13547,30 +13604,34 @@
     "digest": "b15e74878523cbae524e",
     "match": true,
     "observable": true,
-    "why": "Same ordered, complete acknowledgement of the connection list for a RESET from the gNB-DU."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.omitsEmptyConnections": {
     "digest": "0d59ff2237c7c00aae8a",
     "match": true,
     "observable": true,
-    "why": "Empty items received in the RESET may be omitted in the acknowledgement."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.resetAbortsAtItsSenderToo": {
+    "digest": "b92887f58a6b5aa96b9b",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resetHandlingFromDu": {
     "digest": "b26aedb2939dbc5aad73",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU releases the F1 resources and F1AP IDs, acknowledges only after that, uses the IDs of the list and aborts other procedures."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resetOccasionsFromDu": {
     "digest": "421cbf004e04378f8e95",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU must send RESET when its own failure has lost transaction references."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "The abortion of other ongoing procedures for the UE associations concerned applies on the interface as a whole, but no item checks it at the gNB-DU that sent the RESET."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -13583,16 +13644,18 @@
     "digest": "ada7e1fc0931a08f6005",
     "match": true,
     "observable": true,
-    "why": "Without an error in UE (or MBS) associated signalling, the ERROR INDICATION carries no UE (or MBS) F1AP IDs."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.errorIndicationOccasionsInGeneral": {
-    "digest": "75bf2a9785f74a43d81a",
-    "match": false,
+    "digest": "d14f88c8908446094b8b",
+    "match": true,
     "observable": true,
-    "why": "It makes an ERROR INDICATION mandatory for every detected error a failure message cannot report, while the clause only gives the purpose and clause 10 (via TS 38.413) also has errors that are ignored without any report."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [],
+  "missing": [
+   "When the erroneous message used UE-associated signalling, the ERROR INDICATION must also use UE-associated signalling and carry the UE F1AP IDs; likewise MBS-associated signalling with the MBS F1AP IDs."
+  ],
   "out": null,
   "failed": 0
  },
@@ -13667,72 +13730,78 @@
     "digest": "41f6a8d914e7ee120ff6",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU answers when it accepts, stores the data, ignores the gNB-DU Name beside the extended one and applies every shall of the request side."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupRequestHandlingAdvised": {
     "digest": "d9f2d4b6c76dbb319738",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU should use the Cell Direction IE to know whether the cell is UL or DL only."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupRequestHandlingAllowed": {
     "digest": "24f937172b32777a263b",
     "match": true,
     "observable": true,
-    "why": "The may clauses for the gNB-CU: names, RANAC, MBS FSA, TDD merge, PRACH storage and forwarding, RedCap, eRedCap, emergency barring exemption."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupRequestIncludes": {
     "digest": "336039c2fcbec5079efc",
     "match": true,
     "observable": true,
-    "why": "gNB-DU System Information and TAI Slice Support List for NG-RAN, Latest RRC Version Enhanced, and Root Sequence Index in a present L139 Info."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupRequestMayInclude": {
     "digest": "dff6e004ecc0d1cb8624",
     "match": true,
     "observable": true,
-    "why": "For NG-RAN the gNB-DU may include the RAN Area Code and the Supported MBS FSA ID List."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupRequestPasses": {
     "digest": "7ff4a1ad94ec18f8c667",
     "match": true,
     "observable": true,
-    "why": "F1 SETUP REQUEST goes from the gNB-DU to the gNB-CU."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupResponseHandling": {
     "digest": "1babdff87e860eaacdb5",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU stores the data, activates the cells, sets the PCI, applies IAB STC Info, broadcasts only the available PLMNs/SNPNs and handles the IAB and NCGI IEs."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupResponseHandlingAllowed": {
     "digest": "eb1a2cb09cdd4c68ffc8",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU may exchange other F1 messages afterwards and may use the gNB-CU Name or Extended gNB-CU Name."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupResponseIncludes": {
     "digest": "45f132a77469fd2644e2",
     "match": true,
     "observable": true,
-    "why": "gNB-CU System Information for NG-RAN, no Extended Available PLMN List alone, Latest RRC Version Enhanced, BAP Address towards an IAB-donor-DU if supported."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupResponseMayInclude": {
     "digest": "ddc97d0117443b478890",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU may include Cells to be Activated List and, for NG-RAN, the Available PLMN, Extended Available PLMN and SNPN lists."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupResponseTells": {
     "digest": "7bf4e418af2f46fe9857",
     "match": true,
     "observable": true,
-    "why": "Each NR CGI of the Cells to be Activated List is a cell the gNB-CU asks the gNB-DU to activate."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.iesForOneCaseStayOut": {
+    "digest": "a18af729222df233851d",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
   "missing": [
-   "No item objects when the gNB-DU includes the RAN Area Code or the Supported MBS FSA ID List in the F1 SETUP REQUEST outside NG-RAN, which the text allows only for NG-RAN.",
-   "No item objects when the gNB-CU includes the Available PLMN List, Extended Available PLMN List or Available SNPN ID List in the F1 SETUP RESPONSE outside NG-RAN, which the text allows only for NG-RAN."
+   "No item objects to other F1AP messages being exchanged before the F1 Setup procedure has completed.",
+   "The gNB-CU's permission to exchange other F1AP messages once the F1 Setup procedure has completed is not stated, only the gNB-DU's."
   ],
   "out": null,
   "failed": 0
@@ -13746,25 +13815,25 @@
     "digest": "7a8a61cced469c27d640",
     "match": true,
     "observable": true,
-    "why": "With a Time To Wait, the gNB-DU must not start F1 Setup again towards that gNB-CU before the time has passed."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupFailureTellsUnsuccessfully": {
-    "digest": "c8070289a9f9068521ba",
-    "match": false,
+    "digest": "7f07924cbac6c49b5569",
+    "match": true,
     "observable": true,
-    "why": "The text says the gNB-CU should respond with an appropriate cause value, but the item makes the cause a must."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupRequestHandlingAdvisedUnsuccessfully": {
     "digest": "a724a5a7da45592cd4d7",
     "match": true,
     "observable": true,
-    "why": "When it cannot accept the setup, the gNB-CU should answer with F1 SETUP FAILURE."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1SetupRequestHandlingUnsuccessfully": {
     "digest": "265e5a54cf5280034f3b",
     "match": true,
     "observable": true,
-    "why": "When the gNB-CU can accept the setup it must not answer with F1 SETUP FAILURE, since it then answers with F1 SETUP RESPONSE."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
   "missing": [],
@@ -13802,71 +13871,85 @@
     "digest": "873340adc2e1257bf0dc",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU stores the data, activates, updates or deactivates cells, overwrites PLMN/SNPN lists and handles the IAB-related IEs."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdateAcknowledgeHandlingAllowed": {
     "digest": "0c555c49b0597137a627",
     "match": true,
     "observable": true,
-    "why": "With Cells for SON in the acknowledgement the gNB-DU may store it and adjust the PRACH configurations."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdateAcknowledgeIncludes": {
     "digest": "abafbde7c4f70a7963c4",
     "match": true,
     "observable": true,
-    "why": "For NG-RAN the gNB-CU includes gNB-CU System Information in the acknowledgement."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdateAcknowledgeTells": {
     "digest": "6ac1bb63ebaee8dab63a",
     "match": true,
     "observable": true,
-    "why": "The SIB type to Be Updated List holds the full list of SIBs to be broadcast."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdateHandling": {
     "digest": "b755a2b1942cf0891dc8",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "The gNB-CU acknowledges a successful update, keeps absent data, stores the new data and applies every shall on cells, RANAC, MBS FSA, TNL removal, names and coverage IEs."
+    "why": "It restricts the Future Coverage Modification duty to the case where not some-but-not-all are cancelled, weaker than the clause's unconditional duty to take it into account for CCO."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdateHandlingAdvised": {
     "digest": "37a1769fc4b9b6fa6daa",
     "match": true,
     "observable": true,
-    "why": "The should clauses for the gNB-CU: Dedicated SI Delivery Needed UE List and Cell Direction."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdateHandlingAllowed": {
     "digest": "95f3dc2cb8657bb43fa5",
     "match": true,
     "observable": true,
-    "why": "The may clauses for the gNB-CU: TDD merge, PRACH, RedCap, eRedCap, emergency exemption, energy saving cause and names."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdateIncludes": {
     "digest": "4e2928fe7c2b9e9bccdc",
     "match": true,
     "observable": true,
-    "why": "gNB-DU System Information for added cells in NG-RAN, and Root Sequence Index in any present L139 Info."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdateMayInclude": {
     "digest": "ecaf1c470a3f078cb503",
     "match": true,
     "observable": true,
-    "why": "For NG-RAN the gNB-DU may include the RAN Area Code and Supported MBS FSA ID List."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdatePasses": {
     "digest": "eab0b7e444c33dff3492",
     "match": true,
     "observable": true,
-    "why": "GNB-DU CONFIGURATION UPDATE goes from the gNB-DU to the gNB-CU."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuConfigurationUpdateTells": {
     "digest": "8d048e91baefb69f8777",
     "match": true,
     "observable": true,
-    "why": "The update carries data the gNB-DU has just taken into operational use."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.iesForOneCaseStayOut": {
+    "digest": "a18af729222df233851d",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
   "missing": [
-   "No item objects when the gNB-DU includes the RAN Area Code or the Supported MBS FSA ID List in the GNB-DU CONFIGURATION UPDATE outside NG-RAN, which the text allows only for NG-RAN."
+   "The gNB-CU sends GNB-DU CONFIGURATION UPDATE ACKNOWLEDGE only after successfully updating the configuration.",
+   "For IEs absent from the update, the gNB-CU keeps the configuration data it already has; the updated data is stored.",
+   "The gNB-CU adds, modifies and deletes the served cells as listed, and on modification stores or replaces the gNB-DU System Information.",
+   "Cells are updated per the Cells Status List (TS 38.401), and Switching Off Ongoing is ignored when the cell is Out-of-Service.",
+   "RANAC and the MBS FSA ID list are stored or replaced; an absent Cell Direction means bi-directional.",
+   "Intended TDD DL-UL Configuration is used for cross-link interference and NR-DC and stays valid until updated; Aggressor and Victim gNB Set IDs, Transport Layer Address Info for IPSec, SFN offset, TAI NSAG, Mobile IAB-MT user location, XR broadcast and on-demand SIB1 Provision or Stop provision are each taken into account.",
+   "TNL associations listed for removal are removed, following the rules with and without the gNB-CU address and port number.",
+   "Coverage Modification Notification is taken into account, gNB-DU Name is ignored when Extended gNB-DU Name is present, and RRC Terminating IAB-Donor Related Info is used for BAP address assignment and IAB transport migration.",
+   "Future Coverage Modification Notification must, if supported, be taken into account for CCO in every case, and a notification cancelling all modifications is treated as a cancellation."
   ],
   "out": null,
   "failed": 0
@@ -14154,18 +14237,22 @@
     "digest": "a59a538ff036e4396d00",
     "match": true,
     "observable": true,
-    "why": "F1 Removal messages carry no UE or MBS F1AP IDs."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1RemovalResponseHandlingInGeneral": {
     "digest": "7015bc2a72e69c428e14",
     "match": true,
     "observable": true,
-    "why": "After a successful removal the node erases its application level configuration data."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.removalErasesAtTheOtherNodeToo": {
+    "digest": "3995198a3cf47d848e69",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "The node that answers with F1 REMOVAL RESPONSE must also erase its application level configuration data; the items only check the node that receives the response."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -14178,23 +14265,29 @@
     "digest": "edf540476d03f3cde6be",
     "match": true,
     "observable": true,
-    "why": "The receiving node answers with F1 REMOVAL RESPONSE when it accepts, and not when it cannot."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1RemovalRequestHandlingAllowed": {
     "digest": "2bbfdea8632bdf311889",
     "match": true,
     "observable": true,
-    "why": "The answering node may remove the resources once the other node has the F1 REMOVAL RESPONSE."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.f1RemovalResponseHandlingAllowed": {
     "digest": "ae4d390a7e69f4a74a09",
     "match": true,
     "observable": true,
-    "why": "After the F1 REMOVAL RESPONSE the initiating node may remove the TNL association and the resources."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.removalWaitsForItsResponse": {
+    "digest": "4353c71a3e058e889fab",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
   "missing": [
-   "No item objects when the initiating node removes the TNL association or the resources of the interface instance before it has received the F1 REMOVAL RESPONSE."
+   "No item objects to the receiving node removing the interface resources before the response exchange, although the clause allows removal only after it."
   ],
   "out": null,
   "failed": 0
@@ -14249,16 +14342,16 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.F1ap.networkAccessRateReductionHandlingAdvised": {
-    "digest": "95f1cede0d95e8c8d824",
-    "match": false,
+    "digest": "919df9e7af119063870b",
+    "match": true,
     "observable": true,
-    "why": "The NID row uses the path UAC Assistance Information > NID, but NID sits in each UAC PLMN Item of the UAC PLMN List (9.3.1.83), so that should can never apply."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.networkAccessRateReductionPasses": {
     "digest": "f10306dfe8cf012f9ded",
     "match": true,
     "observable": true,
-    "why": "The message goes from the gNB-CU to the gNB-DU."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
   "missing": [],
@@ -14286,52 +14379,56 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.iesForOneCaseStayOut": {
+    "digest": "a18af729222df233851d",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.resourceStatusRequestHandling": {
     "digest": "c023f7dec5711ed605ec",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU starts, stops or adds as asked, ignores known cells, answers only when it can, takes the periodicity and otherwise reports once."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resourceStatusRequestIncludes": {
     "digest": "f078bcc9af32469ba984",
     "match": true,
     "observable": true,
-    "why": "Cell To Report List when starting cell specific measurements and when adding cells."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resourceStatusRequestPasses": {
     "digest": "6498599af36072416691",
     "match": true,
     "observable": true,
-    "why": "The request goes from the gNB-CU to the gNB-DU."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resourceStatusUpdateHandling": {
     "digest": "6845be5f3320662b4352",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU weights the Capacity Value with the Cell Capacity Class Value."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resourceStatusUpdateIncludes": {
     "digest": "ad5f55647021ca740a49",
     "match": true,
     "observable": true,
-    "why": "Each measurement IE whose Report Characteristics bit is 1, with the SSB area and slice lists in the required cases."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resourceStatusUpdateMayInclude": {
     "digest": "034fa2028e381ba3578a",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU may include MIMO PRB usage for a cell that supports MIMO."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.resourceStatusUpdateTells": {
     "digest": "5d72878ad1d38ecb1128",
     "match": true,
     "observable": true,
-    "why": "The SSB area, slice and capacity lists hold the areas and slices the text requires in each case."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item objects when a RESOURCE STATUS UPDATE carries a measurement (Radio Resource Status, TNL Capacity Indicator, Composite Available Capacity Group, Hardware Load Indicator, Number of Active UEs, NR-U Channel List, Energy Cost) whose bit in the Report Characteristics of the request is 0."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -16252,36 +16349,44 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
-   "FiveG.F1ap.ueContextSetupFailureHandlingAdvisedUnsuccessfully": {
-    "digest": "4fbf98d0f5e7bd008cf9",
-    "match": false,
+   "FiveG.F1ap.emptyPotentialListMeansNone": {
+    "digest": "7a6931efa889fa1c73f8",
+    "match": true,
     "observable": true,
-    "why": "The second row never applies, because .inside yields no verdict on a Potential SpCell List that has no items, so the advice to assume that none of the candidate cells is acceptable is never checked."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.failureIsSentInItsCase": {
+    "digest": "585ae9ec142389d919aa",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.ueContextSetupFailureHandlingAdvisedUnsuccessfully": {
+    "digest": "a2f6595b9a40cf8160df",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.ueContextSetupFailureIncludesUnsuccessfully": {
     "digest": "2e9887949fe933915ad0",
     "match": true,
     "observable": true,
-    "why": "Requested Target Cell ID is included when the request held Conditional Inter-DU Mobility Information or the LTM Indicator, and Potential SpCell List if supported when the Candidate SpCell List was sent and the SpCell ID cannot be accepted."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.ueContextSetupFailureTellsUnsuccessfully": {
     "digest": "4f3f6a8a0f409dd3da51",
     "match": true,
     "observable": true,
-    "why": "The Requested Target Cell ID is the received SpCell ID, the Cause is appropriate when the SpCell ID cannot be accepted, and the Potential SpCell List is in priority order, as the clause says."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.ueContextSetupRequestHandlingUnsuccessfully": {
     "digest": "faf2c0f3ac898409e02f",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU replies with UE CONTEXT SETUP FAILURE when it cannot establish the context or even one bearer, and the clause gives it no reason to fail when it can establish it and accept the SpCell ID."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "When the gNB-DU cannot accept the SpCell ID of the UE CONTEXT SETUP REQUEST, it shall reply with UE CONTEXT SETUP FAILURE; no accepted item demands this failure message.",
-   "The gNB-CU should take a received Potential SpCell List into account when it selects an SpCell.",
-   "When the Potential SpCell List is present without any Potential SpCell Item, the gNB-CU should assume that none of the cells of the Candidate SpCell List is acceptable."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -16578,31 +16683,32 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.failureIsSentInItsCase": {
+    "digest": "585ae9ec142389d919aa",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.ueContextModificationFailureIncludesUnsuccessfully": {
     "digest": "14fb326c5a0a85b8c9f1",
     "match": true,
     "observable": true,
-    "why": "The received SpCell ID is included as Requested Target Cell ID when CHO-initiation was requested."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.ueContextModificationFailureTellsUnsuccessfully": {
     "digest": "35a54a704a132b2dce24",
     "match": true,
     "observable": true,
-    "why": "The Cause is appropriate and the Requested Target Cell ID is the SpCell ID of the request."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.ueContextModificationRequestHandlingUnsuccessfully": {
     "digest": "656d590e8b0e4ebb21c2",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU sends UE CONTEXT MODIFICATION FAILURE when no change can be made, and none of the failure conditions allows it otherwise."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "When the gNB-DU cannot accept the SpCell ID of the UE CONTEXT MODIFICATION REQUEST, it shall reply with UE CONTEXT MODIFICATION FAILURE.",
-   "When Conditional Intra-DU Mobility Information is set to CHO-initiation or CHO-replace but the SpCell ID is absent, the gNB-DU shall respond with UE CONTEXT MODIFICATION FAILURE with an appropriate cause.",
-   "When LTM Information Modify is present but neither the SpCell ID nor the CSI Resource Configuration is, the gNB-DU shall respond with UE CONTEXT MODIFICATION FAILURE with an appropriate cause.",
-   "When the gNB-DU cannot accept the request for mobility because an LTM command has been triggered to the UE, it shall reply with UE CONTEXT MODIFICATION FAILURE with an appropriate cause."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -16937,16 +17043,20 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.cellSwitchNotificationHasItsPurpose": {
+    "digest": "082fd3a2b3788d92594a",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.cuDuCellSwitchNotificationSignallingInGeneral": {
     "digest": "0c8eb0961d9a114a3ad2",
     "match": true,
     "observable": true,
-    "why": "The clause says the procedure uses UE-associated signalling, so the message carries the UE F1AP IDs."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item says that the CU-DU CELL SWITCH NOTIFICATION informs the gNB-DU that the cell switch command to the UE is initiated, nor that it carries the selected TCI state."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -16987,18 +17097,22 @@
     "digest": "95b9d47d9e52e17b4d4c",
     "match": true,
     "observable": true,
-    "why": "The clause says the procedure uses UE-associated signalling, so the message carries the UE F1AP IDs."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.cuDuMobilityInitiationRequestTellsInGeneral": {
     "digest": "d7e31d945e3dbc8875ac",
     "match": true,
     "observable": true,
-    "why": "For conditional LTM the clause says the procedure triggers the early synchronisation, and the rule tells this under that condition."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.mobilityInitiationHasItsPurpose": {
+    "digest": "4038ea13944b0457cf62",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item says that the CU-DU MOBILITY INITIATION REQUEST triggers the cell switch command, the early synchronisation or both for the UE, outside conditional LTM."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -17203,42 +17317,46 @@
     "digest": "7a84a886d8f3881310b6",
     "match": true,
     "observable": true,
-    "why": "The rows are the clause's shall duties on the gNB-DU: the F1-connection set up, the release of the old gNB-DU UE F1AP ID, and the New gNB-CU UE F1AP ID, SRB Mapping Info and area-specific SRS IEs, if supported."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.dlRrcMessageTransferHandlingAdvised": {
     "digest": "5dd87534c8df8ead08c8",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU UE F1AP ID should be used by the gNB-DU to look up the stored UE context when the connection exists, as the clause says."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.dlRrcMessageTransferHandlingAllowed": {
     "digest": "77d6c73d60d10a81d3e4",
     "match": true,
     "observable": true,
-    "why": "The rows are the clause's permissions on the gNB-DU: the RRM indexes, the duplication, the use of the redirected message and PLMN information, and the UE Context Release Request trigger."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.dlRrcMessageTransferIncludes": {
     "digest": "624f0304642594b59d9c",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU must include the gNB-DU UE F1AP ID, the old ID if available and Execute Duplication if duplication is active, and not both PLMN assistance IEs, as the clause says."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.dlRrcMessageTransferMayInclude": {
     "digest": "4636276a59143b16cfe1",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU may include the Redirected RRC message, and one of the two PLMN assistance IEs if it has it, when UE Context not retrievable is true, as the clause says."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.dlRrcMessageTransferPasses": {
     "digest": "7bec0dde59b61644b6a6",
     "match": true,
     "observable": true,
-    "why": "The clause gives this direction, gNB-CU to gNB-DU, and the rule asks for both the sender and the receiver."
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
+   "FiveG.F1ap.iesForOneCaseStayOut": {
+    "digest": "a18af729222df233851d",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item objects to a Redirected RRC message, a PLMN Assistance Info for Network Sharing or a PLMN Index NR Assistance Info for Network Sharing in a message without UE Context not retrievable set to true, the only case in which the clause lets the gNB-CU include them."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -17363,40 +17481,44 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.answersGoToTheGnbCu": {
+    "digest": "ad1b2a5aa40a3e02e534",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.writeReplaceWarningRequestHandling": {
     "digest": "0bd2e87475bc98a902aa",
     "match": true,
     "observable": true,
-    "why": "The rows are the clause's shall duties on the gNB-DU: priority to the warning, the acknowledgement, the use of the Notification Information, the concurrent, replacing and endless broadcasts under their SIB type conditions, and the storage of the segments."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.writeReplaceWarningRequestPasses": {
     "digest": "490378be56ac518c986d",
     "match": true,
     "observable": true,
-    "why": "The clause gives this direction, gNB-CU to gNB-DU, and the rule asks for both the sender and the receiver."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.writeReplaceWarningResponseHandlingAdvised": {
     "digest": "2850216342f3cd44c178",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU should take the Dedicated SI Delivery Needed UE List into account when it informs the UE by dedicated RRC message, as the clause says."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.writeReplaceWarningResponseIncludes": {
     "digest": "a8e39ba9974a56b65059",
     "match": true,
     "observable": true,
-    "why": "The gNB-DU must include the Dedicated SI Delivery Needed UE List when some UEs cannot receive system information by broadcast, as the clause says."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.writeReplaceWarningResponseTells": {
     "digest": "aa624655ac6068176e3d",
     "match": true,
     "observable": true,
-    "why": "The Dedicated SI Delivery Needed UE List must name the UEs unable to receive system information from broadcast, as the clause says."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item says that the WRITE-REPLACE WARNING RESPONSE goes from the gNB-DU to the gNB-CU, as the clause says."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -17881,22 +18003,26 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.answersGoToTheGnbCu": {
+    "digest": "ad1b2a5aa40a3e02e534",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.bapMappingConfigurationHandling": {
     "digest": "174ce0617e6e285a7be1",
     "match": true,
     "observable": true,
-    "why": "The rows are the acknowledgement when the configuration is accepted and the clause's if supported duties on the routing, traffic mapping, buffer threshold, header rewriting and re-routing IEs."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.bapMappingConfigurationPasses": {
     "digest": "7cd684c23150c7cdc4f7",
     "match": true,
     "observable": true,
-    "why": "The clause gives this direction, gNB-CU to gNB-DU, and the rule asks for both the sender and the receiver."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item says that the BAP MAPPING CONFIGURATION ACKNOWLEDGE goes from the gNB-DU to the gNB-CU, as the clause says."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -17955,22 +18081,26 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.answersGoToTheGnbCu": {
+    "digest": "ad1b2a5aa40a3e02e534",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.gnbDuResourceConfigurationHandling": {
     "digest": "2bb7d6c9f1234289e0f0",
     "match": true,
     "observable": true,
-    "why": "The rows are the acknowledgement when the configuration is accepted and the clause's shall duties on the activated cells, the child-node cells, the neighbour-node cells, the Peer Parent-Node Indicator and the serving cells."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.gnbDuResourceConfigurationPasses": {
     "digest": "376a492abf6446ddb6eb",
     "match": true,
     "observable": true,
-    "why": "The clause gives this direction, gNB-CU to gNB-DU, and the rule asks for both the sender and the receiver."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item says that the GNB-DU RESOURCE CONFIGURATION ACKNOWLEDGE goes from the gNB-DU to the gNB-CU, as the clause says."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -18107,28 +18237,32 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.answersGoToTheGnbCu": {
+    "digest": "ad1b2a5aa40a3e02e534",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.iabUpConfigurationUpdateRequestHandling": {
     "digest": "276d7cb1336741f11ad1",
     "match": true,
     "observable": true,
-    "why": "The rows are the response when at least one update can be made and the clause's shall duties on the new BH Information, the New UL UP TNL Information and the UL UP TNL address update."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.iabUpConfigurationUpdateRequestPasses": {
     "digest": "0c8bb97805a6445eaaaa",
     "match": true,
     "observable": true,
-    "why": "The clause gives this direction, gNB-CU to gNB-DU, and the rule asks for both the sender and the receiver."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.iabUpConfigurationUpdateResponseHandling": {
     "digest": "e7371b4c08b8c7329b1a",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU must replace the old TNL address by the new one for all maintained DL F1-U GTP tunnels that have it, as the clause says."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "No item says that the IAB UP CONFIGURATION UPDATE RESPONSE goes from the gNB-DU to the gNB-CU, as the clause says."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -18751,81 +18885,69 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.conditionalFieldsAreThere": {
+    "digest": "ad1049b65d270ed7576d",
+    "match": true,
+    "observable": true,
+    "why": "Each ASN.1 'shall be present if' comment of clause 9.4.5 is a presence condition, and the rule demands the conditioned field whenever its condition holds."
+   },
    "FiveG.F1ap.ecnMarkingOrCongestionInformationReportingStatusIeComposition": {
     "digest": "b32b74d3e1fa50823176",
     "match": true,
     "observable": true,
-    "why": "ECNMarkingorCongestionInformationReportingStatus is an enumeration of active and not-active, which is the one value the rule checks."
+    "why": "The ECN Marking or Congestion Information Reporting Status element is checked against its one enumerated field, active or not active."
    },
    "FiveG.F1ap.gnbCuConfigurationUpdateComposition": {
     "digest": "d722000c21c0bf675760",
     "match": true,
     "observable": true,
-    "why": "The table matches GNBCUConfigurationUpdateIEs and the 9.4.5 item types: presence, criticalities (reject/ignore), list bounds 512, 32 and 256, NR PCI 0..1007, the extensions of Cells-to-be-Activated-List-Item, Cells-to-be-Barred-Item and the TNL removal item, and the OnDemand-SIB1-Cell fields."
+    "why": "The gNB-CU CONFIGURATION UPDATE table matches the tabular and ASN.1 structure, presence and criticality, and all four checks are joined by conjunction."
    },
    "FiveG.F1ap.gnbDuResourceConfigurationComposition": {
     "digest": "d35a43947e63b67be969",
     "match": true,
     "observable": true,
-    "why": "The IEs and criticalities match GNBDUResourceConfigurationIEs, and the Activated-Cells, Child-Nodes, Child-Node-Cells, Neighbour-Node-Cells and Serving-Cells items, with bounds 512, 1024, 1024, 1024 and 32 and the FDD/TDD NA resource choice, match 9.4.5."
+    "why": "The GNB-DU RESOURCE CONFIGURATION table matches the ASN.1 lists, their bounds, optional members and criticality, joined by conjunction."
    },
    "FiveG.F1ap.mbsMulticastConfigurationResponseInformationIeComposition": {
     "digest": "2df5919706bb78c4cf99",
     "match": true,
     "observable": true,
-    "why": "MBSMulticastConfigurationResponseInfo is a CHOICE between a container holding a mandatory OCTET STRING and a not-available enumeration, as the table states."
+    "why": "The MBS Multicast Configuration Response Information element is checked as the ASN.1 CHOICE between the octet string and the not-available value."
    },
    "FiveG.F1ap.nrCarrierListIeComposition": {
     "digest": "0c046911a5a9a944aa9e",
     "match": true,
     "observable": true,
-    "why": "NRCarrierList is SIZE(1..maxnoofNRSCSs=5) of NRCarrierItem with carrierSCS NRSCS (scs15..scs120, scs480, scs960), offsetToCarrier 0..2199 and carrierBandwidth 0..275, all mandatory, as the rule demands."
+    "why": "The NR Carrier List element is checked against the ASN.1 NRCarrierItem fields and bounds, with up to five items."
    },
    "FiveG.F1ap.trpBeamAntennaAnglesIeComposition": {
     "digest": "657cfd29bded0e0fd88c",
     "match": true,
     "observable": true,
-    "why": "TRP-BeamAntennaAngles is 1..3600 items with azimuth 0..359, optional fine 0..9, an elevation list 1..1801 with elevation 0..180, optional fine 0..9 and a beam power list 2..24 of optional PRS resource set ID 0..7, PRS resource ID 0..63, relative power 0..30 and optional fine 0..9."
+    "why": "The table matches the ASN.1 TRP-BeamAntennaAngles definition (azimuth 0..359, elevation 0..180, power list 2..24), which wins over the tabular ranges."
    },
    "FiveG.F1ap.trpIdIeComposition": {
     "digest": "9edd2f243cfca304ec4d",
     "match": true,
     "observable": true,
-    "why": "TRPID is INTEGER (0..maxnoofTRPs) with maxnoofTRPs 65535, as the rule demands."
+    "why": "The TRP ID element is checked against the ASN.1 TRPID type, 0 to maxnoofTRPs (65535)."
    },
    "FiveG.F1ap.ueContextModificationRequestComposition": {
     "digest": "6b4cda16e47ea8bdc2f2",
     "match": true,
     "observable": true,
-    "why": "Top-level IEs, presences and criticalities match UEContextModificationRequestIEs, and the nested items (SCell, SRB, DRB setup/modify, BH, SL DRB, Uu/PC5 RLC channels, conditional intra-DU mobility, CPAC, LTM, early sync) match their 9.4.5 definitions and bounds."
+    "why": "The table follows the UE CONTEXT MODIFICATION REQUEST definition and the rule demands every mandatory IE, no foreign IE, valid values and the assigned criticalities."
    },
    "FiveG.F1ap.ueContextSetupRequestComposition": {
     "digest": "f4b324b40cbe0c1e8ecc",
     "match": true,
     "observable": true,
-    "why": "Top-level IEs, presences (including the conditional gNB-DU UE AMBR UL) and criticalities match UEContextSetupRequestIEs, and the nested list items and extensions match 9.4.5 and their 9.4.7 bounds."
+    "why": "The UE CONTEXT SETUP REQUEST table follows the message definition, with all four checks joined by conjunction."
    }
   },
   "missing": [
-   "No item objects when the Target gNB-DU UE F1AP ID is absent from Conditional Inter-DU Mobility Information while the CHO trigger is cho-replace.",
-   "No item objects when targetCellsTocancel is absent from Conditional Intra-DU Mobility Information while the CHO trigger is cho-cancel.",
-   "No item objects when candidatePSCellsToCancel is absent from CPAC MCG Information while the CPAC trigger is cpac-cancel.",
-   "No item objects when the SSB Positions In Burst is absent from an Early Sync Candidate Cell Information item that carries earlyULSyncConfig or earlyULSyncConfigSUL.",
-   "No item objects when the PSCell ID is absent from Inter-SN LTM MCG Information with the trigger LTM-preparation or LTM-executed, or when candidatePSCellsToCancel is absent with LTM-cancel.",
-   "No rule requires delayCritical and averagingWindow in Dynamic5QIDescriptor, or averagingWindow in DynamicPQIDescriptor, when GBR QoS Flow Information is present in the QoS Flow Level QoS Parameters.",
-   "No rule requires prach-ConfigIndex in EUTRA-PRACH-Configuration when the EUTRA-Mode-Info of the Resource Coordination E-UTRA Cell Information is TDD.",
-   "No rule requires mbsProgressInformation in MulticastF1UContext-ToBeSetup-Item when the MC F1-U Context usage is ptp forwarding.",
-   "No rule requires the M2, M5, M6 and M7 configurations in MDTConfiguration when the second, fifth, seventh and eighth bits of Measurements to Activate are set.",
-   "No rule requires the DL or UL available bitrate report thresholds in MonitoringRequestonAvailableBitrate when the Monitoring Request is dl, ul or both.",
-   "No rule requires the time for neighbour future coverage modification when the Future Coverage Modification Cause is coverage or cell edge capacity.",
-   "No rule requires LPWUSSupportedBandInfo in a Paging Cell item when LPWUSSubgroupingSupportIndication is present.",
-   "No rule requires requestedDLPRSTransmissionCharacteristics in a PRSTRPItem when the PRS Configuration Request Type is configure, or pRSTransmissionOffInformation when it is off.",
-   "No rule requires numberOfTransmissions in RequestedSRSTransmissionCharacteristics when the Resource Type is periodic.",
-   "No rule requires reportingPeriodicityValue in ReportingRequestType when the Event Type is periodic.",
-   "No rule requires the periodicity in a Time Window Information Measurement item or SRS item when the Time Window Type is periodic.",
-   "No rule requires Mobile-IAB-MT-UE-ID in TRPInformation when the TRP type is mobile-trp.",
-   "No rule requires the field after the MRB Type Reconfiguration in UE-MulticastMRBs-RequiredToBeModified-Item when the MRB Type Reconfiguration is present.",
-   "The composition (presence, value ranges, sizes and extension criticalities) of every other information element that 9.4.5 defines, outside the six elements and the four message tables that the accepted items check, is stated by no accepted item."
+   "The value ranges, sizes and optionality of the many IE types defined in the ASN.1 beyond the compositions checked here are not demanded by any item of this set."
   ],
   "out": null,
   "failed": 0
@@ -18839,17 +18961,23 @@
     "digest": "f30585ba9b1dce7fddc6",
     "match": true,
     "observable": true,
-    "why": "The IAB STC-Info list is bounded by maxnoofIABSTCInfo = 45 and SSB-freqInfo by maxNRARFCN = 3279165, and the other fields match their 9.4.5 types."
+    "why": "The IAB STC Info element is checked against the ASN.1 list bounded by maxnoofIABSTCInfo (45) and its item fields."
    },
    "FiveG.F1ap.iabUpConfigurationUpdateRequestComposition": {
     "digest": "80209233defb7ffd6604",
     "match": true,
     "observable": true,
-    "why": "IABUPConfigurationUpdateRequestIEs and the two item types match, with the list bounds maxnoofULUPTNLInformationforIAB = 32678 and maxnoofUPTNLAddresses = 8 that 9.4.7 sets."
+    "why": "The IAB UP CONFIGURATION UPDATE REQUEST table matches the message and the ASN.1 bounds (32678 and 8), with all four checks joined."
+   },
+   "FiveG.F1ap.listsWithinTheirConstants": {
+    "digest": "ae433c74315a3c8c2bcb",
+    "match": true,
+    "observable": true,
+    "why": "Every list named by a maxno constant must hold no more items than that constant, for every constant bounding it."
    }
   },
   "missing": [
-   "The values of all other constants that 9.4.7 defines (the maxno* list sizes and other bounds) are applied by accepted items only where they bound the checked elements and messages; no accepted item applies them to the other lists and ranges that use them."
+   "Each elementary procedure must be signalled with the procedure code assigned to it, and each IE with its assigned ProtocolIE-ID; no item of this set checks these constants."
   ],
   "out": null,
   "failed": 0
@@ -19041,22 +19169,26 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.failureIsSentInItsCase": {
+    "digest": "585ae9ec142389d919aa",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.positioningInformationFailureTellsUnsuccessfully": {
     "digest": "0716fd23cd19bdb02014",
     "match": true,
     "observable": true,
-    "why": "The clause gives this meaning to the message or IE, as the row states."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.positioningInformationRequestHandlingUnsuccessfully": {
     "digest": "7d066cbb1b5e1b8859d2",
     "match": true,
     "observable": true,
-    "why": "The text obliges POSITIONING INFORMATION FAILURE when the gNB-DU cannot provide any of the requested information, as the rows state."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "When the Requested SRS Transmission Characteristics IE is in the request and the gNB-DU cannot configure any SRS transmission, it shall send POSITIONING INFORMATION FAILURE; no item obliges the failure in this case, the rows only spare it from the ban."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -20163,28 +20295,32 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.F1ap.multicastDistributionHasEveryMrb": {
+    "digest": "5e98bff81ebfef1d1f37",
+    "match": true,
+    "observable": true,
+    "why": "Same actors, condition, strength and demand as the clause."
+   },
    "FiveG.F1ap.multicastDistributionSetupRequestHandling": {
     "digest": "9ae3f91dada53c9ea710",
     "match": true,
     "observable": true,
-    "why": "The gNB-CU shall allocate F1-U resources and reply with the response when it can, and, if supported, use MRB Progress Information for 'ptp forwarding'."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.multicastDistributionSetupRequestPasses": {
     "digest": "49d3c298e3cf6b92a9e7",
     "match": true,
     "observable": true,
-    "why": "The clause says which node sends the message to which peer, as demanded."
+    "why": "Same actors, condition, strength and demand as the clause."
    },
    "FiveG.F1ap.multicastDistributionSetupRequestTells": {
     "digest": "5535d3f213bac201410d",
     "match": true,
     "observable": true,
-    "why": "The clause gives this meaning to the message or IE, as the row states."
+    "why": "Same actors, condition, strength and demand as the clause."
    }
   },
-  "missing": [
-   "The MULTICAST DISTRIBUTION SETUP REQUEST shall carry F1-U TNL information for every MRB that the gNB-DU accepted for the MBS session; the items only give meaning to the entries present, none demands that no accepted MRB is left out."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
