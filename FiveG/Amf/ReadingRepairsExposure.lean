@@ -169,7 +169,7 @@ def altitudeReportWaitsForItsCriteriaCases : List CommonDuty := [
   ⟨"has an altitude reported because of the thresholds", [["the altitude is neither below rptThresholdMin nor above rptThresholdMax"], ["altReportPeriod is given", "the altitude has not been beyond a threshold for this time"]]⟩]
 /-- A report of the altitude by the thresholds is made only when the UE is below the lower or above the upper one, and, when `altReportPeriod` is given, only once this has been so for that time. -/
 abbrev altitudeReportWaitsForItsCriteria : Rule (AmfDeed "altitude report waits for its criteria") where
-  sources := [⟨"29.518", "6.2.6.2.39"⟩]
+  sources := [⟨"29.518", "6.2.6.2.40"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.isAmf && x.isDue altitudeReportWaitsForItsCriteriaCases

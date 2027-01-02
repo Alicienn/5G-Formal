@@ -26,7 +26,7 @@ def reportsDue : List CommonDuty := [
 
 /-- An AMF reports an event in each case of `reportsDue`: the current value at once when `immediateFlag` is true; the state of reachability at once, and at each change, for a subscription to the state; `REACHABLE` at once for a UE that is reachable, and otherwise once it is, for a subscription on downlink traffic; a UE that is reachable again when the source AMF asked for it; the loss of connectivity at once for a UE that is unreachable already; the number of UEs when it crosses the threshold; the transactions by slice or by location as the subscription filters them; the UEs of the type of the filter; each change of the RAN node for the filter `RAN_NODE`; a UE that is off its trajectory for too long; an altitude outside the two thresholds; and the events of an area for any UE when no list limits them. -/
 abbrev eventsAreReportedAsAsked : Rule (AmfDeed "events are reported as asked") where
-  sources := [⟨"29.518", "6.2.6.2.3"⟩, ⟨"29.518", "6.2.6.2.27"⟩, ⟨"29.518", "6.2.6.2.37"⟩, ⟨"29.518", "6.2.6.2.39"⟩, ⟨"29.518", "6.2.6.3.3"⟩, ⟨"29.518", "6.2.6.3.5"⟩]
+  sources := [⟨"29.518", "6.2.6.2.3"⟩, ⟨"29.518", "6.2.6.2.27"⟩, ⟨"29.518", "6.2.6.2.37"⟩, ⟨"29.518", "6.2.6.2.40"⟩, ⟨"29.518", "6.2.6.3.3"⟩, ⟨"29.518", "6.2.6.3.5"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.isAmf && x.isDue reportsDue

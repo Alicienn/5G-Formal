@@ -118,7 +118,7 @@ def absencesInEventExposureHaveTheirMeaning.watch : Watch absencesInEventExposur
 
 /-- The sender who wants to say something with a value of an enumeration on subscriptions to events writes the value that means it (`meaningsIn subscriptionEnumerations`). -/
 abbrev valuesOfEventSubscriptionsAreWrittenWithTheirMeaning : Rule (CommonValue "values of event subscriptions are written with their meaning") where
-  sources := [⟨"29.518", "6.2.6.3.3"⟩, ⟨"29.518", "6.2.6.3.4"⟩, ⟨"29.518", "6.2.6.3.5"⟩, ⟨"29.518", "6.2.6.3.13"⟩, ⟨"29.518", "6.2.6.3.14"⟩, ⟨"29.518", "6.2.6.3.17"⟩]
+  sources := [⟨"29.518", "6.2.6.3.3"⟩, ⟨"29.518", "6.2.6.3.4"⟩, ⟨"29.518", "6.2.6.3.5"⟩, ⟨"29.518", "6.2.6.3.13"⟩, ⟨"29.518", "6.2.6.3.14"⟩, ⟨"29.518", "6.2.6.3.18"⟩]
   strength := .must
   actors := ["NF service consumer"]
   applies x := !(meantIn (meaningsIn subscriptionEnumerations) x).isEmpty
@@ -131,7 +131,7 @@ def valuesOfEventSubscriptionsAreWrittenWithTheirMeaning.watch : Watch valuesOfE
 
 /-- The receiver takes from a value of an enumeration on subscriptions to events what the table says (`meaningsIn subscriptionEnumerations`). -/
 abbrev valuesOfEventSubscriptionsAreReadWithTheirMeaning : Rule (CommonConclusion "values of event subscriptions are read with their meaning") where
-  sources := [⟨"29.518", "6.2.6.3.3"⟩, ⟨"29.518", "6.2.6.3.4"⟩, ⟨"29.518", "6.2.6.3.5"⟩, ⟨"29.518", "6.2.6.3.13"⟩, ⟨"29.518", "6.2.6.3.14"⟩, ⟨"29.518", "6.2.6.3.17"⟩]
+  sources := [⟨"29.518", "6.2.6.3.3"⟩, ⟨"29.518", "6.2.6.3.4"⟩, ⟨"29.518", "6.2.6.3.5"⟩, ⟨"29.518", "6.2.6.3.13"⟩, ⟨"29.518", "6.2.6.3.14"⟩, ⟨"29.518", "6.2.6.3.18"⟩]
   strength := .must
   actors := ["NF service consumer"]
   applies x := !(meaningsRead (meaningsIn subscriptionEnumerations) x).isEmpty
@@ -144,7 +144,7 @@ def valuesOfEventSubscriptionsAreReadWithTheirMeaning.watch : Watch valuesOfEven
 
 /-- A value of an enumeration on subscriptions to events is one of those in its table (`subscriptionEnumerations`). -/
 abbrev valuesOfEventSubscriptionsAreInTheirTable : Rule (CommonValue "values of event subscriptions are in their table") where
-  sources := [⟨"29.518", "6.2.6.3.3"⟩, ⟨"29.518", "6.2.6.3.4"⟩, ⟨"29.518", "6.2.6.3.5"⟩, ⟨"29.518", "6.2.6.3.13"⟩, ⟨"29.518", "6.2.6.3.14"⟩, ⟨"29.518", "6.2.6.3.17"⟩]
+  sources := [⟨"29.518", "6.2.6.3.3"⟩, ⟨"29.518", "6.2.6.3.4"⟩, ⟨"29.518", "6.2.6.3.5"⟩, ⟨"29.518", "6.2.6.3.13"⟩, ⟨"29.518", "6.2.6.3.14"⟩, ⟨"29.518", "6.2.6.3.18"⟩]
   strength := .must
   actors := ["NF service consumer"]
   applies x := subscriptionEnumerations.any fun e => e.name == x.type

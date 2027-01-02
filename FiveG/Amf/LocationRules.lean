@@ -9,7 +9,7 @@ open FiveG.SmPolicy (valuesAlong hasAlong)
 
 /-- Every object of the types for the location of a UE is as its table says (`locationObjects`): each mandatory attribute is there once, each other one at most once, and each has the type and the number of elements of its row. An object may have more attributes than these. -/
 abbrev objectsOfLocationsHaveTheirAttributes : Rule (CommonValue "objects of locations have their attributes") where
-  sources := [⟨"29.518", "6.4.6.2.2"⟩, ⟨"29.518", "6.4.6.2.3"⟩, ⟨"29.518", "6.4.6.2.4"⟩, ⟨"29.518", "6.4.6.2.5"⟩, ⟨"29.518", "6.4.6.2.6"⟩, ⟨"29.518", "6.4.6.2.7"⟩, ⟨"29.518", "6.4.6.2.11"⟩,
+  sources := [⟨"29.518", "6.4.6.2.2"⟩, ⟨"29.518", "6.4.6.2.3"⟩, ⟨"29.518", "6.4.6.2.4"⟩, ⟨"29.518", "6.4.6.2.5"⟩, ⟨"29.518", "6.4.6.2.6"⟩, ⟨"29.518", "6.4.6.2.7"⟩, ⟨"29.518", "6.4.6.2.9"⟩, ⟨"29.518", "6.4.6.2.10"⟩, ⟨"29.518", "6.4.6.2.11"⟩,
     ⟨"29.518", "6.4.6.2.12"⟩]
   strength := .must
   actors := ["AMF", "NF service consumer"]
@@ -63,7 +63,7 @@ def attributesOfLocationsMayBeGivenInTheirCase.watch : Watch attributesOfLocatio
 
 /-- In the types for the location of a UE, the sender may give each attribute that its row leaves open and that no condition asks for or shuts out. -/
 abbrev optionalAttributesOfLocationsMayBeGiven : Rule (CommonValue "optional attributes of locations may be given") where
-  sources := [⟨"29.518", "6.4.6.2.2"⟩, ⟨"29.518", "6.4.6.2.3"⟩, ⟨"29.518", "6.4.6.2.4"⟩, ⟨"29.518", "6.4.6.2.6"⟩, ⟨"29.518", "6.4.6.2.7"⟩, ⟨"29.518", "6.4.6.2.11"⟩, ⟨"29.518", "6.4.6.2.12"⟩]
+  sources := [⟨"29.518", "6.4.6.2.2"⟩, ⟨"29.518", "6.4.6.2.3"⟩, ⟨"29.518", "6.4.6.2.4"⟩, ⟨"29.518", "6.4.6.2.6"⟩, ⟨"29.518", "6.4.6.2.7"⟩, ⟨"29.518", "6.4.6.2.9"⟩, ⟨"29.518", "6.4.6.2.10"⟩, ⟨"29.518", "6.4.6.2.11"⟩, ⟨"29.518", "6.4.6.2.12"⟩]
   strength := .may
   actors := ["AMF", "NF service consumer"]
   applies x := x.isOf locationObjects && !(openIn locationObjects x).isEmpty
@@ -89,7 +89,7 @@ def recommendedAttributesOfLocationsAreGiven.watch : Watch recommendedAttributes
 
 /-- In the types for the location of a UE, each attribute that is there holds what its row says it holds: what the sender knows under this name (`says` in `locationObjects`). -/
 abbrev attributesOfLocationsSayWhatIsKnown : Rule (CommonValue "attributes of locations say what is known") where
-  sources := [⟨"29.518", "6.4.6.2.2"⟩, ⟨"29.518", "6.4.6.2.3"⟩, ⟨"29.518", "6.4.6.2.4"⟩, ⟨"29.518", "6.4.6.2.5"⟩, ⟨"29.518", "6.4.6.2.6"⟩, ⟨"29.518", "6.4.6.2.7"⟩, ⟨"29.518", "6.4.6.2.11"⟩,
+  sources := [⟨"29.518", "6.4.6.2.2"⟩, ⟨"29.518", "6.4.6.2.3"⟩, ⟨"29.518", "6.4.6.2.4"⟩, ⟨"29.518", "6.4.6.2.5"⟩, ⟨"29.518", "6.4.6.2.6"⟩, ⟨"29.518", "6.4.6.2.7"⟩, ⟨"29.518", "6.4.6.2.9"⟩, ⟨"29.518", "6.4.6.2.10"⟩, ⟨"29.518", "6.4.6.2.11"⟩,
     ⟨"29.518", "6.4.6.2.12"⟩]
   strength := .must
   actors := ["AMF", "NF service consumer"]

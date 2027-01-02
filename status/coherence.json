@@ -36,6 +36,143 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Amf.aiotFailureSubject": {
+   "title": "5G AMF ambient IoT service: failures",
+   "rules": [
+    "FiveG.Amf.aiotFailureHasAListedCode",
+    "FiveG.Amf.mandatoryAiotErrorCodesApply",
+    "FiveG.Amf.commonAiotErrorsAreSupported",
+    "FiveG.Amf.missingRanConnectionHasItsCode",
+    "FiveG.Amf.missingRanConnectionHasItsCause",
+    "FiveG.Amf.aiotErrorsHaveTheirType",
+    "FiveG.Amf.aiotErrorMayHaveABody"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Amf.aiotFormatSubject": {
+   "title": "5G AMF ambient IoT service: media types and binary data",
+   "rules": [
+    "FiveG.Amf.aiotBodiesHaveTheirMediaType",
+    "FiveG.Amf.aiotMultipartIsWellFormed",
+    "FiveG.Amf.aiotRootNeedsNoStartParameter",
+    "FiveG.Amf.aiotBinaryDataComeInTheirPart",
+    "FiveG.Amf.aiotBinaryPartIsNgap",
+    "FiveG.Amf.aiotFormatsAreSupported",
+    "FiveG.Amf.aiotBinaryPartHasItsElement"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Amf.aiotKindSubject": {
+   "title": "5G AMF ambient IoT service: kinds of messages",
+   "rules": [
+    "FiveG.Amf.aiotMessageTypeIsWrittenWithItsMeaning",
+    "FiveG.Amf.aiotMessageTypeIsReadWithItsMeaning",
+    "FiveG.Amf.aiotMessageTypeIsInItsTable",
+    "FiveG.Amf.aiotKindMayStandInItsMessage",
+    "FiveG.Amf.aiotKindStandsOnlyInItsMessage",
+    "FiveG.Amf.aiotProcedureCodeIsThatOfTheMessage"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Amf.aiotObjectSubject": {
+   "title": "5G AMF ambient IoT service: objects",
+   "rules": [
+    "FiveG.Amf.aiotObjectsHaveTheirAttributes",
+    "FiveG.Amf.aiotFeaturesAreToldWhenNegotiated",
+    "FiveG.Amf.aiotFeaturesAreNotToldOtherwise",
+    "FiveG.Amf.aiotDeviceIdentityMayBeGiven",
+    "FiveG.Amf.aiotAttributesSayWhatIsKnown",
+    "FiveG.Amf.aiotfGeneratesTheCorrelation",
+    "FiveG.Amf.aiotCorrelationIsUnique"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Amf.aiotOperationSubject": {
+   "title": "5G AMF ambient IoT service: operations",
+   "rules": [
+    "FiveG.Amf.aiotOperationsServeTheirPurpose",
+    "FiveG.Amf.aiotOperationsHaveTheirMethodAndUri",
+    "FiveG.Amf.aiotApiHasOnlyItsOperation",
+    "FiveG.Amf.aiotApiHasItsVersion",
+    "FiveG.Amf.aiotDataGoWhereTheyAreWanted",
+    "FiveG.Amf.aiotDataGoNowhereElse",
+    "FiveG.Amf.aiotRequestsHaveTheirBody",
+    "FiveG.Amf.aiotSuccessIsAnEmptyAnswer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Amf.aiotRedirectionSubject": {
+   "title": "5G AMF ambient IoT service: redirection",
+   "rules": [
+    "FiveG.Amf.aiotRequestsMayBeRedirected",
+    "FiveG.Amf.aiotRedirectionGivesAnotherUri",
+    "FiveG.Amf.aiotRedirectionByAnotherScpFollowsItsClause",
+    "FiveG.Amf.newAiotTargetMayBeNamed",
+    "FiveG.Amf.newAiotTargetIsTrue",
+    "FiveG.Amf.otherAmfForAiotIsNamed",
+    "FiveG.Amf.aiotRedirectionMayHaveABody",
+    "FiveG.Amf.bodyOfAnAiotRedirectionHasItsType",
+    "FiveG.Amf.scpNamesTheAmfForAiot"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Amf.aiotSecuritySubject": {
+   "title": "5G AMF ambient IoT service: security",
+   "rules": [
+    "FiveG.Amf.aiotAccessMayBeAuthorized",
+    "FiveG.Amf.aiotOauthIsUsedAsSaid",
+    "FiveG.Amf.aiotTokenIsObtainedFirst",
+    "FiveG.Amf.aiotHasOneScope",
+    "FiveG.Amf.aiotScopeGivesTheWholeService"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Amf.aiotUseSubject": {
+   "title": "5G AMF ambient IoT service: use of the API",
+   "rules": [
+    "FiveG.Amf.mandatoryHeadersOfAiotAreSupported",
+    "FiveG.Amf.optionalHeadersOfAiotMayBeSupported",
+    "FiveG.Amf.aiotApiFollowsTheCommonClauses",
+    "FiveG.Amf.aiotServiceUsesItsApi",
+    "FiveG.Amf.aiotStructuresAreSupported",
+    "FiveG.Amf.aiotAnswerCodesAreSupported",
+    "FiveG.Amf.reusedAiotTypesComeFromTheirSpecification",
+    "FiveG.Amf.aiotTypesAreSupported"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Amf.ambientSubject": {
    "title": "5G AMF procedures: messages for the ambient Internet of Things",
    "rules": [
@@ -1994,6 +2131,19 @@
     "FiveG.Amf.priorityServiceIsNotRefusedForItsArea",
     "FiveG.Amf.unreachableUeHasItsWaitingTime",
     "FiveG.Amf.refusedUeIsReachedLater"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Amf.userPlaneNoticeSubject": {
+   "title": "5G AMF notifications: the user plane connection of a UE with an LMF",
+   "rules": [
+    "FiveG.Amf.uppCmNoticeHasItsMessage",
+    "FiveG.Amf.uppCmNoticeFollowsTheGeneralClause",
+    "FiveG.Amf.userPlaneNoticesAreNotConfused"
    ],
    "level": "no conflict",
    "captures": [],
@@ -29143,6 +29293,18 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.jitterSubject": {
+   "title": "PFCP: the signs of an N6 jitter",
+   "rules": [
+    "FiveG.Pfcp.jitterRangeIsInOrder",
+    "FiveG.Pfcp.jitterIsSigned"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.l2tpRules": {
    "title": "PFCP: L2TP",
    "rules": [
@@ -32185,6 +32347,24 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Security.analyticsProtectionSubject": {
+   "title": "5G security: protection of the data for analytics, and user consent (33.501 X.4 to X.7)",
+   "rules": [
+    "FiveG.Security.messagingFrameworkIsProtected",
+    "FiveG.Security.mfafInterfacesSupportProtection",
+    "FiveG.Security.nwdafReachesTheAf",
+    "FiveG.Security.outerAfIsNotReachedDirectly",
+    "FiveG.Security.nwdafMayCollectFromTheAf",
+    "FiveG.Security.functionsUseTls",
+    "FiveG.Security.analyticsNeedAToken",
+    "FiveG.Security.analyticsRespectConsent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Security.authenticationMessagesSubject": {
    "title": "5G security: the messages of an authentication between SEAF, AUSF and UDM (33.501 6.1)",
    "rules": [
@@ -32547,6 +32727,28 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 18,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.federatedLearningSubject": {
+   "title": "5G security: the members of a federated learning group (33.501 X.9)",
+   "rules": [
+    "FiveG.Security.learnersRegister",
+    "FiveG.Security.flServerSelectsWithAToken",
+    "FiveG.Security.flRequestMayNameTheAnalytics",
+    "FiveG.Security.nrfAnswersTheFlDiscovery",
+    "FiveG.Security.nrfAuthorizesTheFlServer",
+    "FiveG.Security.nrfGivesNoTokenToOtherVendors",
+    "FiveG.Security.flTokenMayNameTheAnalytics",
+    "FiveG.Security.flClientVerifiesTheToken",
+    "FiveG.Security.flClientAcceptsNoOtherToken",
+    "FiveG.Security.learningStartsAfterTheSuccess",
+    "FiveG.Security.learningWaitsForTheSuccess",
+    "FiveG.Security.flClientJoinsOnlyWhenSelected"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 9,
    "open": [],
    "conflicts": []
   },
@@ -33642,6 +33844,17 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Security.initialAttachSubject": {
+   "title": "5G security: initial attach to EPS from the 5G system (33.501 8.5.3)",
+   "rules": [
+    "FiveG.Security.initialAttachUsesTheTauSecurity"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Security.keyLifeSubject": {
    "title": "5G security: setting, naming and life of the keys (33.501 6.2.3)",
    "rules": [
@@ -34252,6 +34465,59 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Security.modelPositioningSubject": {
+   "title": "5G security: positioning with an ML model at the LMF (33.501 X.11)",
+   "rules": [
+    "FiveG.Security.lmfEnforcesTheConsent",
+    "FiveG.Security.locationNeedsThePrivacyProfileOnly",
+    "FiveG.Security.lmfRetrievesModelsAsX10Says",
+    "FiveG.Security.positioningFunctionsRegister"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.modelRetrievalSubject": {
+   "title": "5G security: the sharing of ML models and their retrieval (33.501 X.10)",
+   "rules": [
+    "FiveG.Security.mtlfChecksAndShares",
+    "FiveG.Security.mtlfSharesWithNobodyElse",
+    "FiveG.Security.mtlfUpdatesTheAdrf",
+    "FiveG.Security.adrfUpdatesForTheOwner",
+    "FiveG.Security.adrfUpdatesForNobodyElse",
+    "FiveG.Security.consumerRetrievesTheModel",
+    "FiveG.Security.addressSparesTheRetrieval",
+    "FiveG.Security.nrfGrantsTheRetrieval",
+    "FiveG.Security.nrfGrantsNoOtherRetrieval",
+    "FiveG.Security.adrfChecksTheRetrieval",
+    "FiveG.Security.adrfGivesNoModelToOthers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 7,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.modelStorageSubject": {
+   "title": "5G security: storage of ML models and the request for one (33.501 X.10)",
+   "rules": [
+    "FiveG.Security.modelFunctionsRegister",
+    "FiveG.Security.modelsAreStoredEncrypted",
+    "FiveG.Security.mtlfStoresInTheAdrf",
+    "FiveG.Security.storageMayListTheAllowed",
+    "FiveG.Security.modelConsumerAsksByAnother",
+    "FiveG.Security.modelConsumerAsksWithItsVendor",
+    "FiveG.Security.nrfChecksTheVendors",
+    "FiveG.Security.nrfGrantsNoModelToOthers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Security.monitoringSubject": {
    "title": "5G security: monitoring of signalling (33.501 5.9.4)",
    "rules": [
@@ -34494,6 +34760,31 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Security.proxyAccessSubject": {
+   "title": "5G security: data by way of the DCCF and the MFAF (33.501 X.2, X.3)",
+   "rules": [
+    "FiveG.Security.consumerAsksTheDccf",
+    "FiveG.Security.nrfGivesTheTokenForTheProxy",
+    "FiveG.Security.nrfGivesNoTokenForTheProxy",
+    "FiveG.Security.dccfChecksTheConsumer",
+    "FiveG.Security.dccfServesNoInvalidToken",
+    "FiveG.Security.dccfDeterminesTheProducers",
+    "FiveG.Security.dccfAsksATokenForTwo",
+    "FiveG.Security.nrfChecksBoth",
+    "FiveG.Security.nrfGivesNoTokenUnverified",
+    "FiveG.Security.dccfAsksTheProducer",
+    "FiveG.Security.producerChecksBoth",
+    "FiveG.Security.producerServesNobodyUnchecked",
+    "FiveG.Security.producerGivesTheData",
+    "FiveG.Security.proxyForwardsTheData",
+    "FiveG.Security.dccfConfiguresTheMfaf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Security.ranSubject": {
    "title": "5G security: the gNB and the ng-eNB (33.501 5.3 and 5.4)",
    "rules": [
@@ -34630,6 +34921,27 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 12,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.roamingAnalyticsSubject": {
+   "title": "5G security: analytics between two networks (33.501 X.8)",
+   "rules": [
+    "FiveG.Security.entryNwdafControlsWhatLeaves",
+    "FiveG.Security.entryNwdafMayHoldPolicies",
+    "FiveG.Security.entryNwdafIsConfigured",
+    "FiveG.Security.roamingConsumerAsks",
+    "FiveG.Security.roamingConsumerStaysInItsClaims",
+    "FiveG.Security.roamingRequestMayNameTheAnalytics",
+    "FiveG.Security.nrfsOfBothNetworksAct",
+    "FiveG.Security.nrfIssuesNoTokenForOtherAnalytics",
+    "FiveG.Security.roamingTokenMayNameTheAnalytics",
+    "FiveG.Security.entryNwdafVerifiesAndProcesses",
+    "FiveG.Security.entryNwdafRefusesOtherAnalytics"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 8,
    "open": [],
    "conflicts": []
   },
@@ -35487,6 +35799,50 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.vflAuthorizationSubject": {
+   "title": "5G security: registration, discovery and tokens in vertical federated learning (33.501 X.12)",
+   "rules": [
+    "FiveG.Security.vflMembersRegister",
+    "FiveG.Security.vflServerDiscovers",
+    "FiveG.Security.afServerTakesNoAf",
+    "FiveG.Security.nefChecksTheDiscovery",
+    "FiveG.Security.nefDiscoversNothingForOthers",
+    "FiveG.Security.vflTokenIsRequested",
+    "FiveG.Security.vflTokenRequestMayHaveTheIndicator",
+    "FiveG.Security.nrfAuthorizesTheVflServer",
+    "FiveG.Security.nrfIssuesNoOtherVflToken",
+    "FiveG.Security.nrfMayUseTheIndicator"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.vflServiceSubject": {
+   "title": "5G security: requests and their protection in vertical federated learning (33.501 X.12)",
+   "rules": [
+    "FiveG.Security.vflRequestHasItsToken",
+    "FiveG.Security.vflRequestMayHaveTheIndicator",
+    "FiveG.Security.vflServerMayAsk",
+    "FiveG.Security.nefVerifiesTheVflToken",
+    "FiveG.Security.vflClientVerifiesTheToken",
+    "FiveG.Security.vflRequestPassesToTheAf",
+    "FiveG.Security.vflRequestMayPassTheIndicator",
+    "FiveG.Security.vflClientAnswers",
+    "FiveG.Security.vflServesNoOtherToken",
+    "FiveG.Security.externalAfAuthorizesTheRequest",
+    "FiveG.Security.nefForwardsTheVflResponse",
+    "FiveG.Security.vflUsesTheSbaMechanisms",
+    "FiveG.Security.nefHidesTheInstances",
+    "FiveG.Security.nefMayMapTheUsers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 11,
    "open": [],
    "conflicts": []
   },
@@ -40305,7 +40661,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 38412,
+ "pairs": 38465,
  "skipped": [
   [
    "5G-AN, N3IWF, TNGF, TWIF",
@@ -40614,6 +40970,13 @@
    10,
    "FiveG.Security.certificatesAuthenticateTheAf",
    "FiveG.Security.managementHasTwoKindsOfCredentials"
+  ],
+  [
+   "AF, NWDAF",
+   "NEF",
+   6,
+   "FiveG.Security.nefVerifiesTheVflToken",
+   "FiveG.Security.vflClientAnswers"
   ],
   [
    "AIMLE client",
