@@ -512,10 +512,10 @@ abbrev consumerDiscoversAndSelects : Rule (Decided .discoversAndSelectsItself) w
   sources := [⟨"29.500", "6.10.5.1"⟩]
   strength := .must
   actors := ["NF service consumer"]
-  applies x := x.isNot .delegatedDiscovery = true ∧ x.isNot .betweenPlmns = true ∧ x.is .sendsServiceRequest = true
+  applies x := x.is .indirectCommunication = true ∧ x.isNot .delegatedDiscovery = true ∧ x.isNot .betweenPlmns = true ∧ x.is .sendsServiceRequest = true
   demands x := x.done = true
-  respected := { circumstances := [(.delegatedDiscovery, false), (.betweenPlmns, false), (.sendsServiceRequest, true)], done := true }
-  broken := { circumstances := [(.delegatedDiscovery, false), (.betweenPlmns, false), (.sendsServiceRequest, true)], done := false }
+  respected := { circumstances := [(.indirectCommunication, true), (.delegatedDiscovery, false), (.betweenPlmns, false), (.sendsServiceRequest, true)], done := true }
+  broken := { circumstances := [(.indirectCommunication, true), (.delegatedDiscovery, false), (.betweenPlmns, false), (.sendsServiceRequest, true)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def consumerDiscoversAndSelects.watch : Watch consumerDiscoversAndSelects where read := decided .discoversAndSelectsItself

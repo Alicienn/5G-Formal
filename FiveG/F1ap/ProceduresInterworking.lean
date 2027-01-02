@@ -344,7 +344,8 @@ def networkAccessRateReductionPasses.watch : Watch networkAccessRateReductionPas
 /-- The rows of the rule below. -/
 def networkAccessRateReductionHandlingAdvisedRows : List Duty := [
   { ie := ["UAC Assistance Information"], deed := "sets with it the parameters of Unified Access Barring" },
-  { ie := ["UAC Assistance Information", "NID"], deed := "identifies the SNPN by the NID together with the PLMN Identity" }]
+  { ie := ["UAC Assistance Information", "NID"], deed := "identifies the SNPN by the NID together with the PLMN Identity" },
+  { ie := ["UAC Assistance Information", "UAC PLMN List", "NID"], deed := "identifies the SNPN by the NID together with the PLMN Identity" }]
 
 /-- What the gNB-DU should do with a NETWORK ACCESS RATE REDUCTION. -/
 abbrev networkAccessRateReductionHandlingAdvised : Rule (Conduct "NETWORK ACCESS RATE REDUCTION") where

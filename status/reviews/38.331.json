@@ -5814,5 +5814,1844 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "5.5.1": {
+  "text": "50cc0c7314ca9f51",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measKeepsLists": {
+    "digest": "89e54e32e60c6d861367",
+    "match": true,
+    "observable": true,
+    "why": "Remove, replace and add entries of measObjectList, reportConfigList and measIdList exactly as 5.5.2.2 to 5.5.2.7 describe, removals before additions."
+   },
+   "FiveG.NrRrc.measKinds": {
+    "digest": "19474860b6387edfc72e",
+    "match": true,
+    "observable": true,
+    "why": "Reads the per-object lists of what the UE measures and reports on as exclusive, so the UE must not measure or report other kinds of thing for that object type."
+   },
+   "FiveG.NrRrc.measNetworkCarries": {
+    "digest": "f9fc788a2f9a4f52533d",
+    "match": true,
+    "observable": true,
+    "why": "The measurement configuration comes only in RRCReconfiguration or RRCResume, so the other downlink messages must not carry measConfig."
+   },
+   "FiveG.NrRrc.measNetworkConditions": {
+    "digest": "a44776cd5c042e367156",
+    "match": true,
+    "observable": true,
+    "why": "Up to 2 measIds per execution condition, at most 2 quantities with one RS type, each linked to a condTriggerConfig; the network must not send a configuration that breaks this."
+   },
+   "FiveG.NrRrc.measNetworkFilters": {
+    "digest": "97a6644e61ae49bb7205",
+    "match": true,
+    "observable": true,
+    "why": "The network may configure at most 2 NR quantity configurations per measConfig."
+   },
+   "FiveG.NrRrc.measNetworkLinks": {
+    "digest": "3d1bdd7740aa2ff1cb2d",
+    "match": true,
+    "observable": true,
+    "why": "A measId may be configured only if its object, its report configuration of the same RAT and its quantity configuration exist (quantityConfigIndex is mandatory in MeasObjectNR)."
+   },
+   "FiveG.NrRrc.measNetworkMay": {
+    "digest": "3d92544fcfa46c400e4c",
+    "match": true,
+    "observable": true,
+    "why": "Permission for the network to configure the listed kinds of measurement and reporting for a UE in RRC_CONNECTED, within the configuration limits."
+   },
+   "FiveG.NrRrc.measNetworkMcgOnly": {
+    "digest": "8beee045601fdc23aaca",
+    "match": true,
+    "observable": true,
+    "why": "CBR configurations (NR-SL object and report) and Rx-Tx configurations go only in the MCG measConfig; the network must not put them in the SCG one."
+   },
+   "FiveG.NrRrc.measNetworkServing": {
+    "digest": "dbcbf2aabbd3f1c35dfd",
+    "match": true,
+    "observable": true,
+    "why": "The network must make sure that a measObject exists for the SpCell and each SCell to be measured, pointed to by servingCellMO."
+   },
+   "FiveG.NrRrc.measNetworkWays": {
+    "digest": "ab5fa225af7f72221f48",
+    "match": true,
+    "observable": true,
+    "why": "In NR-DC the MCG measConfig comes on SRB1 and the SCG one on SRB3 or embedded in an SRB1 RRCReconfiguration; the rule forbids the other ways."
+   },
+   "FiveG.NrRrc.measReportSent": {
+    "digest": "50063f4b052b16ad0816",
+    "match": true,
+    "observable": true,
+    "why": "A report for a measId carries that measId; the UE sends it once reporting starts, after AS security, unless the entry was removed."
+   },
+   "FiveG.NrRrc.measWhatApplies": {
+    "digest": "93b6a45b6a8cbbee404d",
+    "match": true,
+    "observable": true,
+    "why": "Applicability per reportType, event, object and the allow, exclude and other lists follows 5.5.4.1, and the 5.5.1 rule that exclude-listed cells are never applicable."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.1": {
+  "text": "c66303067e2a5703",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measNetworkCsiRs": {
+    "digest": "a4e5111cae8c7ca455b6",
+    "match": true,
+    "observable": true,
+    "why": "All CSI-RS resources of an object must share the centre startPRB+floor(nrofPRBs/2), and their number must not exceed the maximum of TS 38.214."
+   },
+   "FiveG.NrRrc.measNetworkFrequencies": {
+    "digest": "ba6810b8ff1c4f3be0e0",
+    "match": true,
+    "observable": true,
+    "why": "At most one SSB-based object per ssbFrequency in a CG with equal smtc1 to smtc5list, and the same ssbSubcarrierSpacing across NR and LTE objects."
+   },
+   "FiveG.NrRrc.measNetworkOnce": {
+    "digest": "b00b2799a678b0ea21ae",
+    "match": true,
+    "observable": true,
+    "why": "At most one reportCGI measId across CGs, one ul-DelayValueConfig and one ul-ExcessDelayConfig measId per PDCP-hosting node, one reportSFTD measId outside (NG)EN-DC."
+   },
+   "FiveG.NrRrc.measNetworkServing": {
+    "digest": "dbcbf2aabbd3f1c35dfd",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 7: a measObject for the SpCell and each NR SCell to be measured, whenever the CG has a measConfig."
+   },
+   "FiveG.NrRrc.measNetworkWindows": {
+    "digest": "25a5adcd70f06a467c55",
+    "match": true,
+    "observable": true,
+    "why": "MCG/SCG and NR/LTE objects on the same ssbFrequency need nested smtc1 windows and equal measurementSlots and endSymbol for RSSI; at millisecond granularity the MRTD tolerance does not matter."
+   },
+   "FiveG.NrRrc.measSetsParams": {
+    "digest": "87bda74253bcefb2b009",
+    "match": true,
+    "observable": true,
+    "why": "quantityConfig parameters, the ssb-RSRP or csi-RSRP threshold of s-MeasureConfig and speedStatePars are stored in VarMeasConfig with the received values."
+   },
+   "FiveG.NrRrc.measStepsInOrder": {
+    "digest": "07f16637965b73210c97",
+    "match": true,
+    "observable": true,
+    "why": "The steps of 5.5.2.1 are done in the listed order: 5.5.2.4, 5.5.2.5, 5.5.2.6, 5.5.2.7, 5.5.2.8, 5.5.2.2, 5.5.2.3, 5.5.2.9, 5.5.2.11, 5.5.2.12."
+   },
+   "FiveG.NrRrc.measTakesSteps": {
+    "digest": "06e51a7ca25822d0d6af",
+    "match": true,
+    "observable": true,
+    "why": "Each procedure of 5.5.2.1 is performed exactly when the received measConfig includes the corresponding field."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.2": {
+  "text": "7126676ffe4508ff",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measKeepsLists": {
+    "digest": "89e54e32e60c6d861367",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 8: list maintenance for measId removal as in 5.5.2.2."
+   },
+   "FiveG.NrRrc.measScellActivation": {
+    "digest": "dab72b08f83118054e1d",
+    "match": true,
+    "observable": true,
+    "why": "Enable fast unknown SCell activation reporting when a reportOnScellActivation measId is added, and disable it when one is removed by measIdToRemoveList."
+   },
+   "FiveG.NrRrc.measStartsAnew": {
+    "digest": "725afb626ebdbaa8a200",
+    "match": true,
+    "observable": true,
+    "why": "On removal, addition or modification of a measId, object, report configuration or quantityConfig: drop the report entry, stop the running timer and reset the information, with the ul-delay exception."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.3": {
+  "text": "a7089981c2a717bc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measKeepsLists": {
+    "digest": "89e54e32e60c6d861367",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 8: replace an existing measId entry or add a new one."
+   },
+   "FiveG.NrRrc.measNetworkLinks": {
+    "digest": "3d1bdd7740aa2ff1cb2d",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 13: the network configures a measId only when the object, report configuration and quantity configuration are configured."
+   },
+   "FiveG.NrRrc.measScellActivation": {
+    "digest": "dab72b08f83118054e1d",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 23: enable on addition of a reportOnScellActivation measId."
+   },
+   "FiveG.NrRrc.measStartsAnew": {
+    "digest": "725afb626ebdbaa8a200",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 24, for measId addition or modification."
+   },
+   "FiveG.NrRrc.measStartsTimers": {
+    "digest": "dfc56de5ed4e503ee278",
+    "match": true,
+    "observable": true,
+    "why": "T321 values (200 ms, 1 s, 2 s, 3 s, 5 s, 6 s, 16 s) by RAT, FR, autonomous gaps and (e)RedCap with 1 Rx, and T322 3 s or 24 s for SFTD with drx-SFTD-NeighMeas, as the clause gives."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.4": {
+  "text": "d089c14393805883",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measKeepsLists": {
+    "digest": "89e54e32e60c6d861367",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 8: removing an object removes it and its measIds."
+   },
+   "FiveG.NrRrc.measStartsAnew": {
+    "digest": "725afb626ebdbaa8a200",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 24, for the measIds removed with their object."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.5": {
+  "text": "6396f2acb8fc0998",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measKeepsInnerLists": {
+    "digest": "37f9b4d714d1c0281d99",
+    "match": true,
+    "observable": true,
+    "why": "Inner lists of a modified object are updated entry by entry (remove, replace, add), never replaced as a whole, as 5.5.2.5 says."
+   },
+   "FiveG.NrRrc.measKeepsLists": {
+    "digest": "89e54e32e60c6d861367",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 8: reconfigure an existing object or add a new one."
+   },
+   "FiveG.NrRrc.measStartsAnew": {
+    "digest": "725afb626ebdbaa8a200",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 24, including the exception for UEs that support ul-delay measurements upon MO update."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.6": {
+  "text": "807e6f19c5be2b7a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measKeepsLists": {
+    "digest": "89e54e32e60c6d861367",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 8: removing a report configuration removes it and its measIds."
+   },
+   "FiveG.NrRrc.measStartsAnew": {
+    "digest": "725afb626ebdbaa8a200",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 24, for measIds removed with their report configuration."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.7": {
+  "text": "4902fa1703c08602",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measKeepsLists": {
+    "digest": "89e54e32e60c6d861367",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 8: reconfigure an existing report configuration or add a new one."
+   },
+   "FiveG.NrRrc.measStartsAnew": {
+    "digest": "725afb626ebdbaa8a200",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 24, for measIds whose report configuration is modified."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.8": {
+  "text": "fe5fd1b61d7aa9e1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measResetsCsiLogs": {
+    "digest": "574c68d8f086897eff27",
+    "match": true,
+    "observable": true,
+    "why": "When a quantityConfig is received, reset the information of each event-triggered CSI logged measurement configuration of serving cells whose servingCellMO goes with it."
+   },
+   "FiveG.NrRrc.measSetsParams": {
+    "digest": "87bda74253bcefb2b009",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 19: set each received quantityConfig parameter in VarMeasConfig."
+   },
+   "FiveG.NrRrc.measStartsAnew": {
+    "digest": "725afb626ebdbaa8a200",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 24: a received quantityConfig resets every measId of that VarMeasConfig."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.9": {
+  "text": "761953fd40afd701",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measGapsActive": {
+    "digest": "b176dff024fb7819f0b1",
+    "match": true,
+    "observable": true,
+    "why": "A gap with preConfigInd follows TS 38.133, a PosGapConfig gap is deactivated, any other gap that is set up is activated."
+   },
+   "FiveG.NrRrc.measGapsApplied": {
+    "digest": "ae144577afdc7f08861a",
+    "match": true,
+    "observable": true,
+    "why": "Apply mgta, the gapType, the association with measGapId and the gap sharing of each gap set up, with the received values."
+   },
+   "FiveG.NrRrc.measGapsReleased": {
+    "digest": "6e171fce6a55de8337a1",
+    "match": true,
+    "observable": true,
+    "why": "Release the gaps named by release values, gapToReleaseList and posMeasGapPreConfigToReleaseList, and release before setting up again, and no others."
+   },
+   "FiveG.NrRrc.measGapsSetUp": {
+    "digest": "7fa286947421a8c851cd",
+    "match": true,
+    "observable": true,
+    "why": "Each gap in the message is set up with its first subframe where SFN mod (MGRP/10) = floor(gapOffset/10) and subframe = gapOffset mod 10, and no other gap is set up."
+   },
+   "FiveG.NrRrc.measGapsUnshared": {
+    "digest": "12d25eb12defb7eb4558",
+    "match": true,
+    "observable": true,
+    "why": "A GapConfig received without gapSharing releases the gap sharing configured for that gap."
+   },
+   "FiveG.NrRrc.measRemadeAfterRelease": {
+    "digest": "2c054ec05e4124aabd94",
+    "match": true,
+    "observable": true,
+    "why": "A gapFR1/gapFR2/gapUE or PosGapConfig, a gap sharing or an effective window that is already set up is released before it is set up again."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.10": {
+  "text": "d97ede8c13ea15bc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measServingTiming": {
+    "digest": "932daf3c15954ddd397b",
+    "match": true,
+    "observable": true,
+    "why": "For serving cell measurements, smtc6list follows the active OD-SSB configuration, and smtc7-SSBAdapt follows the SSB adaptation indication or falls back to smtc1/smtc2."
+   },
+   "FiveG.NrRrc.measSmtcReselection": {
+    "digest": "d88fa88955c6909ac511",
+    "match": true,
+    "observable": true,
+    "why": "smtc2-LP from SIB2/SIB4 uses its own periodicity and the offset and duration of the smtc of that frequency, on the SFN of the SpCell or serving cell."
+   },
+   "FiveG.NrRrc.measSmtcSetUp": {
+    "digest": "de7ccd0d8339d8b97eb3",
+    "match": true,
+    "observable": true,
+    "why": "smtc1 to smtc5list take periodicity, offset (smtc1 offset modulo smtc2 periodicity for smtc2, as the field description says), duration and reference cell as the clause says; smtc3list is for the IAB-MT."
+   },
+   "FiveG.NrRrc.measStaysInSmtc": {
+    "digest": "f01a8f8e5c55e228e8e9",
+    "match": true,
+    "observable": true,
+    "why": "Outside the SMTC occasions the UE must not consider SS/PBCH blocks for SSB or CSI-RS based RRM measurements, except for SFTD and OD-SSB measurements."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.10a": {
+  "text": "05cadc5841a788ee",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measRmtcSetUp": {
+    "digest": "cfb1d701330dd9a353dc",
+    "match": true,
+    "observable": true,
+    "why": "RMTC occasions start where SFN mod (rmtc-Periodicity/10) = floor(rmtc-SubframeOffset/10) and subframe = offset mod 10, when the offset is configured."
+   },
+   "FiveG.NrRrc.measRssiChoices": {
+    "digest": "2a40896ceca6fecb2be7",
+    "match": true,
+    "observable": true,
+    "why": "The numerology outside the active DL BWP and the spatial filter for inter-frequency FR2-2 RSSI without an FR2-2 serving cell are left to the UE."
+   },
+   "FiveG.NrRrc.measRssiParameters": {
+    "digest": "8de43b8b755a434c3e15",
+    "match": true,
+    "observable": true,
+    "why": "RSSI duration from measDurationSymbols and ref-SCS-CP, the numerology of the active DL BWP, rmtc-Bandwidth and the TCI state from tci-StateId, ref-BWPId and ref-ServCellId."
+   },
+   "FiveG.NrRrc.measStaysInRmtc": {
+    "digest": "a3c12681f25962403380",
+    "match": true,
+    "observable": true,
+    "why": "The UE must not consider RSSI or channel occupancy measurements outside the RMTC occasion."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.11": {
+  "text": "c2870db6d80faf01",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measRemadeAfterRelease": {
+    "digest": "2c054ec05e4124aabd94",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 51, for gap sharing."
+   },
+   "FiveG.NrRrc.measSharingReleased": {
+    "digest": "326b7ee357312bb916e3",
+    "match": true,
+    "observable": true,
+    "why": "Release the gap sharing configuration on release, and before setting it up again."
+   },
+   "FiveG.NrRrc.measSharingSetUp": {
+    "digest": "ad7a6bb6157dd37a8978",
+    "match": true,
+    "observable": true,
+    "why": "Set up each gap sharing configuration with the received scheme."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.12": {
+  "text": "39cb7fa8b26774cf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measRemadeAfterRelease": {
+    "digest": "2c054ec05e4124aabd94",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 51, for the effective measurement window."
+   },
+   "FiveG.NrRrc.measWindowReleased": {
+    "digest": "cc34fc794afadad55052",
+    "match": true,
+    "observable": true,
+    "why": "Release the effective measurement window on release, and before setting it up again."
+   },
+   "FiveG.NrRrc.measWindowSetUp": {
+    "digest": "f99ae93a75e3302c6233",
+    "match": true,
+    "observable": true,
+    "why": "Set up the window where SFN mod (periodicity/10) = floor(offset/10) and subframe = offset mod 10."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.1": {
+  "text": "f483e7af5bd94123",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measCbrPools": {
+    "digest": "1de6feaff2ac59b93091",
+    "match": true,
+    "observable": true,
+    "why": "CBR measurement pools follow the clause for RRC_IDLE/RRC_INACTIVE, RRC_CONNECTED (tx-PoolMeasToAddModList, dedicated, else SIB) and preconfiguration."
+   },
+   "FiveG.NrRrc.measCellFromBeams": {
+    "digest": "ffb90e175197688646b4",
+    "match": false,
+    "observable": true,
+    "why": "Lets the UE average fewer than the highest min(nrofSS-BlocksToAverage, beams above the threshold) beams, while the text averages the highest beams above the threshold up to that number; weaker."
+   },
+   "FiveG.NrRrc.measCriteria": {
+    "digest": "0283ad1697c9d16f4e0a",
+    "match": true,
+    "observable": true,
+    "why": "Evaluate the reporting criteria of 5.5.4 except for condTriggerConfig, and perform CLI measurements for cli reportTypes."
+   },
+   "FiveG.NrRrc.measDelaysOfPdcp": {
+    "digest": "224f962c54939ab62a5f",
+    "match": true,
+    "observable": true,
+    "why": "With ul-DelayValueConfig or ul-ExcessDelayConfig: ignore the measObject and configure PDCP per configured DRB."
+   },
+   "FiveG.NrRrc.measFilteredOrNot": {
+    "digest": "c9d4574b611a03612109",
+    "match": true,
+    "observable": true,
+    "why": "Layer 3 filtering for cell (in RRC_CONNECTED), beam, CLI, relay and sidelink results, and none for CBR, Rx-Tx time difference and altitude."
+   },
+   "FiveG.NrRrc.measForMeasId": {
+    "digest": "2521a68f8f1ac65e3725",
+    "match": true,
+    "observable": true,
+    "why": "Per active measId, with a gap or no gap needed and s-MeasureConfig allowing: cell and beam results on NR, neighbour cells of E-UTRA and UTRA-FDD, relay UEs, and RSSI."
+   },
+   "FiveG.NrRrc.measNetworkConditions": {
+    "digest": "a44776cd5c042e367156",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 2: up to 2 quantities with the same RS type for conditional reconfiguration execution."
+   },
+   "FiveG.NrRrc.measNetworkMay": {
+    "digest": "3d92544fcfa46c400e4c",
+    "match": true,
+    "observable": true,
+    "why": "Same permission as item 11, here for beam information."
+   },
+   "FiveG.NrRrc.measNetworkQuantities": {
+    "digest": "d955758c3c5824abcad8",
+    "match": true,
+    "observable": true,
+    "why": "Permission to configure the listed trigger quantities and combinations of reporting quantities, and one of SRS-RSRP or CLI-RSSI for CLI."
+   },
+   "FiveG.NrRrc.measReadsCgi": {
+    "digest": "7926415265c51d97ec2b",
+    "match": true,
+    "observable": true,
+    "why": "While T321 runs for reportCGI: measure with autonomous gaps or idle periods, and try to acquire SIB1 or SystemInformationBlockType1."
+   },
+   "FiveG.NrRrc.measRelayAndRxTx": {
+    "digest": "0c622ec209019d12c370",
+    "match": true,
+    "observable": true,
+    "why": "A remote UE with measConfig measures its serving relay UE; a capable UE with measObjectRxTxDiff measures Rx-Tx time difference."
+   },
+   "FiveG.NrRrc.measServingCells": {
+    "digest": "a5d4c05e64f8323ad64f",
+    "match": true,
+    "observable": true,
+    "why": "Serving cell RSRP/RSRQ (and SINR when configured) per SSB or CSI-RS, on servingCellMO or servingCellMO-OD, by the three cases of absoluteFrequencySSB, od-ssb and OD-SSB activation."
+   },
+   "FiveG.NrRrc.measSftdMeasured": {
+    "digest": "8dbacb5ef84870d84b85",
+    "match": true,
+    "observable": true,
+    "why": "SFTD and RSRP measurements of the PSCell or of the NR neighbours, with idle periods when drx-SFTD-NeighMeas is present, while no report has been sent."
+   },
+   "FiveG.NrRrc.measUsesFiltered": {
+    "digest": "b7c38a5f79f1ac264330",
+    "match": true,
+    "observable": true,
+    "why": "Results that must be filtered must not be used unfiltered for evaluation, reporting and the other uses."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.2": {
+  "text": "8babfbd44cbd0b4d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measFilterFormula": {
+    "digest": "f22c4ce0de40686ba32a",
+    "match": true,
+    "observable": true,
+    "why": "F_n = (1-a)F_{n-1} + aM_n with a = 2^(-k/4), the coefficient taken from the QuantityConfigNR named by quantityConfigIndex or from quantityConfig, with F_0 = M_1."
+   },
+   "FiveG.NrRrc.measFilterRate": {
+    "digest": "34e7797dee6997d476f0",
+    "match": true,
+    "observable": true,
+    "why": "When results come at another rate than X ms, the filter is adapted to keep its time characteristics."
+   },
+   "FiveG.NrRrc.measFilteredOrNot": {
+    "digest": "c9d4574b611a03612109",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 75."
+   },
+   "FiveG.NrRrc.measUsesFiltered": {
+    "digest": "b7c38a5f79f1ac264330",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 84."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.3": {
+  "text": "93257af55e261344",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measCellFromBeams": {
+    "digest": "ffb90e175197688646b4",
+    "match": false,
+    "observable": true,
+    "why": "Same as item 86: allows averaging fewer than the highest beams above the threshold up to the maximum."
+   },
+   "FiveG.NrRrc.measDerivedFrom": {
+    "digest": "3a1b38046157f00f6ccc",
+    "match": true,
+    "observable": true,
+    "why": "Beam quantities come from SS/PBCH block or CSI-RS, and relay UE quantities from PSSCH/PSCCH DMRS, per TS 38.215."
+   },
+   "FiveG.NrRrc.measFilteredOrNot": {
+    "digest": "c9d4574b611a03612109",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 75, including cell filtering in RRC_CONNECTED."
+   },
+   "FiveG.NrRrc.measNetworkMay": {
+    "digest": "3d92544fcfa46c400e4c",
+    "match": true,
+    "observable": true,
+    "why": "Same permission as item 11, for per-cell RSRP, RSRQ and SINR in RRC_CONNECTED."
+   }
+  },
+  "missing": [
+   "How a cell quantity is derived from its beams: the highest beam when nrofSS-BlocksToAverage/nrofCSI-RS-ResourcesToAverage or the threshold is missing, or when the highest beam is at or below the threshold; otherwise the linear average of the highest beams above the threshold, up to the maximum number. Only the CSI-RS resources in the cell's csi-rs-CellMobility count. No accepted item states this.",
+   "The network may configure a UE in RRC_IDLE or RRC_INACTIVE to derive per-cell RSRP and RSRQ of NR carriers from measIdleCarrierListNR in VarMeasIdleConfig (5.7.8.2a). No item states this permission."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.3a": {
+  "text": "a6815cb49f08ae1c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measDerivedFrom": {
+    "digest": "3a1b38046157f00f6ccc",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 99."
+   },
+   "FiveG.NrRrc.measFilteredOrNot": {
+    "digest": "c9d4574b611a03612109",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 75, for layer 3 beam filtering."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.4": {
+  "text": "f7a7cc9695b29613",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measDerivedFrom": {
+    "digest": "3a1b38046157f00f6ccc",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 99, for relay UEs."
+   },
+   "FiveG.NrRrc.measFilteredOrNot": {
+    "digest": "c9d4574b611a03612109",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 75, for relay UE results."
+   },
+   "FiveG.NrRrc.measNetworkMay": {
+    "digest": "3d92544fcfa46c400e4c",
+    "match": true,
+    "observable": true,
+    "why": "Same permission as item 11, for relay UE measurements with measObjectRelay."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.1": {
+  "text": "5598d2fb7b1c2cc4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measCountsReports": {
+    "digest": "df6a54e67bc9fefa722b",
+    "match": true,
+    "observable": true,
+    "why": "numberOfReportsSent is set to 0 when reporting starts or on the other triggers, and incremented on periodic expiry when the best cell is the same."
+   },
+   "FiveG.NrRrc.measKeepsTriggered": {
+    "digest": "3995298d8e7fd82cebe3",
+    "match": true,
+    "observable": true,
+    "why": "Inclusion in and removal from cellsTriggeredList, relays, pools and cli lists, and storage and removal in cellsMetLeavingCond, as the clause describes."
+   },
+   "FiveG.NrRrc.measLeavingInOrder": {
+    "digest": "d35a999a25f140c54586",
+    "match": true,
+    "observable": true,
+    "why": "On leaving: store, then remove from cellsTriggeredList, then report if reportOnLeave, then clear cellsMetLeavingCond."
+   },
+   "FiveG.NrRrc.measNothingBeforeSecurity": {
+    "digest": "3b1ca9b677ae473abb28",
+    "match": true,
+    "observable": true,
+    "why": "No report entry, triggered list inclusion or report initiation before AS security is activated."
+   },
+   "FiveG.NrRrc.measOtherTriggers": {
+    "digest": "437add6257abfc6e04ce",
+    "match": true,
+    "observable": true,
+    "why": "Entries, reports, T321/T322 stops and periodic restarts on first results, readiness, CGI end, T321/T322/periodic expiry, reportOnBestCellChange and SCell activation."
+   },
+   "FiveG.NrRrc.measServingAsNear": {
+    "digest": "e7cfa20db3a22e7bd9f2",
+    "match": true,
+    "observable": true,
+    "why": "For A3/A5 and their H variants, serving cells on the other measObjectNR are neighbours; for B1/B2 a serving cell on the E-UTRA frequency is a neighbour."
+   },
+   "FiveG.NrRrc.measTriggers": {
+    "digest": "d63cbd7ba95f75aab50a",
+    "match": true,
+    "observable": true,
+    "why": "Entry creation and removal, stop of the periodic timer, start of T312 and initiation of reporting on entering and leaving, with numberOfTriggeringCells and reportOnLeave."
+   },
+   "FiveG.NrRrc.measWhatApplies": {
+    "digest": "93b6a45b6a8cbbee404d",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 5."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.2": {
+  "text": "e7528e4cf19431eb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.3": {
+  "text": "b9c5ba2dfd775936",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.4": {
+  "text": "2b71ae6d0d46c101",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.5": {
+  "text": "cbed220659ec8980",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": false,
+    "observable": true,
+    "why": "The source table always lets the serving PSCell stand for Mn, while the clause allows this only when the PSCell is configured as a candidate PSCell for CondEvent A4 with candidate SCGs."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [
+   "Take Mn from the neighbour cell, or from the serving PSCell only when it is configured as candidate PSCell for CondEvent A4 with candidate SCGs, and Ofn, Ocn, Hys and Thresh from offsetMO, cellIndividualOffset (zero if absent), hysteresis and a4-Threshold."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.6": {
+  "text": "d048ccda5df2687e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.7": {
+  "text": "ea1c181eb9df43e3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.8": {
+  "text": "04f9dd06bd6db8c0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.9": {
+  "text": "b53d8067508971a7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.10": {
+  "text": "bc2d4d1d1b0ee4fc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.11": {
+  "text": "72eafa709351f565",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.12": {
+  "text": "142276afa8009c6d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.15": {
+  "text": "5b99f44fbd3ee733",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.15a": {
+  "text": "0261c3df626e88fc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.16": {
+  "text": "0b47b9af38128c53",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.17": {
+  "text": "1e733da31b6e98ac",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.18": {
+  "text": "c3c6d1af9c100aff",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.19": {
+  "text": "6fd4f5fe632e4563",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.20": {
+  "text": "ad72e719f4b13215",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.20b": {
+  "text": "2387d704dee2d01e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.21": {
+  "text": "8edc63a2ea34d14a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.22": {
+  "text": "d3b30cecf000adc5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.23": {
+  "text": "9b232ecafe95a7f6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": false,
+    "observable": true,
+    "why": "The source table also accepts hysteresis of reportConfigNR for Hys1, while the clause names only a3-Hysteresis."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [
+   "Take each variable from the field the clause names, in particular Hys1 only from a3-Hysteresis of reportConfigNR and not from hysteresis."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.24": {
+  "text": "665ba61d80d57552",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": false,
+    "observable": true,
+    "why": "The source table also accepts hysteresis of reportConfigNR for Hys1, while the clause names only a3-Hysteresis."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [
+   "Take each variable from the field the clause names, in particular Hys1 only from a3-Hysteresis of reportConfigNR and not from hysteresis."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.25": {
+  "text": "b6a1dfca1b28baab",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.26": {
+  "text": "ca499467ee55d8bc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": true,
+    "observable": true,
+    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.27": {
+  "text": "499977093c6df764",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": false,
+    "observable": true,
+    "why": "The source table also accepts hysteresis of reportConfigNR for Hys1, while the clause names only a5-Hysteresis."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [
+   "Take each variable from the field the clause names, in particular Hys1 only from a5-Hysteresis of reportConfigNR and not from hysteresis."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.4.28": {
+  "text": "590851e5ca2addbe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measEventConditions": {
+    "digest": "e876b2d5cfa181a31a85",
+    "match": true,
+    "observable": true,
+    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+   },
+   "FiveG.NrRrc.measEventSources": {
+    "digest": "75afd6fd723463000285",
+    "match": false,
+    "observable": true,
+    "why": "The source table also accepts hysteresis of reportConfigNR for Hys1, while the clause names only a5-Hysteresis."
+   },
+   "FiveG.NrRrc.measEventUnits": {
+    "digest": "e9abdad49eae82ee0c7f",
+    "match": true,
+    "observable": true,
+    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+   }
+  },
+  "missing": [
+   "Take each variable from the field the clause names, in particular Hys1 only from a5-Hysteresis of reportConfigNR and not from hysteresis."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.5.1": {
+  "text": "7b9c4ed40ad24212",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measAfterReport": {
+    "digest": "fb1a14019a52b49c6b85",
+    "match": true,
+    "observable": true,
+    "why": "After a report the periodical timer is stopped if running and restarted with reportInterval while numberOfReportsSent stays below reportAmount, and otherwise for periodical types the entry and the measId are removed, exactly as stated."
+   },
+   "FiveG.NrRrc.measBeamsReported": {
+    "digest": "e5b7e8cdd1d5e59bd1d8",
+    "match": true,
+    "observable": true,
+    "why": "When reportQuantityRS-Indexes and maxNrofRS-IndexesToReport are configured, beam information per 5.5.5.2 is given for serving cells with servingCellMO, reported best neighbours and listed neighbour cells, and none is given otherwise."
+   },
+   "FiveG.NrRrc.measCountsOne": {
+    "digest": "64fc64fc4019bbff59dd",
+    "match": true,
+    "observable": true,
+    "why": "numberOfReportsSent of the entry for this measId is incremented by exactly one."
+   },
+   "FiveG.NrRrc.measNothingBeforeSecurity": {
+    "digest": "3b1ca9b677ae473abb28",
+    "match": true,
+    "observable": true,
+    "why": "The UE must not initiate measurement reporting before successful AS security activation; the entry and triggered-list actions come from the other source."
+   },
+   "FiveG.NrRrc.measRemembersBest": {
+    "digest": "54d70b7441d8fe03034e",
+    "match": true,
+    "observable": true,
+    "why": "With reportOnBestCellChange n1 or n2 on an eventTriggered report, reportedBestNeighbourCell is set to the first one or two reported cells, which are the best ones, and not set otherwise."
+   },
+   "FiveG.NrRrc.measReportAltitude": {
+    "digest": "cef19c62cf1a23a69055",
+    "match": true,
+    "observable": true,
+    "why": "coarseLocationInfo when coarseLocationRequest is true and it is available, altitudeUE when includeAltitudeUE is true, neither otherwise."
+   },
+   "FiveG.NrRrc.measReportBest": {
+    "digest": "c094ffbad4e05dbc6cff",
+    "match": true,
+    "observable": true,
+    "why": "For each serving cell whose servingCellMO is another measObject of measIdList with the RS configuration of rsType, measResultBestNeighCell holds the best non-serving cell by RSRP, else RSRQ, else SINR, with the reportQuantityCell quantities."
+   },
+   "FiveG.NrRrc.measReportCgiLte": {
+    "digest": "48add355609f87cdeaf1",
+    "match": true,
+    "observable": true,
+    "why": "For an E-UTRA cell, cgi-Info-EPC, cgi-Info-5GC (if E-UTRA/5GC capable), the band fields and hsdn-Cell (if supported) are copied when obtained, as the clause says."
+   },
+   "FiveG.NrRrc.measReportCgiNr": {
+    "digest": "4b96a9ab2c43ea1cf721",
+    "match": true,
+    "observable": true,
+    "why": "For an NR cell, plmn-IdentityInfoList with frequencyBandList and gNB-ID-Length, the NPN fields with cellReservedForOtherUse when supported, hsdn-Cell when supported, else noSIB1 when the MIB says SIB1 is not broadcast, each only when obtained."
+   },
+   "FiveG.NrRrc.measReportCli": {
+    "digest": "32a56a667054efde8de1",
+    "match": true,
+    "observable": true,
+    "why": "For CLI reporting, the triggered or new SRS-RSRP or CLI-RSSI resources of the right quantity, up to maxReportCLI, most interfering first, with their filtered results."
+   },
+   "FiveG.NrRrc.measReportDelays": {
+    "digest": "3f2ca22d109daea3bef5",
+    "match": true,
+    "observable": true,
+    "why": "Available average UL PDCP delay and excess delay values are included in their lists."
+   },
+   "FiveG.NrRrc.measReportEntering": {
+    "digest": "8301b1b2d490cfb188a5",
+    "match": true,
+    "observable": true,
+    "why": "With eventTriggered and enteringLeavingReport, entering is true exactly for NR cells just added to cellsTriggeredList, and cellsMetReportOnLeaveList holds the cells of cellsMetLeavingCond."
+   },
+   "FiveG.NrRrc.measReportNear": {
+    "digest": "d37c3d145ab225abeed9",
+    "match": true,
+    "observable": true,
+    "why": "Cells of cellsTriggeredList or applicable cells with new results, up to maxReportCells, best first by the 5.5.5.3 sorting quantity, with the quantities of reportQuantityCell, reportQuantity or reportQuantityUTRA-FDD in the right result field."
+   },
+   "FiveG.NrRrc.measReportOwn": {
+    "digest": "93e7bb9c34cfa680ff60",
+    "match": false,
+    "observable": true,
+    "why": "For eventD1, D2, H1 and H2 it only caps the list and checks the quantities, so a report that leaves out the applicable cells with new results passes, although the clause says to include them up to maxReportCells."
+   },
+   "FiveG.NrRrc.measReportPlace": {
+    "digest": "9e8efc195860a3c1909d",
+    "match": true,
+    "observable": true,
+    "why": "commonLocationInfo, sensor, WLAN and Bluetooth information are included when configured and available, WLAN and BT by decreasing RSSI, and left out when not configured."
+   },
+   "FiveG.NrRrc.measReportPools": {
+    "digest": "7eb39c18ae257ea6cf26",
+    "match": true,
+    "observable": true,
+    "why": "The pools of poolsTriggeredList, or the applicable pools with new results for periodical reporting, each with its sl-poolReportIdentity and the CBR provided by lower layers."
+   },
+   "FiveG.NrRrc.measReportRelays": {
+    "digest": "335aea9f1e7933b27540",
+    "match": true,
+    "observable": true,
+    "why": "The best candidate relay UEs (triggered list or new periodical results), up to 32 in decreasing SD-RSRP, with cellIdentity, Source L2 ID, SD-RSRP, hop type when supported and sl-RelayIndicationMP when supported and indicated, as the clause says."
+   },
+   "FiveG.NrRrc.measReportRssi": {
+    "digest": "b507b4e29f5afdcb1171",
+    "match": false,
+    "observable": true,
+    "why": "It compares rssi-Result with the plain arithmetic mean of the samples while comparing the same samples with channelOccupancyThreshold on the RSSI-Range scale, so it does not check a linear average reported on that scale."
+   },
+   "FiveG.NrRrc.measReportRxTx": {
+    "digest": "c958d054c140bdb11ab7",
+    "match": true,
+    "observable": true,
+    "why": "For rxTxPeriodical, measResultRxTxTimeDiff is the latest measurement result."
+   },
+   "FiveG.NrRrc.measReportScgLte": {
+    "digest": "a315ef11aabd8aa85dde",
+    "match": true,
+    "observable": true,
+    "why": "In NE-DC for an MCG measId and the listed events, one entry per E-UTRA SCG serving frequency with its serving cell quantities and, with reportAddNeighMeas, the best non-serving cell by RSRP."
+   },
+   "FiveG.NrRrc.measReportScgNr": {
+    "digest": "17291322674a668d1be8",
+    "match": true,
+    "observable": true,
+    "why": "In NR-DC for an MCG measId and the listed events, each SCG serving cell with servingCellMO is reported with its serving results, the matching ssbFrequency or refFreqCSI-RS and the best neighbour when reportAddNeighMeas applies, and the list is absent otherwise."
+   },
+   "FiveG.NrRrc.measReportSent": {
+    "digest": "50063f4b052b16ad0816",
+    "match": true,
+    "observable": true,
+    "why": "Once reporting is triggered with AS security active, a MeasurementReport is submitted with the measId that triggered it."
+   },
+   "FiveG.NrRrc.measReportServing": {
+    "digest": "cc05a4c123bac98e3550",
+    "match": true,
+    "observable": true,
+    "why": "measResultServingMOList has one entry per serving cell with servingCellMO or servingCellMO-OD, with RSRP, RSRQ and available SINR from rsType, or SSB, else CSI-RS, when available."
+   },
+   "FiveG.NrRrc.measReportServingRelay": {
+    "digest": "a0525efcd1caddd12734",
+    "match": true,
+    "observable": true,
+    "why": "A Remote UE reports sl-MeasResultServingRelay with cellIdentity, Source L2 ID, SL-RSRP or SD-RSRP as measured, and sl-MeasQuantity only if supported; other UEs leave it out."
+   },
+   "FiveG.NrRrc.measReportSftd": {
+    "digest": "485f81bb0a6b692f602e",
+    "match": true,
+    "observable": true,
+    "why": "measResultSFTD-NR or measResultSFTD-EUTRA when reportSFTD-Meas is true, otherwise one measResultCellListSFTD-NR entry per cell with results when reportSFTD-NeighMeas is present, with rsrp only if reportRSRP is true."
+   },
+   "FiveG.NrRrc.measReportWay": {
+    "digest": "00c5ef159e1fabc786b9",
+    "match": true,
+    "observable": true,
+    "why": "The report goes via ULInformationTransferIRAT for sl-ConfigDedicatedNR, via SRB3 or ULInformationTransferMRDC in (NG)EN-DC and for SCG measIds in NR-DC, and via SRB1 otherwise, as stated."
+   },
+   "FiveG.NrRrc.measSingleReport": {
+    "digest": "cb97c3e4329d73c00700",
+    "match": true,
+    "observable": true,
+    "why": "Among altitude-event entries triggered together with the same eventId and simulMultiTriggerSingleMeasReport, all but the one with the smallest altitude difference are removed and their periodical timers stopped if running."
+   }
+  },
+  "missing": [
+   "If measRSSI-ReportConfig is configured, set rssi-Result to the linear average of the samples of the reportInterval and channelOccupancy to the rounded percentage of samples beyond channelOccupancyThreshold.",
+   "For eventD1, eventD2, eventH1 and eventH2, include in measResultNeighCells the applicable cells with new results, up to maxReportCells, with the quantities of reportQuantityCell.",
+   "In measResultServFreqListNR-SCG, include beam information for the best non-serving cell of measResultNeighCellListNR when reportQuantityRS-Indexes and maxNrofRS-IndexesToReport are configured.",
+   "In measResultServFreqListEUTRA-SCG, include the quantities of the best non-serving cell in measResultBestNeighCell, not only its identity.",
+   "When several altitude-event entries were triggered together, the stop and restart of the periodical reporting timer and the removal of the entry and measId for the reporting measId are still due, and no item checks them then."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.5.2": {
+  "text": "69fa57661316d703",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measBeamOrder": {
+    "digest": "fe8f2ee8c8a5931af2bc",
+    "match": true,
+    "observable": true,
+    "why": "The sorting quantity of the beams is the trigger quantity, else RSRP, RSRQ, SINR for eventTriggered and reportOnScellActivation, and the single or RSRP-else-RSRQ quantity for periodical."
+   },
+   "FiveG.NrRrc.measBeamsReported": {
+    "digest": "e5b7e8cdd1d5e59bd1d8",
+    "match": true,
+    "observable": true,
+    "why": "Beams are sorted by the 5.5.5.2 quantity, the best beam plus those above the consolidation threshold up to maxNrofRS-IndexesToReport are indexed, and results are added only with includeBeamMeasurements for the configured quantities."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.5.3": {
+  "text": "4fc5c4fac55645c7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measCellOrder": {
+    "digest": "04a38e51f51180122412",
+    "match": true,
+    "observable": true,
+    "why": "The sorting quantity is the quantity of the threshold or offset the clause names per event, or the single, RSRP-else-RSRQ, or RSCP quantity for periodical reports, and the reportQuantityRelay for relays."
+   },
+   "FiveG.NrRrc.measReportNear": {
+    "digest": "d37c3d145ab225abeed9",
+    "match": true,
+    "observable": true,
+    "why": "Cells are listed up to maxReportCells in decreasing order of the sorting quantity 5.5.5.3 determines, with the configured quantities."
+   },
+   "FiveG.NrRrc.measReportRelays": {
+    "digest": "335aea9f1e7933b27540",
+    "match": true,
+    "observable": true,
+    "why": "Candidate relay UEs are listed best first by their SD-RSRP, the quantity of the relay thresholds and reportQuantityRelay, with the required fields."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.6.1": {
+  "text": "e29b49b0b1ca50dd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measLocationSecured": {
+    "digest": "2860a76bf4d8dc55d5ef",
+    "match": true,
+    "observable": true,
+    "why": "The UE must not initiate the location measurement indication, nor send the message, before AS security is activated."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.6.2": {
+  "text": "1105689e4c340d16",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measLocationGaps": {
+    "digest": "64dea62f52f565510515",
+    "match": true,
+    "observable": true,
+    "why": "The UL MAC CE request, the start indication, the MAC CE cancellation, the deactivation of positioning gaps and the stop indication are each done exactly in the case the clause gives (if and only if)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.6.3": {
+  "text": "3fec7d2cece6cb5f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measLocationMessage": {
+    "digest": "7f29b295f6068cc5b19c",
+    "match": true,
+    "observable": true,
+    "why": "When start or stop was initiated the message is sent with eutra-RSTD, nr-PRS-Measurement, eutra-FineTimingDetection or release as the case requires, with the upper-layer information for the first two."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.7.1": {
+  "text": "81c174b7e562e67a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.measSpeedDetected": {
+    "digest": "dbb2cedd9eef3e26abf6",
+    "match": true,
+    "observable": true,
+    "why": "In RRC_CONNECTED the mobility state detection counts handovers and uses speedStatePars of VarMeasConfig."
+   },
+   "FiveG.NrRrc.measTimeScaled": {
+    "digest": "f59a56bedef093f34294",
+    "match": true,
+    "observable": true,
+    "why": "timeToTrigger is multiplied by sf-High in high mobility, sf-Medium in medium mobility, and not scaled otherwise."
+   }
+  },
+  "missing": [
+   "Only timeToTrigger is scaled by speed: no item objects if the UE scales another measurement parameter."
+  ],
+  "out": null,
+  "failed": 0
  }
 }

@@ -614,8 +614,7 @@ def ueContextSetupFailureTellsUnsuccessfully.watch : Watch ueContextSetupFailure
 
 /-- The rows of the rule below. -/
 def ueContextSetupFailureHandlingAdvisedUnsuccessfullyRows : List Duty := [
-  { ie := ["Potential SpCell List"], deed := "takes it into account to choose a suitable SpCell" },
-  { ie := ["Potential SpCell List"], deed := "assumes that the gNB-DU can accept none of the cells of the Candidate SpCell List", when := .not (.inside "Potential SpCell List" (.has "Potential SpCell ID")) }]
+  { ie := ["Potential SpCell List"], deed := "takes it into account to choose a suitable SpCell" }]
 
 /-- What the gNB-CU should do with a UE CONTEXT SETUP FAILURE. -/
 abbrev ueContextSetupFailureHandlingAdvisedUnsuccessfully : Rule (Conduct "UE CONTEXT SETUP FAILURE") where

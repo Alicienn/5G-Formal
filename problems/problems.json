@@ -16205,6 +16205,468 @@
   "why": ""
  },
  {
+  "id": "29.512/28",
+  "kind": "reference",
+  "clauses": [
+   "29.512 5.6.2.4",
+   "29.512 5.8"
+  ],
+  "problem": "The Applicability of chfGroupId names a feature CHFGroup that does not exist; the feature of clause 5.8 (and of NfGroupId in table 5.6.1-2) is CHFGroupID.",
+  "quotes": [
+   [
+    "29.512 5.6.2.4",
+    "Contains the identity of the CHF Group to support CHF discovery."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.512, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/29",
+  "kind": "wording",
+  "clauses": [
+   "29.512 5.6.1",
+   "29.512 5.6.2.3"
+  ],
+  "problem": "Table 5.6.1-1 names the type ServingNfIdenty, while the attribute servNfId of SmPolicyContextData has the type ServingNfIdentity.",
+  "quotes": [
+   [
+    "29.512 5.6.1",
+    "Contains the serving Network Function identity."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.512, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/30",
+  "kind": "gap",
+  "clauses": [
+   "29.512 5.6.2.33"
+  ],
+  "problem": "The NOTE requires ruleReports whenever one of the two error handling features is unsupported, even when no PCC rule failed (for example only a session rule or a policy decision failed), although the array needs at least one element.",
+  "quotes": [
+   [
+    "29.512 5.6.2.33",
+    "The \"ruleReports\" shall be included if the SessionRuleErrorHandling feature or the"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.512, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/31",
+  "kind": "wording",
+  "clauses": [
+   "29.512 5.6.2.10"
+  ],
+  "problem": "The possible values of flowStatus are written in a form that is not the FlowStatus enumeration (ENABLED, DISABLED, ENABLED-UPLINK, ENABLED-DOWNLINK).",
+  "quotes": [
+   [
+    "29.512 5.6.2.10",
+    "Possible values are: [enable, disable, enable_uplink, enable_downlink]."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.512, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/32",
+  "kind": "wording",
+  "clauses": [
+   "29.512 5.6.2.31"
+  ],
+  "problem": "gbrDl is described as a \"max guaranteed\" value, a slip for the guaranteed downlink bit rate.",
+  "quotes": [
+   [
+    "29.512 5.6.2.31",
+    "Indicates the max guaranteed in downlink requested by the UE."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.512, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/33",
+  "kind": "reference",
+  "clauses": [
+   "29.512 4.2.4.10.2"
+  ],
+  "problem": "The answer to an update is said to be described in 4.2.3.4, which is about the revalidation time in a notification.",
+  "quotes": [
+   [
+    "29.512 4.2.4.10.2",
+    "Npcf_SMPolicyControl_Update response as described in clause 4.2.3.4"
+   ]
+  ],
+  "reading": "4.2.4.2 is meant.",
+  "rules": [
+   "FiveG.SmPolicy.lastRuleOfAKeyEndsInAReport"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/34",
+  "kind": "reference",
+  "clauses": [
+   "29.512 4.2.4.11"
+  ],
+  "problem": "The report of a released prefix is said to follow 4.2.5.2, the end of the policy association, although it is an update.",
+  "quotes": [
+   [
+    "29.512 4.2.4.11",
+    "released Ipv6 prefix related to the PDU Session anchor as defined in clause 4.2.5.2"
+   ]
+  ],
+  "reading": "4.2.4.2 is meant.",
+  "rules": [
+   "FiveG.SmPolicy.prefixesOfAnchorsAreReported"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/35",
+  "kind": "reference",
+  "clauses": [
+   "29.512 4.2.4.15",
+   "29.512 4.2.4.21",
+   "29.512 4.2.4.26.1"
+  ],
+  "problem": "The procedures in which rules or decisions fail are cited by the general clauses 4.2.2.1, 4.2.3.1 and 4.2.4.1, which only list procedures.",
+  "quotes": [
+   [
+    "29.512 4.2.4.15",
+    "as defined in clause 4.2.2.1 or 4.2.4.1"
+   ]
+  ],
+  "reading": "4.2.2.2, 4.2.3.2 and 4.2.4.2 are meant.",
+  "rules": [
+   "FiveG.SmPolicy.failedRulesAreInTheUpdate",
+   "FiveG.SmPolicy.failedDecisionsAreInTheUpdate"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/36",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.512 4.2.4.27"
+  ],
+  "problem": "An update for a cancelled subscription supposes that both triggers for a cancellation are provisioned, even when the subscription is to one kind of event only.",
+  "quotes": [
+   [
+    "29.512 4.2.4.27",
+    "\"DDN_FAILURE_CANCELLATION\" and \"DDN_DELIVERY_STATUS_CANCELLATION policy control request trigger"
+   ]
+  ],
+  "reading": "Both are required, as the text says; or one for each event may be meant.",
+  "rules": [
+   "FiveG.SmPolicy.ddnSubscriptionsAreReported"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/37",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.512 4.2.4.30"
+  ],
+  "problem": "The second sentence begins with otherwise, but the first has no condition. What is to happen without a report of the clock drift has to be guessed.",
+  "quotes": [
+   [
+    "29.512 4.2.4.30",
+    "based on the clock drifting report from UPF. Otherwise, the SMF shall notify"
+   ]
+  ],
+  "reading": "The offset is adjusted when the UPF reported the clock drift, and passed on as it is when it did not.",
+  "rules": [
+   "FiveG.SmPolicy.batOffsetIsReported"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/38",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.512 4.2.4.10.1"
+  ],
+  "problem": "To stop a monitoring control, the PCF shall not include thresholds or remove the reference. Read strictly, the negation also covers the removal of the reference.",
+  "quotes": [
+   [
+    "29.512 4.2.4.10.1",
+    "or remove the reference to the usage monitoring control instance"
+   ]
+  ],
+  "reading": "The two are ways to stop: no thresholds, or the reference removed.",
+  "rules": [
+   "FiveG.SmPolicy.pcfAnswersTheUsage"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/39",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 4.2.2.2",
+   "29.512 4.2.2.11"
+  ],
+  "problem": "The request that creates a policy shall have the access network charging identity if available by 4.2.2.2; by 4.2.2.11 the SMF may provide it.",
+  "quotes": [
+   [
+    "29.512 4.2.2.2",
+    "shall include (if available)"
+   ]
+  ],
+  "reading": "Each clause is stated with its own strength where it speaks.",
+  "rules": [],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/40",
+  "kind": "wording",
+  "clauses": [
+   "29.512 4.2.3.26.2"
+  ],
+  "problem": "The attribute for the kinds of failed decisions in an ErrorReport is named as in the other reports; its name in the data type is polDecFailureReports.",
+  "quotes": [
+   [
+    "29.512 4.2.3.26.2",
+    "\"policyDecFailureReports\""
+   ]
+  ],
+  "reading": "In an ErrorReport, polDecFailureReports is used.",
+  "rules": [
+   "FiveG.SmPolicy.failedDecisionsRefuseTheRequest"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/41",
+  "kind": "gap",
+  "clauses": [
+   "29.512 4.2.2.17"
+  ],
+  "problem": "It is not said what the PCF does when the UE supports both MPTCP and MPQUIC, but the DNN allows only one of them.",
+  "quotes": [
+   [
+    "29.512 4.2.2.17",
+    "MPQUIC"
+   ]
+  ],
+  "reading": "No rule is stated for this case.",
+  "rules": [],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/42",
+  "kind": "wording",
+  "clauses": [
+   "29.512 4.2.3.24"
+  ],
+  "problem": "Inside the list of what the SMF does with the TSCAI input, one point is about the PCF, which has to provision the trigger BAT_OFFSET_INFO.",
+  "quotes": [
+   [
+    "29.512 4.2.3.24",
+    "then PCF shall include \"BAT_OFFSET_INFO\" policy control request trigger"
+   ]
+  ],
+  "reading": "The point is stated as a duty of the PCF of its own.",
+  "rules": [
+   "FiveG.SmPolicy.batOffsetIsAskedFor"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/43",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 4.2.4.2",
+   "29.512 4.2.4.17"
+  ],
+  "problem": "After ERROR_CONFLICTING_REQUEST, 4.2.4.2 has the SMF reject the modification of the PDU session; 4.2.4.17 has it ignore the same modification, for the same error.",
+  "quotes": [
+   [
+    "29.512 4.2.4.2",
+    "shall reject the PDU session modification that initiated the HTTP Request"
+   ],
+   [
+    "29.512 4.2.4.17",
+    "the SMF shall ignore the PDU session modification that initiated the HTTP request"
+   ]
+  ],
+  "reading": "Each clause is stated in its own rule; 5.7.3 also says reject.",
+  "rules": [
+   "FiveG.SmPolicy.modificationIsRejectedAfterAnError",
+   "FiveG.SmPolicy.conflictingModificationIsIgnored"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/44",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.512 4.2.4.12"
+  ],
+  "problem": "The report of the release has a RequestedRuleData with RES_RELEASE, but the data of an update have no attribute of this type.",
+  "quotes": [
+   [
+    "29.512 4.2.4.12",
+    "by including the RequestedRuleData instance containing the \"reqData\" attribute"
+   ]
+  ],
+  "reading": "The report is stated as an act of the SMF; the trigger and ruleReports are checked in the message.",
+  "rules": [
+   "FiveG.SmPolicy.releaseIsReported",
+   "FiveG.SmPolicy.releaseReportHasItsContent"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/45",
+  "kind": "wording",
+  "clauses": [
+   "29.512 4.2.4.7",
+   "29.512 4.2.4.12",
+   "29.512 4.2.4.15",
+   "29.512 4.2.5.4"
+  ],
+  "problem": "The attribute ueTimeZone is written with a small z in four clauses.",
+  "quotes": [
+   [
+    "29.512 4.2.5.4",
+    "the \"ueTimezone\" attribute"
+   ]
+  ],
+  "reading": "The name of the data types, ueTimeZone, is used.",
+  "rules": [
+   "FiveG.SmPolicy.availableAccessInformationIsGiven",
+   "FiveG.SmPolicy.deletionSaysWhatIsKnown"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/46",
+  "kind": "wording",
+  "clauses": [
+   "29.512 4.2.4.15"
+  ],
+  "problem": "The attribute retryAfter is once written without its f.",
+  "quotes": [
+   [
+    "29.512 4.2.4.15",
+    "the received \"retryAter\" attribute"
+   ]
+  ],
+  "reading": "retryAfter is meant.",
+  "rules": [
+   "FiveG.SmPolicy.pcfWaitsForAnUnreachableUe"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/47",
+  "kind": "wording",
+  "clauses": [
+   "29.512 4.2.4.17",
+   "29.512 5.6.3.11"
+  ],
+  "problem": "Two values of ruleOp are written with a space after MODIFY_, here and in the table of values, the others without one.",
+  "quotes": [
+   [
+    "29.512 4.2.4.17",
+    "\"MODIFY_ PCC_RULE_AND_REPLACE_PACKET_FILTERS\""
+   ]
+  ],
+  "reading": "The values are taken as they are written.",
+  "rules": [
+   "FiveG.SmPolicy.ueRequestIsPassedOn"
+  ],
+  "found_by": "author of 29.512 session procedures, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/48",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 5.6.3.6"
+  ],
+  "problem": "Table 5.6.3.6-1 marks PS_DA_OFF as always reported (NOTE), but the text makes its report depend on the trigger being provisioned.",
+  "quotes": [
+   [
+    "29.512 5.6.3.6",
+    "If the \"PS_DA_OFF\" is provisioned, when the NF service consumer receives a change"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.512, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/49",
+  "kind": "wording",
+  "clauses": [
+   "29.512 5.6.2.46"
+  ],
+  "problem": "\"Maybe included\" stands for \"may be included\".",
+  "quotes": [
+   [
+    "29.512 5.6.2.46",
+    "Maybe included if the \"ipv4MulAddr\" attribute is included."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.512, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.531/1",
   "kind": "contradiction",
   "clauses": [
@@ -16652,6 +17114,34 @@
   "found_by": "author, 29.531",
   "check": "rejected",
   "why": "Table 6.2.6.2.11-1 states snssaiToSubscribe holds the S-NSSAIs whose replacement is to be notified, which settles the loose prose."
+ },
+ {
+  "id": "29.531/21",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 5.2.2.2.3",
+   "29.531 5.2.2.2.4",
+   "29.531 6.1.3.2.3.1"
+  ],
+  "problem": "At a PDU session establishment and in a UE configuration update the request to an NSSF of the serving PLMN has the PLMN ID of the SUPI without condition, while the table of the query parameters makes home-plmn-id conditional: only for a roamer or with Indirect Network Sharing.",
+  "quotes": [
+   [
+    "29.531 5.2.2.2.3",
+    "the query parameters shall also contain the PLMN ID of the SUPI and TAI"
+   ],
+   [
+    "29.531 6.1.3.2.3.1",
+    "if the subscriber is a roamer to the serving PLMN"
+   ]
+  ],
+  "reading": "The parameter is asked for in these two procedures in every case, and by the table in the others; giving it is never a fault.",
+  "rules": [
+   "FiveG.Nssf.homePlmnIsGivenInTheProcedure",
+   "FiveG.Nssf.procedureDecidesTheParameters"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "29.536/1",
@@ -20792,6 +21282,696 @@
    [
     "33.501 7A.2.1.1",
     "The TNGF may establish one or more IPSec child SA’s per PDU session."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/119",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 7B.3"
+  ],
+  "problem": "The introduction says the authentication runs between the FN-RG and the AUSF, but in the procedure the AUSF performs no authentication; only the W-AGF authenticates the FN-RG.",
+  "quotes": [
+   [
+    "33.501 7B.3",
+    "The authentication method is executed between the FN-RG and AUSF"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/120",
+  "kind": "wording",
+  "clauses": [
+   "33.501 7B.3"
+  ],
+  "problem": "Misspelling of establish in step 11.",
+  "quotes": [
+   [
+    "33.501 7B.3",
+    "the AMF shall estabilish the NAS security between AMF and W-AGF"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/121",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 7B.4"
+  ],
+  "problem": "The first sentence lets a UE behind an FN-RG reach the 5GC via the TNGF, while the next sentence gives it only the untrusted access via the N3IWF.",
+  "quotes": [
+   [
+    "33.501 7B.4",
+    "can access the 5GC via the N3IWF or via the TNGF."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/122",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 7B.7.2"
+  ],
+  "problem": "Step 3 requires the NAI in the EAP response/Identity unconditionally, then requires the SUCI when SUPI privacy is supported, without saying whether the SUCI replaces the NAI.",
+  "quotes": [
+   [
+    "33.501 7B.7.2",
+    "shall send back an EAP response/Identity including its Network Access Identifier (NAI)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/123",
+  "kind": "wording",
+  "clauses": [
+   "33.501 7B.7.2"
+  ],
+  "problem": "Misspelling of hierarchy in step 8.",
+  "quotes": [
+   [
+    "33.501 7B.7.2",
+    "does not support the 5G key hirerachy."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/124",
+  "kind": "reference",
+  "clauses": [
+   "33.501 7B.7.3",
+   "33.501 7B.7.2"
+  ],
+  "problem": "Reusing step 1 of 7B.7.2 brings its skip of steps 20-21 over Ethernet, but in 7B.7.3 the WLAN key steps are numbered 21-22.",
+  "quotes": [
+   [
+    "33.501 7B.7.3",
+    "Steps 1-7 are the same as steps 1-7 in clause 7B.7.2."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/125",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 10.2.1.1"
+  ],
+  "problem": "The sentence on the Initial Context Setup follows the redirection case; it is unclear whether the AMF must send it only when redirecting to E-UTRAN or in every authenticated emergency case.",
+  "quotes": [
+   [
+    "33.501 10.2.1.1",
+    "The AMF shall send the ‘NG AP UE Initial Context setup’ message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/126",
+  "kind": "reference",
+  "clauses": [
+   "33.501 10.2.1.3"
+  ],
+  "problem": "NOTE 1 points to TS 24.301, the EPS NAS specification, for a 5G NAS SMC; TS 24.501 is meant.",
+  "quotes": [
+   [
+    "33.501 10.2.1.3",
+    "according to the conditions specified in TS 24.301"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/127",
+  "kind": "wording",
+  "clauses": [
+   "33.501 10.2.1.3"
+  ],
+  "problem": "Garbled phrase in the AMF behaviour.",
+  "quotes": [
+   [
+    "33.501 10.2.1.3",
+    "should not send a reject an Authentication Reject message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/128",
+  "kind": "reference",
+  "clauses": [
+   "33.501 10.2.2.2"
+  ],
+  "problem": "The UE behaviour refers to the non-emergency case in a specification or clause that is missing from the sentence.",
+  "quotes": [
+   [
+    "33.501 10.2.2.2",
+    "as specified for the non-emergency case in except that the UE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/129",
+  "kind": "wording",
+  "clauses": [
+   "33.501 11.1.1"
+  ],
+  "problem": "Misspelling of network.",
+  "quotes": [
+   [
+    "33.501 11.1.1",
+    "the V-SMF of visited nework shall perform the role of EAP Authenticator"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/130",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 11.1.2"
+  ],
+  "problem": "NOTE 1 marks only steps 7 to 15 as normative, leaving unclear whether the shall in steps 17 and 18 binds.",
+  "quotes": [
+   [
+    "33.501 11.1.2",
+    "Steps 7 to 15are related to authentication and are normative text."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/131",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 14.3.2"
+  ],
+  "problem": "It is unclear whether 'optionally' covers only iat or also the additional scope information and the expiration time, which changes which claims a token must carry.",
+  "quotes": [
+   [
+    "33.501 14.3.2",
+    "optionally issued at (iat), and \"additional scope\" information"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/132",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 16.3"
+  ],
+  "problem": "Step 5 has the NSSAAF/AAA-P send the S-NSSAI to the AAA-S, while step 12 and the NOTE let an ENSI take its place for a third-party AAA-S; which identifier must be sent is left open.",
+  "quotes": [
+   [
+    "33.501 16.3",
+    "forwards the EAP Identity message to the AAA-S together with S-NSSAI and GPSI"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/133",
+  "kind": "gap",
+  "clauses": [
+   "33.501 16.5",
+   "33.501 14.4.1.4"
+  ],
+  "problem": "Step 1 says the revoke request identifies the network slice by the GPSI and gives no S-NSSAI or ENSI, yet step 2 checks the AAA-S per S-NSSAI and step 4 must notify the AMF with an S-NSSAI.",
+  "quotes": [
+   [
+    "33.501 16.5",
+    "revocation of authorization for the Network Slice identified by the GPSI"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/134",
+  "kind": "wording",
+  "clauses": [
+   "33.501 16.6.2"
+  ],
+  "problem": "The word clause is misspelt.",
+  "quotes": [
+   [
+    "33.501 16.6.2",
+    "as required in clasue 5.9.2.3"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/135",
+  "kind": "gap",
+  "clauses": [
+   "33.501 16.6.3"
+  ],
+  "problem": "The NEF confirms the subscription to the AF in step 2 before it checks the AF's authorisation in step 3, and nothing says what the NEF does or answers when the AF turns out not to be authorised.",
+  "quotes": [
+   [
+    "33.501 16.6.3",
+    "If authorised, the NEF may query the NRF to find the NSACF"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/136",
+  "kind": "wording",
+  "clauses": [
+   "33.501 18.2.2"
+  ],
+  "problem": "The preposition with is missing before the AS HTTP/3 proxy.",
+  "quotes": [
+   [
+    "33.501 18.2.2",
+    "establishes a QUIC connection the AS HTTP/3 proxy"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/137",
+  "kind": "wording",
+  "clauses": [
+   "33.501 18.2.3"
+  ],
+  "problem": "The verbs after shall are not in the base form.",
+  "quotes": [
+   [
+    "33.501 18.2.3",
+    "the UPF shall decrypt and consumes the media related information and removes it"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/138",
+  "kind": "wording",
+  "clauses": [
+   "33.501 B.1"
+  ],
+  "problem": "A full stop is missing after EAP-AKA' before the next sentence.",
+  "quotes": [
+   [
+    "33.501 B.1",
+    "other than EAP-AKA' The additional EAP methods are only intended"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/139",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 B.2.1.1"
+  ],
+  "problem": "Annex B is informative and the clause presents the EAP-TLS procedure as an example, allowing other procedures, yet its steps contain shall statements (ngKSI and ABBA); it is unclear whether those steps bind implementations.",
+  "quotes": [
+   [
+    "33.501 B.2.1.1",
+    "The procedure for EAP-TLS 1.2 and EAP-TLS 1.3 are presented here as examples"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/140",
+  "kind": "wording",
+  "clauses": [
+   "33.501 B.2.1.1"
+  ],
+  "problem": "Two notes are numbered NOTE 2, and step 6 has the slip 'thea'.",
+  "quotes": [
+   [
+    "33.501 B.2.1.1",
+    "The AUSF is required to be pre-configured with the root or any intermediary CA certificates"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/141",
+  "kind": "reference",
+  "clauses": [
+   "33.501 B.2.1.2.2",
+   "33.501 B.2.1.1"
+  ],
+  "problem": "There is no Figure B.2.1-1; the EAP-TLS procedure figures are B.2.1.1-1 and B.2.1.1-2.",
+  "quotes": [
+   [
+    "33.501 B.2.1.2.2",
+    "In Step 1 of Figure B.2.1-1, it is important that calculation of SUCI"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/142",
+  "kind": "wording",
+  "clauses": [
+   "33.501 B.2.2"
+  ],
+  "problem": "OCSP is misspelt OSCP.",
+  "quotes": [
+   [
+    "33.501 B.2.2",
+    "The deployment of OSCP is demonstrated in figure B.2.2-2."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/143",
+  "kind": "wording",
+  "clauses": [
+   "33.501 C.3.2",
+   "33.501 C.3.3"
+  ],
+  "problem": "A stray full stop splits the sentence before the list of changes to SEC 1.",
+  "quotes": [
+   [
+    "33.501 C.3.2",
+    "defined in [29]. with the following changes to Section 3.8"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/144",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.4.1.1.2"
+  ],
+  "problem": "The expiry check compares the expiration time with the current 'data/time'; date/time is meant.",
+  "quotes": [
+   [
+    "33.501 13.4.1.1.2",
+    "verifying the expiration time in the access token against the current data/time"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/145",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.4.1.2.2",
+   "33.501 13.4.1.0"
+  ],
+  "problem": "The hNRF is told to digitally sign the token based on a shared secret, but a shared secret gives a MAC, not a digital signature (13.4.1.0 keeps the two apart).",
+  "quotes": [
+   [
+    "33.501 13.4.1.2.2",
+    "The hNRF shall digitally sign the generated access token based on a shared secret"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/146",
+  "kind": "gap",
+  "clauses": [
+   "33.501 13.5"
+  ],
+  "problem": "The responding SEPP must select a mechanism that both SEPPs support, but nothing says what happens when the two lists have none in common.",
+  "quotes": [
+   [
+    "33.501 13.5",
+    "a security mechanism, which is supported by both initiating SEPP and responding SEPP."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/147",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.1.2"
+  ],
+  "problem": "The reference to TS 33.310 repeats the word clause.",
+  "quotes": [
+   [
+    "33.501 13.1.2",
+    "TS 33.210 [3] and clause clause 6.1.3a of TS 33.310 [5]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/148",
+  "kind": "gap",
+  "clauses": [
+   "33.501 13.1.2"
+  ],
+  "problem": "For an SNPN peer the SEPP compares the SNPN-IDs of the N32-c and N32-f certificates, but nothing says what it does when they differ, unlike the PLMN case where the N32-f certificate is rejected.",
+  "quotes": [
+   [
+    "33.501 13.1.2",
+    "the SEPP compares the SNPN-ID contained in the SEPP TLS certificates"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/149",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.2.2"
+  ],
+  "problem": "Step 2c names a Security Parameter Negotiation Response, while the other steps use Security Parameter Exchange Request and Response.",
+  "quotes": [
+   [
+    "33.501 13.2.2.2",
+    "send a Security Parameter Negotiation Response message to the initiating SEPP"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/150",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.3.4"
+  ],
+  "problem": "Partner is misspelt.",
+  "quotes": [
+   [
+    "33.501 13.2.3.4",
+    "For each roaming parter, the SEPP shall be able to store a policy for receiving."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/151",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.4.2"
+  ],
+  "problem": "Input is misspelt, and the clear part is called clearTextEncapsulationMessage while its own clause names it clearTextEncapsulatedMessage.",
+  "quotes": [
+   [
+    "33.501 13.2.4.2",
+    "two temporary JSON objects that will be intput to JWE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/152",
+  "kind": "gap",
+  "clauses": [
+   "33.501 13.2.4.4.1"
+  ],
+  "problem": "N32-KDF is based on HKDF, but the hash function that HKDF-Expand needs is never named.",
+  "quotes": [
+   [
+    "33.501 13.2.4.4.1",
+    "The N32 key derivation function N32-KDF shall be based on HKDF"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/153",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 13.2.4.5.2a",
+   "33.501 13.2.4.3.1.2"
+  ],
+  "problem": "The metadata of a hub error may hold only the message ID and the context ID, while 13.2.4.3.1.2 requires the authorizedIPX ID to be always present in the metadata.",
+  "quotes": [
+   [
+    "33.501 13.2.4.5.2a",
+    "shall only contain metadata with N32-f message ID and N32-f context ID"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/154",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.4.7"
+  ],
+  "problem": "The tag is verified with the JWE AEAD algorithm, written AAD here.",
+  "quotes": [
+   [
+    "33.501 13.2.4.7",
+    "by verifying the JWE Authentication Tag in the JWE object with the JWE AAD algorithm"
    ]
   ],
   "reading": "",
@@ -25454,6 +26634,140 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/82",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.4.1"
+  ],
+  "problem": "In the SCell activation part, 'initiate the measurement reporting procedure' is indented under the step that sets numberOfReportsSent, and the entry step ends with a colon. It reads as nested under that step, though it is surely meant as its own step.",
+  "quotes": [
+   [
+    "38.331 5.5.4.1",
+    "include a measurement reporting entry within the VarMeasReportList for this measId:"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/83",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.2.9"
+  ],
+  "problem": "NOTE 2 has a stray word: 'indicated by the refServCellIndicator in is used'.",
+  "quotes": [
+   [
+    "38.331 5.5.2.9",
+    "the SFN and subframe of the serving cell indicated by the refServCellIndicator in is used"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/84",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.5.5.1"
+  ],
+  "problem": "When two altitude-event entries triggered together have the same smallest difference between threshold and altitude, the text does not say which entry to keep.",
+  "quotes": [
+   [
+    "38.331 5.5.5.1",
+    "except for the entry corresponding to the event for which the difference"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/85",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.5.5.1"
+  ],
+  "problem": "The difference between altitude threshold and UE altitude may be read as signed or absolute; for eventH1 the signed reading keeps the entry farthest from its threshold, the absolute one the nearest.",
+  "quotes": [
+   [
+    "38.331 5.5.5.1",
+    "between the configured altitude threshold and the altitude of the UE is the smallest"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/86",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.4.6"
+  ],
+  "problem": "A missing space joins Thresh1 and is.",
+  "quotes": [
+   [
+    "38.331 5.5.4.6",
+    "Thresh1is expressed in the same unit as Mp."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/87",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.4.11",
+   "38.331 5.5.4.12"
+  ],
+  "problem": "A doubled verb in the unit of Hys.",
+  "quotes": [
+   [
+    "38.331 5.5.4.11",
+    "Hys is expressed is in the same unit as Ms."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/88",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.5.1"
+  ],
+  "problem": "Two notes are both numbered NOTE 1, the second one void.",
+  "quotes": [
+   [
+    "38.331 5.5.5.1",
+    "NOTE 1:\tVoid."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
   "check": "reported",
   "why": ""
  },

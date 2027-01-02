@@ -440,7 +440,7 @@ def pdcMeasurementResultIePlaces : ElementPlaces := { ends := [["PDC Measurement
 /-- What the sender says by the element of 9.3.1.232. -/
 def pdcMeasurementResultIeMeanings : List MessageMeaning := [
     { ie := ["PDC Measured Results List"], written := .any, fact := "this is the result of the PDC measurement" },
-    { ie := ["PDC Measured Results List", "NR PDC Timing Advance"], written := .any, fact := "it is in units of 64 Tc, in ns" },
+    { ie := ["PDC Measured Results List", "NR PDC Timing Advance"], written := .any, fact := "it is counted in the unit that the table writes as [64*], in ns" },
     { ie := ["PDC Measured Results List", "PDC gNB Rx-Tx Time Difference"], written := .any, fact := "it follows the report mapping of TS 38.133" }]
 
 /-- An example of this element, with what the sender of the message knows. -/
@@ -450,7 +450,7 @@ def pdcMeasurementResultIeExample : ElementSent "PDC Measurement Result" where
   ies := [list "PDC Measured Results List" [[num "NR PDC Timing Advance" 1]]]
   facts := [
     { what := "this is the result of the PDC measurement", ie := ["PDC Measured Results List"] },
-    { what := "it is in units of 64 Tc, in ns", ie := ["PDC Measured Results List", "NR PDC Timing Advance"], place := [1] }]
+    { what := "it is counted in the unit that the table writes as [64*], in ns", ie := ["PDC Measured Results List", "NR PDC Timing Advance"], place := [1] }]
 
 /-! ## 9.3.1.298 RAN Timing Synchronisation Status Information -/
 

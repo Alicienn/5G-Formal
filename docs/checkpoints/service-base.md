@@ -138,3 +138,5 @@ Its reading, the same day, by a new reader of Opus 5.5, **$3.52**: all 138 rules
 2027-01-01, clauses 5.5 to 5.12 by another author on Opus 5.6, for **$10.59**: 136 rules, 25 more problems of the text (29.571/23 to 29.571/47), not checked yet. The specification is now written whole, for $22.32.
 
 2 January 2027, the repaired clauses read again: 29.500 6 of 12 without a remark, 29.511 5 of 7, 29.531 2 of 3, 29.571 3 of 4, 24.501 clause 6 16 of 18. What is left is for one common repair.
+
+The common repair of the night of 2 January 2027, by an author on Opus 5.6, for **$12.06**: 132 remarks over F1AP, the services, security, the sessions and the RRC; 43 new rules, 23 rules changed.

@@ -443,7 +443,7 @@ def cellTypeIeExample : ElementSent "Cell Type" where
 
 /-- The table of 9.3.1.89. -/
 def intendedTddDlUlConfigurationIeTable : List Row := [
-  must_ "NR SCS" (.words ["scs15", "scs30", "scs60", "scs120", "scs 480", "scs960"]),
+  must_ "NR SCS" (.words ["scs15", "scs30", "scs60", "scs120", "scs480", "scs960"]),
   must_ "NR Cyclic Prefix" (.words ["Normal", "Extended"]),
   must_ "NR DL-UL Transmission Periodicity" (.words ["ms0p5", "ms0p625", "ms1", "ms1p25", "ms2", "ms2p5", "ms3", "ms4", "ms5", "ms10", "ms20", "ms40", "ms60", "ms80", "ms100", "ms120", "ms140", "ms160"]),
   .list "Slot Configuration List" .mandatory none "Slot Configuration List Item" none 1 5120 [
@@ -471,7 +471,7 @@ def intendedTddDlUlConfigurationIeMeanings : List MessageMeaning := [
     { ie := ["NR SCS"], written := (.word "scs30"), fact := "the subcarrier spacing of TS 38.104 is 30 kHz" },
     { ie := ["NR SCS"], written := (.word "scs60"), fact := "the subcarrier spacing of TS 38.104 is 60 kHz" },
     { ie := ["NR SCS"], written := (.word "scs120"), fact := "the subcarrier spacing of TS 38.104 is 120 kHz" },
-    { ie := ["NR SCS"], written := (.word "scs 480"), fact := "the subcarrier spacing of TS 38.104 is 480 kHz" },
+    { ie := ["NR SCS"], written := (.word "scs480"), fact := "the subcarrier spacing of TS 38.104 is 480 kHz" },
     { ie := ["NR SCS"], written := (.word "scs960"), fact := "the subcarrier spacing of TS 38.104 is 960 kHz" },
     { ie := ["NR Cyclic Prefix"], written := .any, fact := "it sets the number of symbols in a slot" },
     { ie := ["NR DL-UL Transmission Periodicity"], written := .any, fact := "the period is the number in it in ms, with p for the decimal point" },
@@ -576,7 +576,7 @@ def nrPrachConfigurationIeExample : ElementSent "NR PRACH Configuration" where
 /-- The table of 9.3.1.140. The element is this row: the message writes it once, under its own name for it. -/
 def nrPrachConfigurationListIeTable : List Row := [
   .list "NR PRACH Configuration Item" .mandatory none "" none 0 16 [
-    must_ "NR SCS" (.words ["scs15", "scs30", "scs60", "scs120", "scs 480", "scs960"]),
+    must_ "NR SCS" (.words ["scs15", "scs30", "scs60", "scs120", "scs480", "scs960"]),
     must_ "PRACH Frequency Start from Carrier" (.integer [(0, 274)]),
     must_ "PRACH-FDM" (.words ["one", "two", "four", "eight"]),
     must_ "PRACH Configuration Index" (.integer [(0, 262)]),
@@ -616,7 +616,7 @@ def nrPrachConfigurationListIeMeanings : List MessageMeaning := [
     { ie := ["NR PRACH Configuration Item", "NR SCS"], written := (.word "scs30"), fact := "the subcarrier spacing of TS 38.104 is 30 kHz" },
     { ie := ["NR PRACH Configuration Item", "NR SCS"], written := (.word "scs60"), fact := "the subcarrier spacing of TS 38.104 is 60 kHz" },
     { ie := ["NR PRACH Configuration Item", "NR SCS"], written := (.word "scs120"), fact := "the subcarrier spacing of TS 38.104 is 120 kHz" },
-    { ie := ["NR PRACH Configuration Item", "NR SCS"], written := (.word "scs 480"), fact := "the subcarrier spacing of TS 38.104 is 480 kHz" },
+    { ie := ["NR PRACH Configuration Item", "NR SCS"], written := (.word "scs480"), fact := "the subcarrier spacing of TS 38.104 is 480 kHz" },
     { ie := ["NR PRACH Configuration Item", "NR SCS"], written := (.word "scs960"), fact := "the subcarrier spacing of TS 38.104 is 960 kHz" },
     { ie := ["NR PRACH Configuration Item", "PRACH Frequency Start from Carrier"], written := .any, fact := "it is the lowest resource block, counted from the start of the carrier, that can take MSG1 or the preamble of MSGA" },
     { ie := ["NR PRACH Configuration Item", "PRACH-FDM"], written := .any, fact := "it is the M of TS 38.211 6.3.3.2" },

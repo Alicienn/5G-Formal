@@ -100,15 +100,18 @@ def winsByPrecedence {a : String} (x : NrfSent a) (p q : Json) : Bool :=
   let judged := (itemsAsked x "preferences-precedence").filterMap fun i => i.string?.bind fun n => ((firstChoices ++ preferenceCriteria ++ vendorPreferences).find? (·.name == n)).bind fun c => (paramOf x n).map fun v => (c.judge x.query v p, c.judge x.query v q)
   judged.find? (fun (a, b) => a != b) == some (some true, some false)
 
-/-- With `preferences-precedence`, the NRF orders the candidates by this precedence: between two of them, the first preference of the list that only one matches decides, and that one is not left out while the other is returned. First choices that the list does not have (`firstChoices`) are then not in the query. -/
+/-- In the answer, `p` has a lower priority than `q`: a greater number. -/
+def ranksWorse {a : String} (x : NrfSent a) (p q : Json) : Bool := match priorityGiven x p, priorityGiven x q with | some m, some n => n < m | _, _ => false
+
+/-- With `preferences-precedence`, the NRF puts the candidates that it returns in order by this precedence: between two of them, the first preference of the list that only one matches decides, and the NRF does not give that one the lower priority. That it has a higher priority is only recommended (`precedenceGivesThePriority`), and nothing is said of a candidate that is left out. First choices that the list does not have (`firstChoices`) are then not in the query. -/
 abbrev precedenceOfPreferencesIsUsed : Rule (NrfSent "candidates by precedence of the preferences") where
   sources := [⟨"29.510", "6.2.3.2.3.1"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := answersPlainQuery x = true ∧ considers x "preferences-precedence" = true ∧ (∀ c ∈ firstChoices, hasParam x c.name = true → (itemsAsked x "preferences-precedence").any (·.string? == some c.name) = true)
-  demands x := ∀ q ∈ returnedOnes x, ∀ p ∈ candidates x, winsByPrecedence x p q = true → idOf p ∈ returnedIds x.json
-  respected := { sent := finds "SMF" [("preferred-locality", "dc-123"), ("preferred-features", "{'nsmf-pdusession':'1'}"), ("preferences-precedence", "preferred-locality,preferred-features")] [(profileText instanceOne "SMF" "'locality':'dc-123','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'0'}]"), (profileText instanceTwo "SMF" "'locality':'dc-456','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'1'}]")] (profileText instanceOne "SMF") }
-  broken := { sent := finds "SMF" [("preferred-locality", "dc-123"), ("preferred-features", "{'nsmf-pdusession':'1'}"), ("preferences-precedence", "preferred-locality,preferred-features")] [(profileText instanceOne "SMF" "'locality':'dc-123','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'0'}]"), (profileText instanceTwo "SMF" "'locality':'dc-456','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'1'}]")] (profileText instanceTwo "SMF") }
+  demands x := ∀ q ∈ returnedOnes x, ∀ p ∈ returnedOnes x, winsByPrecedence x p q = true → ranksWorse x p q = false
+  respected := { sent := finds "SMF" [("preferred-locality", "dc-123"), ("preferred-features", "{'nsmf-pdusession':'1'}"), ("preferences-precedence", "preferred-locality,preferred-features")] [(profileText instanceOne "SMF" "'locality':'dc-123','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'0'}]"), (profileText instanceTwo "SMF" "'locality':'dc-456','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'1'}]")] ((profileText instanceOne "SMF" "'locality':'dc-123','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'0'}],'priority':1") ++ "," ++ (profileText instanceTwo "SMF" "'locality':'dc-456','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'1'}],'priority':2")) }
+  broken := { sent := finds "SMF" [("preferred-locality", "dc-123"), ("preferred-features", "{'nsmf-pdusession':'1'}"), ("preferences-precedence", "preferred-locality,preferred-features")] [(profileText instanceOne "SMF" "'locality':'dc-123','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'0'}]"), (profileText instanceTwo "SMF" "'locality':'dc-456','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'1'}]")] ((profileText instanceOne "SMF" "'locality':'dc-123','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'0'}],'priority':2") ++ "," ++ (profileText instanceTwo "SMF" "'locality':'dc-456','nfServices':[{'serviceInstanceId':'a','serviceName':'nsmf-pdusession','supportedFeatures':'1'}],'priority':1")) }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def precedenceOfPreferencesIsUsed.watch : Watch precedenceOfPreferencesIsUsed where read := nrfMessages "candidates by precedence of the preferences"
@@ -234,13 +237,13 @@ abbrev payloadStaysWithinTheLimit : Rule (NrfSent "size of a discovery result") 
   broken_ok := by decide +kernel
 def payloadStaysWithinTheLimit.watch : Watch payloadStaysWithinTheLimit where read := nrfMessages "size of a discovery result"
 
-/-- With `complete-search-result`, the NRF returns as many of the matching NFs as it can: every one is in the answer, as a profile or as an identity, or the answer says where the complete result is stored. -/
+/-- With `complete-search-result`, the NRF returns as many of the matching NFs as it can: every one is in the answer, as a profile or as an identity, unless the query sets a limit or the NRF knows that they do not all fit. The fact "profiles do not all fit in the answer" is then "true", and what the NRF may do is in `completeResultMayBeStoredOrShortened`. -/
 abbrev completeResultIsReturned : Rule (NrfSent "complete result of a discovery") where
   sources := [⟨"29.510", "6.2.3.2.3.1"⟩]
   strength := .should
   actors := ["NRF"]
-  applies x := answersPlainQuery x = true ∧ considers x "complete-search-result" = true
-  demands x := (∀ p ∈ candidates x, idOf p ∈ returnedIds x.json) ∨ x.json.has "searchId" = true
+  applies x := answersPlainQuery x = true ∧ considers x "complete-search-result" = true ∧ ["limit", "max-payload-size", "max-payload-size-ext"].all (!hasParam x ·) = true ∧ "true" ∉ x.known "profiles do not all fit in the answer"
+  demands x := ∀ p ∈ candidates x, idOf p ∈ returnedIds x.json
   respected := { sent := finds "SMF" [("complete-search-result", "true")] [(profileText instanceOne "SMF"), (profileText instanceTwo "SMF")] (profileText instanceOne "SMF") (rest := ",'nfInstanceList':{'" ++ instanceTwo ++ "':{}}") }
   broken := { sent := finds "SMF" [("complete-search-result", "true")] [(profileText instanceOne "SMF"), (profileText instanceTwo "SMF")] (profileText instanceOne "SMF") }
   respected_ok := by decide +kernel

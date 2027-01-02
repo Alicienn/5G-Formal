@@ -246,16 +246,21 @@ abbrev allowedSlicesShareAGroup : Rule (NssfSent "groups of the slices allowed")
   broken_ok := by decide +kernel
 def allowedSlicesShareAGroup.watch : Watch allowedSlicesShareAGroup where read := nssfMessages "groups of the slices allowed"
 
-/-- By its local policy, the NSSF may put in the Allowed NSSAI a subscribed S-NSSAI that is not marked as default or that was not requested. -/
+/-- An S-NSSAI that the NSSF allows beyond the ordinary content: the UE subscribes to it and did not request it, and it is not one of the defaults that replace a Requested NSSAI of which nothing is allowed. The subscription is compared with the S-NSSAI of the HPLMN if the element has one. -/
+def isExtraSlice (subscribed : List Json) (requested : List String) (allowed : List Json) (s : Json) : Bool :=
+  let own (e : Json) : List String := (e.values "allowedSnssai").map snssaiKey
+  let mapped := s.values "mappedHomeSnssai"; let home := if mapped.isEmpty then own s else mapped.map snssaiKey
+  subscribed.any fun e => (e.values "subscribedSnssai").any (fun k => home.contains (snssaiKey k)) && !(own s).any requested.contains && (!isTrue e "defaultIndication" || allowed.any fun o => (own o).any requested.contains)
+
+/-- By its local policy, the NSSF may put in the Allowed NSSAI a subscribed S-NSSAI beyond the ordinary content (`isExtraSlice`): one that was not requested, marked as default or not. A requested and subscribed S-NSSAI, or the defaults when nothing requested is allowed, are the ordinary content. -/
 abbrev allowedNssaiMayHaveOtherSlices : Rule (NssfSent "other slices in the Allowed NSSAI") where
   sources := [⟨"29.531", "6.1.6.2.2"⟩]
   strength := .may
   actors := ["NSSF"]
   applies x := givesSlices x = true ∧ selectionAsked x = true ∧ (allowedLists x) ≠ [] ∧ (elementsAt (selectionInfo x) "subscribedNssai").isEmpty = false
-  demands x := let subscribed := elementsAt (selectionInfo x) "subscribedNssai"; let requested := snssaisAt (selectionInfo x) "requestedNssai"; let plain := (subscribed.filter fun s => !isTrue s "defaultIndication").flatMap fun s => (s.values "subscribedSnssai").map snssaiKey; let all := subscribed.flatMap fun s => (s.values "subscribedSnssai").map snssaiKey
-    (allowedLists x).any (fun l => l.items.any fun s => (s.values "allowedSnssai" ++ s.values "mappedHomeSnssai").any fun k => plain.contains (snssaiKey k) || (all.contains (snssaiKey k) && !requested.contains (snssaiKey k))) = true
-  respected := { sent := nssfAnswer (sliceAsk [("slice-info-request-for-registration", "{\"requestedNssai\":[{\"sst\":1}],\"subscribedNssai\":[{\"subscribedSnssai\":{\"sst\":1}}]}")]) 200 "{\"allowedNssaiList\":[{\"allowedSnssaiList\":[{\"allowedSnssai\":{\"sst\":1}}],\"accessType\":\"3GPP_ACCESS\"}],\"targetAmfSet\":\"123-45-0a-001\"}" }
-  broken := { sent := nssfAnswer (sliceAsk [("slice-info-request-for-registration", "{\"requestedNssai\":[{\"sst\":1}],\"subscribedNssai\":[{\"subscribedSnssai\":{\"sst\":1},\"defaultIndication\":true}]}")]) 200 "{\"allowedNssaiList\":[{\"allowedSnssaiList\":[{\"allowedSnssai\":{\"sst\":1}}],\"accessType\":\"3GPP_ACCESS\"}]}" }
+  demands x := (allowedLists x).any (fun l => l.items.any (isExtraSlice (elementsAt (selectionInfo x) "subscribedNssai") (snssaisAt (selectionInfo x) "requestedNssai") l.items)) = true
+  respected := { sent := nssfAnswer (sliceAsk [("slice-info-request-for-registration", "{\"requestedNssai\":[{\"sst\":1}],\"subscribedNssai\":[{\"subscribedSnssai\":{\"sst\":1}},{\"subscribedSnssai\":{\"sst\":2}}]}")]) 200 "{\"allowedNssaiList\":[{\"allowedSnssaiList\":[{\"allowedSnssai\":{\"sst\":1}},{\"allowedSnssai\":{\"sst\":2}}],\"accessType\":\"3GPP_ACCESS\"}],\"targetAmfSet\":\"123-45-0a-001\"}" }
+  broken := { sent := nssfAnswer (sliceAsk [("slice-info-request-for-registration", "{\"requestedNssai\":[{\"sst\":1}],\"subscribedNssai\":[{\"subscribedSnssai\":{\"sst\":1}},{\"subscribedSnssai\":{\"sst\":2}}]}")]) 200 "{\"allowedNssaiList\":[{\"allowedSnssaiList\":[{\"allowedSnssai\":{\"sst\":1}}],\"accessType\":\"3GPP_ACCESS\"}],\"targetAmfSet\":\"123-45-0a-001\"}" }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def allowedNssaiMayHaveOtherSlices.watch : Watch allowedNssaiMayHaveOtherSlices where read := nssfMessages "other slices in the Allowed NSSAI"

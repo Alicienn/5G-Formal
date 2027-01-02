@@ -142,18 +142,18 @@ def resetHandlingFromDu.watch : Watch resetHandlingFromDu where read := conduct 
 
 /-- The rows of the rule below. -/
 def errorIndicationOccasionsInGeneralRows : List Occasion := [
-  { when := .both (.fact "it has detected an error in a message that came") (.not (.fact "an appropriate failure message can report the error")) },
-  { when := .fact "an appropriate failure message can report the error", yes := false }]
+  { when := .fact "an appropriate failure message can report the error", yes := false },
+  { when := .both (.not (.fact "it has detected an error in a message that came")) (.not (.fact "the conditions of clause 10 are fulfilled")), yes := false }]
 
-/-- When the node that sends it sends a ERROR INDICATION, and when it does not. -/
+/-- A node sends no ERROR INDICATION for an error that a failure message can report, nor without an error. When it has to send one is for clause 10. -/
 abbrev errorIndicationOccasionsInGeneral : Rule (SendingMoment "ERROR INDICATION") where
   sources := [⟨"38.473", "8.2.2.1"⟩]
   strength := .must
   actors := ["gNB-DU", "gNB-CU"]
   applies x := x.asked errorIndicationOccasionsInGeneralRows ≠ []
   demands x := ∀ yes ∈ x.asked errorIndicationOccasionsInGeneralRows, x.sent = yes
-  respected := { node := "gNB-DU", known := [{ what := "it has detected an error in a message that came" }, { what := "an appropriate failure message can report the error", yes := false }], sent := true }
-  broken := { node := "gNB-DU", known := [{ what := "it has detected an error in a message that came" }, { what := "an appropriate failure message can report the error", yes := false }], sent := false }
+  respected := { node := "gNB-DU", known := [{ what := "it has detected an error in a message that came" }, { what := "an appropriate failure message can report the error" }], sent := false }
+  broken := { node := "gNB-DU", known := [{ what := "it has detected an error in a message that came" }, { what := "an appropriate failure message can report the error" }], sent := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def errorIndicationOccasionsInGeneral.watch : Watch errorIndicationOccasionsInGeneral where read := moments "ERROR INDICATION"
@@ -587,10 +587,10 @@ def f1SetupFailureTellsUnsuccessfullyRows : List Telling := [
 def f1SetupFailureAtWork : MessageSent "F1 SETUP FAILURE" :=
   { source := "gNB-CU", target := "gNB-DU", ies := [num "Transaction ID" 7, num "Cause" 7], facts := [{ what := "the F1 Setup has failed" }, { what := "it tells why the setup is not accepted", ie := ["Cause"] }] }
 
-/-- What the gNB-CU says by a F1 SETUP FAILURE, or by an IE in it, is so. -/
+/-- The Cause of a F1 SETUP FAILURE should be an appropriate one. -/
 abbrev f1SetupFailureTellsUnsuccessfully : Rule (MessageSent "F1 SETUP FAILURE") where
   sources := [⟨"38.473", "8.2.3.3"⟩]
-  strength := .must
+  strength := .should
   actors := ["gNB-CU"]
   applies x := x.tells f1SetupFailureTellsUnsuccessfullyRows ≠ []
   demands x := ∀ right ∈ x.tells f1SetupFailureTellsUnsuccessfullyRows, right = true

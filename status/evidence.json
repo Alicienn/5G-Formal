@@ -5215,6 +5215,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.CommonData.dnnHasOneOfItsForms": {
+  "sources": [
+   [
+    "29.571",
+    "5.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer",
+   "NF service producer"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"form of a dnn\"",
+  "digest": "ee409d5468b6a8e6c496",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.CommonData.eNodeBIsNamedForUesWithoutNas": {
   "sources": [
    [
@@ -6232,6 +6251,33 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.CommonData.identifierNamesOneThing": {
+  "sources": [
+   [
+    "29.571",
+    "5.4.4.97"
+   ],
+   [
+    "29.571",
+    "5.9.2"
+   ],
+   [
+    "29.571",
+    "5.11.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer",
+   "NF service producer"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"identifier used once in its area\"",
+  "digest": "086e2d6cdc1dfde65f23",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.CommonData.identitiesAreNotGivenTwice": {
   "sources": [
    [
@@ -6400,7 +6446,7 @@
    "NF service producer"
   ],
   "on": "FiveG.CommonData.CommonValue \"ims enumerations have one of their values\"",
-  "digest": "a8774cd4bd9b00a05063",
+  "digest": "46bafed57becd5edce40",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -6521,7 +6567,7 @@
    "NF service producer"
   ],
   "on": "FiveG.CommonData.CommonValue \"ims event objects have their attributes\"",
-  "digest": "5e6664f6467c63857284",
+  "digest": "119990d09f2814afe095",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -14585,6 +14631,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Eir.featuresAreGivenOnce": {
+  "sources": [
+   [
+    "29.511",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Eir.EirSent \"number of supported-features in a check\"",
+  "digest": "5164e3faa0da57ebdb49",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Eir.identityCheckUsesTheOperation": {
   "sources": [
    [
@@ -14688,6 +14752,42 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Eir.redirectionBodyHasItsMediaType": {
+  "sources": [
+   [
+    "29.511",
+    "6.1.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "5G-EIR"
+  ],
+  "on": "FiveG.Eir.EirSent \"media type of the body of a redirection\"",
+  "digest": "2012e24d4154e576483d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Eir.scpGivesAUriOfTheSet": {
+  "sources": [
+   [
+    "29.511",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SCP"
+  ],
+  "on": "FiveG.Eir.EirSent \"URI of a check that an SCP redirects\"",
+  "digest": "bb4586144f4ca912cb3f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Eir.scpMayRedirectTheCheck": {
   "sources": [
    [
@@ -14700,7 +14800,7 @@
    "SCP"
   ],
   "on": "FiveG.Eir.EirSent \"redirection by an SCP\"",
-  "digest": "8ba59389ac66d8d0f356",
+  "digest": "61d6b8037b67777637bf",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -15635,6 +15735,37 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.answersGoToTheGnbCu": {
+  "sources": [
+   [
+    "38.473",
+    "8.5.1.2"
+   ],
+   [
+    "38.473",
+    "8.10.1.2"
+   ],
+   [
+    "38.473",
+    "8.10.2.2"
+   ],
+   [
+    "38.473",
+    "8.10.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU",
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.PassedAnswer",
+  "digest": "ad1b2a5aa40a3e02e534",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.answersTheInitiatingMessage": {
   "sources": [
    [
@@ -15979,6 +16110,24 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"Available SNPN ID List\"",
   "digest": "05b7bd1e68a88c884779",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.averagingWindowHasADefault": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.53"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementHandled \"QoS descriptor that can have an Averaging Window\"",
+  "digest": "07a9288c2b8cf4257bf4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -18584,6 +18733,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.cellSwitchNotificationHasItsPurpose": {
+  "sources": [
+   [
+    "38.473",
+    "8.3.10.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.MessageSent \"CU-DU CELL SWITCH NOTIFICATION\"",
+  "digest": "082fd3a2b3788d92594a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.cellTrafficTraceComposition": {
   "sources": [
    [
@@ -19202,6 +19369,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.conditionalFieldsAreThere": {
+  "sources": [
+   [
+    "38.473",
+    "9.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ConditionalElement",
+  "digest": "ad1049b65d270ed7576d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.configuredEpsTacIeComposition": {
   "sources": [
    [
@@ -19563,6 +19749,25 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"CSI Resource Configuration\"",
   "digest": "9e350a940819ed4fec99",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.csiRsReleaseListIsNotSent": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.360"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"CSI-RS Resource Configuration as this version has it\"",
+  "digest": "e6933d978fa6866477f0",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -23345,6 +23550,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.emptyPotentialListMeansNone": {
+  "sources": [
+   [
+    "38.473",
+    "8.3.1.3"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.Conduct \"UE CONTEXT SETUP FAILURE\"",
+  "digest": "7a6931efa889fa1c73f8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.errorIndicationComposition": {
   "sources": [
    [
@@ -23434,7 +23657,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.SendingMoment \"ERROR INDICATION\"",
-  "digest": "75bf2a9785f74a43d81a",
+  "digest": "d14f88c8908446094b8b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -24299,12 +24522,12 @@
     "8.2.3.3"
    ]
   ],
-  "strength": "must",
+  "strength": "should",
   "actors": [
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.MessageSent \"F1 SETUP FAILURE\"",
-  "digest": "c8070289a9f9068521ba",
+  "digest": "7f07924cbac6c49b5569",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -24792,6 +25015,32 @@
   ],
   "on": "FiveG.F1ap.Handled \"F1 SETUP RESPONSE\"",
   "digest": "b5731d273ae7cc134a76",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.failureIsSentInItsCase": {
+  "sources": [
+   [
+    "38.473",
+    "8.3.1.3"
+   ],
+   [
+    "38.473",
+    "8.3.4.3"
+   ],
+   [
+    "38.473",
+    "8.13.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.RequestAnswered",
+  "digest": "585ae9ec142389d919aa",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -27712,6 +27961,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.hyperSfnOnlyForTheLongestPeriod": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.194"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"Positioning SRS Resource with its period\"",
+  "digest": "d75bde9e2f1975652df9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.iabCongestionIndicationIeComposition": {
   "sources": [
    [
@@ -28756,6 +29024,37 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.iesForOneCaseStayOut": {
+  "sources": [
+   [
+    "38.473",
+    "8.2.3.2"
+   ],
+   [
+    "38.473",
+    "8.2.4.2"
+   ],
+   [
+    "38.473",
+    "8.2.10.2"
+   ],
+   [
+    "38.473",
+    "8.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.SparingMessage",
+  "digest": "a18af729222df233851d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.importedBitsKeepTheirFirst": {
   "sources": [
    [
@@ -29004,7 +29303,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.ElementSent \"Intended TDD DL-UL Configuration\"",
-  "digest": "0f692409a233b7e2a884",
+  "digest": "3794ea1385d3a8a3942a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -29042,7 +29341,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.ElementSent \"Intended TDD DL-UL Configuration\"",
-  "digest": "13284c199587defdd3d7",
+  "digest": "90bc0872c4240693aede",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -29299,6 +29598,25 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"LCS to GCS Translation\"",
   "digest": "87a68f8079152d3e8d5e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.listsWithinTheirConstants": {
+  "sources": [
+   [
+    "38.473",
+    "9.4.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.SizedList",
+  "digest": "ae433c74315a3c8c2bcb",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -31734,6 +32052,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.mobilityInitiationHasItsPurpose": {
+  "sources": [
+   [
+    "38.473",
+    "8.3.11.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.MessageSent \"CU-DU MOBILITY INITIATION REQUEST\"",
+  "digest": "4038ea13944b0457cf62",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.mrbIdIeComposition": {
   "sources": [
    [
@@ -33508,6 +33844,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.multicastDistributionHasEveryMrb": {
+  "sources": [
+   [
+    "38.473",
+    "8.14.10.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.MessageSent \"MULTICAST DISTRIBUTION SETUP REQUEST\"",
+  "digest": "5e98bff81ebfef1d1f37",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.multicastDistributionReleaseCommandComposition": {
   "sources": [
    [
@@ -34592,7 +34946,7 @@
    "gNB-DU"
   ],
   "on": "FiveG.F1ap.Conduct \"NETWORK ACCESS RATE REDUCTION\"",
-  "digest": "95f1cede0d95e8c8d824",
+  "digest": "919df9e7af119063870b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -34902,6 +35256,24 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"NID\"",
   "digest": "ed6e7aba0d5f48147013",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.noAntennaPlaceForResultsPerTrp": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.199"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"E-CID Measurement Result per TRP\"",
+  "digest": "7b56c22d8675425eadc0",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -35707,7 +36079,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.ElementSent \"NR PRACH Configuration List\"",
-  "digest": "d2abe67b62da0e65ff00",
+  "digest": "9bf6c1b6c0c1af65c1f5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -35764,7 +36136,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.ElementSent \"NR PRACH Configuration List\"",
-  "digest": "01a96af56805e98e2841",
+  "digest": "7e700e0eb31bc8f76283",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -36205,6 +36577,42 @@
   ],
   "on": "FiveG.F1ap.ElementHandled \"On-demand PRS TRP Information\"",
   "digest": "73dad6ef7330f2bda987",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.onePdcResultInThisRelease": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.232"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"PDC Measurement Result with its items\"",
+  "digest": "ab8d93953242ee01bd2c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.oneTranslationInThisVersion": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.198"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"NR-PRS Beam Information with a translation\"",
+  "digest": "72577d2cf7a3ceac2b38",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -37398,7 +37806,7 @@
    "gNB-DU"
   ],
   "on": "FiveG.F1ap.ElementSent \"PDC Measurement Result\"",
-  "digest": "4ef21700ca9c162417fb",
+  "digest": "b0cc60b9960672baa722",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -37416,7 +37824,7 @@
    "gNB-DU"
   ],
   "on": "FiveG.F1ap.ElementSent \"PDC Measurement Result\"",
-  "digest": "df393e6453c35e734c0d",
+  "digest": "c91e330bec143e4d573c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -43046,6 +43454,44 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.removalErasesAtTheOtherNodeToo": {
+  "sources": [
+   [
+    "38.473",
+    "8.2.8.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU",
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.Conduct \"F1 REMOVAL REQUEST\"",
+  "digest": "3995198a3cf47d848e69",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.removalWaitsForItsResponse": {
+  "sources": [
+   [
+    "38.473",
+    "8.2.8.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.StarterConduct",
+  "digest": "4353c71a3e058e889fab",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.repetitionPeriodIeComposition": {
   "sources": [
    [
@@ -43365,6 +43811,29 @@
   ],
   "on": "FiveG.F1ap.ElementHandled \"Requested SRS Transmission Characteristics\"",
   "digest": "253e7c7ee1e12c9cd449",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.resetAbortsAtItsSenderToo": {
+  "sources": [
+   [
+    "38.473",
+    "8.2.1.2.1"
+   ],
+   [
+    "38.473",
+    "8.2.1.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.StarterConduct",
+  "digest": "b92887f58a6b5aa96b9b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -46710,6 +47179,24 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"Survival Time\"",
   "digest": "08f0ac6d3cc3c72d2e6a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.symbolIndexOnlyForRscp": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.171"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"Time Stamp of a measured result\"",
+  "digest": "3aa5d8cf883a50c7642f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -50947,7 +51434,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.Conduct \"UE CONTEXT SETUP FAILURE\"",
-  "digest": "4fbf98d0f5e7bd008cf9",
+  "digest": "a2f6595b9a40cf8160df",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -51858,6 +52345,24 @@
   ],
   "on": "FiveG.F1ap.MessageSent \"UE INACTIVITY NOTIFICATION\"",
   "digest": "45a03d079d02805e2be0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.ueMappingGivesTheBapRoutingId": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.96"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"IP-to-layer-2 mapping of a UE\"",
+  "digest": "c67d1c9275189ba29e27",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -104304,6 +104809,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.noCapabilitiesWhileHeldBack": {
+  "sources": [
+   [
+    "24.501",
+    "6.4.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.capabilitiesToGive FiveG.Nas.Part.whole",
+  "digest": "286a6ebe5f9a78657504",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.noCapabilitiesWhileNotAllowed": {
   "sources": [
    [
@@ -107763,6 +108286,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.noPortContainerWithoutSupport": {
+  "sources": [
+   [
+    "24.501",
+    "6.3.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.buildsModificationCommand FiveG.Nas.Part.whole",
+  "digest": "ebca166e14acbb8f46dc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.noPortTransferBitWithoutSupport": {
   "sources": [
    [
@@ -108034,6 +108575,24 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.rejectsSm FiveG.Nas.Part.whole",
   "digest": "04eb8a3a5cd9a1198ebf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.noRediscoveryWithoutSupport": {
+  "sources": [
+   [
+    "24.501",
+    "6.3.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.buildsModificationCommand FiveG.Nas.Part.whole",
+  "digest": "67c8fb9efa0c91d4cb94",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -189737,6 +190296,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.NrRrc.generalLogsGoOnSrb2": {
+  "sources": [
+   [
+    "38.331",
+    "4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "network"
+  ],
+  "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.Act.mk (FiveG.Nas.Act.verb (FiveG.NrRrc.generalCarriesOn \"\" \"\")) \"\" \"\" (Option.none.{0} FiveG.Nas.Access) (List.nil.{0} UInt8)) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "8b194cc54b07c3f817a7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.NrRrc.generalLogsWhenConfigured": {
   "sources": [
    [
@@ -189913,6 +190491,24 @@
   ],
   "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrRrc.generalDeactivates (List.nil.{0} FiveG.Nas.Act))",
   "digest": "305404ca1b69a5154004",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NrRrc.generalNia0BringsNea0": {
+  "sources": [
+   [
+    "38.331",
+    "5.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "network"
+  ],
+  "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NrRrc.submission FiveG.NrRrc.rrcReconfiguration) (List.cons.{0} FiveG.Nas.Act (FiveG.NrRrc.submission FiveG.NrRrc.rrcResume) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "cdabfbe6de0041cc1871",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -199356,6 +199952,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.NrRrc.siDedicatedRequestIsSent": {
+  "sources": [
+   [
+    "38.331",
+    "5.2.2.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NrRrc.submission FiveG.NrRrc.dedicatedSibRequest) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "fb39be58d3677ca43eb2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.NrRrc.siDedicatedRequestNames": {
   "sources": [
    [
@@ -200779,6 +201393,24 @@
   ],
   "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrRrc.sib1UsesOldAssistance (List.nil.{0} FiveG.Nas.Act))",
   "digest": "46aef8405dbf9e23bad9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NrRrc.sib1NoDelayTimerNoDelay": {
+  "sources": [
+   [
+    "38.331",
+    "SIB1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.NrRrc.RrcDeed (List.map.{0, 0} (Prod.{0, 0} FiveG.Nas.Act FiveG.NrRrc.SiCase) FiveG.Nas.Act (fun (x._@.FiveG.NrRrc.Further.3031682466._hygCtx._hyg.11 : Prod.{0, 0} FiveG.Nas.Act FiveG.NrRrc.SiCase) => Prod.fst.{0, 0} FiveG.Nas.Act FiveG.NrRrc.SiCase x._@.FiveG.NrRrc.Further.3031682466._hygCtx._hyg.11) FiveG.NrRrc.sib1DelayCases)",
+  "digest": "4d83ca1c410053779ce7",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -202613,7 +203245,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"complete result of a discovery\"",
-  "digest": "a931e117f43ecbd8f9d3",
+  "digest": "12944aefd0672894ff4c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -205647,7 +206279,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"empty result of a discovery\"",
-  "digest": "37d0c3f673f9c8952904",
+  "digest": "d3d296b46248b33f09e5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -205666,6 +206298,24 @@
   ],
   "on": "FiveG.Nrf.NrfSent \"MB-SMF of an MBS session\"",
   "digest": "f45b6cafed80032881ee",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.mbSmfServesTheAreaSession": {
+  "sources": [
+   [
+    "29.510",
+    "6.2.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"MB-SMF of an area session\"",
+  "digest": "12684fc2982c9427bad4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -206702,7 +207352,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfInvoked \"permission\"",
-  "digest": "0a15fef264df22e78224",
+  "digest": "6d3c9abc45387ef3f02a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -207496,7 +208146,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"candidates by precedence of the preferences\"",
-  "digest": "1da524a747953537b779",
+  "digest": "e007a72950f72532524e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -209847,6 +210497,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nrf.smfGivesThePlmnOfTheChf": {
+  "sources": [
+   [
+    "29.510",
+    "6.2.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"PLMN that a CHF supports\"",
+  "digest": "6810e6a0d4ef2eefe116",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nrf.snpnRequesterIsNamed": {
   "sources": [
    [
@@ -210908,7 +211576,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"target of a discovery by a list of tracking areas\"",
-  "digest": "4fcdb0f376f9852238d9",
+  "digest": "48264074cd605690b029",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -211993,7 +212661,7 @@
    "NSSF"
   ],
   "on": "FiveG.Nssf.NssfSent \"other slices in the Allowed NSSAI\"",
-  "digest": "f616aacb459a0c5e094f",
+  "digest": "6164ad77f0c9821b01c6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -212136,6 +212804,24 @@
   ],
   "on": "FiveG.Nssf.NssfSent \"tracking areas without authorized slice\"",
   "digest": "265b68c2d3de70c12837",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nssf.attributesAnswerTheirParameter": {
+  "sources": [
+   [
+    "29.531",
+    "6.1.6.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NSSF"
+  ],
+  "on": "FiveG.Nssf.NssfSent \"attributes that depend on one parameter\"",
+  "digest": "57244f44fc1b5596972a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -213299,6 +213985,28 @@
   ],
   "on": "FiveG.Nssf.NssfDecided FiveG.Nssf.NssfChoice.ignoresHomePlmn",
   "digest": "0bc68df82de6be739162",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nssf.homePlmnIsGivenInTheProcedure": {
+  "sources": [
+   [
+    "29.531",
+    "5.2.2.2.3"
+   ],
+   [
+    "29.531",
+    "5.2.2.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nssf.NssfSent \"home PLMN in a session establishment or a configuration update\"",
+  "digest": "b7f7c443a0114baa4ba5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -247500,7 +248208,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Sbi.Decided FiveG.Sbi.SbiChoice.discoversAndSelectsItself",
-  "digest": "087c1ed8c9ac40440743",
+  "digest": "d2c9033780ef04022ceb",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -250045,7 +250753,7 @@
    "SEPP"
   ],
   "on": "FiveG.Sbi.RequestOutcome",
-  "digest": "8834e66e064bc890ee55",
+  "digest": "cb2cda2d04a258a1e0d6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -254104,13 +254812,10 @@
   ],
   "strength": "must",
   "actors": [
-   "NF service consumer",
-   "NF service producer",
-   "SCP",
-   "SEPP"
+   "SCP"
   ],
   "on": "FiveG.Sbi.SentOnce",
-  "digest": "5a97f46a9c08b3a7a864",
+  "digest": "ecb200ed504ce74ad03e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -256735,7 +257440,7 @@
    "NF service producer"
   ],
   "on": "FiveG.Sbi.NotificationSent",
-  "digest": "e76d80051eaccb6cc06f",
+  "digest": "ab467b4b12407240e3b6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -258883,6 +259588,25 @@
   ],
   "on": "FiveG.Sbi.About \"3gpp-sbi-nf-peer-info\"",
   "digest": "b62403cc74ae57068508",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Sbi.relaysProcessTheStandardHeaders": {
+  "sources": [
+   [
+    "29.500",
+    "5.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SCP",
+   "SEPP"
+  ],
+  "on": "FiveG.Sbi.CapabilityTold",
+  "digest": "6d1f0482a884ce05f826",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -263447,6 +264171,24 @@
   ],
   "on": "FiveG.Sbi.About \"authorization\"",
   "digest": "f95e59b51eee3e6fe493",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Sbi.tokenRequestIsShownAsItWas": {
+  "sources": [
+   [
+    "29.500",
+    "6.10.11.2.2A"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SCP"
+  ],
+  "on": "FiveG.Sbi.About \"values in the details of the access token request\"",
+  "digest": "fcd1becdb1501ae27f93",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -279883,6 +280625,26 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.keySetChangeNeedsTheIndicator": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP PATH SWITCH REQUEST ACKNOWLEDGE\"",
+  "digest": "23771a34aafe0ee8e4eb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.keyingDataAreDerived": {
   "sources": [
    [
@@ -281738,6 +282500,25 @@
   ],
   "on": "FiveG.Security.SecurityStep \"is registered in two PLMNs over two accesses\"",
   "digest": "b27453bcf6d558bf941c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.memoryIsNotUsedBesideTheUsim": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"starts to leave RM-DEREGISTERED in order to register\"",
+  "digest": "3088806ee3b3f4419aab",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -285538,6 +286319,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.noTriggerDuringAnAuthentication": {
+  "sources": [
+   [
+    "33.501",
+    "6.1.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UDM"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has an event that can call for an authentication\"",
+  "digest": "c8c3c300d3200c844480",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.noTrustWithoutIt": {
   "sources": [
    [
@@ -288021,6 +288820,25 @@
   ],
   "on": "FiveG.Security.SecurityStep \"moves without the N26 interface in single-registration mode\"",
   "digest": "742d5c462c3e1360c693",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ownFailureWaitsForTheAusf": {
+  "sources": [
+   [
+    "33.501",
+    "6.1.3.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SEAF",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives RES* from the UE\"",
+  "digest": "0bc0353a4c79106c308b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -297294,6 +298112,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.suciIsNotAskedForAgain": {
+  "sources": [
+   [
+    "33.501",
+    "6.1.3.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SEAF",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the result of an authentication from the AUSF\"",
+  "digest": "bf7d1455304feca9526d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.suciIsOpenedWithItsKeys": {
   "sources": [
    [
@@ -305430,6 +306267,258 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.acceptedDeletionIsAnswered": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"accepted deletion is answered\"",
+  "digest": "39ed9376c660c971edfa",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.acceptedEndIsAnswered": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"accepted end is answered\"",
+  "digest": "8c173993abe128cc3a8d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.acceptedEndIsCarriedOut": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"accepted end is carried out\"",
+  "digest": "a9549a026d81026aa5c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.accessInformationIsReportedOnce": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"access information is reported once\"",
+  "digest": "e03676bc219d59ca00e8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.accessInformationIsSought": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"access information is sought\"",
+  "digest": "7112cd8a07ece87975bb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.accessReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.25"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"access report has its content\"",
+  "digest": "96d1bd739765e74bbbcb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.accessesAreReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.25"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"accesses are reported\"",
+  "digest": "9269af518d009c845596",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.activeDataOffIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"active data off is reported\"",
+  "digest": "cf4d7aea40d6f10de7ca",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.addedFiltersHaveTheirIdentity": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"added filters have their identity\"",
+  "digest": "356f34b80cf1c45dd901",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.addressDomainMayBeGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"address domain may be given\"",
+  "digest": "1134a4ea1b3a114312b4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.addressesOfTheUeMayBeOfEachKind": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.8"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"addresses of the ue may be of each kind\"",
+  "digest": "b5f67b4f56180089bfe8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.adjustedPeriodicityMayBeGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.30"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"adjusted periodicity may be given\"",
+  "digest": "7672eaf76b7b38033f2e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.allocationIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.14"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"allocation is reported\"",
+  "digest": "cf72a04d404f5b4d5b33",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.allocationReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.14"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"allocation report has its content\"",
+  "digest": "0f037cca457d6488acfd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.alternativeBurstMayBeGiven": {
   "sources": [
    [
@@ -305466,6 +306555,60 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.alternativeQosHasItsPlaces": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"alternative qos has its places\"",
+  "digest": "36384985df5c4b08df7e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.alternativeQosIsDerived": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"alternative qos is derived\"",
+  "digest": "dfc0a2d32e175a61a9c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.alternativeQosIsInOrder": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"alternative qos is in order\"",
+  "digest": "473f22418da501fa118a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.alternativeQosKeepsToItsAttributes": {
   "sources": [
    [
@@ -305479,6 +306622,96 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"alternative qos keeps to its attributes\"",
   "digest": "d655c0310b1f045fef3a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.anchorsMayBeAdded": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.11"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"anchors may be added\"",
+  "digest": "c326d9d1846016f7fe62",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.another5qiMayBeAskedFor": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"another 5 qi may be asked for\"",
+  "digest": "6fd6dc6118fb0db7ed27",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.answerMayAskForRevalidation": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"answer may ask for revalidation\"",
+  "digest": "48674e9c78ad7c1ab2af",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.answerMayAskForTheEnd": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.22"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"answer may ask for the end\"",
+  "digest": "fd693b88a0f7425249d0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.answerMayDisableRevalidation": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"answer may disable revalidation\"",
+  "digest": "8621609e7e9210871734",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -305533,6 +306766,60 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"areas come with their trigger\"",
   "digest": "bc082d66aa4d0813ca18",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.associationIsAskedForPerSession": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"association is asked for per session\"",
+  "digest": "e7f19cd2d67916d96024",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.atsssCapabilityComesWithTheIndication": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"atsss capability comes with the indication\"",
+  "digest": "942b26d10e135a39cb07",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.atsssCapabilityIsThatOfTheSession": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"atsss capability is that of the session\"",
+  "digest": "b9289450012fb19d5485",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -305917,6 +307204,140 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.authorizedAssociationIsCreated": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"authorized association is created\"",
+  "digest": "7ba56f8ec954ba1e1d05",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.authorizedRequestBecomesRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"authorized request becomes rules\"",
+  "digest": "5e0f1b2ec18da11ad80a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.availableAccessInformationIsGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.7"
+   ],
+   [
+    "29.512",
+    "4.2.4.12"
+   ],
+   [
+    "29.512",
+    "4.2.4.15"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"available access information is given\"",
+  "digest": "be3b31191140bb7169e6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.batAdaptationReachesTheNetwork": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"bat adaptation reaches the network\"",
+  "digest": "284012061a4c5c6a5598",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.batOffsetHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.30"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"bat offset has its content\"",
+  "digest": "42bce3e13610ed4c34a9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.batOffsetIsAskedFor": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"bat offset is asked for\"",
+  "digest": "ffdabe8b8644e5dbb8b2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.batOffsetIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.30"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"bat offset is reported\"",
+  "digest": "5981a9f55c6250d4b7f7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.bindingIsReturnedOnlyWithSamePcf": {
   "sources": [
    [
@@ -306081,6 +307502,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.bsfIsAskedForAnotherPcf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"bsf is asked for another pcf\"",
+  "digest": "c1e9fb81b39a1e787bcf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.burstAttributesKeepToTheirRange": {
   "sources": [
    [
@@ -306102,6 +307541,24 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"burst attributes keep to their range\"",
   "digest": "fce4f38aeed8e9397597",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.burstVolumeFitsTheFeaturesOfTheSmf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"burst volume fits the features of the smf\"",
+  "digest": "b24ded5fdf186eb72903",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -306151,6 +307608,473 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.campingReportMayComeWithAPartialSuccess": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"camping report may come with a partial success\"",
+  "digest": "94d80e632e84fa6261e6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.cancelledDetectionIsTakenOut": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"cancelled detection is taken out\"",
+  "digest": "01e0773eb530825593fd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.cancelledEventIsNotDetected": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"cancelled event is not detected\"",
+  "digest": "baa6183bb6285747bffc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.cancelledSubscriptionChangesItsRule": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"cancelled subscription changes its rule\"",
+  "digest": "ac2b773a5e4116a6e97d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.capabilityMayReachTheAf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.24"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"capability may reach the af\"",
+  "digest": "d2a7638a081c30f8a2db",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.changedAmbrAndQosAreAuthorized": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.4"
+   ],
+   [
+    "29.512",
+    "4.2.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"changed ambr and qos are authorized\"",
+  "digest": "8d9155e2ff2c7568136b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.changedDataOffHasItsTrigger": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"changed data off has its trigger\"",
+  "digest": "7779d5f2b25e135ca763",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.changesOfAmbrAndQosAreNotified": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.4"
+   ],
+   [
+    "29.512",
+    "4.2.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"changes of ambr and qos are notified\"",
+  "digest": "8f13747f13c933d67565",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.changesOfAmbrAndQosHaveTheirAttributes": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.4"
+   ],
+   [
+    "29.512",
+    "4.2.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"changes of ambr and qos have their attributes\"",
+  "digest": "49961d5c51fd1d43ee93",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingIdentifierHasItsAttribute": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.11"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"charging identifier has its attribute\"",
+  "digest": "9a4dd7bab628aafffe5c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingIdentifierHasItsPlace": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.13"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"charging identifier has its place\"",
+  "digest": "f40f36f852e40bf5cf40",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingIdentifierIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.13"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"charging identifier is reported\"",
+  "digest": "1dc10d46de5e2ab8e1fa",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingIdentifierMayBeAskedFor": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.13"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"charging identifier may be asked for\"",
+  "digest": "57dd282370a0d0d0199d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingIdentifierMayBeGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.11"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"charging identifier may be given\"",
+  "digest": "ba8bd541c1fbb72ecb70",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingInformationHasItsSources": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"charging information has its sources\"",
+  "digest": "f0f918a15ea98596bf34",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingInformationMayBeProvided": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"charging information may be provided\"",
+  "digest": "34a85b2f2390f5cb2902",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingInformationOfTheSmfHasAnOrder": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"charging information of the smf has an order\"",
+  "digest": "236cc71c4f56401071cb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingIsNotModifiedLater": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ],
+   [
+    "29.512",
+    "4.2.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"charging is not modified later\"",
+  "digest": "97900f3de5800445cb43",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chargingWithoutRulesIsNoError": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"charging without rules is no error\"",
+  "digest": "8f537fb50c19481b66d3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chfAddressesAreComplete": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"chf addresses are complete\"",
+  "digest": "e072022c72f164ca851c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.chfGroupMayServeTheDiscovery": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"chf group may serve the discovery\"",
+  "digest": "8c7074a8768477f9a957",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.clockDriftMayBeWatched": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"clock drift may be watched\"",
+  "digest": "5940ff593bba6e99abf6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.clockDriftUsesN4": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"clock drift uses n 4\"",
+  "digest": "aea45785c3cbd5dc604a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.collidingRequestHasToBeNewer": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"colliding request has to be newer\"",
+  "digest": "9ba5ae945ece43ac4830",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.collidingUpdateIsRefused": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"colliding update is refused\"",
+  "digest": "13db383ac8b97bc03b6e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.conditionedDecisionsWait": {
   "sources": [
    [
@@ -306182,6 +308106,42 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"conditions are observed\"",
   "digest": "8bc723625010d97fe0d8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.configuredChargingMethodIsGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"configured charging method is given\"",
+  "digest": "1c9156ecb91142cc1354",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.conflictingModificationIsIgnored": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"conflicting modification is ignored\"",
+  "digest": "7c8eb2b407515c339a79",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -306285,6 +308245,308 @@
     []
    ]
   }
+ },
+ "FiveG.SmPolicy.creationCarriesTheSessionContext": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"creation carries the session context\"",
+  "digest": "1647ee0d8f2707197c75",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    2,
+    []
+   ]
+  }
+ },
+ "FiveG.SmPolicy.creationGivesWhatTheSmfKnows": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"creation gives what the smf knows\"",
+  "digest": "4b3773037b1578a5877e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.creationIsAPostOnThePolicies": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"creation is a post on the policies\"",
+  "digest": "62e4d19e1c243d3c049e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.creationMayBeRefused": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"creation may be refused\"",
+  "digest": "18a504da8c5777d4600a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.creationMayHaveAnOriginationTimestamp": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.7"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"creation may have an origination timestamp\"",
+  "digest": "89a0913569eecf36e543",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    0,
+    [
+     79900,
+     98500
+    ]
+   ]
+  }
+ },
+ "FiveG.SmPolicy.creationServesItsProcedures": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"creation serves its procedures\"",
+  "digest": "2a432d3cf8d0a9fa4a97",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.dataOffBlocksOtherServices": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"data off blocks other services\"",
+  "digest": "51c02001f72db7bba508",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.dataOffHasItsStatus": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"data off has its status\"",
+  "digest": "a4ba5d4c3fce7c502b2d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.dataOffIsActiveOnlyThen": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"data off is active only then\"",
+  "digest": "62cc818ceffae70ca669",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.dataOffIsReportedToThePcf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"data off is reported to the pcf\"",
+  "digest": "d06bfc8407c61432f87d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.dataOffLeavesAChoice": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.8"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"data off leaves a choice\"",
+  "digest": "ec4ab4c199152e121a58",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ddnReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ddn report has its content\"",
+  "digest": "31d874c403469f80f3bd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ddnRuleHasTheReportedTraffic": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ddn rule has the reported traffic\"",
+  "digest": "391c04823861f1cc682c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ddnRuleSaysWhatToDetect": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ddn rule says what to detect\"",
+  "digest": "fb48a54d1cfda2194ca0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ddnSubscriptionFindsItsRule": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"ddn subscription finds its rule\"",
+  "digest": "5f52f8ee2779feee389b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ddnSubscriptionsAreReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"ddn subscriptions are reported\"",
+  "digest": "a5f6cf7881880cb9a627",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
  },
  "FiveG.SmPolicy.decisionAttributesAgree": {
   "sources": [
@@ -307024,6 +309286,42 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.defaultChargingMethodMayBeProvided": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"default charging method may be provided\"",
+  "digest": "330627bff91f6bb44002",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.defaultChargingMethodServesTheOtherRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"default charging method serves the other rules\"",
+  "digest": "d7757ff90bfce6e529dc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.delayReportsHaveOneElement": {
   "sources": [
    [
@@ -307037,6 +309335,42 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"delay reports have one element\"",
   "digest": "4df0a8910ced9c18be9c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.deletedPolicyIsRemoved": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"deleted policy is removed\"",
+  "digest": "09835c41535c3f08c5fe",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.deletionIsAPostOnDelete": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"deletion is a post on delete\"",
+  "digest": "3c23b6497095fa1ce82c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -307065,6 +309399,69 @@
    ]
   }
  },
+ "FiveG.SmPolicy.deletionSaysWhatIsKnown": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.2"
+   ],
+   [
+    "29.512",
+    "4.2.5.3"
+   ],
+   [
+    "29.512",
+    "4.2.5.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"deletion says what is known\"",
+  "digest": "50fa6b2cb39965078723",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.deletionServesItsProcedures": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"deletion serves its procedures\"",
+  "digest": "53293b753004f0defca2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.deniedSessionIsLeftToTheSmf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"denied session is left to the smf\"",
+  "digest": "1ba1db291a97f605876e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.detectedFlowsHaveTheirDescription": {
   "sources": [
    [
@@ -307078,6 +309475,150 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"detected flows have their description\"",
   "digest": "9bfe2ea1d2cd1dd2a734",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.detectionReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"detection report has its content\"",
+  "digest": "e0e3cb29888d2b61ab22",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.detectionRuleReachesTheUpf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"detection rule reaches the upf\"",
+  "digest": "95f9de631c35a0674f51",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.detectionRulesMayComeLater": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.7"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"detection rules may come later\"",
+  "digest": "7dfb431450b0712e3f3f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.detectionRulesWaitForTheirReason": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"detection rules wait for their reason\"",
+  "digest": "03bfe4643238e0252554",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.deviceChangesReachTheRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.33"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"device changes reach the rules\"",
+  "digest": "8b69ffc26975066953e3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.devicePoliciesMayBeGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.33"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"device policies may be given\"",
+  "digest": "8537cc465ce228d39e5c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.directReportsHaveTheirTarget": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"direct reports have their target\"",
+  "digest": "2ab1d14b4357cf7e89aa",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.directTscNotificationHasItsTarget": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.23"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"direct tsc notification has its target\"",
+  "digest": "051afeeed2f0a5d992c0",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -307114,6 +309655,78 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"direction stays specified\"",
   "digest": "167f8eef2f6dfb5d1e35",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.disabledRevalidationHasNoTimer": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"disabled revalidation has no timer\"",
+  "digest": "145fe220c2fea99c6cf8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.dnAaaAmbrComesFirst": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"dn aaa ambr comes first\"",
+  "digest": "cbbdd1c9ca988f95a0f6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.dnnSelectionModeIsPassedOn": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.18"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"dnn selection mode is passed on\"",
+  "digest": "b013ceab6330bdeffb37",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.dnnSelectionModeSaysWhoVerified": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.18"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"dnn selection mode says who verified\"",
+  "digest": "dc90af9071af66a6bcb9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -307189,6 +309802,132 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.emergencyNeedsNoSubscription": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"emergency needs no subscription\"",
+  "digest": "dd9910cf7cf640d0e722",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.emergencyQosMayBeProvisioned": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.9"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"emergency qos may be provisioned\"",
+  "digest": "15e8f4ed7ad51810ecc0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.emergencyRulesAreRemoved": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.9.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"emergency rules are removed\"",
+  "digest": "d609102f658afda8bf99",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.emergencyServiceGetsItsRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.9.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"emergency service gets its rules\"",
+  "digest": "4ae3ab41bdf9051780f7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.emergencySessionMayGiveMore": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.9"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"emergency session may give more\"",
+  "digest": "83cabad61cd006edcc1e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.emergencySessionNamesItsDnn": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"emergency session names its dnn\"",
+  "digest": "5bbb943591a65a9cdf1f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.emergencyWithoutSupiGivesThePei": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"emergency without supi gives the pei\"",
+  "digest": "c96d3c735ca63a215bd9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.encodingsFollowTheirSource": {
   "sources": [
    [
@@ -307240,6 +309979,100 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.endInTheAnswerHasItsCause": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"end in the answer has its cause\"",
+  "digest": "1b4dcce28e217a92bde5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.endInTheAnswerIsCarriedOut": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"end in the answer is carried out\"",
+  "digest": "5f32438102b904511d78",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.endIsAskedForAtTheSmf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.1"
+   ],
+   [
+    "29.512",
+    "4.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"end is asked for at the smf\"",
+  "digest": "c3044104d881c4a4934c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.endedDirectReportsLeaveNoTarget": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ended direct reports leave no target\"",
+  "digest": "6deec8a1f2ea0d8cc458",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.endedPolicyIsDeleted": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"ended policy is deleted\"",
+  "digest": "6672aee4f15049649c58",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.equalKeysMayShare": {
   "sources": [
    [
@@ -307276,6 +310109,50 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.errorsOfLaterRequestsAreAnswered": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ],
+   [
+    "29.512",
+    "4.2.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"errors of later requests are answered\"",
+  "digest": "9def315da1ddcdf1c7f3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.errorsOfNotificationsAreAnswered": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"errors of notifications are answered\"",
+  "digest": "2417dc511587270e6f00",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.ethernetFilterIsDownlink": {
   "sources": [
    [
@@ -307294,6 +310171,220 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.existingRuleSurvivesAFailedChange": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.16"
+   ],
+   [
+    "29.512",
+    "4.2.3.20"
+   ],
+   [
+    "29.512",
+    "4.2.4.15"
+   ],
+   [
+    "29.512",
+    "4.2.4.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"existing rule survives a failed change\"",
+  "digest": "4e0b5560e7885ac89d3d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.failedDecisionsAloneHaveTheirError": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"failed decisions alone have their error\"",
+  "digest": "6bf512360b7dcb248ce4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.failedDecisionsAreInTheUpdate": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.26.1"
+   ],
+   [
+    "29.512",
+    "4.2.4.26.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"failed decisions are in the update\"",
+  "digest": "b7eea5b1da3da5df6758",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.failedDecisionsAreReportedAlone": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"failed decisions are reported alone\"",
+  "digest": "9cfc2d835a17eb562066",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.failedDecisionsComeWithAPartialSuccess": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.1"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"failed decisions come with a partial success\"",
+  "digest": "f67533f36838e62de00e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.failedDecisionsMayBeDetailed": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.26.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"failed decisions may be detailed\"",
+  "digest": "f9f95227a932c827a942",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.failedDecisionsRefuseTheRequest": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.1"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"failed decisions refuse the request\"",
+  "digest": "d9b52511b79be114fbcd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.failedRulesAreHandledAsErrors": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.9"
+   ],
+   [
+    "29.512",
+    "4.2.2.21"
+   ],
+   [
+    "29.512",
+    "4.2.3.9.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"failed rules are handled as errors\"",
+  "digest": "9bf9038ac76b56e85a04",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.failedRulesAreInTheUpdate": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.15"
+   ],
+   [
+    "29.512",
+    "4.2.4.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"failed rules are in the update\"",
+  "digest": "b367097f6ffd944a4661",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.failedSessionChangesHaveTheirCode": {
   "sources": [
    [
@@ -307307,6 +310398,28 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"failed session changes have their code\"",
   "digest": "c5f5eeb41338750f9bbb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.failedVersionsAreReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.16"
+   ],
+   [
+    "29.512",
+    "4.2.4.15"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"failed versions are reported\"",
+  "digest": "80baf60330c73d716d0b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -307376,6 +310489,24 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"features bring those they need\"",
   "digest": "1aa87a379e78aa04688b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.filtersAreDescribedAsTheUeDid": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"filters are described as the ue did\"",
+  "digest": "9a184062b87f80b58c9c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -307697,6 +310828,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.goingOnMonitoringHasNewThresholds": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.10.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"going on monitoring has new thresholds\"",
+  "digest": "6e9369427bd83da13708",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.gpsiIsExternalIdOrMsisdn": {
   "sources": [
    [
@@ -307710,6 +310859,150 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"gpsi is external id or msisdn\"",
   "digest": "7892cc9117141dbb2852",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.handoverMayRestoreTheTargets": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.20"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"handover may restore the targets\"",
+  "digest": "c002c710fcdf507143ed",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.healthOfTheCoreIsAnswered": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.34"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"health of the core is answered\"",
+  "digest": "9297ffb08f580fe9955b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.healthOfTheCoreIsAskedFor": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.34"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"health of the core is asked for\"",
+  "digest": "d6583bc98cbee82778d7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.imsSignallingFlowIsAccepted": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.19"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ims signalling flow is accepted\"",
+  "digest": "a85adfec43ddfed811c7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.imsSignallingHasIts5qi": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.19"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"ims signalling has its 5 qi\"",
+  "digest": "09ce7390586c5522639c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.imsSignallingHasItsQosFlow": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.15"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"ims signalling has its qos flow\"",
+  "digest": "874f44dd94785aa14224",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.inactiveLastRuleComesWithTheUsage": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.10.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"inactive last rule comes with the usage\"",
+  "digest": "cd7e5fff07e6059a86e2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.individualAreaIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.16"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"individual area is reported\"",
+  "digest": "923b693ed207217d167f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -307779,6 +311072,82 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.invalidParametersMayBeDetailed": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"invalid parameters may be detailed\"",
+  "digest": "af8f49ffebf049e1f9b2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ipIndexMayBeProvided": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.14"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ip index may be provided\"",
+  "digest": "48f4c515dae7c2d7c61d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ipIndexStaysInItsCase": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.14"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ip index stays in its case\"",
+  "digest": "b8e99709ba8276eea168",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.knownOffloadingPolicyIsOnlyNamed": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.26"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"known offloading policy is only named\"",
+  "digest": "de507b168cbb1effbac5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.lastRequestIsRecorded": {
   "sources": [
    [
@@ -307801,6 +311170,42 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.lastRuleOfAKeyEndsInAReport": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.10.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"last rule of a key ends in a report\"",
+  "digest": "a68c0b952a33be5b148a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.lateRequestIsRefused": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"late request is refused\"",
+  "digest": "7af266c9e63954934ff1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.latencyMayDecideTheRelocation": {
   "sources": [
    [
@@ -307814,6 +311219,116 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"latency may decide the relocation\"",
   "digest": "f8f509d96216b5681d30",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.laterPoliciesStayInTheirCase": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.30"
+   ],
+   [
+    "29.512",
+    "4.2.3.31"
+   ],
+   [
+    "29.512",
+    "4.2.3.32"
+   ],
+   [
+    "29.512",
+    "4.2.4.31"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"later policies stay in their case\"",
+  "digest": "703fd119429f7bf6681e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.laterRequestsAreRedirected": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ],
+   [
+    "29.512",
+    "4.2.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"later requests are redirected\"",
+  "digest": "46abd73857c9477e93db",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.laterRequestsUseTheUriOfThePolicy": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"later requests use the uri of the policy\"",
+  "digest": "91803e7d4d7e3746b457",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.laterSourcesOfChargingWait": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"later sources of charging wait\"",
+  "digest": "9564d8c64bcddbd8a83b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.limitsOfTheVplmnAreGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.5"
+   ],
+   [
+    "29.512",
+    "4.2.2.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"limits of the vplmn are given\"",
+  "digest": "bffdf80c0406c661585f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -307859,6 +311374,154 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.longChargingIdentifierNeedsSupport": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.11"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"long charging identifier needs support\"",
+  "digest": "a52e8883837412a1091a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.lostQosFlowHasItsReport": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"lost qos flow has its report\"",
+  "digest": "44221cc212454ddb7e53",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.lostQosFlowIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"lost qos flow is reported\"",
+  "digest": "abb146b5042b9d3e002e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.lostRulesAreInactive": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.15"
+   ],
+   [
+    "29.512",
+    "4.2.4.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"lost rules are inactive\"",
+  "digest": "ab72bd6353b31f0c6bb6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.lostSessionIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.34"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"lost session is reported\"",
+  "digest": "b19d290cb5b48e5c2236",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.lostSessionRuleMayEndTheSession": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"lost session rule may end the session\"",
+  "digest": "f8f3738b97210c04c9e3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.lowestProfileLeavesNoSet": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"lowest profile leaves no set\"",
+  "digest": "a4f12b9f8e0682c133cb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.maPduIndicationFollowsTheUe": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ma pdu indication follows the ue\"",
+  "digest": "aad944adb7a68c67f075",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.macRangesNeedTheirFeature": {
   "sources": [
    [
@@ -307872,6 +311535,42 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"mac ranges need their feature\"",
   "digest": "d3ec0696a928640003b7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.managementInformationHasItsAttribute": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.23"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"management information has its attribute\"",
+  "digest": "dd989f72d1383586452c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.managementInformationIsForwarded": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.23"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"management information is forwarded\"",
+  "digest": "4023a1050eb8ac988ade",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -307985,6 +311684,78 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.measuredParametersHaveTheirReport": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.29"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"measured parameters have their report\"",
+  "digest": "8262c31158174e328ff6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.measurementsAreReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"measurements are reported\"",
+  "digest": "e43d4cb0448293242df2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.measurementsHaveTheirPlace": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"measurements have their place\"",
+  "digest": "6d7403b5b031dcaa84cc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.metTriggerStartsAnUpdate": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"met trigger starts an update\"",
+  "digest": "6ec33b1a204f450ca594",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.metTriggersAreReported": {
   "sources": [
    [
@@ -308007,6 +311778,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.missedTargetsAreReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"missed targets are reported\"",
+  "digest": "9da0c9d0872969ddfbf0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.missingAlternativeIsUnderstood": {
   "sources": [
    [
@@ -308020,6 +311809,42 @@
   ],
   "on": "FiveG.CommonData.CommonConclusion \"missing alternative is understood\"",
   "digest": "78de59cc35c343a39a2b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.missingDevicesLoseTheirRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.33"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"missing devices lose their rules\"",
+  "digest": "8254c23cf4f72d1701d3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.missingDevicesNeedNoUdr": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.33"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"missing devices need no udr\"",
+  "digest": "32b943476c3b8b4d342c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -308074,6 +311899,296 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"missing triggers come with the request\"",
   "digest": "4d505a6dc1958f776923",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.modificationIsRejectedAfterAnError": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ],
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"modification is rejected after an error\"",
+  "digest": "ee4f70a11c312815da99",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.modifiedAmbrAndQosFitTheVplmn": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.5"
+   ],
+   [
+    "29.512",
+    "4.2.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"modified ambr and qos fit the vplmn\"",
+  "digest": "2f45bbe2948f616e9b5d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.monitoringCapabilityHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"monitoring capability has its content\"",
+  "digest": "a892cdf081cc803f1035",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.monitoringCapabilityIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"monitoring capability is reported\"",
+  "digest": "57200260913d65478b99",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.monitoringDataSayWhatToMeasure": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"monitoring data say what to measure\"",
+  "digest": "abd4a79f816831f21c78",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.monitoringHasItsDecision": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ],
+   [
+    "29.512",
+    "4.2.3.25.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"monitoring has its decision\"",
+  "digest": "00471dce783cf9386ef4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.monitoringIsTakenBack": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"monitoring is taken back\"",
+  "digest": "42d13cfbd8489c81e156",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.monitoringMayHaveMore": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"monitoring may have more\"",
+  "digest": "723bcbdd823c2419eb27",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.monitoringParametersNeedTheirFeature": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"monitoring parameters need their feature\"",
+  "digest": "2b1f9e068cf08e803b01",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.morePrefixesMayBeReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.11"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"more prefixes may be reported\"",
+  "digest": "cdacbe5272709df5ac3c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.multihomedPoliciesAreSpread": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.12"
+   ],
+   [
+    "29.512",
+    "4.2.4.11"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"multihomed policies are spread\"",
+  "digest": "0fcd19261dec9f2e7b32",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.multihomedSessionHasItsRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.12"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"multihomed session has its rules\"",
+  "digest": "f809827497ef124fbb5e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.multiplexedMediaAreControlled": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"multiplexed media are controlled\"",
+  "digest": "c8698bb665504f8ab0c9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.mutedStartIsNotReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"muted start is not reported\"",
+  "digest": "f4334dd2a8e558205075",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.mutingOfAnApplicationStays": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.7"
+   ],
+   [
+    "29.512",
+    "4.2.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"muting of an application stays\"",
+  "digest": "121e42a9593ae2a0053c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -308225,6 +312340,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.newOffloadingMayBeGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.32"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"new offloading may be given\"",
+  "digest": "158ba55bb707cf2af1ad",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.newPolicyTargetIsTrue": {
   "sources": [
    [
@@ -308295,6 +312428,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.notificationServesItsProcedures": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"notification serves its procedures\"",
+  "digest": "0cd569e5c8f9155b675f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.notificationTargetIsNotTakenAway": {
   "sources": [
    [
@@ -308313,6 +312465,72 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.notificationsAreRedirected": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"notifications are redirected\"",
+  "digest": "22e1e46ae277dd5f5057",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.offlineOnlyExcludesOnline": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"offline only excludes online\"",
+  "digest": "0a79688b142404bd987b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.offlineOnlyMayBeIndicated": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.2.3.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"offline only may be indicated\"",
+  "digest": "eee1ff6a242ceb3bbf05",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.offloadingIsForTheServingNetwork": {
   "sources": [
    [
@@ -308326,6 +312544,202 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"offloading is for the serving network\"",
   "digest": "26dff4a22c87f56181d2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.offloadingIsReviewed": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.32"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"offloading is reviewed\"",
+  "digest": "ab0d70c081921aea2987",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.offloadingPoliciesMayBeProvisioned": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.25"
+   ],
+   [
+    "29.512",
+    "4.2.2.26"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"offloading policies may be provisioned\"",
+  "digest": "c261e5c4b7944ae9e4a3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.offloadingPoliciesMayChange": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.31"
+   ],
+   [
+    "29.512",
+    "4.2.3.32"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"offloading policies may change\"",
+  "digest": "a7ad3f0693844c852dea",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.offloadingPolicyHasItsAttributes": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.25"
+   ],
+   [
+    "29.512",
+    "4.2.2.26"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"offloading policy has its attributes\"",
+  "digest": "6f58e7e24a0b742df885",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.offloadingPolicyStaysInItsCase": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.25"
+   ],
+   [
+    "29.512",
+    "4.2.2.26"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"offloading policy stays in its case\"",
+  "digest": "2709a760148430ebd832",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.onboardingIsIndicated": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"onboarding is indicated\"",
+  "digest": "50d68906a69ce3fe23a6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.onboardingMayBeRestricted": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.21"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"onboarding may be restricted\"",
+  "digest": "38762c8ee79df3c4897d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.onboardingRulesComeFirst": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"onboarding rules come first\"",
+  "digest": "3f491441dc4d3b417293",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.onboardingSkipsTheSubscription": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"onboarding skips the subscription\"",
+  "digest": "5b297c3e58fdbee46598",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.oneChargingIdentifierIsGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.13"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"one charging identifier is given\"",
+  "digest": "ba77911454fbde770d20",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -308367,6 +312781,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.oneReportHasTheCampingReport": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"one report has the camping report\"",
+  "digest": "331677ab4e5c7be4b8b7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.onlineAndOfflineDiffer": {
   "sources": [
    [
@@ -308384,6 +312816,24 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"online and offline differ\"",
   "digest": "67f91256cade7b2eafd6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.onlyExemptServicesStay": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"only exempt services stay\"",
+  "digest": "5c5e01f4879e46888d2f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -308719,6 +313169,42 @@
    ]
   }
  },
+ "FiveG.SmPolicy.ordinarySessionIsNotRedundant": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ordinary session is not redundant\"",
+  "digest": "55d1b4fb32aef9bd0606",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.originationTimestampIsPassedOn": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"origination timestamp is passed on\"",
+  "digest": "5a05697bb6bc4ba623a6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.originationTimestampIsTheStartOfTheRequest": {
   "sources": [
    [
@@ -308751,6 +313237,86 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"other custom headers may be supported\"",
   "digest": "619b195aa115f438dfc5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.otherFlowsKeepOffTheImsQos": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.15"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"other flows keep off the ims qos\"",
+  "digest": "82ce5b399efbee6016f2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.otherNetworksMayGiveTheGbr": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"other networks may give the gbr\"",
+  "digest": "81d06914c70d8bcc2361",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.otherServicesWaitDuringDataOff": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"other services wait during data off\"",
+  "digest": "753bc3c377c47c76936d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.partialSuccessIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.3.16"
+   ],
+   [
+    "29.512",
+    "4.2.3.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"partial success is reported\"",
+  "digest": "267ef1aaf93fb009e944",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -308828,6 +313394,130 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.pcfAnswersTheUsage": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.10.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf answers the usage\"",
+  "digest": "53269031c47ba82929a3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfAuthorizesAmbrAndQos": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.5"
+   ],
+   [
+    "29.512",
+    "4.2.2.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf authorizes ambr and qos\"",
+  "digest": "905664501cfe8e7f1f4f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfDecidesForOnboarding": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf decides for onboarding\"",
+  "digest": "9c23e8af5c246c24e753",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfDetectsEmergencySessions": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf detects emergency sessions\"",
+  "digest": "7097bd2cf08bfbcd7778",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfDeterminesWhetherDataOffIsActive": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf determines whether data off is active\"",
+  "digest": "e2f25ede8fe321801a64",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfDrawsTheConsequences": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.26.1"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.2"
+   ],
+   [
+    "29.512",
+    "4.2.4.26.1"
+   ],
+   [
+    "29.512",
+    "4.2.4.26.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf draws the consequences\"",
+  "digest": "51bc499d24bccb5ba192",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.pcfExpressesTheseElements": {
   "sources": [
    [
@@ -308841,6 +313531,60 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"pcf expresses these elements\"",
   "digest": "db892dd769b20559f3d3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfFollowsThePrefixes": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.11"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf follows the prefixes\"",
+  "digest": "ea50e6aa0c3593f17b0b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfFollowsUpTheCreation": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf follows up the creation\"",
+  "digest": "091e486db052cd999356",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfIsLeftOutWhenAsked": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf is left out when asked\"",
+  "digest": "c50a6de6f7bdb562ee48",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -308886,6 +313630,234 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.pcfMayAddPolicies": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.7"
+   ],
+   [
+    "29.512",
+    "4.2.2.10"
+   ],
+   [
+    "29.512",
+    "4.2.2.12"
+   ],
+   [
+    "29.512",
+    "4.2.2.13"
+   ],
+   [
+    "29.512",
+    "4.2.2.17"
+   ],
+   [
+    "29.512",
+    "4.2.2.23"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may add policies\"",
+  "digest": "0c12e10b326ddea7562a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayAskForMore": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.10"
+   ],
+   [
+    "29.512",
+    "4.2.3.11"
+   ],
+   [
+    "29.512",
+    "4.2.3.13"
+   ],
+   [
+    "29.512",
+    "4.2.3.14"
+   ],
+   [
+    "29.512",
+    "4.2.3.15"
+   ],
+   [
+    "29.512",
+    "4.2.3.19"
+   ],
+   [
+    "29.512",
+    "4.2.3.21"
+   ],
+   [
+    "29.512",
+    "4.2.3.28"
+   ],
+   [
+    "29.512",
+    "4.2.4.9"
+   ],
+   [
+    "29.512",
+    "4.2.4.10.1"
+   ],
+   [
+    "29.512",
+    "4.2.4.12"
+   ],
+   [
+    "29.512",
+    "4.2.4.14"
+   ],
+   [
+    "29.512",
+    "4.2.4.25"
+   ],
+   [
+    "29.512",
+    "4.2.4.29"
+   ],
+   [
+    "29.512",
+    "4.2.5.7"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may ask for more\"",
+  "digest": "8773872d3d3a16b58fa0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayAskForTheEnd": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may ask for the end\"",
+  "digest": "c11359216808b631acf2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayCleanUp": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.16"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may clean up\"",
+  "digest": "368d444837ad79a155e8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayDecideOnApplications": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.6"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may decide on applications\"",
+  "digest": "7a21cbfc88e2946f2d46",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayDecideOnTheUsage": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.10.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may decide on the usage\"",
+  "digest": "fcc91e9304bc8d97a6a0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayHaveQosMonitored": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ],
+   [
+    "29.512",
+    "4.2.3.25.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may have qos monitored\"",
+  "digest": "b3a77f91e657cd37d3c7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayModifyAmbrAndQos": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.5"
+   ],
+   [
+    "29.512",
+    "4.2.3.6"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may modify ambr and qos\"",
+  "digest": "09372ce8aaf607ce899f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.pcfMayPrepareRules": {
   "sources": [
    [
@@ -308926,6 +313898,54 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.pcfMayReactToAFailure": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.16"
+   ],
+   [
+    "29.512",
+    "4.2.3.20"
+   ],
+   [
+    "29.512",
+    "4.2.4.15"
+   ],
+   [
+    "29.512",
+    "4.2.4.21"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may react to a failure\"",
+  "digest": "29a287b9eec327c56282",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayUpdateWithoutARequest": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may update without a request\"",
+  "digest": "eef1d5ccde341fffc059",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.pcfMayUseTheFeaturesOfTheSmf": {
   "sources": [
    [
@@ -308939,6 +313959,60 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"pcf may use the features of the smf\"",
   "digest": "1066682669030d2523f8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayUseTheUpdate": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may use the update\"",
+  "digest": "618e293600aa3393d078",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfMayUseWhatTheRequestOffers": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf may use what the request offers\"",
+  "digest": "74900f5f796a51f59b35",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfPassesTheTargetsOn": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf passes the targets on\"",
+  "digest": "df88da71392ef78befef",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -308979,6 +314053,24 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"pcf uses the dnn as received\"",
   "digest": "0ce97403b560bc4761c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcfWaitsForAnUnreachableUe": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.15"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcf waits for an unreachable ue\"",
+  "digest": "a6f554479d7359288f8f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -309028,6 +314120,96 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.pcscfRestorationHasItsIndication": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.18"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"pcscf restoration has its indication\"",
+  "digest": "a9fa83d66f82c46cc743",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcscfRestorationIsCarriedOut": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.18"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcscf restoration is carried out\"",
+  "digest": "7f76e6a4bbf060df545b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pcscfRestorationIsNotified": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.18"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"pcscf restoration is notified\"",
+  "digest": "fbefd325ebed3cbd8634",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.pduSetQosMayBeGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.22"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"pdu set qos may be given\"",
+  "digest": "34e1c657e8a5766552a1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.periodicityIsPassedOn": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.29"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"periodicity is passed on\"",
+  "digest": "2a4dd19aa3bbdabe040b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.periodsMayBeMeasured": {
   "sources": [
    [
@@ -309068,6 +314250,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.policiesAreAuthorizedFromWhatIsKnown": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"policies are authorized from what is known\"",
+  "digest": "50d56166418c83fc3697",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.policiesMayConcernTheseAreas": {
   "sources": [
    [
@@ -309081,6 +314281,36 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"policies may concern these areas\"",
   "digest": "c7538a1dd7a8d24e429b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.policiesWaitForTheirFeature": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.7"
+   ],
+   [
+    "29.512",
+    "4.2.2.10"
+   ],
+   [
+    "29.512",
+    "4.2.2.13"
+   ],
+   [
+    "29.512",
+    "4.2.2.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"policies wait for their feature\"",
+  "digest": "b7b9e683ff18f11406b2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -309869,6 +315099,96 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.prefixReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.11"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"prefix report has its content\"",
+  "digest": "caaec141d53b26049325",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.prefixesOfAnchorsAreReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.11"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"prefixes of anchors are reported\"",
+  "digest": "780ad2f14ad6828a35ae",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.prefixesOfTheUeHaveTheirLength": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"prefixes of the ue have their length\"",
+  "digest": "5796dc3f85177dbf7d2a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.presenceIsCheckedForThePcf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.16"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"presence is checked for the pcf\"",
+  "digest": "0228a13d47cbd4ca495d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.presenceReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.16"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"presence report has its content\"",
+  "digest": "d567864a7604327f91b8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.problemDetailsExplainAnError": {
   "sources": [
    [
@@ -309895,6 +315215,24 @@
   ],
   "on": "FiveG.SmPolicy.PolicySent \"problem details explain an error\"",
   "digest": "37db73d0fe691bbed354",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.providedChargingMethodIsTrue": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"provided charging method is true\"",
+  "digest": "4b51f4c0cee887cad3b5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -309940,6 +315278,42 @@
     []
    ]
   }
+ },
+ "FiveG.SmPolicy.provisioningServersMayHaveAddressesOrNames": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.21"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"provisioning servers may have addresses or names\"",
+  "digest": "9760b073d90ab22777cd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.recoveryIsCheckedAndPutFirst": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.34"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"recovery is checked and put first\"",
+  "digest": "2e03c2467b68820d4dc6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
  },
  "FiveG.SmPolicy.recoveryStatusAsksToRestore": {
   "sources": [
@@ -310084,6 +315458,42 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.redundancyIsDetermined": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"redundancy is determined\"",
+  "digest": "9d5434a7068d1ff204d4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.redundancyIsNotModified": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"redundancy is not modified\"",
+  "digest": "d3dc4bd2f02813d404b4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.redundancyShutsOutLowLayer": {
   "sources": [
    [
@@ -310097,6 +315507,202 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"redundancy shuts out low layer\"",
   "digest": "990bf606817a2a4f5862",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.redundantPathsAreSetUp": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"redundant paths are set up\"",
+  "digest": "b8323d929d521b71ae78",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.redundantSessionIsIndicated": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"redundant session is indicated\"",
+  "digest": "3f8cfc04ef224e05e1bf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.refusalBringsNoPccRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ],
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"refusal brings no pcc rules\"",
+  "digest": "d76b633a6f7d3850ab3a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.refusedCreationSaysWhy": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"refused creation says why\"",
+  "digest": "2b0c87bfff2666ee5105",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.refusedUpdateSaysWhy": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ],
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"refused update says why\"",
+  "digest": "fef65e889a175e20e56b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.releaseCausesArePassedOn": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.7"
+   ],
+   [
+    "29.512",
+    "4.2.4.12"
+   ],
+   [
+    "29.512",
+    "4.2.4.15"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"release causes are passed on\"",
+  "digest": "a76ede81f38bfd200e86",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.releaseIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.12"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"release is reported\"",
+  "digest": "c185349a781f36345b4e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.releaseReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.12"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"release report has its content\"",
+  "digest": "45e03d67b5416f5aee74",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.releasedRulesAreInOneReport": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.12"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"released rules are in one report\"",
+  "digest": "4b47c492a7808b09e5fc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.remainingUsageIsStored": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"remaining usage is stored\"",
+  "digest": "feae5ac5aa2c8e01f4e4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -310116,6 +315722,100 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"removable direction may be null\"",
   "digest": "2b86d2c9f3ca6c41b68a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.removalIsMadeUpForLater": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.16"
+   ],
+   [
+    "29.512",
+    "4.2.3.20"
+   ],
+   [
+    "29.512",
+    "4.2.4.15"
+   ],
+   [
+    "29.512",
+    "4.2.4.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"removal is made up for later\"",
+  "digest": "d179b7592264aee9c830",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.removalNeverFails": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.16"
+   ],
+   [
+    "29.512",
+    "4.2.3.20"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.1"
+   ],
+   [
+    "29.512",
+    "4.2.3.26.2"
+   ],
+   [
+    "29.512",
+    "4.2.4.15"
+   ],
+   [
+    "29.512",
+    "4.2.4.21"
+   ],
+   [
+    "29.512",
+    "4.2.4.26.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"removal never fails\"",
+  "digest": "e3dc0cedbeeb9e6c4414",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.removedRulesAreKeptForTheirResult": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.13"
+   ],
+   [
+    "29.512",
+    "4.2.4.12"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"removed rules are kept for their result\"",
+  "digest": "54d920fcfcf94aabfb7f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -310191,6 +315891,36 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"report enumerations have their values\"",
   "digest": "92a21ba190191be08cc4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.reportNamesTheFailedRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.16"
+   ],
+   [
+    "29.512",
+    "4.2.3.20"
+   ],
+   [
+    "29.512",
+    "4.2.4.15"
+   ],
+   [
+    "29.512",
+    "4.2.4.21"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"report names the failed rules\"",
+  "digest": "8f5cb01000a634d1947c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -310427,6 +316157,83 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.reportedUsageIsInTheDeletion": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"reported usage is in the deletion\"",
+  "digest": "f54f3ed3085ede200ef2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.reportsKeepATarget": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"reports keep a target\"",
+  "digest": "945894abe668a4581bf6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.reportsOfTheDeletionAreTyped": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"reports of the deletion are typed\"",
+  "digest": "517c5eaa1e2da5f1053f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    2,
+    []
+   ]
+  }
+ },
+ "FiveG.SmPolicy.reportsToThePcfHaveTheirTrigger": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"reports to the pcf have their trigger\"",
+  "digest": "4026294b486fb19af041",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.requestAttributesAgree": {
   "sources": [
    [
@@ -310640,6 +316447,46 @@
    ]
   }
  },
+ "FiveG.SmPolicy.requestWithoutTimestampIsTheNewerOne": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"request without timestamp is the newer one\"",
+  "digest": "3af8ce95a88ff049807d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.requestedAccessInformationIsGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.7"
+   ],
+   [
+    "29.512",
+    "4.2.4.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"requested access information is given\"",
+  "digest": "b2d082f7fb6a119c3372",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.requestedDataAreReported": {
   "sources": [
    [
@@ -310680,6 +316527,92 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.requestedGbrIsCalculated": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"requested gbr is calculated\"",
+  "digest": "ec36528294447efa06d9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.requestsWaitForTheirFeature": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.10"
+   ],
+   [
+    "29.512",
+    "4.2.3.11"
+   ],
+   [
+    "29.512",
+    "4.2.3.13"
+   ],
+   [
+    "29.512",
+    "4.2.3.19"
+   ],
+   [
+    "29.512",
+    "4.2.3.21"
+   ],
+   [
+    "29.512",
+    "4.2.4.9"
+   ],
+   [
+    "29.512",
+    "4.2.4.10.1"
+   ],
+   [
+    "29.512",
+    "4.2.4.12"
+   ],
+   [
+    "29.512",
+    "4.2.4.25"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"requests wait for their feature\"",
+  "digest": "b043f722c79dc00ec750",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.requiredQosIsDerived": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"required qos is derived\"",
+  "digest": "f10e32272d8dfac75c51",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.resumedUeGetsItsRules": {
   "sources": [
    [
@@ -310693,6 +316626,168 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"resumed ue gets its rules\"",
   "digest": "6317fb496a0f19f801bd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.returnToTheInitialSliceHasOnlyItsTrigger": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"return to the initial slice has only its trigger\"",
+  "digest": "0290057be380dfa8d44b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.revalidationComesInTime": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"revalidation comes in time\"",
+  "digest": "8e1320b83de6997d0d61",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.revalidationHasItsTrigger": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"revalidation has its trigger\"",
+  "digest": "90a4489ae7dad35c2b9f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.revalidationMayBeAskedFor": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"revalidation may be asked for\"",
+  "digest": "8682ecf40f6bd634805f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.revalidationMayBeAskedForLater": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"revalidation may be asked for later\"",
+  "digest": "d098245cb807d2ae267e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.revalidationMayBeDisabled": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"revalidation may be disabled\"",
+  "digest": "f63279f9e53c29948e29",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.revalidationTimeComesWithItsTrigger": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"revalidation time comes with its trigger\"",
+  "digest": "e30e073f4fab5bf97483",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.revalidationTimeMayChange": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"revalidation time may change\"",
+  "digest": "7a7e0c38352f3331ae90",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.revalidationTimerIsStarted": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"revalidation timer is started\"",
+  "digest": "816b99c5f99d1a068885",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -310823,6 +316918,78 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.secondaryChfMayCompleteTheSet": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"secondary chf may complete the set\"",
+  "digest": "10aab03bdd49474a72c3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.senderOfReportsIsChosenAnew": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"sender of reports is chosen anew\"",
+  "digest": "99e0d77f32eef54f9250",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.serviceIsCheckedDuringDataOff": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"service is checked during data off\"",
+  "digest": "a0d13e881c4a7aaff735",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.serviceIsSettledDuringDataOff": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"service is settled during data off\"",
+  "digest": "cfa5017f379b697fc931",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.serviceMayServeTheseUses": {
   "sources": [
    [
@@ -310842,6 +317009,109 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.servicesAreStartedByTheirSide": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"services are started by their side\"",
+  "digest": "94fd8c8992e13860e35b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    4,
+    []
+   ]
+  }
+ },
+ "FiveG.SmPolicy.servicesAreUsedForTheirTask": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.1"
+   ],
+   [
+    "29.512",
+    "4.2.2.1"
+   ],
+   [
+    "29.512",
+    "4.2.3.1"
+   ],
+   [
+    "29.512",
+    "4.2.4.1"
+   ],
+   [
+    "29.512",
+    "4.2.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"services are used for their task\"",
+  "digest": "ca6c7d89bb370ecc2851",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.servicesComeBackAfterDataOff": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.8"
+   ],
+   [
+    "29.512",
+    "4.2.4.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"services come back after data off\"",
+  "digest": "e6d2dd65de36e74436af",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sessionAmbrComesFromTheRightSource": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ],
+   [
+    "29.512",
+    "4.2.2.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"session ambr comes from the right source\"",
+  "digest": "fe30d583a52d7a0f7ef8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.sessionChargingIdNeedsNoEps": {
   "sources": [
    [
@@ -310855,6 +317125,61 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"session charging id needs no eps\"",
   "digest": "15cdba46a3e9adf6a38f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sessionIsRejectedAfterAnError": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"session is rejected after an error\"",
+  "digest": "7f75af418d72fee65255",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sessionMayHaveSeveralAddresses": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.8"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"session may have several addresses\"",
+  "digest": "d4a2bfcb93459edd5ecf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sessionOfTheNodeIsIdentified": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.23"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"session of the node is identified\"",
+  "digest": "89d22a2304164cbc818a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -310906,6 +317231,258 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.setOfAreasIsNotReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.16"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"set of areas is not reported\"",
+  "digest": "a2186ce74497b172d3c9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.signallingFlowsHaveRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"signalling flows have rules\"",
+  "digest": "497c591ad07c0fa461ea",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.signallingRuleHasFlowsAndProtocol": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"signalling rule has flows and protocol\"",
+  "digest": "0c90b75085a6d2bd42e3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.signallingRulesAreAcknowledged": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"signalling rules are acknowledged\"",
+  "digest": "31c3967000eced5d1dbc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sliceControlMayBeChecked": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.22"
+   ],
+   [
+    "29.512",
+    "4.2.2.24"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"slice control may be checked\"",
+  "digest": "20b109f190f02abb50d0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sliceControlMayBeCheckedLater": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.27"
+   ],
+   [
+    "29.512",
+    "4.2.3.30"
+   ],
+   [
+    "29.512",
+    "4.2.4.28"
+   ],
+   [
+    "29.512",
+    "4.2.4.31"
+   ],
+   [
+    "29.512",
+    "4.2.5.6"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"slice control may be checked later\"",
+  "digest": "87a8e8784635616fc33b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sliceDataRateIsControlled": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"slice data rate is controlled\"",
+  "digest": "cd15724ffa0c998fe175",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sliceDataRateIsControlledLater": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.27"
+   ],
+   [
+    "29.512",
+    "4.2.4.28"
+   ],
+   [
+    "29.512",
+    "4.2.5.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"slice data rate is controlled later\"",
+  "digest": "b91753e4cd31e37e9ddf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sliceUsageControlMayBeProvided": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.24"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"slice usage control may be provided\"",
+  "digest": "0b117bf33a85cb47e4af",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sliceUsageControlMayChange": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.30"
+   ],
+   [
+    "29.512",
+    "4.2.4.31"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"slice usage control may change\"",
+  "digest": "cb168cd68073e75fbb05",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.sliceUsageControlStaysInItsCase": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"slice usage control stays in its case\"",
+  "digest": "ed922bddbf9ea4eb2e1b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfActsOnDetectionRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.7"
+   ],
+   [
+    "29.512",
+    "4.2.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf acts on detection rules\"",
+  "digest": "f9d390c81273c1374ff5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.smfActsOnTheDecision": {
   "sources": [
    [
@@ -310941,6 +317518,24 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"smf applies the pcc rule\"",
   "digest": "8665b388abc5594588c9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfAsksBeforeTheRevalidationTime": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf asks before the revalidation time\"",
+  "digest": "3542fa014128d0798a1a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -310994,6 +317589,116 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.smfDerivesTheQosProfiles": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf derives the qos profiles\"",
+  "digest": "e1e07b4b8e1e75c2820d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfDerivesTheQosRule": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf derives the qos rule\"",
+  "digest": "c081b2f37e419d466aea",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfDetectsTheEvents": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.27"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf detects the events\"",
+  "digest": "701fc618f7423d81531c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfEndsTheDirectNotification": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf ends the direct notification\"",
+  "digest": "c5be47cc3db1fdc3c1f2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfEnforcesAmbrAndQos": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.5"
+   ],
+   [
+    "29.512",
+    "4.2.2.6"
+   ],
+   [
+    "29.512",
+    "4.2.3.5"
+   ],
+   [
+    "29.512",
+    "4.2.3.6"
+   ],
+   [
+    "29.512",
+    "4.2.4.4"
+   ],
+   [
+    "29.512",
+    "4.2.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf enforces ambr and qos\"",
+  "digest": "cf37d69471a2c0bc324d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.smfEnforcesSessionPolicies": {
   "sources": [
    [
@@ -311007,6 +317712,60 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"smf enforces session policies\"",
   "digest": "efd3a3e7ffa18e5666e7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfFollowsRemovedEmergencyRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.9.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf follows removed emergency rules\"",
+  "digest": "d32b7b3d78241ac3df15",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfFollowsTheDeviceRules": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.33"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf follows the device rules\"",
+  "digest": "010076248672b5e5de23",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfForwardsTheManagementInformation": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.23"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf forwards the management information\"",
+  "digest": "36a2326edf9184aee7a2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -311030,6 +317789,42 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.smfHasQosMonitored": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf has qos monitored\"",
+  "digest": "e4ef3588d94651b12502",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfIsSentToTheOtherPcf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"smf is sent to the other pcf\"",
+  "digest": "ca2d0e221bad89f5d6ef",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.smfKeepsFromTheseCharges": {
   "sources": [
    [
@@ -311047,6 +317842,24 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"smf keeps from these charges\"",
   "digest": "5dc1d9a90bc72d177385",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfKeepsTheRevalidationTimer": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf keeps the revalidation timer\"",
+  "digest": "90d83308b0605d617b2f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -311110,6 +317923,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.smfMayHaveADefaultChargingMethod": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf may have a default charging method\"",
+  "digest": "bdf02487e76f06399447",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.smfMayIdentifyByEitherPart": {
   "sources": [
    [
@@ -311127,6 +317958,104 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"smf may identify by either part\"",
   "digest": "41770a6be5c80f4e9e7e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfMayIdentifyItself": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.16"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"smf may identify itself\"",
+  "digest": "7d9ea74e66ceb2597f45",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    0,
+    [
+     79900,
+     98500
+    ]
+   ]
+  }
+ },
+ "FiveG.SmPolicy.smfMayUseTheIpIndex": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.14"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf may use the ip index\"",
+  "digest": "6df106ea92c360fc7593",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfServesPowerSaving": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.29"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf serves power saving\"",
+  "digest": "2e7b9e72438ac5836624",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfServesTheEmergencyFlow": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.9.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf serves the emergency flow\"",
+  "digest": "34e43b77d75751db7714",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfServesTheSignallingFlows": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf serves the signalling flows\"",
+  "digest": "c3233a6ffb74f81e3af9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -311168,6 +318097,64 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.smfTakesTheChargingMethodOfThePcf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf takes the charging method of the pcf\"",
+  "digest": "2ea9d55344ef7bc42b9a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfTurnsToTheOtherPcf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf turns to the other pcf\"",
+  "digest": "f71d90b9fac6582c17fc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.smfUsesTheChargingInformationOfThePcf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"smf uses the charging information of the pcf\"",
+  "digest": "4fa8f9c94c720d9083d2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.smfUsesTheElements": {
   "sources": [
    [
@@ -311181,6 +318168,24 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"smf uses the elements\"",
   "digest": "8761c291ab78958c1f5a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.someFactsOfTheSessionAreAlwaysGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"some facts of the session are always given\"",
+  "digest": "3543e81d4839362b35ba",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -311222,6 +318227,64 @@
    ]
   }
  },
+ "FiveG.SmPolicy.splitSessionsEnforceTheAmbr": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.5"
+   ],
+   [
+    "29.512",
+    "4.2.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"split sessions enforce the ambr\"",
+  "digest": "54b8497f631c46118498",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.startAndStopAreReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"start and stop are reported\"",
+  "digest": "99d7800f116a5f2d7b9b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.startMayComeWithItsFlows": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.6"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"start may come with its flows\"",
+  "digest": "45709d531a84c4d6d0a2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.steeringAndRoutingMayBeTogether": {
   "sources": [
    [
@@ -311235,6 +318298,60 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"steering and routing may be together\"",
   "digest": "43deb138e20ba73b7b61",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.stoppedLevelHasNoThreshold": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.10.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"stopped level has no threshold\"",
+  "digest": "c09fc6b88c93eb143e62",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.subscribedDnnHasTheUsualProcedures": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.18"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"subscribed dnn has the usual procedures\"",
+  "digest": "ed7cfa5b0088cd688f4f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.subscribedQosIsGiven": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"subscribed qos is given\"",
+  "digest": "2fb9e3c122440f449c41",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -311258,6 +318375,42 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.successfulUpdateBringsThePolicies": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"successful update brings the policies\"",
+  "digest": "9bfbb0c45b3353dd46a5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.successfulUpdateIsAnswered": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"successful update is answered\"",
+  "digest": "e487170659d7fa1dd67d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.supportedPolicyFeatureIsCarriedOut": {
   "sources": [
    [
@@ -311272,6 +318425,78 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"supported policy feature is carried out\"",
   "digest": "8414d4b89308d600760a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.supportedProfilesAreNotDenied": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"supported profiles are not denied\"",
+  "digest": "9ae35d474c11748c9d0e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.targetReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"target report has its content\"",
+  "digest": "51ac0665ab68b00fa692",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.temporalInvalidityIsEvaluated": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"temporal invalidity is evaluated\"",
+  "digest": "c928065a48d350e272c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.temporalInvalidityMayChangePolicies": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"temporal invalidity may change policies\"",
+  "digest": "9b9fe902afa21d1154a2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -311358,6 +318583,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.trafficParametersMayBeMeasured": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.29"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"traffic parameters may be measured\"",
+  "digest": "c5dff4b6519c3e0ee9e2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.transportModeIsApplied": {
   "sources": [
    [
@@ -311393,6 +318636,24 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"transport mode needs mpquic\"",
   "digest": "97927b6914c31f71fd9f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.triggerGoesWithTheReports": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"trigger goes with the reports\"",
+  "digest": "0355df9e2f1cc47324a3",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -311438,6 +318699,186 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.tscAssociationIsDetected": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.19"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"tsc association is detected\"",
+  "digest": "05f29d84ad11ec484e5a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.tscContainersArePassedOnUnchanged": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.23"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"tsc containers are passed on unchanged\"",
+  "digest": "d33bad9e66a0b1eb0f5e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.tscInformationMayBeAskedFor": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.19"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"tsc information may be asked for\"",
+  "digest": "8b128f1d3c19fa883427",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.tscNodeIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.23"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"tsc node is reported\"",
+  "digest": "09956267350b1e4691c0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.tscQosIsDerived": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"tsc qos is derived\"",
+  "digest": "e2499d26d09be925c18a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.tscReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.23"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"tsc report has its content\"",
+  "digest": "b56975be10c363fdc624",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.tscRuleHasItsInformation": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"tsc rule has its information\"",
+  "digest": "9afae9d738b961c85e54",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.tscaiInputIsPassedOn": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"tscai input is passed on\"",
+  "digest": "148c222487c096c7d1d1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.tscaiIsConvertedToThe5gClock": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"tscai is converted to the 5 g clock\"",
+  "digest": "d2ba035c4f4d39e9dd2d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.tscaiOfAnotherClockStays": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"tscai of another clock stays\"",
+  "digest": "103d8400a29d775aff19",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.typesNeedTheirFeature": {
   "sources": [
    [
@@ -311460,6 +318901,208 @@
   ],
   "on": "FiveG.CommonData.CommonValue \"types need their feature\"",
   "digest": "e1662bfe973b93dd2ffb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ueHearsOfTheProfile": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"ue hears of the profile\"",
+  "digest": "c0c946d62fb084b73cf6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ueRequestIsChecked": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"ue request is checked\"",
+  "digest": "b69cccbf686873ec1376",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ueRequestIsPassedOn": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ue request is passed on\"",
+  "digest": "76536095ed115712f6d0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ueReservationIsRefusedInAnEmergency": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.9.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"ue reservation is refused in an emergency\"",
+  "digest": "1cf2af810097e2b82c15",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.ueStaysUninformedWhenDecided": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"ue stays uninformed when decided\"",
+  "digest": "2251f64ce4577a6ffa31",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.unacceptedFiltersAreRefused": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ],
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"unaccepted filters are refused\"",
+  "digest": "4d3fbf21c4074046164a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.unchangedFiltersHaveOneElement": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"unchanged filters have one element\"",
+  "digest": "457b0521493792e3adc1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.uncorrectedTscaiStaysAsItIs": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.24"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"uncorrected tscai stays as it is\"",
+  "digest": "4c21b3d518515217e540",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.unknownDeviceIsRefused": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.33"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"unknown device is refused\"",
+  "digest": "76187a62554f796c120f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.unknownServicesAreRefused": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"unknown services are refused\"",
+  "digest": "51ac4729871d360c9630",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.unknownUserIsRefused": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"unknown user is refused\"",
+  "digest": "5841bebeefa08f53b915",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -311501,6 +319144,261 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.SmPolicy.unsubscribedDnnMayHaveLocalPolicies": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.18"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"unsubscribed dnn may have local policies\"",
+  "digest": "24a9957dae3321ed3b65",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.unsupportedProfilesMayBeReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.20"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"unsupported profiles may be reported\"",
+  "digest": "f7cdeeb357069b44433d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.unusedMonitoringDataMayGo": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.25.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"unused monitoring data may go\"",
+  "digest": "a1987828e8414904278a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.updateBringsWhatChanged": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"update brings what changed\"",
+  "digest": "bda7dfba66cd866abacb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.updateIsAPostOnThePolicy": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"update is a post on the policy\"",
+  "digest": "26fb9f4d9585de384c42",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.updateIsNotifiedToTheSmf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.1"
+   ],
+   [
+    "29.512",
+    "4.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"update is notified to the smf\"",
+  "digest": "ee40e2783f74d07f4b86",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.updateIsRefusedWhenEveryRuleFails": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.3.2"
+   ],
+   [
+    "29.512",
+    "4.2.3.16"
+   ],
+   [
+    "29.512",
+    "4.2.3.20"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"update is refused when every rule fails\"",
+  "digest": "d0a9d8aea99f1c4e805f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.updateMayBeRefused": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ],
+   [
+    "29.512",
+    "4.2.4.17"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicySent \"update may be refused\"",
+  "digest": "e51aec677946ac912ad4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.updateMayBringMore": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ],
+   [
+    "29.512",
+    "4.2.4.18"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"update may bring more\"",
+  "digest": "866520890e20b34af020",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.updateNamesEveryMetTrigger": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"update names every met trigger\"",
+  "digest": "62d2b26cfd492ef978b1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.updateServesItsProcedures": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"update serves its procedures\"",
+  "digest": "79efa713a20bc1e6c8c8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.upfReportsApplications": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"upf reports applications\"",
+  "digest": "851dd03957b09a3d953c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.uplinkMayFollowTheDownlink": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.8"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"uplink may follow the downlink\"",
+  "digest": "9d0d5d8c0f4a77a75e70",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.SmPolicy.usageIsMeasuredAsDecided": {
   "sources": [
    [
@@ -311514,6 +319412,78 @@
   ],
   "on": "FiveG.SmPolicy.PolicyDeed \"usage is measured as decided\"",
   "digest": "7a484e2c24d64c6d006e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.usageIsReportedToThePcf": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.10.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"usage is reported to the pcf\"",
+  "digest": "296da189ed11ceae3f2d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.usageOfEveryKeyIsReported": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.SmPolicy.PolicyDeed \"usage of every key is reported\"",
+  "digest": "b7c4db7320e6d4605e93",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.usageOfTheQosFlowIsAnswered": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.2.15"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"usage of the qos flow is answered\"",
+  "digest": "1bd8d269a46ce4ed3460",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.SmPolicy.usageReportHasItsContent": {
+  "sources": [
+   [
+    "29.512",
+    "4.2.4.10.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"usage report has its content\"",
+  "digest": "ca003b55dc1711233dd9",
   "proved": true,
   "unobservable": "",
   "watched": true,

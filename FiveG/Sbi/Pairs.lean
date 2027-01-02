@@ -147,7 +147,7 @@ theorem connectionsAreSupported_or_pushAndServerTestsAreOptional : Apart connect
 theorem nfRejectsWithTheRightCode_or_patchResultMayBeGiven : Apart nfRejectsWithTheRightCode patchResultMayBeGiven := ⟨fun _ h k => nomatch (faultyByRejection h.2).symm.trans (k.2.2.2.1)⟩
 theorem relayRejectsTooLarge_or_relayMayRedirect : Apart relayRejectsTooLarge relayMayRedirect := ⟨fun _ h k => nomatch (faultyBy h.2 rfl).symm.trans (k.2.2.2)⟩
 theorem loopIsRejected_or_relayMayRedirect : Apart loopIsRejected relayMayRedirect := ⟨fun _ h k => nomatch (faultyBy h.2 rfl).symm.trans (k.2.2.2)⟩
-theorem excessiveTrafficIsRejected_or_relayMayRedirect : Apart excessiveTrafficIsRejected relayMayRedirect := ⟨fun _ h k => nomatch (faultyBy h.2 rfl).symm.trans (k.2.2.2)⟩
+theorem excessiveTrafficIsRejected_or_relayMayRedirect : Apart excessiveTrafficIsRejected relayMayRedirect := ⟨fun _ h k => nomatch (faultyBy h.2.1 rfl).symm.trans (k.2.2.2)⟩
 theorem nonCompliantRequestIsRejected_or_patchResultMayBeGiven : Apart nonCompliantRequestIsRejected patchResultMayBeGiven := ⟨fun _ h k => nomatch (faultyBy h.2 rfl).symm.trans (k.2.2.2.1)⟩
 theorem failureIsTold_or_relayMayRedirect : Apart failureIsTold relayMayRedirect := ⟨fun _ h k => nomatch (faultyByFailure h.2.1).symm.trans (k.2.2.2)⟩
 theorem failureIsTold_or_patchResultMayBeGiven : Apart failureIsTold patchResultMayBeGiven := ⟨fun _ h k => nomatch (faultyByFailure h.2.1).symm.trans (k.2.2.2.1)⟩
