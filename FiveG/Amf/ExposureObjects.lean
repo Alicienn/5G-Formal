@@ -12,7 +12,7 @@ open FiveG.SmPolicy (neededIn offeredIn knownIn givesAttribute bondsFor bondHold
 abbrev objectsOfEventSubscriptionsHaveTheirAttributes : Rule (CommonValue "objects of event subscriptions have their attributes") where
   sources := [⟨"29.518", "6.2.6.2.2"⟩, ⟨"29.518", "6.2.6.2.3"⟩, ⟨"29.518", "6.2.6.2.6"⟩, ⟨"29.518", "6.2.6.2.16"⟩, ⟨"29.518", "6.2.6.2.17"⟩, ⟨"29.518", "6.2.6.2.20"⟩, ⟨"29.518", "6.2.6.2.24"⟩,
     ⟨"29.518", "6.2.6.2.27"⟩, ⟨"29.518", "6.2.6.2.31"⟩, ⟨"29.518", "6.2.6.2.34"⟩, ⟨"29.518", "6.2.6.2.35"⟩, ⟨"29.518", "6.2.6.2.36"⟩, ⟨"29.518", "6.2.6.2.37"⟩, ⟨"29.518", "6.2.6.2.38"⟩,
-    ⟨"29.518", "6.2.6.2.39"⟩]
+    ⟨"29.518", "6.2.6.2.40"⟩]
   strength := .must
   actors := ["AMF", "NF service consumer"]
   applies x := x.isOf eventSubscriptionTypes
@@ -66,7 +66,7 @@ def attributesOfEventSubscriptionsMayBeGivenInTheirCase.watch : Watch attributes
 /-- In the types for event subscriptions, the sender may give each attribute that its row leaves open and that no condition asks for or shuts out. -/
 abbrev optionalAttributesOfEventSubscriptionsMayBeGiven : Rule (CommonValue "optional attributes of event subscriptions may be given") where
   sources := [⟨"29.518", "6.2.6.2.2"⟩, ⟨"29.518", "6.2.6.2.3"⟩, ⟨"29.518", "6.2.6.2.6"⟩, ⟨"29.518", "6.2.6.2.16"⟩, ⟨"29.518", "6.2.6.2.27"⟩, ⟨"29.518", "6.2.6.2.35"⟩, ⟨"29.518", "6.2.6.2.37"⟩,
-    ⟨"29.518", "6.2.6.2.39"⟩]
+    ⟨"29.518", "6.2.6.2.40"⟩]
   strength := .may
   actors := ["AMF", "NF service consumer"]
   applies x := x.isOf eventSubscriptionTypes && !(openIn eventSubscriptionTypes x).isEmpty
@@ -94,7 +94,7 @@ def recommendedAttributesOfEventSubscriptionsAreGiven.watch : Watch recommendedA
 abbrev attributesOfEventSubscriptionsSayWhatIsKnown : Rule (CommonValue "attributes of event subscriptions say what is known") where
   sources := [⟨"29.518", "6.2.6.2.2"⟩, ⟨"29.518", "6.2.6.2.3"⟩, ⟨"29.518", "6.2.6.2.6"⟩, ⟨"29.518", "6.2.6.2.16"⟩, ⟨"29.518", "6.2.6.2.17"⟩, ⟨"29.518", "6.2.6.2.20"⟩, ⟨"29.518", "6.2.6.2.24"⟩,
     ⟨"29.518", "6.2.6.2.27"⟩, ⟨"29.518", "6.2.6.2.31"⟩, ⟨"29.518", "6.2.6.2.34"⟩, ⟨"29.518", "6.2.6.2.35"⟩, ⟨"29.518", "6.2.6.2.36"⟩, ⟨"29.518", "6.2.6.2.37"⟩, ⟨"29.518", "6.2.6.2.38"⟩,
-    ⟨"29.518", "6.2.6.2.39"⟩]
+    ⟨"29.518", "6.2.6.2.40"⟩]
   strength := .must
   actors := ["AMF", "NF service consumer"]
   applies x := x.isOf eventSubscriptionTypes && !(knownIn eventSubscriptionTypes x).isEmpty

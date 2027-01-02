@@ -22,7 +22,7 @@ def sliceAttributesSayWhatIsKnown.watch : Watch sliceAttributesSayWhatIsKnown wh
 abbrev locationAttributesSayWhatIsKnown : Rule (CommonValue "location attributes say what is known") where
   sources := [⟨"29.571", "5.4.4.4"⟩, ⟨"29.571", "5.4.4.5"⟩, ⟨"29.571", "5.4.4.6"⟩, ⟨"29.571", "5.4.4.7"⟩, ⟨"29.571", "5.4.4.8"⟩, ⟨"29.571", "5.4.4.9"⟩, ⟨"29.571", "5.4.4.10"⟩, ⟨"29.571", "5.4.4.28"⟩,
     ⟨"29.571", "5.4.4.29"⟩, ⟨"29.571", "5.4.4.52"⟩, ⟨"29.571", "5.4.4.53"⟩, ⟨"29.571", "5.4.4.54"⟩, ⟨"29.571", "5.4.4.55"⟩, ⟨"29.571", "5.4.4.56"⟩, ⟨"29.571", "5.4.4.57"⟩, ⟨"29.571", "5.4.4.94"⟩,
-    ⟨"29.571", "5.4.4.98"⟩]
+    ⟨"29.571", "5.4.4.99"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.isOf locationTypes && (knownRows x).any (·.wanted.isEmpty)

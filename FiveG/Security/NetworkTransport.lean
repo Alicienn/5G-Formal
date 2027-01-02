@@ -519,9 +519,9 @@ def nrfServicesMayGoWithoutTokens.watch : Watch nrfServicesMayGoWithoutTokens wh
 def peersAuthenticateAtTheTransportCases : List SecurityCase :=
   [{ who := ["NF", "NRF", "SCP", "SEPP"], so := ["the PLMN uses protection at the transport layer"], no := ["the two are an SCP and an NF that are co-located"], deeds := ["uses the authentication that the transport layer protection provides"] }]
 
-/-- Where the PLMN protects the transport, this protection authenticates the peers: an NF and the NRF, two NFs, a SEPP with an NF or an SCP, an SCP with an NF or another SCP. An SCP and an NF at one place are another case. The text on the SEPP and the SCP stands at the end of 13.3.4. -/
+/-- Where the PLMN protects the transport, this protection authenticates the peers: an NF and the NRF, two NFs, a SEPP with an NF or an SCP, an SCP with an NF or another SCP. An SCP and an NF at one place are another case. -/
 abbrev peersAuthenticateAtTheTransport : Rule (SecurityStep "authenticates a peer of its PLMN that it reaches directly") where
-  sources := [⟨"33.501", "13.3.1.1"⟩, ⟨"33.501", "13.3.2.1"⟩, ⟨"33.501", "13.3.3"⟩, ⟨"33.501", "13.3.4"⟩, ⟨"33.501", "13.3.6"⟩, ⟨"33.501", "13.3.7"⟩]
+  sources := [⟨"33.501", "13.3.1.1"⟩, ⟨"33.501", "13.3.2.1"⟩, ⟨"33.501", "13.3.3"⟩, ⟨"33.501", "13.3.5"⟩, ⟨"33.501", "13.3.6"⟩, ⟨"33.501", "13.3.7"⟩]
   strength := .must
   actors := ["NF", "NRF", "SCP", "SEPP"]
   applies x := x.inCase peersAuthenticateAtTheTransportCases
@@ -537,7 +537,7 @@ def authenticationMayBeImplicitCases : List SecurityCase :=
 
 /-- Where it does not, NDS/IP or physical security can stand for the authentication. -/
 abbrev authenticationMayBeImplicit : Rule (SecurityStep "authenticates a peer of its PLMN that it reaches directly") where
-  sources := [⟨"33.501", "13.3.1.1"⟩, ⟨"33.501", "13.3.2.1"⟩, ⟨"33.501", "13.3.3"⟩, ⟨"33.501", "13.3.4"⟩, ⟨"33.501", "13.3.6"⟩, ⟨"33.501", "13.3.7"⟩]
+  sources := [⟨"33.501", "13.3.1.1"⟩, ⟨"33.501", "13.3.2.1"⟩, ⟨"33.501", "13.3.3"⟩, ⟨"33.501", "13.3.5"⟩, ⟨"33.501", "13.3.6"⟩, ⟨"33.501", "13.3.7"⟩]
   strength := .may
   actors := ["NF", "NRF", "SCP", "SEPP"]
   applies x := x.inCase authenticationMayBeImplicitCases
@@ -553,7 +553,7 @@ def implicitAuthenticationHasItsCaseCases : List SecurityCase :=
 
 /-- Where the PLMN protects the transport, NDS/IP or physical security is not taken for the authentication. -/
 abbrev implicitAuthenticationHasItsCase : Rule (SecurityStep "authenticates a peer of its PLMN that it reaches directly") where
-  sources := [⟨"33.501", "13.3.1.1"⟩, ⟨"33.501", "13.3.2.1"⟩, ⟨"33.501", "13.3.3"⟩, ⟨"33.501", "13.3.4"⟩, ⟨"33.501", "13.3.6"⟩, ⟨"33.501", "13.3.7"⟩]
+  sources := [⟨"33.501", "13.3.1.1"⟩, ⟨"33.501", "13.3.2.1"⟩, ⟨"33.501", "13.3.3"⟩, ⟨"33.501", "13.3.5"⟩, ⟨"33.501", "13.3.6"⟩, ⟨"33.501", "13.3.7"⟩]
   strength := .must
   actors := ["NF", "NRF", "SCP", "SEPP"]
   applies x := x.inCase implicitAuthenticationHasItsCaseCases
@@ -699,7 +699,7 @@ def unauthenticatedPeersAreNotServedCases : List SecurityCase :=
 
 /-- Before the mutual authentication, a SEPP forwards nothing from an NF to another PLMN or from there to the NF, a SEPP and an SCP forward no request to each other, and an SCP exchanges no message of the service layer with an NF or an SCP. -/
 abbrev unauthenticatedPeersAreNotServed : Rule (SecurityStep "has a message to pass between two nodes, one of which it has not authenticated mutually") where
-  sources := [⟨"33.501", "13.3.3"⟩, ⟨"33.501", "13.3.4"⟩, ⟨"33.501", "13.3.6"⟩, ⟨"33.501", "13.3.7"⟩]
+  sources := [⟨"33.501", "13.3.3"⟩, ⟨"33.501", "13.3.5"⟩, ⟨"33.501", "13.3.6"⟩, ⟨"33.501", "13.3.7"⟩]
   strength := .must
   actors := ["SEPP", "SCP", "NF"]
   applies x := x.inCase unauthenticatedPeersAreNotServedCases

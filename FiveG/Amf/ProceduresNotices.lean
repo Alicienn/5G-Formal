@@ -274,7 +274,7 @@ def locationAndPolicyMessagesReachTheirFunctionCases : List CommonDuty := [
   ⟨"notifies the PCF with N1MessageNotify", [["it received an N1 message of the class UPDP from the UE", "the PCF subscribed to these messages"]]⟩]
 /-- The AMF notifies the LMF of the messages for positioning, for the location services, of a PRU and of the class UPP-CM, and the PCF that subscribed of those of the class UPDP. -/
 abbrev locationAndPolicyMessagesReachTheirFunction : Rule (AmfDeed "location and policy messages reach their function") where
-  sources := [⟨"29.518", "5.2.2.3.5.3"⟩, ⟨"29.518", "5.2.2.3.5.4"⟩, ⟨"29.518", "5.2.2.3.5.5"⟩, ⟨"29.518", "5.2.2.3.5.6"⟩, ⟨"29.518", "5.2.2.3.5.7"⟩]
+  sources := [⟨"29.518", "5.2.2.3.5.3"⟩, ⟨"29.518", "5.2.2.3.5.4"⟩, ⟨"29.518", "5.2.2.3.5.5"⟩, ⟨"29.518", "5.2.2.3.5.6"⟩, ⟨"29.518", "5.2.2.3.5.7"⟩, ⟨"29.518", "5.2.2.3.5.8"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.isAmf && x.isDue locationAndPolicyMessagesReachTheirFunctionCases
@@ -324,7 +324,7 @@ def userPlaneConnectionFollowsTheLmfCases : List CommonDuty := [
   ⟨"releases the LCS user plane context of this LMF from the UE context", [["the LMF notified that the LCS user plane connection is released"]]⟩]
 /-- The AMF follows what the LMF notifies of the user plane connection for location services. When it was established, the AMF creates a context for it in the context of the UE and stores the instance identity of the LMF there. When it was released, the AMF releases the context that belongs to this LMF. -/
 abbrev userPlaneConnectionFollowsTheLmf : Rule (AmfDeed "user plane connection follows the lmf") where
-  sources := [⟨"29.518", "5.2.2.3.5.7"⟩]
+  sources := [⟨"29.518", "5.2.2.3.5.8"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.isAmf && x.isDue userPlaneConnectionFollowsTheLmfCases
