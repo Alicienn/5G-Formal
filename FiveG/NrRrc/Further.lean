@@ -46,7 +46,7 @@ abbrev siDedicatedRequestIsSent : Rule (RrcDeed [submission dedicatedSibRequest]
   sources := [⟨"38.331", "5.2.2.3.6"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.after siLacksSome ∧ x.inState connectedState ∧ ¬ siExcused x ∧ siDue x siDedicatedCases = true
+  applies x := x.after siLacksSome ∧ x.inState connectedState ∧ siDue x siDedicatedCases = true
   demands x := x.done = true
   respected := upon siLacksSome (submitsRrc { name := dedicatedSibRequest, fields := [("requestedSIB-List", "SIB12")] }) [inConnected, siNeedsSibOffAir, siOnDemand, siAsksSib "SIB12"]
   broken := upon siLacksSome (submitsNamed dedicatedSibRequest) [inConnected, siNeedsSibOffAir, siOnDemand] (done := false)

@@ -141,6 +141,9 @@ class Evidence(unittest.TestCase):
     def test_digest_follows_meaning(self):
         g = self.ok("good")[R]["digest"]; self.assertEqual(self.ok("comment changed")[R]["digest"], g); self.assertNotEqual(self.ok("definition changed")[R]["digest"], g)
         self.assertNotEqual(self.ok("instance changes the meaning")[R]["digest"], g)
+    def test_cited_clauses_do_not_count(self):
+        rule = 'abbrev r : Rule Nat where\n  sources := [%s]\n  strength := .%s\n  demands n := [n] = [1]'; u = lambda *a: verify.uncited(rule % a)
+        self.assertEqual(u('⟨"29.244", "7.1"⟩', "must"), u('⟨"29.244", "7.1"⟩,\n    ⟨"29.244", "7.2"⟩', "must")); self.assertNotEqual(u("", "must"), u("", "may")); self.assertIn("demands n := [n] = [1]", u("", "must"))
     def test_conflicts(self):
         g = lambda k: self.ok(k)["coherence"]; f = lambda k: (g(k)["pairs"], g(k)["open"], g(k)["conflicts"]); level = lambda k: g(k)["subjects"]["FiveG.Co.s"]["level"]
         self.assertEqual(f("conflict"), (1, 1, 0)); self.assertEqual(g("conflict")["loose"], ["FiveG.Co.answer", "FiveG.Co.drop"])

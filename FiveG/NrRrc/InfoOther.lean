@@ -76,8 +76,8 @@ def infoRelaxes (function : String) : Act := carriesOut ("relaxed measurements, 
 def infoRelaxKinds : List Act := ["RLM", "BFD"].map infoRelaxes
 /-- The relaxation is allowed for the function of the deed. -/
 def infoMayRelaxNow {l : List Act} (x : RrcDeed l) : Bool := ["RLM", "BFD"].any fun f =>
-  FiveG.NrIdle.kind x.deed == infoRelaxes f && x.is (reconfOn (infoGoodCell f) (reconfItem x)) && x.is (reconfOn (infoMeetsGood f) (reconfItem x)) && (x.isNot (reconfOn infoLowMobility (reconfItem x)) || x.is (reconfOn infoMeetsLow (reconfItem x))) && (x.isNot infoMixedDrx || x.runs "drx-ShortCycleTimer")
-/-- The UE may relax RLM, or BFD, by the requirements of 38.133, where the criterion of good serving cell quality is configured for it and met, and, if the criterion of low mobility is configured too, when both are met. With a short DRX cycle of at most 80 ms and a long one of more than 80 ms, it may while drx-ShortCycleTimer runs. -/
+  FiveG.NrIdle.kind x.deed == infoRelaxes f && x.is (reconfOn (infoGoodCell f) (reconfItem x)) && x.is (reconfOn (infoMeetsGood f) (reconfItem x)) && (x.isNot (reconfOn infoLowMobility (reconfItem x)) || x.is (reconfOn infoMeetsLow (reconfItem x)))
+/-- The UE may relax RLM, or BFD, by the requirements of 38.133, where the criterion of good serving cell quality is configured for it and met, and, if the criterion of low mobility is configured too, when both are met. With a short DRX cycle of at most 80 ms and a long one of more than 80 ms, this permission includes the time while drx-ShortCycleTimer runs; the text does not say that it ends with this time. -/
 abbrev infoMayRelax : Rule (RrcDeed infoRelaxKinds) where
   sources := [⟨"38.331", "5.7.13.0"⟩]
   strength := .may
@@ -90,7 +90,7 @@ abbrev infoMayRelax : Rule (RrcDeed infoRelaxKinds) where
   broken_ok := by decide +kernel
 def infoMayRelax.watch : Watch infoMayRelax where read := rrcDeeds infoRelaxKinds
 
-/-- Without these conditions it does not relax them. -/
+/-- Where these criteria are not configured so, or not met, the UE does not relax them. -/
 abbrev infoRelaxesOnlyThen : Rule (RrcDeed infoRelaxKinds) where
   sources := [⟨"38.331", "5.7.13.0"⟩]
   strength := .must

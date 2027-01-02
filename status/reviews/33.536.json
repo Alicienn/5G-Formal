@@ -5,7 +5,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.NrPdcp.securityCommandNotCiphered": {
-    "digest": "793e67639af605e8a015",
+    "digest": "e8afd370204039f78a9b",
     "match": true,
     "observable": true,
     "why": "The Direct Security Mode Command is sent integrity protected only, so the sidelink PDCP entity must not cipher the PDU that carries it, which is what use = none for the ciphering step demands."
@@ -26,19 +26,19 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.NrPdcp.sidelinkBearerInput": {
-    "digest": "ee4311f81b4cbd15706c",
+    "digest": "6d59294e49625bd290a8",
     "match": true,
     "observable": true,
     "why": "Bearer[0] to Bearer[4] are the 5 LSB of the LCID, i.e. the LCID modulo 32, with the L2 U2U case left to its own rule in TS 38.323 5.8."
    },
    "FiveG.NrPdcp.sidelinkDirection": {
-    "digest": "b98c5e73fdca41f0f137",
+    "digest": "8d6f35ff1499cbc575a6",
     "match": true,
     "observable": true,
     "why": "Direction is 1 for signalling transmitted by the UE that sent the Direct Security Mode Command (sending when it sent it, receiving when the peer sent it) and 0 otherwise, including all user plane data."
    },
    "FiveG.NrPdcp.sidelinkKeys": {
-    "digest": "859fb9640fccf951b2db",
+    "digest": "222983b7489790358b5b",
     "match": true,
     "observable": true,
     "why": "The key is NRPIK for integrity (this clause) and NRPEK for ciphering (clause 5.3.3.1.5.3, among its sources), as the item demands for sidelink bearers under protection."
@@ -59,19 +59,19 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.NrPdcp.sidelinkBearerInput": {
-    "digest": "ee4311f81b4cbd15706c",
+    "digest": "6d59294e49625bd290a8",
     "match": true,
     "observable": true,
     "why": "Bearer[0] to Bearer[4] for ciphering are the 5 LSB of the LCID, i.e. the LCID modulo 32, outside the L2 U2U case."
    },
    "FiveG.NrPdcp.sidelinkDirection": {
-    "digest": "b98c5e73fdca41f0f137",
+    "digest": "8d6f35ff1499cbc575a6",
     "match": true,
     "observable": true,
     "why": "Direction for ciphering is set as for integrity protection: 1 for signalling transmitted by the UE that sent the Direct Security Mode Command, 0 otherwise."
    },
    "FiveG.NrPdcp.sidelinkKeys": {
-    "digest": "859fb9640fccf951b2db",
+    "digest": "222983b7489790358b5b",
     "match": true,
     "observable": true,
     "why": "The ciphering key is NRPEK, and the integrity key NRPIK as clause 5.3.3.1.5.2 says, which is what the item demands."
@@ -91,7 +91,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.NrPdcp.protectedHasSession": {
-    "digest": "38b970ce26ecdd553b12",
+    "digest": "6506931279ca33de9588",
     "match": true,
     "observable": true,
     "why": "The Key ID in the header of a protected sidelink PDCP PDU shall be set to the KNRP-sess ID in use, which is what written = expected demands."

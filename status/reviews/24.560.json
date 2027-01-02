@@ -5,67 +5,67 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Aiml.answersError": {
-    "digest": "8e704222f393460fdd66",
+    "digest": "73677aa5c294fafd56b6",
     "match": true,
     "observable": true,
     "why": "An unauthorized source or a processing failure gets an error status code, with ProblemDetails per clause 6.11.7 and TS 29.122 clause 5.2.6, or the permitted redirect."
    },
    "FiveG.Aiml.answersNoContent": {
-    "digest": "c6b79c8dcc7fd57edfc7",
+    "digest": "07e7f71588f6e42330c1",
     "match": true,
     "observable": true,
     "why": "An authorized source with no failure gets 204, and the only exception allowed is the redirection that the text permits when one is needed."
    },
    "FiveG.Aiml.checksSource": {
-    "digest": "7c0a399215e8af11af70",
+    "digest": "d4aea5925f4ca592c96f",
     "match": true,
     "observable": true,
     "why": "On receipt the AIMLE client shall perform an authentication and authorization check, and the watch reads it from the server's own notes."
    },
    "FiveG.Aiml.followsRedirect": {
-    "digest": "50a88217af83e720a6d9",
+    "digest": "b52f9113dbe9347e5b86",
     "match": true,
     "observable": true,
     "why": "After a redirect, the POST request should be sent to the alternative URI given in Location (TS 29.122 clause 5.2.10), a should on the source AIMLE client."
    },
    "FiveG.Aiml.givesInfoType": {
-    "digest": "1ab93fd7e33c87cd7d11",
+    "digest": "f33b221f92d048ee00c4",
     "match": true,
     "observable": true,
     "why": "aimlInfoType shall carry the AimlInfoType of the information being transferred."
    },
    "FiveG.Aiml.givesTaskType": {
-    "digest": "4f178a88a1a1e6949434",
+    "digest": "d79d062ad55929229c1a",
     "match": true,
     "observable": true,
     "why": "aimlTaskType shall carry the AimlOperation of the operation being transferred."
    },
    "FiveG.Aiml.mayGiveTransferTime": {
-    "digest": "569bcb3408a425dd78d5",
+    "digest": "ef5d76f317c1997c6f54",
     "match": true,
     "observable": true,
     "why": "The source AIMLE client may include aimlTaskTransferTime, a TimeWindow of 0..1, exactly as list entry 3 allows."
    },
    "FiveG.Aiml.mayRedirect": {
-    "digest": "5f571d9c08d39ae71515",
+    "digest": "47b92346a6bd536d8f81",
     "match": true,
     "observable": true,
     "why": "When the request needs redirection, the AIMLE client may answer 307 or 308 with a Location that gives an alternative URI."
    },
    "FiveG.Aiml.redirectGivesLocation": {
-    "digest": "5175818fb784fa3007f0",
+    "digest": "f5b2f0358533aafba270",
     "match": true,
     "observable": true,
     "why": "A 307 or 308 must include a Location header with an alternative URI (clause 5.12.2.3.2 and tables 6.11.4.3.2-2 to 4)."
    },
    "FiveG.Aiml.transferRequestBody": {
-    "digest": "a6caa5fe4bb7bc5e5cdb",
+    "digest": "c7c21e039ee523eda303",
     "match": true,
     "observable": true,
     "why": "The body must be an AimleClientDirectTransferReq: requestorId (ValTargetUe with either valUserId or valUeId), aimlTaskType and aimlInfoType mandatory, and two optional TimeWindows."
    },
    "FiveG.Aiml.transferRequestLine": {
-    "digest": "4ee3ba8b3a75d6632507",
+    "digest": "13272e50b0c1d73c06ba",
     "match": true,
     "observable": true,
     "why": "The request must be a POST to {apiRoot}/aimlec-task-transfer/v1/request-direct (v1 from clause 6.11.1), and that URI carries no query."
@@ -81,31 +81,31 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Aiml.mayGiveModelProfile": {
-    "digest": "39d1ecbce82c7abf6a46",
+    "digest": "cd62ec92601513f34f5a",
     "match": true,
     "observable": true,
     "why": "The table marks mlModelProf optional (O, 0..1), so any AimlModelInfo may carry it."
    },
    "FiveG.Aiml.mayGiveModelType": {
-    "digest": "fc93a82704af4cb7b9aa",
+    "digest": "719c96621f961a4e2f38",
     "match": true,
     "observable": true,
     "why": "The table marks aimlModelType optional (O, 0..1), so any AimlModelInfo may carry it."
    },
    "FiveG.Aiml.modelInfoIsObject": {
-    "digest": "0b5bb9bccd93a037536f",
+    "digest": "aa3f8c38082fbdc75d08",
     "match": true,
     "observable": true,
     "why": "AimlModelInfo is defined as a structured data type with named attributes, so each value must be a JSON object."
    },
    "FiveG.Aiml.modelProfileValue": {
-    "digest": "6f740790fb0c00b491cd",
+    "digest": "d4cba09ba0f128e4aa51",
     "match": true,
     "observable": true,
     "why": "When mlModelProf is present it must appear once (0..1) and be an MLModelProfile; the five attributes checked correspond to the five things the description lists, but their exact names, types and presence come from TS 29.482, which was not open to this review."
    },
    "FiveG.Aiml.modelTypeValue": {
-    "digest": "6e22c1d5fa57332dd3a8",
+    "digest": "3bfc6f2b42aa4688c70a",
     "match": true,
     "observable": true,
     "why": "When aimlModelType is present it must appear once (0..1) and hold one of the four AimlModelType values, exactly those listed in 6.3.6.3.4."
@@ -121,7 +121,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Aiml.modelTypeValue": {
-    "digest": "6e22c1d5fa57332dd3a8",
+    "digest": "3bfc6f2b42aa4688c70a",
     "match": true,
     "observable": true,
     "why": "Any aimlModelType present must be one of the four values in table 6.3.6.3.4-1."
@@ -137,7 +137,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Aiml.transferRequestLine": {
-    "digest": "4ee3ba8b3a75d6632507",
+    "digest": "13272e50b0c1d73c06ba",
     "match": true,
     "observable": true,
     "why": "The request must be a POST to .../aimlec-task-transfer/v1/request-direct, as apiName and apiVersion require."
@@ -155,7 +155,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Aiml.transferRequestBody": {
-    "digest": "a6caa5fe4bb7bc5e5cdb",
+    "digest": "c7c21e039ee523eda303",
     "match": true,
     "observable": true,
     "why": "The body must conform to table 6.11.6.2.4-1 with its mandatory attributes, cardinalities and types."
@@ -171,7 +171,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Aiml.answersError": {
-    "digest": "8e704222f393460fdd66",
+    "digest": "73677aa5c294fafd56b6",
     "match": true,
     "observable": true,
     "why": "Errors must be answered as TS 29.122 clause 5.2.6 says (error status, ProblemDetails for the table codes), with redirection as the only permitted alternative."

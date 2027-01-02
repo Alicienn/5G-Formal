@@ -19,7 +19,8 @@ What was worked out for a file, a rule or a pair is kept in .cache/kept under th
        Differs: FiveG.Rrc.Snssai, REASON -/         (only when the program asks)
 6. Coherence, for tools/coherence.py: which rules hold together. Its header says how.
 A rule is known by the digest of what a reader must see: its text and all it rests on, without comments or proofs of other lemmas, and without the names of a list of names
-that nothing else in it says (`meaning`): a word added to a vocabulary does not lapse the reviews of the rules that do not use it.
+that nothing else in it says (`meaning`): a word added to a vocabulary does not lapse the reviews of the rules that do not use it. Nor do the clauses that the rule cites count (`uncited`):
+a reader judges it under one clause and sees only that one, and a clause that the rule comes to cite waits for its own reading.
 """
 import collections, contextlib, functools, hashlib, inspect, json, os, re, subprocess, sys, tempfile, threading, time, zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -256,6 +257,11 @@ def meaning(text):
     return ALL.sub(lambda m: f"def {m[1]}.all : List {m[1]} := [{left(m)}]" if m[1] in lists else m[0], text)
 
 
+def uncited(own):
+    """The rule without the list of the clauses that it cites."""
+    return re.sub(r"sources := \[[^\]]*\]", "sources := []", own, count=1)
+
+
 MARKS = ROOT / ".cache/marks.json"      # mark of a text -> its digest, so that `meaning` works only on what is new; a fresh copy, such as the CI, has none
 
 
@@ -336,7 +342,7 @@ def evidence(root=ROOT, clauses=None, objs=None, coh=None, judged=True):
         if not f["sources"]: raise Fail(f"{f['rule']} cites no clause")
         for ts, c in f["sources"]:
             if clauses and c not in clauses(ts): raise Fail(f"{f['rule']} cites {ts} {c}, which does not exist")
-        own, base = (dossier(root, [r[1:] for r in f["ranges"] if r[0] == o]) for o in (True, False)); text = base + "\n\n" + own
+        own, base = (dossier(root, [r[1:] for r in f["ranges"] if r[0] == o]) for o in (True, False)); text = base + "\n\n" + uncited(own)
         out[f["rule"]] = {"sources": f["sources"], "strength": f["strength"], "actors": f["actors"], "on": f["on"], "digest": marks.digest(text), "proved": set(f["axioms"]) <= AXIOMS,
                           "unobservable": f["unobservable"], "watched": f["watched"], "captures": {}, "own": own, "base": [r[1:] for r in f["ranges"] if not r[0]]}
     marks.keep()

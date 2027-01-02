@@ -479,28 +479,28 @@ abbrev silentNfIsSuspended : Rule (NrfDecided .suspends) where
   broken_ok := by decide +kernel
 def silentNfIsSuspended.watch : Watch silentNfIsSuspended where read := nrfDecided .suspends
 
-/-- The NRF does not change the status of an NF to SUSPENDED for want of heart-beats before the configured time is over, even if the heart-beat interval is. -/
+/-- The NRF does not change the status of an NF to SUSPENDED for want of heart-beats before the configured time is over, even if the heart-beat interval is. It is only about a change that is made for this reason, "missing heart-beats": one for another reason, such as a failure of the NF or a certificate that expired or was revoked (6.1.6.3.7), is not judged here. -/
 abbrev nfIsNotSuspendedTooEarly : Rule (NrfDecided .suspends) where
   sources := [⟨"29.510", "5.2.2.3.2"⟩]
   strength := .must
   actors := ["NRF"]
-  applies x := x.byNrf = true ∧ x.isNot .silentTooLong = true
+  applies x := x.byNrf = true ∧ x.about = "missing heart-beats" ∧ x.isNot .silentTooLong = true
   demands x := x.done = false
-  respected := { nfType := "NRF", told := [(.silentTooLong, false)], done := false }
-  broken := { nfType := "NRF", told := [(.silentTooLong, false)], done := true }
+  respected := { nfType := "NRF", about := "missing heart-beats", told := [(.silentTooLong, false)], done := false }
+  broken := { nfType := "NRF", about := "missing heart-beats", told := [(.silentTooLong, false)], done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def nfIsNotSuspendedTooEarly.watch : Watch nfIsNotSuspendedTooEarly where read := nrfDecided .suspends
 
-/-- An NF that is suspended, and its services, cannot be discovered any more. -/
+/-- An NF that is suspended, and its services, cannot be discovered any more. Nothing else has to be known; only an NF said at once to be suspended and to have the status REGISTERED or CANARY_RELEASE, which cannot be, is left out. -/
 abbrev suspendedNfIsNotDiscoverable : Rule (NrfDecided .makesDiscoverable) where
   sources := [⟨"29.510", "5.2.2.3.2"⟩]
   strength := .must
   actors := ["NRF"]
-  applies x := x.byNrf = true ∧ x.is .suspended = true ∧ x.isNot .operativeStatus = true
+  applies x := x.byNrf = true ∧ x.is .suspended = true ∧ x.is .operativeStatus = false
   demands x := x.done = false
-  respected := { nfType := "NRF", told := [(.suspended, true), (.operativeStatus, false)], done := false }
-  broken := { nfType := "NRF", told := [(.suspended, true), (.operativeStatus, false)], done := true }
+  respected := { nfType := "NRF", told := [(.suspended, true)], done := false }
+  broken := { nfType := "NRF", told := [(.suspended, true)], done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def suspendedNfIsNotDiscoverable.watch : Watch suspendedNfIsNotDiscoverable where read := nrfDecided .makesDiscoverable

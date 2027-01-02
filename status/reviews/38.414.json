@@ -5,31 +5,31 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Gtpu.goesToTheTunnelEnd": {
-    "digest": "6f0bcd8149e655102511",
+    "digest": "477d6e88e8315755425f",
     "match": true,
     "observable": true,
     "why": "The transport bearer is identified by TEID and IP address, so packets go to the peer address of the tunnel received in NGAP."
    },
    "FiveG.Gtpu.supportsGtpuOnNg": {
-    "digest": "57ed6e10243a4f01e8ab",
+    "digest": "c4099540683812b92495",
     "match": true,
     "observable": true,
     "why": "GTP-U over UDP over IP shall be supported as the transport for data streams on NG (N3)."
    },
    "FiveG.Gtpu.teidFindsTheContext": {
-    "digest": "ef332e46efe40e819380",
+    "digest": "1dd64201403dadab400f",
     "match": true,
     "observable": true,
     "why": "The GTP-U TEID identifies the transport bearer, so a T-PDU is delivered on the tunnel it arrived on."
    },
    "FiveG.Gtpu.teidTellsTheTunnel": {
-    "digest": "7e8f3b8c4bbe83a3d3bf",
+    "digest": "f6da601713dd146b223a",
     "match": true,
     "observable": true,
     "why": "The header TEID is the one that identifies the transport bearer."
    },
    "FiveG.Gtpu.udpIsThePath": {
-    "digest": "c50eb41f8ff6bb722b5b",
+    "digest": "3201640bd8bc16c524ac",
     "match": true,
     "observable": true,
     "why": "The path protocol is UDP, IP protocol number 17."
@@ -45,19 +45,19 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.Gtpu.gpduIsHeaderAndTpdu": {
-    "digest": "3e1128f227cb03b4e7ce",
+    "digest": "46746d98ffa5ca398a60",
     "match": true,
     "observable": true,
     "why": "A G-PDU under TS 29.281, which this clause makes mandatory on NG-U, is a GTP-U header followed by the unchanged T-PDU, so whenever the given T-PDU is known the body has to equal it."
    },
    "FiveG.Gtpu.ngUserPlaneIsGtpU": {
-    "digest": "5c42d59f41dd5cccf35d",
+    "digest": "2c0a4689374b83d89d69",
     "match": true,
     "observable": true,
     "why": "The clause obliges GTP-U on NG-U, and every user-data payload carried there is required to start with a GTP version 1, PT=1 header whose length field matches the payload length, which is what using GTP-U as defined in TS 29.281 means for the bytes on the wire."
    },
    "FiveG.Gtpu.udpIsThePath": {
-    "digest": "c50eb41f8ff6bb722b5b",
+    "digest": "3201640bd8bc16c524ac",
     "match": true,
     "observable": true,
     "why": "Using GTP-U as TS 29.281 defines it, which this clause requires and the item's other sources also state, means carrying it over UDP, so outer packets with protocol 17 are what the clause asks for."
@@ -73,37 +73,37 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Gtpu.goesToTheTunnelEnd": {
-    "digest": "6f0bcd8149e655102511",
+    "digest": "477d6e88e8315755425f",
     "match": true,
     "observable": true,
     "why": "Downstream and upstream packets of a PDU session go to the peer IP address received in NGAP for that session."
    },
    "FiveG.Gtpu.ngapAddressLength": {
-    "digest": "cdf1d1d968b3ce4b88e5",
+    "digest": "6ce623ad8d79ce47d331",
     "match": true,
     "observable": true,
     "why": "The NGAP Transport Layer Address is 32, 128 or 160 bits, with the IPv4 address first when both are given."
    },
    "FiveG.Gtpu.portIs2152": {
-    "digest": "94930b511353af3ecf31",
+    "digest": "e6b546fedbad05e6bcdf",
     "match": true,
     "observable": true,
     "why": "Requests, G-PDUs, Error Indication, notification, End Marker and Tunnel Status go to UDP port 2152 (29.281 4.4.2)."
    },
    "FiveG.Gtpu.supportsAnIpVersion": {
-    "digest": "a220d1eee83533efd9a3",
+    "digest": "891940d99859f1c10499",
     "match": true,
     "observable": true,
     "why": "The NG-RAN node and the 5GC shall support IPv6 and/or IPv4."
    },
    "FiveG.Gtpu.supportsFragmentationOnNg": {
-    "digest": "f375b67d53fc979e2294",
+    "digest": "77be6fa40a3ca8ee01df",
     "match": true,
     "observable": true,
     "why": "IP fragmentation and reassembly of GTP packets shall be supported on NG."
    },
    "FiveG.Gtpu.udpIsThePath": {
-    "digest": "c50eb41f8ff6bb722b5b",
+    "digest": "3201640bd8bc16c524ac",
     "match": true,
     "observable": true,
     "why": "Same as item 2."
@@ -119,19 +119,19 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Gtpu.markingCanBeConfigured": {
-    "digest": "35430db749f634508257",
+    "digest": "e3def748163d16afbcbd",
     "match": true,
     "observable": false,
     "why": "The mapping between traffic categories and code points shall be configurable by O&M."
    },
    "FiveG.Gtpu.marksAsMapped": {
-    "digest": "57419942c43500758678",
+    "digest": "cd9b7e60b9568df9ff52",
     "match": true,
     "observable": true,
     "why": "When a mapping applies to the traffic, the packet carries the code point that the configured mapping gives."
    },
    "FiveG.Gtpu.supportsMarkingOnNg": {
-    "digest": "dc3d5565154a6af7ba8f",
+    "digest": "48a6312fb2616dcf7bc0",
     "match": true,
     "observable": true,
     "why": "Diffserv code point marking shall be supported."
@@ -147,13 +147,13 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.UserPlane.anyDataLinkMayBeUsed": {
-    "digest": "ef2c575838858c54d329",
+    "digest": "bb0821c9ca47b72bf2e6",
     "match": true,
     "observable": true,
     "why": "Same strength (may), same actors at the two ends of NG-U, same condition (the protocol meets the upper-layer requirements) and the demand is that it is used, which is what clause 4 allows."
    },
    "FiveG.UserPlane.dataLinkFitsTheUpperLayer": {
-    "digest": "1e2297dd51d5063183cd",
+    "digest": "26de9a6dcf79a0d41232",
     "match": true,
     "observable": true,
     "why": "Clause 4 allows only a data link protocol that fulfills the upper-layer requirements, so it excludes one that fails them; this item objects when such a protocol is used, which is the exclusion the text makes."

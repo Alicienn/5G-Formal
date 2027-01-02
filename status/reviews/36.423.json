@@ -5,85 +5,85 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.X2ap.releaseAcknowledged": {
-    "digest": "1f49f05b7c3693a1e8f7",
+    "digest": "0f4540859f24c56f48cc",
     "match": true,
     "observable": false,
     "why": "An en-gNB that confirms the release shall send the acknowledgement, but the confirmation is known outside only through that same message."
    },
    "FiveG.X2ap.releaseAfterCpc": {
-    "digest": "403ede0086bcf86ea572",
+    "digest": "37ea896deda350ad1ecc",
     "match": true,
     "observable": true,
     "why": "For a UE with a triggered CPC the en-gNB shall, if supported, consider it executed and act as in TS 37.340, that is stop user data and forward data where addresses are given."
    },
    "FiveG.X2ap.releaseCountsTime": {
-    "digest": "d714f3f5cc171d7ae378",
+    "digest": "08b6f9019b7480e4cafd",
     "match": true,
     "observable": true,
     "why": "Upon successful completion, that is once acknowledged, the MeNB shall start counting time."
    },
    "FiveG.X2ap.releaseForwards": {
-    "digest": "b6cf3cf6e618fd8d2e45",
+    "digest": "80ed494b25443cf13317",
     "match": true,
     "observable": true,
     "why": "An included UL or DL forwarding endpoint indicates that the en-gNB should forward the packets of that direction for that E-RAB, a recommendation as stated."
    },
    "FiveG.X2ap.releaseGivesForwardingEndpoint": {
-    "digest": "81a1957daa02eb86276b",
+    "digest": "0f113992c7babfc9b36b",
     "match": true,
     "observable": true,
     "why": "For each E-RAB with PDCP in the en-gNB for which the MeNB requests UL or DL forwarding, the MeNB includes the forwarding endpoint of that direction in that E-RAB's item."
    },
    "FiveG.X2ap.releaseIgnoresId": {
-    "digest": "07f6cfe00bc8ed7ccb28",
+    "digest": "0f1427af5390c940b889",
     "match": true,
     "observable": true,
     "why": "If the request had no SgNB UE X2AP ID IE, the MeNB shall ignore the one in the acknowledgement, so it must not use it."
    },
    "FiveG.X2ap.releaseIncludesObtainedId": {
-    "digest": "906bb00f0e2642f4d191",
+    "digest": "c28f434ccd6f056204c0",
     "match": true,
     "observable": true,
     "why": "The SgNB UE X2AP ID IE shall be included in the request if it has been obtained from the en-gNB."
    },
    "FiveG.X2ap.releaseInitiation": {
-    "digest": "de3c5eac321544409da6",
+    "digest": "85e62d7d1f346a6de4ec",
     "match": true,
     "observable": true,
     "why": "The procedure is initiated by the MeNB, by sending the SGNB RELEASE REQUEST message."
    },
    "FiveG.X2ap.releaseKeepsContext": {
-    "digest": "179b1f0c07726ecd6b01",
+    "digest": "6e1689fffb841ba3a0ea",
     "match": true,
     "observable": true,
     "why": "With UE Context Kept Indicator set to True and support, the en-gNB shall initiate only the release of the resources of the UE-associated signalling connection."
    },
    "FiveG.X2ap.releaseReportsTime": {
-    "digest": "9b67218f2ce2f0e3ce52",
+    "digest": "96f98a67a52af920aafe",
     "match": true,
     "observable": true,
     "why": "After successful completion the clause only allows the MeNB to transfer the time since Secondary Node Release towards the MME, which S1AP traffic can show."
    },
    "FiveG.X2ap.releaseRlcMode": {
-    "digest": "b992bc60dc68178cf5ba",
+    "digest": "6cc78e20be5dddc69086",
     "match": true,
     "observable": true,
     "why": "The RLC Mode IE given for an E-RAB in the acknowledgement must be the mode the en-gNB used while it hosted that E-RAB."
    },
    "FiveG.X2ap.releaseSendsStatus": {
-    "digest": "81eb28683341baf40e39",
+    "digest": "4f4ff37f9c33b01a98c4",
     "match": true,
     "observable": true,
     "why": "With the context kept indicator True, the transferred E-RABs IE included and support, the en-gNB shall give the uplink and downlink PDCP SN and HFN status of every listed E-RAB."
    },
    "FiveG.X2ap.releaseStopsUserData": {
-    "digest": "ce0b876a203fd019d080",
+    "digest": "852f8c7ff086e3851a2e",
     "match": true,
     "observable": true,
     "why": "Upon reception of the request the en-gNB shall stop providing user data to the UE, without further condition."
    },
    "FiveG.X2ap.releaseUpdatesHistory": {
-    "digest": "ac326c2b3ddc51914a9e",
+    "digest": "c92f8b427af7b34c1c2a",
     "match": true,
     "observable": true,
     "why": "When the acknowledgement carries the SCG UE History Information IE and the MeNB supports it, the MeNB shall update the UE History Information with the PSCell history."
@@ -99,145 +99,145 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.X2ap.releaseAsksForRelease": {
-    "digest": "1c26fb5a9661e1290311",
+    "digest": "ff7668046ea4f44d05d2",
     "match": true,
     "observable": false,
     "why": "The clause says the message is sent to request the release of resources; that purpose is internal to the MeNB."
    },
    "FiveG.X2ap.releaseChoiceTag": {
-    "digest": "7d6bea7a482715d20cd3",
+    "digest": "33447691b94af675b2af",
     "match": true,
     "observable": true,
     "why": "Each choice tag is tied to the matching value of PDCP at SgNB, present or not present, as the two semantics descriptions say."
    },
    "FiveG.X2ap.releaseContainer": {
-    "digest": "b11f02851a823e7fd550",
+    "digest": "c3b4325f8ca93a367e39",
     "match": true,
     "observable": true,
     "why": "The container row says it includes the CG-ConfigInfo message, and the rule demands exactly that whenever the container is present."
    },
    "FiveG.X2ap.releaseCriticality": {
-    "digest": "5ebac27cc1a885695e1f",
+    "digest": "15b32d9390a99a07f44a",
     "match": true,
     "observable": true,
     "why": "Every assigned criticality equals the table: ignore for message type, cause, list, item, context kept and transferred; reject for the three IDs and the container."
    },
    "FiveG.X2ap.releaseDirection": {
-    "digest": "73868980366f199723f4",
+    "digest": "5e3a81c9f3e4667541cb",
     "match": true,
     "observable": true,
     "why": "The clause gives the direction as MeNB to en-gNB."
    },
    "FiveG.X2ap.releaseDlEndpoint": {
-    "digest": "31a7da235ac78756f34b",
+    "digest": "5b15a0a7927364b81abd",
     "match": true,
     "observable": true,
     "why": "The DL endpoint identifies the transport bearer used for forwarding DL PDUs, so DL forwarding for that E-RAB must use that endpoint."
    },
    "FiveG.X2ap.releaseMandatory": {
-    "digest": "9320d4a0247956dd6d82",
+    "digest": "9885f368e1790efeb075",
     "match": true,
     "observable": true,
     "why": "Besides the Message Type, the top-level IEs with presence M are exactly MeNB UE X2AP ID and Cause."
    },
    "FiveG.X2ap.releaseMayCarryContainer": {
-    "digest": "00bc76777b41c00ea253",
+    "digest": "1287005cf10b962dca55",
     "match": true,
     "observable": true,
     "why": "MeNB to SgNB Container has presence O, so the MeNB may include it."
    },
    "FiveG.X2ap.releaseMayExtendMeNBId": {
-    "digest": "46c53f24985b9d15cc43",
+    "digest": "74a3e48f670d6cf4bcbd",
     "match": true,
     "observable": true,
     "why": "MeNB UE X2AP ID Extension has presence O, so the MeNB may include it."
    },
    "FiveG.X2ap.releaseMayGiveDlEndpoint": {
-    "digest": "03b4527ef66f9e0b1506",
+    "digest": "c4e7c90d0fc187197ca5",
     "match": true,
     "observable": true,
     "why": "DL Forwarding GTP Tunnel Endpoint has presence O under the choice PDCP present in SN, so it may be given for such an E-RAB."
    },
    "FiveG.X2ap.releaseMayGiveSgNBId": {
-    "digest": "d5a9beb782fa74707eff",
+    "digest": "359a4faf868f9c2ca607",
     "match": true,
     "observable": true,
     "why": "SgNB UE X2AP ID has presence O, so the MeNB may include it."
    },
    "FiveG.X2ap.releaseMayGiveUlEndpoint": {
-    "digest": "4f2362c42c1ade4b29f7",
+    "digest": "5c920ef0144066af9594",
     "match": true,
     "observable": true,
     "why": "UL Forwarding GTP Tunnel Endpoint has presence O under the choice PDCP present in SN, so it may be given for such an E-RAB."
    },
    "FiveG.X2ap.releaseMayKeepContext": {
-    "digest": "619cfe5ec6ca47530551",
+    "digest": "0ea62d0948a75b688890",
     "match": true,
     "observable": true,
     "why": "UE Context Kept Indicator has presence O, so the MeNB may include it."
    },
    "FiveG.X2ap.releaseMayListERabs": {
-    "digest": "8a15c1ce802a0a5cbbb3",
+    "digest": "80a2ae4a2ec7795d4606",
     "match": true,
     "observable": true,
     "why": "E-RABs To Be Released List has range 0..1, so the MeNB may include it."
    },
    "FiveG.X2ap.releaseMayListTransferred": {
-    "digest": "5a2169e2e5dcbaf92bcd",
+    "digest": "a1595f3fa8e5b0ff00c0",
     "match": true,
     "observable": true,
     "why": "E-RABs transferred to MeNB has presence O, so the MeNB may include it."
    },
    "FiveG.X2ap.releaseMeNBId": {
-    "digest": "ab23948b2410b210aef0",
+    "digest": "179fb4f913b03b4c8f18",
     "match": true,
     "observable": true,
     "why": "The MeNB UE X2AP ID is described as allocated at the MeNB, and the rule demands this."
    },
    "FiveG.X2ap.releaseMeNBIdExtension": {
-    "digest": "9bb352e34a8541159cc3",
+    "digest": "23eedb181e7e22a4c29c",
     "match": true,
     "observable": true,
     "why": "The MeNB UE X2AP ID Extension is described as allocated at the MeNB, and the rule demands this when it is present."
    },
    "FiveG.X2ap.releaseRange": {
-    "digest": "2044cc92c66e2baeffe1",
+    "digest": "8889d80e84643effd2d0",
     "match": true,
     "observable": true,
     "why": "The list has range 0..1 and its items 1..maxnoofBearers with the bound 256, as the rule demands."
    },
    "FiveG.X2ap.releaseSgNBId": {
-    "digest": "bca99aea331a435b85a6",
+    "digest": "99ebc4ca0a81fc887520",
     "match": true,
     "observable": true,
     "why": "The SgNB UE X2AP ID is described as allocated at the en-gNB, and the rule demands this when it is present."
    },
    "FiveG.X2ap.releaseShowsConfiguration": {
-    "digest": "a539d456c87b64dc51a5",
+    "digest": "aa3bd2e7de086425d177",
     "match": true,
     "observable": true,
     "why": "The EN-DC Resource Configuration indicates the PDCP and lower layer MCG/SCG configuration, so it must equal the one configured for that E-RAB."
    },
    "FiveG.X2ap.releaseTransferredMeaning": {
-    "digest": "0f00fcb76d009f2e91f0",
+    "digest": "9d39ceea7052f2374397",
     "match": true,
     "observable": true,
     "why": "The IE indicates that the target MeNB reconfigured (already, past tense) the listed E-RABs as MN-terminated bearers, which is what is demanded of each listed E-RAB."
    },
    "FiveG.X2ap.releaseType": {
-    "digest": "ba3f418a63e406c02077",
+    "digest": "552f520066f803ffca3b",
     "match": true,
     "observable": false,
     "why": "Message Type is mandatory and identifies this message as the initiating message of the MeNB initiated SgNB release (procedure code 31); the intended message is internal to the sender."
    },
    "FiveG.X2ap.releaseTypes": {
-    "digest": "e96c40463a4f7ff01f14",
+    "digest": "5f5b857c4dc6cc658dff",
     "match": true,
     "observable": true,
     "why": "The ranges match the referenced types: MeNB ID 0..4095, SgNB ID 0..2^32-1, extension 0..4095 extensible, E-RAB ID 0..15 extensible, address 1..160 bits extensible, 4-octet TEID, lists of 1..256."
    },
    "FiveG.X2ap.releaseUlEndpoint": {
-    "digest": "de84cb9a1e5f3815b6fe",
+    "digest": "273a04e46ab9d6334963",
     "match": true,
     "observable": true,
     "why": "The UL endpoint identifies the transport bearer used for forwarding UL PDUs, so UL forwarding for that E-RAB must use that endpoint."

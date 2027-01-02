@@ -249,7 +249,7 @@ deriving DecidableEq
 
 /-- 3gpp-Sbi-Callback contains the type of the callback: the name that Annex B gives to the service operation, in any case. -/
 abbrev callbackNamesTheOperation : Rule CallbackSent where
-  sources := [⟨"29.500", "5.2.3.2.3"⟩, ⟨"29.500", "B"⟩]
+  sources := [⟨"29.500", "5.2.3.2.3"⟩, ⟨"29.500", "6.10.7"⟩, ⟨"29.500", "B"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies _ := True
@@ -283,7 +283,7 @@ def valueSent (header thing : String) (x : SbiSent) : List ValueSent := match x.
 
 /-- 3gpp-Sbi-Sender-Timestamp is the best available approximation of the date and time at which the message was generated. -/
 abbrev timestampIsTheBestKnown : Rule ValueSent where
-  sources := [⟨"29.500", "5.2.3.3.2"⟩]
+  sources := [⟨"29.500", "5.2.3.3.1"⟩, ⟨"29.500", "5.2.3.3.2"⟩]
   strength := .should
   actors := ["NF service consumer", "NF service producer"]
   applies _ := True

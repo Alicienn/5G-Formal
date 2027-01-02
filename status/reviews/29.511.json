@@ -5,7 +5,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirOffersItsService": {
-    "digest": "dd02a9d0a4bc84e8acf9",
+    "digest": "e5fe5257bd9f3b494f39",
     "match": true,
     "observable": true,
     "why": "The 5G-EIR offers the N5g-eir_EquipmentIdentityCheck service, as clause 5.1 and its table state."
@@ -21,19 +21,19 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.amfMayCheckAtRegistration": {
-    "digest": "9801a0c4d435e6528d7e",
+    "digest": "f6a59067863ea4f9bc1b",
     "match": true,
     "observable": true,
     "why": "The AMF may check the PEI obtained at initial registration with an EIR, a permission matching the text."
    },
    "FiveG.Eir.eirOffersItsService": {
-    "digest": "dd02a9d0a4bc84e8acf9",
+    "digest": "e5fe5257bd9f3b494f39",
     "match": true,
     "observable": true,
     "why": "The service is provided by the 5G-EIR, as the service description says."
    },
    "FiveG.Eir.identityCheckUsesTheOperation": {
-    "digest": "f17cefc2e63b7baddea4",
+    "digest": "b59ff2215467a3f201a3",
     "match": true,
     "observable": true,
     "why": "The AMF initiates the ME identity check by invoking the operation, consistent with the same rule in 5.2.2.2.1."
@@ -49,7 +49,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.identityCheckUsesTheOperation": {
-    "digest": "f17cefc2e63b7baddea4",
+    "digest": "b59ff2215467a3f201a3",
     "match": true,
     "observable": true,
     "why": "The CheckEquipmentIdentity operation shall be used in the ME identity check procedure."
@@ -65,61 +65,61 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Eir.answerGivesTheStatus": {
-    "digest": "c0e553b5da01b1d33eb9",
+    "digest": "128d0895fcfda5f9cdb6",
     "match": true,
     "observable": true,
     "why": "On success, 200 OK with a body giving the equipment status, one of the enumerated values, matching the real status."
    },
    "FiveG.Eir.checkGivesThePei": {
-    "digest": "d708cc2f735c400c5f59",
+    "digest": "e87bc962f8dab48cadb8",
     "match": true,
     "observable": true,
     "why": "pei M 1, supi and gpsi 0..1, and no request body, as in tables 6.1.3.2.3.1-1 and -2."
    },
    "FiveG.Eir.checkIsAGetOfTheStatus": {
-    "digest": "644195c807262dd52712",
+    "digest": "b1c13832c2b4def05bd3",
     "match": true,
     "observable": true,
     "why": "The consumer checks the PEI with a GET on the equipment-status resource, the only resource and method of this API."
    },
    "FiveG.Eir.checkMayNameTheSubscriber": {
-    "digest": "8425e7789ca554ff7dae",
+    "digest": "ca540bf53e5970286407",
     "match": true,
     "observable": true,
     "why": "The SUPI and/or GPSI may optionally be included in the check."
    },
    "FiveG.Eir.consumerReadsTheAnswer": {
-    "digest": "870afa22de0e8bd69ffe",
+    "digest": "5537a88bab272d643fbe",
     "match": true,
     "observable": true,
     "why": "On receiving the 5G-EIR response the consumer shall check the equipment status and the detailed problem."
    },
    "FiveG.Eir.eirAnswerHasAListedCode": {
-    "digest": "3fdb8832b3890b22ae53",
+    "digest": "72ed0199f0679be93586",
     "match": true,
     "observable": true,
     "why": "The codes of table 6.1.3.2.3.1-3 plus the mandatory GET error codes of table 5.2.7.1-1 of 29.500, as its NOTE says."
    },
    "FiveG.Eir.identityCheckUsesTheOperation": {
-    "digest": "f17cefc2e63b7baddea4",
+    "digest": "b59ff2215467a3f201a3",
     "match": true,
     "observable": true,
     "why": "The consumer shall check the PEI using the CheckEquipmentIdentity GET operation."
    },
    "FiveG.Eir.unknownEquipmentIsDetailed": {
-    "digest": "a4e143dd158efbb18784",
+    "digest": "ed68d246594b337fdbb5",
     "match": true,
     "observable": true,
     "why": "Step 2b says the 404 ProblemDetails has its details attribute set to ERROR_EQUIPMENT_UNKNOWN, and the item also accepts the real attribute name detail."
    },
    "FiveG.Eir.unknownEquipmentMayBeSaid": {
-    "digest": "a82e9ee9e4b4d803dae4",
+    "digest": "69622028a9520874de38",
     "match": true,
     "observable": true,
     "why": "Table 6.1.3.2.3.1-3 says the cause attribute may carry ERROR_EQUIPMENT_UNKNOWN in the 404 answer for an unknown PEI."
    },
    "FiveG.Eir.unknownPeiGets404": {
-    "digest": "b8c9376aa60ca69c44bd",
+    "digest": "b86f5a91867b5b8107a4",
     "match": true,
     "observable": true,
     "why": "Step 2b: an unknown PEI is answered with 404 Not Found and a ProblemDetails body; redirections are rightly left aside."
@@ -135,13 +135,13 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirApiVersionIsV1": {
-    "digest": "5a7bca05077b5f416a68",
+    "digest": "fd1f971de79754d145e3",
     "match": true,
     "observable": true,
     "why": "The apiVersion shall be v1."
    },
    "FiveG.Eir.eirCommonClausesAreFollowed": {
-    "digest": "0f3f5c5d32c39c25430d",
+    "digest": "57d10b5444950ffce091",
     "match": true,
     "observable": true,
     "why": "The clauses referenced (TS 29.501 4.4.1 for the request URI and apiRoot) shall be followed."
@@ -157,7 +157,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirCommonClausesAreFollowed": {
-    "digest": "0f3f5c5d32c39c25430d",
+    "digest": "57d10b5444950ffce091",
     "match": true,
     "observable": true,
     "why": "HTTP/2 use and transport per TS 29.500 and compliance with Annex A shall be followed."
@@ -173,7 +173,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirCommonClausesAreFollowed": {
-    "digest": "0f3f5c5d32c39c25430d",
+    "digest": "57d10b5444950ffce091",
     "match": true,
     "observable": true,
     "why": "HTTP standard headers shall be supported as in TS 29.500 5.2.2."
@@ -189,25 +189,25 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Eir.eirBodiesHaveTheirMediaType": {
-    "digest": "be56ee14229d1493621f",
+    "digest": "134770ae943144a34bfc",
     "match": true,
     "observable": true,
     "why": "A non-redirect response body of the check is EirResponseData (JSON) for 200 and ProblemDetails for 4xx/5xx, and the clause requires application/json and application/problem+json respectively."
    },
    "FiveG.Eir.eirCommonClausesAreFollowed": {
-    "digest": "0f3f5c5d32c39c25430d",
+    "digest": "57d10b5444950ffce091",
     "match": true,
     "observable": true,
     "why": "The clause points to TS 29.500 clause 5.4 for JSON and the other sources bind both sides to the listed common clauses; the item asks each to follow them."
    },
    "FiveG.Eir.eirContentTypesAreSupported": {
-    "digest": "c49b57996ef375da29da",
+    "digest": "aa2d97f7a3063212dabc",
     "match": true,
     "observable": true,
     "why": "The clause obliges support of the JSON and Problem Details content types, which is what the item asks of both sides of the API."
    },
    "FiveG.Eir.redirectionBodyHasItsMediaType": {
-    "digest": "2012e24d4154e576483d",
+    "digest": "b95baca111c69f54be2e",
     "match": false,
     "observable": true,
     "why": "Too weak: it accepts application/problem+json for a 307/308 body, but the only body defined for a redirection (RedirectResponse in the OpenAPI, which prevails) is plain JSON, so the clause requires application/json."
@@ -226,7 +226,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirCommonClausesAreFollowed": {
-    "digest": "0f3f5c5d32c39c25430d",
+    "digest": "57d10b5444950ffce091",
     "match": true,
     "observable": true,
     "why": "The 3GPP custom headers of TS 29.500 5.2.3 apply."
@@ -242,7 +242,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.checkIsAGetOfTheStatus": {
-    "digest": "644195c807262dd52712",
+    "digest": "b1c13832c2b4def05bd3",
     "match": true,
     "observable": true,
     "why": "The only resource and method of the API is GET /equipment-status."
@@ -258,7 +258,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.checkIsAGetOfTheStatus": {
-    "digest": "644195c807262dd52712",
+    "digest": "b1c13832c2b4def05bd3",
     "match": true,
     "observable": true,
     "why": "The resource URI is {apiRoot}/n5g-eir-eic/<apiVersion>/equipment-status."
@@ -274,97 +274,97 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Eir.answerGivesTheStatus": {
-    "digest": "c0e553b5da01b1d33eb9",
+    "digest": "128d0895fcfda5f9cdb6",
     "match": false,
     "observable": true,
     "why": "Too strong: it demands 200 whenever the 5G-EIR knows the status of the equipment, so it refuses an allowed redirection or mandatory error (e.g. 429, 503), while the text asks for 200 with the status only on success."
    },
    "FiveG.Eir.checkGivesThePei": {
-    "digest": "d708cc2f735c400c5f59",
+    "digest": "e87bc962f8dab48cadb8",
     "match": true,
     "observable": true,
     "why": "pei is mandatory with cardinality 1, supi and gpsi are 0..1, and the GET request has no body (n/a)."
    },
    "FiveG.Eir.checkMayNameTheSubscriber": {
-    "digest": "8425e7789ca554ff7dae",
+    "digest": "ca540bf53e5970286407",
     "match": true,
     "observable": true,
     "why": "supi and gpsi are optional query parameters that the consumer may include."
    },
    "FiveG.Eir.eirAnswerHasAListedCode": {
-    "digest": "3fdb8832b3890b22ae53",
+    "digest": "72ed0199f0679be93586",
     "match": false,
     "observable": true,
     "why": "Too strong: the OpenAPI of Annex A, which prevails on methods and their encoding, also lists 414 for this GET (and a default response), which the item refuses."
    },
    "FiveG.Eir.eirFeaturesAreTold": {
-    "digest": "c7db8d013d61fd36988d",
+    "digest": "e8eab199e969e84a1d64",
     "match": true,
     "observable": true,
     "why": "supported-features is conditional and shall be present when the consumer supports at least one feature of clause 6.1.6."
    },
    "FiveG.Eir.eirRedirectionGivesAnotherUri": {
-    "digest": "89404298080e8e606df9",
+    "digest": "f0321339f2691cf9462d",
     "match": true,
     "observable": true,
     "why": "A redirection by the 5G-EIR itself must carry a Location with a different URI that is an alternative URI of the equipment-status resource."
    },
    "FiveG.Eir.eirRedirectsWithinItsSet": {
-    "digest": "233ed664acdad297ad50",
+    "digest": "bb9392e49042fb115dc8",
     "match": true,
     "observable": true,
     "why": "The alternative URI shall be on an alternative service instance within the same 5G-EIR or 5G-EIR (service) set."
    },
    "FiveG.Eir.eirTargetMayBeNamed": {
-    "digest": "9c0093957a62cf077610",
+    "digest": "25c804b4807cdb84f088",
     "match": true,
     "observable": true,
     "why": "The 3gpp-Sbi-Target-Nf-Id header is optional on 307/308 responses, and only mandated by clause 6.1.8 for a redirection to another 5G-EIR of the set, which the item leaves out."
    },
    "FiveG.Eir.featuresAreGivenOnce": {
-    "digest": "5164e3faa0da57ebdb49",
+    "digest": "c37096a82d74c2a82be0",
     "match": true,
     "observable": true,
     "why": "supported-features has cardinality 0..1."
    },
    "FiveG.Eir.noFeaturesWithoutSupport": {
-    "digest": "ed6a58341b817d442eb2",
+    "digest": "be01fc0d5e98c3da3267",
     "match": true,
     "observable": true,
     "why": "The conditional presence ties supported-features to support of at least one feature, which excludes sending it when none is supported."
    },
    "FiveG.Eir.scpGivesAUriOfTheSet": {
-    "digest": "bb4586144f4ca912cb3f",
+    "digest": "6ce9ec20b4126ae8ff58",
     "match": true,
     "observable": true,
     "why": "An SCP redirection that is not to another SCP (no SCP_REDIRECTION cause) must give a different URI, an alternative URI of the resource within the same 5G-EIR or its set."
    },
    "FiveG.Eir.scpMayRedirectTheCheck": {
-    "digest": "61d6b8037b67777637bf",
+    "digest": "5a3661346f2a7bbaaa42",
     "match": true,
     "observable": true,
     "why": "NOTE 2 of the table says RedirectResponses may be inserted by an SCP, i.e. an SCP may answer the check with 307 or 308."
    },
    "FiveG.Eir.scpRedirectionHasALocation": {
-    "digest": "9cd725e6bb3e8ad80f48",
+    "digest": "90c4fb3d6fc4292bee82",
     "match": true,
     "observable": true,
     "why": "A 307/308 inserted by an SCP must include a Location header that holds either the same URI or an alternative URI of the resource, so a URI of the equipment-status resource is required either way."
    },
    "FiveG.Eir.unknownEquipmentMayBeSaid": {
-    "digest": "a82e9ee9e4b4d803dae4",
+    "digest": "69622028a9520874de38",
     "match": true,
     "observable": true,
     "why": "The table allows the cause attribute of the 404 ProblemDetails to carry ERROR_EQUIPMENT_UNKNOWN."
    },
    "FiveG.Eir.unknownEquipmentMeansWhatItSays": {
-    "digest": "308d8892e35189a8f076",
+    "digest": "c8efa21944a7fea1e626",
     "match": true,
     "observable": true,
     "why": "ERROR_EQUIPMENT_UNKNOWN is defined only for 404 and means the equipment is not known, so using it otherwise is excluded."
    },
    "FiveG.Eir.unknownPeiGets404": {
-    "digest": "b8c9376aa60ca69c44bd",
+    "digest": "b86f5a91867b5b8107a4",
     "match": true,
     "observable": true,
     "why": "If the PEI is not known, the 5G-EIR answers 404 with a ProblemDetails body (clause 5.2.2.2.2 and the 404 row of the table), with redirections left aside."
@@ -383,7 +383,7 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Eir.answerGivesTheStatus": {
-    "digest": "c0e553b5da01b1d33eb9",
+    "digest": "128d0895fcfda5f9cdb6",
     "match": true,
     "observable": true,
     "why": "status is mandatory in EirResponseData."
@@ -399,7 +399,7 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Eir.answerGivesTheStatus": {
-    "digest": "c0e553b5da01b1d33eb9",
+    "digest": "128d0895fcfda5f9cdb6",
     "match": true,
     "observable": true,
     "why": "The status takes one of the three enumerated values."
@@ -415,7 +415,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirCommonClausesAreFollowed": {
-    "digest": "0f3f5c5d32c39c25430d",
+    "digest": "57d10b5444950ffce091",
     "match": true,
     "observable": true,
     "why": "Error handling of TS 29.500 5.2.4 shall be supported and the AMF maps causes per TS 29.524 4.5.2."
@@ -431,7 +431,7 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirCommonClausesAreFollowed": {
-    "digest": "0f3f5c5d32c39c25430d",
+    "digest": "57d10b5444950ffce091",
     "match": true,
     "observable": true,
     "why": "Protocol error handling shall follow TS 29.500 5.2.7."
@@ -447,19 +447,19 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirCommonErrorsMayBeUsed": {
-    "digest": "60c46218eadf7f83f9a9",
+    "digest": "a24805c593b18d1d5675",
     "match": true,
     "observable": true,
     "why": "The common application errors of TS 29.500 Table 5.2.7.2-1 may be used."
    },
    "FiveG.Eir.unknownEquipmentMeansWhatItSays": {
-    "digest": "308d8892e35189a8f076",
+    "digest": "c8efa21944a7fea1e626",
     "match": true,
     "observable": true,
     "why": "ERROR_EQUIPMENT_UNKNOWN is sent with 404 and only when the equipment is not known."
    },
    "FiveG.Eir.unknownPeiGets404": {
-    "digest": "b8c9376aa60ca69c44bd",
+    "digest": "b86f5a91867b5b8107a4",
     "match": true,
     "observable": true,
     "why": "ERROR_EQUIPMENT_UNKNOWN maps to 404 for an unknown equipment."
@@ -475,25 +475,25 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirCommonClausesAreFollowed": {
-    "digest": "0f3f5c5d32c39c25430d",
+    "digest": "57d10b5444950ffce091",
     "match": true,
     "observable": true,
     "why": "Features shall be negotiated with the mechanism of TS 29.500 6.6."
    },
    "FiveG.Eir.eirOldRedirectionWithoutTheFeature": {
-    "digest": "fcb8d4e35d593ee8194b",
+    "digest": "98cddc36d7286357cf1e",
     "match": true,
     "observable": true,
     "why": "A consumer that does not support ES3XX only supports Release 15 redirection, so it does not apply the extended handling."
    },
    "FiveG.Eir.eirRedirectionFeatureIsCarriedOut": {
-    "digest": "ca55d7f1e0680df2fde3",
+    "digest": "53bb22332279e8e56e3d",
     "match": true,
     "observable": true,
     "why": "A consumer supporting ES3XX shall handle 307/308 for any operation of the service."
    },
    "FiveG.Eir.eirRequiredSupport": {
-    "digest": "ec80d0746e9fc17c15af",
+    "digest": "ad6dd77088d0fbc852ab",
     "match": true,
     "observable": true,
     "why": "ES3XX is mandatory, TLS by the 5G-EIR and OAuth 2.0 by the 5G-EIR and NRF shall be supported."
@@ -509,31 +509,31 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirAccessMayUseOauth": {
-    "digest": "6e3624676b3f3ccdc281",
+    "digest": "d3f6118f3b1022dff341",
     "match": true,
     "observable": true,
     "why": "Access may be authorized with OAuth2 based on local configuration."
    },
    "FiveG.Eir.eirCommonClausesAreFollowed": {
-    "digest": "0f3f5c5d32c39c25430d",
+    "digest": "57d10b5444950ffce091",
     "match": true,
     "observable": true,
     "why": "The security of TS 33.501 clause 13 and TS 29.500 6.7.3 applies."
    },
    "FiveG.Eir.eirScopeIsTheServiceName": {
-    "digest": "fe0ee048554ad8e8d5fd",
+    "digest": "b353368e0a540c6cc807",
     "match": true,
     "observable": true,
     "why": "The single scope is the service name n5g-eir-eic, with no resource or operation scopes."
    },
    "FiveG.Eir.nrfGivesTokensForTheEir": {
-    "digest": "09acf7b1bfdaca3f52c0",
+    "digest": "950678909039abc339cc",
     "match": true,
     "observable": true,
     "why": "The NRF acts as the authorization server issuing access tokens."
    },
    "FiveG.Eir.otherPlmnCheckGoesThroughTheSepp": {
-    "digest": "76b0c2af75c692530205",
+    "digest": "e19cdf64b728f124024f",
     "match": true,
     "observable": true,
     "why": "NFs shall use the SEPP as HTTP/2 proxy across PLMNs, reached through the SCP in indirect communication."
@@ -549,13 +549,13 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Eir.eirRequiredSupport": {
-    "digest": "ec80d0746e9fc17c15af",
+    "digest": "ad6dd77088d0fbc852ab",
     "match": true,
     "observable": true,
     "why": "The 5G-EIR NF shall support TLS."
    },
    "FiveG.Eir.eirUsesTlsInThePlmn": {
-    "digest": "b90f935d0a016d81e3c9",
+    "digest": "b4fa3f69c21f545dfccf",
     "match": true,
     "observable": true,
     "why": "TLS shall be used within a PLMN if network security is not provided by other means."
@@ -571,31 +571,31 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Eir.badTokenGivesNoAccess": {
-    "digest": "d6fa517deb1f4aabfa52",
+    "digest": "718c8be6d1ac83073df2",
     "match": true,
     "observable": true,
     "why": "The token, its expiry and its scope shall be validated before access is allowed, so a bad token gets no access to the resource."
    },
    "FiveG.Eir.eirAccessMayUseOauth": {
-    "digest": "6e3624676b3f3ccdc281",
+    "digest": "d3f6118f3b1022dff341",
     "match": true,
     "observable": true,
     "why": "OAuth 2.0 may be used for authorization of the service access."
    },
    "FiveG.Eir.eirRequiredSupport": {
-    "digest": "ec80d0746e9fc17c15af",
+    "digest": "ad6dd77088d0fbc852ab",
     "match": true,
     "observable": true,
     "why": "The 5G-EIR and the NRF shall support OAuth 2.0 with client credentials; the other required supports come from its other sources."
    },
    "FiveG.Eir.eirValidatesTheToken": {
-    "digest": "34e0c51413be259f4a28",
+    "digest": "1f7d087006d982a662c1",
     "match": true,
     "observable": true,
     "why": "A received access token shall be validated by the 5G-EIR."
    },
    "FiveG.Eir.nrfGivesTokensForTheEir": {
-    "digest": "09acf7b1bfdaca3f52c0",
+    "digest": "950678909039abc339cc",
     "match": true,
     "observable": true,
     "why": "The NRF shall act as the Authorization Server providing the access tokens for the 5G-EIR service."
@@ -611,19 +611,19 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Eir.eirRedirectionMayBeUsed": {
-    "digest": "9d2dcb5355403fb122ea",
+    "digest": "7a4b4ec74f9b6b3da1b0",
     "match": true,
     "observable": true,
     "why": "A request may be redirected to another 5G-EIR service instance with 307 or 308."
    },
    "FiveG.Eir.newEirIsNamed": {
-    "digest": "a1a2b1a160f9630677de",
+    "digest": "8e28b5e0a02a5e0cc3e4",
     "match": true,
     "observable": true,
     "why": "A redirect to another 5G-EIR of the set shall name it in 3gpp-Sbi-Target-Nf-Id."
    },
    "FiveG.Eir.scpNamesTheNewEir": {
-    "digest": "5b2824efd6b7242effc6",
+    "digest": "ad685dcc581bc2364ade",
     "match": true,
     "observable": true,
     "why": "An SCP that reselects another 5G-EIR instance returns its NF Instance ID in 3gpp-Sbi-Producer-Id, per 6.10.3.4 of 29.500."
