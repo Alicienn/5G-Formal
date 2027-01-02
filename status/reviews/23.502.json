@@ -5,7 +5,7 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.UserPlane.smfStartsTheSessionProcedures": {
-    "digest": "5e0cea941062f6a19312",
+    "digest": "dcfce9c34bb136fdd688",
     "match": true,
     "observable": true,
     "why": "All N4 session management procedures are initiated by the SMF, so a UPF starting one breaks the rule, as this item says."
@@ -21,49 +21,49 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.Pfcp.eachPurposeHasItsProcedure": {
-    "digest": "d70665fe1715b16b7d97",
+    "digest": "bc9e2de708094b81c6d7",
     "match": true,
     "observable": true,
     "why": "Creating the N4 session context is done by the N4 Session Establishment procedure, that is its establishment request."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
-    "digest": "0c667f2518f0c0d3a1c5",
+    "digest": "1aea86249344679eb032",
     "match": true,
     "observable": true,
     "why": "Step 3 has the UPF answer the N4 session establishment request with the establishment response, which this shared rule demands for supported versions."
    },
    "FiveG.UserPlane.newSessionIdIsGiven": {
-    "digest": "0efa30316bcd8e89bfcf",
+    "digest": "8ef6962d2bc05adccd1a",
     "match": true,
     "observable": true,
     "why": "The SMF assigns a new N4 Session ID and, as V-SMF supporting HR-SBO, includes SUPI, HPLMN DNN and S-NSSAI and the HR-SBO indication, as the table asks."
    },
    "FiveG.UserPlane.nwdafIsNamed": {
-    "digest": "154bbce230549c332ab4",
+    "digest": "2c3307eb39571f8a2714",
     "match": true,
     "observable": true,
     "why": "A UPF that uses an NWDAF adds the serving NWDAF instance ID and the Analytics IDs in the establishment response."
    },
    "FiveG.UserPlane.sessionIdIsKept": {
-    "digest": "7c22f41ca4e8a6ae6f87",
+    "digest": "d90e174b12cff71314cc",
     "match": true,
     "observable": true,
     "why": "The N4 Session ID is stored by both SMF and UPF, which the record copying the assigned ID states."
    },
    "FiveG.UserPlane.sessionRelationIsKept": {
-    "digest": "edf930a38f3cf2cebfea",
+    "digest": "598ca9d4f95d8f60166e",
     "match": true,
     "observable": true,
     "why": "The SMF also stores the relation between the assigned N4 Session ID and the PDU Session, as the record demanded here."
    },
    "FiveG.UserPlane.sliceIsInTheRequest": {
-    "digest": "d005ca35d4fcbf6e2bde",
+    "digest": "e3e53009f34bbf7a65a0",
     "match": true,
     "observable": true,
     "why": "If the UPF supports Nupf_EventExposure the SMF should include DNN and S-NSSAI in the establishment, a should rule as written."
    },
    "FiveG.UserPlane.smfActsOnTheN4Session": {
-    "digest": "ec1e7be8614035936cc2",
+    "digest": "1d7452495fbc04b03657",
     "match": true,
     "observable": true,
     "why": "Step 4 has the SMF interact with the network function that triggered the procedure once it is done; the other lines come from the other listed clauses."
@@ -79,31 +79,31 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.Pfcp.eachPurposeHasItsProcedure": {
-    "digest": "d70665fe1715b16b7d97",
+    "digest": "bc9e2de708094b81c6d7",
     "match": true,
     "observable": true,
     "why": "Updating the N4 session context is done by the N4 Session Modification procedure, that is its modification request."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
-    "digest": "0c667f2518f0c0d3a1c5",
+    "digest": "1aea86249344679eb032",
     "match": true,
     "observable": true,
     "why": "The UPF responds to the modification request with an N4 session modification response."
    },
    "FiveG.UserPlane.modificationUpdatesTheContext": {
-    "digest": "9b35c33867c34511e5d9",
+    "digest": "93f1d0af24b52ff41a39",
     "match": true,
     "observable": true,
     "why": "On a modification request the UPF updates the parameters of the identified N4 session context."
    },
    "FiveG.UserPlane.sessionIsFoundByItsId": {
-    "digest": "50aaf8a973907a775b65",
+    "digest": "3701c0614a5f86abc729",
     "match": true,
     "observable": true,
     "why": "The UPF identifies the N4 session context to modify by the received N4 Session ID."
    },
    "FiveG.UserPlane.smfActsOnTheN4Session": {
-    "digest": "ec1e7be8614035936cc2",
+    "digest": "1d7452495fbc04b03657",
     "match": true,
     "observable": true,
     "why": "Step 4 has the SMF interact with the entity that triggered the modification once it is done."
@@ -119,31 +119,31 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.Pfcp.eachPurposeHasItsProcedure": {
-    "digest": "d70665fe1715b16b7d97",
+    "digest": "bc9e2de708094b81c6d7",
     "match": true,
     "observable": true,
     "why": "Removing the N4 session context is done by the N4 Session Release procedure, that is the deletion request."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
-    "digest": "0c667f2518f0c0d3a1c5",
+    "digest": "1aea86249344679eb032",
     "match": true,
     "observable": true,
     "why": "The UPF responds to the release request with an N4 session release response."
    },
    "FiveG.UserPlane.releaseRemovesTheContext": {
-    "digest": "c58e2736eab58b459a52",
+    "digest": "3cbd4c85efb182e8cebe",
     "match": true,
     "observable": true,
     "why": "On a release request the UPF removes the whole N4 session context."
    },
    "FiveG.UserPlane.sessionIsFoundByItsId": {
-    "digest": "50aaf8a973907a775b65",
+    "digest": "3701c0614a5f86abc729",
     "match": true,
     "observable": true,
     "why": "The UPF identifies the N4 session context to remove by the received N4 Session ID."
    },
    "FiveG.UserPlane.smfActsOnTheN4Session": {
-    "digest": "ec1e7be8614035936cc2",
+    "digest": "1d7452495fbc04b03657",
     "match": true,
     "observable": true,
     "why": "Step 4 has the SMF interact with the entity that triggered the release once it is done."
@@ -159,67 +159,67 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.Pfcp.eachPurposeHasItsProcedure": {
-    "digest": "d70665fe1715b16b7d97",
+    "digest": "bc9e2de708094b81c6d7",
     "match": true,
     "observable": true,
     "why": "For this clause, reporting session events is done with the N4 session report request (step 2), which is what the purpose mapping asks."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
-    "digest": "0c667f2518f0c0d3a1c5",
+    "digest": "1aea86249344679eb032",
     "match": true,
     "observable": true,
     "why": "For this clause the rule asks the SMF to answer the N4 session report with its ACK (step 3); the other requests come from its other sources."
    },
    "FiveG.UserPlane.everyReportNamesItsSession": {
-    "digest": "6be2b28f04035945c1d3",
+    "digest": "b99448fa46f23fb00ff2",
     "match": true,
     "observable": true,
     "why": "Step 2 has the UPF's N4 session report carry the N4 Session ID, the one assigned to the session."
    },
    "FiveG.UserPlane.firstDownlinkNeedsItsConditions": {
-    "digest": "20796bb80415a1fd2dd8",
+    "digest": "c6a29ae2ea22a4101c04",
     "match": true,
     "observable": true,
     "why": "The first-downlink report is tied to no N3/N9 tunnel and buffering in the UPF, so the UPF must not send it when a tunnel exists or it does not buffer."
    },
    "FiveG.UserPlane.qosReportGoesToItsTarget": {
-    "digest": "fba961ec8cb9cce6102c",
+    "digest": "4b78ab6c09d23e3d7b7b",
     "match": true,
     "observable": true,
     "why": "Item (6) has the SMF send received QoS monitoring reports to the target NF given by the QoS Monitoring information of the PCC rules, which is what the copied target states."
    },
    "FiveG.UserPlane.sessionEventsAreReportedWhenAsked": {
-    "digest": "c0a7c5f9ffdf5bb7bbb9",
+    "digest": "31db1ef883dc0aa0acd4",
     "match": true,
     "observable": true,
     "why": "Each table line is one shall-trigger of step 1 (traffic start/stop, first downlink with no N3/N9 tunnel and UPF buffering, DSCP for IP sessions, inactivity timer, TSC information, discarded and buffered downlink, N6 parameters) with the UPF obliged to report."
    },
    "FiveG.UserPlane.sessionEventsNeedARequest": {
-    "digest": "2a15fc78e941d57267ba",
+    "digest": "55a083e38b6263a2a31a",
     "match": true,
     "observable": true,
     "why": "The triggers are those configured by the SMF and each report is tied to its request (detection requested, Inactivity Timer provided), so reporting these events without the request is excluded."
    },
    "FiveG.UserPlane.sessionIsFoundByItsId": {
-    "digest": "50aaf8a973907a775b65",
+    "digest": "3701c0614a5f86abc729",
     "match": true,
     "observable": true,
     "why": "Step 3 has the SMF identify the N4 session context from the received N4 Session ID; the other lines come from the other sources."
    },
    "FiveG.UserPlane.sessionReportSaysWhatWasSeen": {
-    "digest": "315f73cfd578528ebc63",
+    "digest": "0e9dee8e4e96437af1ed",
     "match": true,
     "observable": true,
     "why": "The contents follow the text: PDR ID for traffic start/stop and discarded/buffered detection, QoS Flow (and DSCP for IP) for the first downlink packet, and the QoS Flow, jitter range and conditional periodicity for the N6 report."
    },
    "FiveG.UserPlane.smfActsOnTheN4Session": {
-    "digest": "ec1e7be8614035936cc2",
+    "digest": "1d7452495fbc04b03657",
     "match": true,
     "observable": true,
     "why": "Step 3 has the SMF apply the reported information and item (6) has it pass QoS monitoring reports on; the other deeds come from the other sources, including the PFD update trigger of 4.4.3.5."
    },
    "FiveG.UserPlane.usageIsCollectedAndReported": {
-    "digest": "f52fa041c8711c22e31b",
+    "digest": "d3064fbc565dce8baffd",
     "match": true,
     "observable": true,
     "why": "Measurement information shall be collected in the UPF and reported to the SMF, for the usage reporting configured by the SMF."
@@ -237,31 +237,31 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.Pfcp.requestsAreAnswered": {
-    "digest": "0c667f2518f0c0d3a1c5",
+    "digest": "1aea86249344679eb032",
     "match": true,
     "observable": true,
     "why": "On an N4 Association Setup Request the UPF, or the SMF, shall send an N4 Association Setup Response."
    },
    "FiveG.Pfcp.sessionsComeAfterTheAssociation": {
-    "digest": "a5807fe6869ce375136e",
+    "digest": "f97bbeb5db271588b110",
     "match": true,
     "observable": true,
     "why": "The SMF sets up the N4 association before establishing a first N4 session on the UPF, so session signalling outside an association is excluded."
    },
    "FiveG.UserPlane.associationOptions": {
-    "digest": "0f52eb364b09c35a261c",
+    "digest": "94b3d4239065fc90fe40",
     "match": true,
     "observable": true,
     "why": "Each listed option is allowed by may or can in the association, report and PFD clauses, such as exchanging features, UPF-initiated setup before a first session or omitting the time domain."
    },
    "FiveG.UserPlane.associationShouldNeedFteids": {
-    "digest": "a492df36f824180323aa",
+    "digest": "1c6647132a7deea780f2",
     "match": true,
     "observable": true,
     "why": "The SMF should only establish an N4 association with a UPF that supports F-TEID allocation."
    },
    "FiveG.UserPlane.driftCoversEveryDomain": {
-    "digest": "ecbc6378d87237f51652",
+    "digest": "1c868c6e5f0f69e17297",
     "match": true,
     "observable": true,
     "why": "When the SMF omits the Time Domain number the UPF shall report the clock drift for all Time Domains it is connected to."
@@ -277,13 +277,13 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.Pfcp.eachPurposeHasItsProcedure": {
-    "digest": "d70665fe1715b16b7d97",
+    "digest": "bc9e2de708094b81c6d7",
     "match": true,
     "observable": true,
     "why": "The N4 Association Update procedure shall be used to modify an existing N4 association."
    },
    "FiveG.UserPlane.associationOptions": {
-    "digest": "0f52eb364b09c35a261c",
+    "digest": "94b3d4239065fc90fe40",
     "match": true,
     "observable": true,
     "why": "SMF or UPF may initiate an update on changed features or resources, and the SMF may provide N6 delay information or update the clock drift provisioning."
@@ -299,13 +299,13 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.Pfcp.eachPurposeHasItsProcedure": {
-    "digest": "d70665fe1715b16b7d97",
+    "digest": "bc9e2de708094b81c6d7",
     "match": true,
     "observable": true,
     "why": "The N4 Association Release procedure shall be used to terminate the N4 association."
    },
    "FiveG.UserPlane.associationOptions": {
-    "digest": "0f52eb364b09c35a261c",
+    "digest": "94b3d4239065fc90fe40",
     "match": true,
     "observable": true,
     "why": "The N4 Association Release Request may be initiated by the SMF or the UPF."
@@ -321,31 +321,31 @@
   "date": "2026-12-31",
   "rules": {
    "FiveG.Pfcp.eachPurposeHasItsProcedure": {
-    "digest": "d70665fe1715b16b7d97",
+    "digest": "bc9e2de708094b81c6d7",
     "match": true,
     "observable": true,
     "why": "Reporting information not tied to a session shall use the N4 Report procedure, that is the node report request."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
-    "digest": "0c667f2518f0c0d3a1c5",
+    "digest": "1aea86249344679eb032",
     "match": true,
     "observable": true,
     "why": "The SMF responds to the N4 Report with an N4 report ACK."
    },
    "FiveG.UserPlane.associationOptions": {
-    "digest": "0f52eb364b09c35a261c",
+    "digest": "94b3d4239065fc90fe40",
     "match": true,
     "observable": true,
     "why": "The UPF can report clock drift and may report N6 delay measurements by the N4 Report procedure."
    },
    "FiveG.UserPlane.nodeReportSaysWhatWasSeen": {
-    "digest": "ac794d05e3e0bb4ac5a9",
+    "digest": "f0bd51347216904f3ee1",
     "match": true,
     "observable": true,
     "why": "The UPF shall use the N4 Report for non-session information, giving the event name, UPF ID, Network Instance, DNN and S-NSSAI when available, plus drift or N6 delay details."
    },
    "FiveG.UserPlane.smfNamesItselfInTheAck": {
-    "digest": "a6cb69c72f629355e6fa",
+    "digest": "1dc6564a17d8dc8bf51e",
     "match": true,
     "observable": true,
     "why": "The SMF responds with an N4 report ACK carrying its SMF ID."
@@ -361,67 +361,67 @@
   "date": "2027-01-01",
   "rules": {
    "FiveG.Pfcp.eachPurposeHasItsProcedure": {
-    "digest": "d70665fe1715b16b7d97",
+    "digest": "bc9e2de708094b81c6d7",
     "match": true,
     "observable": true,
     "why": "For this clause the merged rule says provisioning or removing PFDs uses the PFD management request (step 2), which is what the text says."
    },
    "FiveG.Pfcp.pfdsAreReplaced": {
-    "digest": "50bd2bb35c1fe1228e5c",
+    "digest": "6700b49cb79aa4d34b93",
     "match": true,
     "observable": true,
     "why": "For every application the stored PFDs become those in the request, stay unchanged if the application is not named, and are all deleted by an empty request, which is the update 'according to the request' of step 3 as TS 29.244 clause 6.2.5.3 defines it."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
-    "digest": "0c667f2518f0c0d3a1c5",
+    "digest": "1aea86249344679eb032",
     "match": true,
     "observable": true,
     "why": "Its part for this clause has the UPF answer the PFD management request with a PFD management response (step 3)."
    },
    "FiveG.UserPlane.associationOptions": {
-    "digest": "0f52eb364b09c35a261c",
+    "digest": "94b3d4239065fc90fe40",
     "match": true,
     "observable": true,
     "why": "Its line for this clause allows PFD sets of different Application Identifiers to be managed in one PFD management request ('can'), matching the text as a may for SMF and UPF."
    },
    "FiveG.UserPlane.expiredPfdsAreRemoved": {
-    "digest": "3e72cadf4a795e0c7b30",
+    "digest": "b165bbd4965de2041631",
     "match": true,
     "observable": true,
     "why": "When the caching timer expires and no active PCC rule refers to the Application Identifier, the SMF has the UPF remove its PFDs, as the item says."
    },
    "FiveG.UserPlane.neededPfdsStay": {
-    "digest": "f3f7a7dd560ec6dc5b98",
+    "digest": "96c1035a6b557a8dd2a6",
     "match": true,
     "observable": true,
     "why": "Removal is tied to there being no active PCC rule (or to an NEF update), so removing PFDs while a rule is still active and no update arrived is excluded, as the item says."
    },
    "FiveG.UserPlane.pfdRequestNamesTheApplication": {
-    "digest": "ac13f92fb92953ebb7ec",
+    "digest": "bd8277749bfc80ed1681",
     "match": true,
     "observable": true,
     "why": "In each of the three trigger cases the SMF sends a PFD management request naming the Application Identifier, with the PFDs when it provisions them, as steps 1 and 2 say."
    },
    "FiveG.UserPlane.pfdUpdateNeedsAnActiveRule": {
-    "digest": "9cf54380aac29c480cbd",
+    "digest": "49a8cb3c5c412b33ff1a",
     "match": true,
     "observable": true,
     "why": "An NEF update triggers the SMF only when there are still active PCC rules in the UPF for the Application Identifier, so passing it on without one is excluded."
    },
    "FiveG.UserPlane.pfdsFollowNewPccRules": {
-    "digest": "97179d8b69e65dd6e890",
+    "digest": "6b8fa2305c5e7a9fe489",
     "match": true,
     "observable": true,
     "why": "When a PCC rule is provided for an Application Identifier whose PFDs are not yet in the UPF, the SMF shall provide them, as the item says."
    },
    "FiveG.UserPlane.pfdsStayUntilTheirTimerExpires": {
-    "digest": "3050c67b69da60902437",
+    "digest": "0a09a2f2eedb38ebd070",
     "match": true,
     "observable": true,
     "why": "The SMF removes the PFDs of an Application Identifier with no active PCC rule only when the caching timer expires, so removal before expiry is excluded; the item objects to it, though it leaves out the case where an NEF update was received (see missing)."
    },
    "FiveG.UserPlane.smfActsOnTheN4Session": {
-    "digest": "ec1e7be8614035936cc2",
+    "digest": "1d7452495fbc04b03657",
     "match": true,
     "observable": true,
     "why": "Its line for this clause has the SMF pass an NEF PFD update to the UPF when active PCC rules remain in the UPF, as case 3 of step 1 says."
@@ -448,7 +448,7 @@
     "why": "Its triggersDataNotification line asks for a Data Notification on any downlink packet, but the text defers to clause 4.2.3.3, where a notification is due only when there is no AN tunnel, for the first packet of a QoS Flow, and unless the SMF said not to send one; the other lines are right."
    },
    "FiveG.UserPlane.homePauseNeedsToBeEnabled": {
-    "digest": "8a8ac8470b584cdf097d",
+    "digest": "bf2fa7632bf84ffcd9fb",
     "match": true,
     "observable": true,
     "why": "The V-SMF may have charging at the H-SMF paused only for a PDU Session where the H-SMF indicated the feature as enabled, as the item says."
@@ -460,13 +460,13 @@
     "why": "It asks the V-SMF to send Start Pause of Charging in every home routed pause, without the condition that the H-SMF enabled the feature for the PDU Session, so it is stronger than the text and clashes with item 18."
    },
    "FiveG.UserPlane.pauseNeedsItsTrigger": {
-    "digest": "27f4612d9c0f3343c371",
+    "digest": "676559c8b0b6fc72302c",
     "match": true,
     "observable": true,
     "why": "The SMF pauses charging when the trigger set by operator policy is met, so pausing without it is excluded, as the item says."
    },
    "FiveG.UserPlane.pauseOptions": {
-    "digest": "12613d544ce9697227dc",
+    "digest": "bffaa4bde464cf7962e7",
     "match": true,
     "observable": true,
     "why": "When pausing, the SMF may ask the UPF to limit the downlink rate, and in home routed roaming the H-SMF may enable the feature for the V-SMF; both are may, as the item has them."
