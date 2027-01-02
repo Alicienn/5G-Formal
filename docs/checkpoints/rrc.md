@@ -30,3 +30,7 @@ The second part of the reconfiguration (5.3.5.9 to the end of 5.3.5), the same d
 The two parts of the reconfiguration cost **$29.29**, repair included: the repair of the first part, by its author, settled 15 remarks of the readers and the stop of T310; six new rules say what a reconfiguration leaves alone.
 
 The measurements (5.5), 2 January 2027, by another author on Opus 5.6, for **$13.88**: 99 rules, the 27 events over one table, 16 problems of the text.
+
+Failures, mobility between systems, logging, capabilities, what the phone reports by itself, broadcast and the timers (5.3.10, 5.4, 5.5a, 5.6, 5.7 without 5.7.4 and 5.7.10, 5.9, 5.10, 7), 2 January 2027, by another author on Opus 5.6, for **$16.03**: 159 rules on about 120 clauses, 17 problems of the text.
+
+The assistance and the information that the phone gives (5.7.4 and 5.7.10, with the fields of their three messages), 2 January 2027, by another author on Opus 5.6, for **$17.02**: 141 rules, 20 problems of the text.
