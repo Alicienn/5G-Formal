@@ -289,15 +289,15 @@ abbrev presenceReportsLeaveOthersOut : Rule (AmfDeed "presence reports leave oth
   broken_ok := by decide +kernel
 def presenceReportsLeaveOthersOut.watch : Watch presenceReportsLeaveOthersOut where read := amfDeeds "presence reports leave others out"
 
-/-- The first report for any UE, when none is in the area, has only the indication `anyUe`, without the identity of a UE, and the area of interest with the state `IN_AREA`. -/
+/-- The first or only report for a subscription to any UE, when none is in the area, has only the indication `anyUe`, without the identity of a UE, and the area of interest with the state `IN_AREA`. -/
 abbrev emptyAreaIsReportedForAnyUe : Rule (AmfSent "empty area is reported for any ue") where
   sources := [⟨"29.518", "5.3.1.2"⟩]
   strength := .must
   actors := ["AMF"]
-  applies x := x.is "the report says that no UE is in the area" && x.eventReports.any fun r => textAt r "type" == some "PRESENCE_IN_AOI_REPORT"
-  demands x := x.eventReports.all fun r => textAt r "type" != some "PRESENCE_IN_AOI_REPORT" || ((r.values "anyUe").any (plainText · == "true") && !["supi", "gpsi", "pei", "ueIdExt"].any r.has && ((placesIn ["areaList", "*", "presenceInfo", "presenceState"] r ++ placesIn ["areaList", "*", "ladnInfo", "presence"] r ++ placesIn ["areaList", "*", "sliceAreaRestrictionInfo", "presence"] r).any (plainText · == "IN_AREA")))
-  respected := { sent := procedureAsk "Event Notify" "{\"notifyCorrelationId\":\"7\",\"reportList\":[{\"type\":\"PRESENCE_IN_AOI_REPORT\",\"state\":{\"active\":true},\"timeStamp\":\"2026-01-02T00:00:00Z\",\"anyUe\":true,\"areaList\":[{\"presenceInfo\":{\"presenceState\":\"IN_AREA\"}}]}]}", told := [("the report says that no UE is in the area", true)] }
-  broken := { sent := procedureAsk "Event Notify" "{\"notifyCorrelationId\":\"7\",\"reportList\":[{\"type\":\"PRESENCE_IN_AOI_REPORT\",\"state\":{\"active\":true},\"timeStamp\":\"2026-01-02T00:00:00Z\",\"anyUe\":true,\"areaList\":[{\"presenceInfo\":{\"presenceState\":\"OUT_OF_AREA\"}}]}]}", told := [("the report says that no UE is in the area", true)] }
+  applies x := x.holds [["the subscription is for any UE", "it is the first report, or the only one", "no UE is in the area"]] && x.eventReports.any fun r => textAt r "type" == some "PRESENCE_IN_AOI_REPORT"
+  demands x := x.eventReports.all fun r => textAt r "type" != some "PRESENCE_IN_AOI_REPORT" || ((r.values "anyUe").any (plainText · == "true") && !["supi", "gpsi", "pei", "ueIdExt", "ueIdExtList"].any r.has && ((placesIn ["areaList", "*", "presenceInfo", "presenceState"] r ++ placesIn ["areaList", "*", "ladnInfo", "presence"] r ++ placesIn ["areaList", "*", "sliceAreaRestrictionInfo", "presence"] r).any (plainText · == "IN_AREA")))
+  respected := { sent := procedureAsk "Event Notify" "{\"notifyCorrelationId\":\"7\",\"reportList\":[{\"type\":\"PRESENCE_IN_AOI_REPORT\",\"state\":{\"active\":true},\"timeStamp\":\"2026-01-02T00:00:00Z\",\"anyUe\":true,\"areaList\":[{\"presenceInfo\":{\"presenceState\":\"IN_AREA\"}}]}]}", told := [("the subscription is for any UE", true), ("it is the first report, or the only one", true), ("no UE is in the area", true)] }
+  broken := { sent := procedureAsk "Event Notify" "{\"notifyCorrelationId\":\"7\",\"reportList\":[{\"type\":\"PRESENCE_IN_AOI_REPORT\",\"state\":{\"active\":true},\"timeStamp\":\"2026-01-02T00:00:00Z\",\"anyUe\":true,\"areaList\":[{\"presenceInfo\":{\"presenceState\":\"OUT_OF_AREA\"}}]}]}", told := [("the subscription is for any UE", true), ("it is the first report, or the only one", true), ("no UE is in the area", true)] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def emptyAreaIsReportedForAnyUe.watch : Watch emptyAreaIsReportedForAnyUe where read := amfMessages "empty area is reported for any ue"

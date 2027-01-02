@@ -176,19 +176,6 @@ abbrev setOfPresenceAreasHasItsIdentities : Rule (CommonValue "set of presence a
   broken_ok := by decide +kernel
 def setOfPresenceAreasHasItsIdentities.watch : Watch setOfPresenceAreasHasItsIdentities where read := exposureValues "set of presence areas has its identities"
 
-/-- The filters of `locationTrendsFilterList` are among `TAI`, `CELL_ID`, `RAN_NODE` and `N3IWF`. -/
-abbrev trendsOfTheLocationHaveTheirFilters : Rule (CommonValue "trends of the location have their filters") where
-  sources := [⟨"29.518", "6.2.6.2.3"⟩]
-  strength := .must
-  actors := ["NF service consumer"]
-  applies x := x.type == "AmfEvent" && x.value.has "locationTrendsFilterList"
-  demands x := (elementsIn x.value "locationTrendsFilterList").all fun v => ["TAI", "CELL_ID", "RAN_NODE", "N3IWF"].contains (plainText v)
-  respected := { type := "AmfEvent", value := readJson "{\"type\":\"UE_LOCATION_TRENDS\",\"locationTrendsFilterList\":[\"TAI\",\"N3IWF\"]}" }
-  broken := { type := "AmfEvent", value := readJson "{\"type\":\"UE_LOCATION_TRENDS\",\"locationTrendsFilterList\":[\"TAI\",\"GLI\"]}" }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def trendsOfTheLocationHaveTheirFilters.watch : Watch trendsOfTheLocationHaveTheirFilters where read := exposureValues "trends of the location have their filters"
-
 /-- A subscription to `UE_MM_TRANSACTION_REPORT` has `snssaiFilter` or `dispersionArea`, and not both. -/
 abbrev transactionsAreWantedInOneWay : Rule (CommonValue "transactions are wanted in one way") where
   sources := [⟨"29.518", "6.2.6.2.3"⟩]
@@ -368,15 +355,15 @@ abbrev reportOfANewSubscriptionIsActive : Rule (CommonValue "report of a new sub
   broken_ok := by decide +kernel
 def reportOfANewSubscriptionIsActive.watch : Watch reportOfANewSubscriptionIsActive where read := exposureValues "report of a new subscription is active"
 
-/-- The `subscriptionId` in a report and in the answer to a new subscription is an absolute URI, that of the subscription: the resource of one subscription to events, of one AMF or of an AMF set. -/
+/-- The `subscriptionId` in the answer to a new subscription is an absolute URI, that of the subscription: the resource of one subscription to events, of one AMF or of an AMF set. -/
 abbrev identityOfASubscriptionIsItsUri : Rule (CommonValue "identity of a subscription is its uri") where
-  sources := [⟨"29.518", "6.2.6.2.5"⟩, ⟨"29.518", "6.2.6.2.13"⟩]
+  sources := [⟨"29.518", "6.2.6.2.13"⟩]
   strength := .must
   actors := ["AMF"]
-  applies x := ["AmfEventReport", "AmfCreatedEventSubscription"].contains x.type && x.value.has "subscriptionId"
+  applies x := x.type == "AmfCreatedEventSubscription" && x.value.has "subscriptionId"
   demands x := (Http.Uri.read (x.text "subscriptionId")).any fun u => isNamfCreatedPath .subscribe u.path || isNamfCreatedPath .subscribeSet u.path
-  respected := { type := "AmfEventReport", value := readJson "{\"type\":\"SUBSCRIPTION_ID_CHANGE\",\"subscriptionId\":\"https://amf1.example.com/namf-evts/v1/subscriptions/s7\",\"state\":{\"active\":true}}" }
-  broken := { type := "AmfEventReport", value := readJson "{\"type\":\"SUBSCRIPTION_ID_CHANGE\",\"subscriptionId\":\"s7\",\"state\":{\"active\":true}}" }
+  respected := { type := "AmfCreatedEventSubscription", value := readJson "{\"subscription\":{},\"subscriptionId\":\"https://amf1.example.com/namf-evts/v1/subscriptions/s7\"}" }
+  broken := { type := "AmfCreatedEventSubscription", value := readJson "{\"subscription\":{},\"subscriptionId\":\"s7\"}" }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def identityOfASubscriptionIsItsUri.watch : Watch identityOfASubscriptionIsItsUri where read := exposureValues "identity of a subscription is its uri"

@@ -25,22 +25,21 @@ abbrev locationIsAskedForInItsProcedures : Rule (AmfDeed "location is asked for 
   broken_ok := by decide +kernel
 def locationIsAskedForInItsProcedures.watch : Watch locationIsAskedForInItsProcedures where read := amfDeeds "location is asked for in its procedures"
 
-/-- The occasions. -/
-def otherLocationOperationsHaveTheirUseCases : List CommonDuty := [
-  ⟨"invokes ProvideLocationInfo", [["it needs the Network Provided Location Information of the UE"]]⟩,
+/-- The occasion. -/
+def unwantedLocationReportsAreCancelledCases : List CommonDuty := [
   ⟨"invokes CancelLocation", [["periodic or event triggered location reports of the UE are to be cancelled"]]⟩]
-/-- A network function such as a UDM asks with ProvideLocationInfo for what the network knows of the location of a UE. One such as a GMLC cancels with CancelLocation the reports of a location in periods or at events, when an application function or an external client wants them no more. -/
-abbrev otherLocationOperationsHaveTheirUse : Rule (AmfDeed "other location operations have their use") where
-  sources := [⟨"29.518", "5.5.1"⟩, ⟨"29.518", "5.5.2.4.1"⟩, ⟨"29.518", "5.5.2.5.1"⟩]
+/-- A network function such as a GMLC cancels with CancelLocation the reports of a location in periods or at events, when an application function or an external client wants them no more. -/
+abbrev unwantedLocationReportsAreCancelled : Rule (AmfDeed "unwanted location reports are cancelled") where
+  sources := [⟨"29.518", "5.5.2.5.1"⟩]
   strength := .must
   actors := ["NF service consumer"]
-  applies x := x.isNf && x.isDue otherLocationOperationsHaveTheirUseCases
+  applies x := x.isNf && x.isDue unwantedLocationReportsAreCancelledCases
   demands x := x.done
-  respected := { nfType := "SMF", deed := "invokes ProvideLocationInfo", told := [("it needs the Network Provided Location Information of the UE", true)], done := true }
-  broken := { nfType := "SMF", deed := "invokes CancelLocation", told := [("periodic or event triggered location reports of the UE are to be cancelled", true)], done := false }
+  respected := { nfType := "GMLC", deed := "invokes CancelLocation", told := [("periodic or event triggered location reports of the UE are to be cancelled", true)], done := true }
+  broken := { nfType := "GMLC", deed := "invokes CancelLocation", told := [("periodic or event triggered location reports of the UE are to be cancelled", true)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def otherLocationOperationsHaveTheirUse.watch : Watch otherLocationOperationsHaveTheirUse where read := amfDeeds "other location operations have their use"
+def unwantedLocationReportsAreCancelled.watch : Watch unwantedLocationReportsAreCancelled where read := amfDeeds "unwanted location reports are cancelled"
 
 /-- The operations of this rule. -/
 def locationRequestsHaveTheirMethodAndUriOperations : List String := ["ProvidePositioningInfo", "ProvideLocationInfo", "CancelLocation"]

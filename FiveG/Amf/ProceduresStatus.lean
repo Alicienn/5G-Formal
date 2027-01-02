@@ -43,19 +43,19 @@ def amfStatusRequestsHaveTheirMethodAndUri.watch : Watch amfStatusRequestsHaveTh
 
 /-- What each request has. -/
 def amfStatusRequestsHaveTheirContentContents : List ProcedureContent := [
-  ⟨"AMFStatusChangeSubscribe", 0, [[]], [], [], ["guamiList"], []⟩,
+  ⟨"AMFStatusChangeSubscribe", 0, [["the subscription is for certain GUAMIs of the AMF"]], [], [], ["guamiList"], []⟩,
   ⟨"AMFStatusChangeSubscribe", 0, [[]], [], [], ["amfStatusUri"], []⟩,
   ⟨"AMFStatusChangeSubscribe, to change a subscription", 0, [[]], [], [], ["amfStatusUri"], []⟩,
   ⟨"AMFStatusChangeNotify", 0, [[]], [], [], ["amfStatusInfoList", "*", "guamiList"], []⟩,
   ⟨"AMFStatusChangeNotify", 0, [[]], [], [], ["amfStatusInfoList", "*", "statusChange"], []⟩]
-/-- A new subscription has the GUAMIs in whose status the consumer is interested, and the URI for the notification. The request to change one has the new subscription data. A notification has the GUAMIs and how their status changed. -/
+/-- A new subscription has the URI for the notification and, unless it is for every GUAMI of the AMF, the GUAMIs in whose status the consumer is interested. The request to change one has the new subscription data. A notification has the GUAMIs and how their status changed. -/
 abbrev amfStatusRequestsHaveTheirContent : Rule (AmfSent "amf status requests have their content") where
   sources := [⟨"29.518", "5.2.2.5.1.2"⟩, ⟨"29.518", "5.2.2.5.1.3"⟩, ⟨"29.518", "5.2.2.5.3.1"⟩]
   strength := .must
   actors := ["NF service consumer", "AMF"]
   applies x := x.byNf && !(x.contents amfStatusRequestsHaveTheirContentContents).isEmpty
   demands x := (x.contents amfStatusRequestsHaveTheirContentContents).all x.contains
-  respected := { sent := procedureAsk "AMFStatusChangeSubscribe" "{\"amfStatusUri\":\"http://smf1.example.com/notify/7\",\"guamiList\":{\"x\":1}}" }
+  respected := { sent := procedureAsk "AMFStatusChangeSubscribe" "{\"amfStatusUri\":\"http://smf1.example.com/notify/7\",\"guamiList\":{\"x\":1}}", told := [("the subscription is for certain GUAMIs of the AMF", true)] }
   broken := { sent := procedureAsk "AMFStatusChangeNotify" }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel

@@ -24,6 +24,10 @@ def policyNullables : List (String × String) := [("FlowDirectionRm", "FlowDirec
 /-- The data types of 29.512. -/
 def policyBook : TypeBook := ⟨policySimpleTypes ++ policyTypesFromElsewhere, reportEnumerations ++ decisionEnumerations, requestTypes ++ reportTypes ++ decisionTypes ++ decisionDataTypes, policyNullables⟩
 
+/-- The data types of 29.512 as the OpenAPI file of annex A writes them, where `null` may also stand for the attributes of a type that exists to take something away: `ddNotifCtrl2` of a PCC rule, whose type `DownlinkDataNotificationControlRm` can be null. -/
+def policyBookWithRemovals : TypeBook := { policyBook with objects := policyBook.objects.map fun t => { t with attributes := t.attributes.map fun a => if a.name == "ddNotifCtrl2" then { a with form := orNull a.form } else a } }
+example : ["{\"pccRuleId\":\"r1\",\"ddNotifCtrl2\":null}", "{\"pccRuleId\":\"r1\",\"ddNotifCtrl2\":{\"notifCtrlInds\":[\"DDN_FAILURE\"],\"typesOfNotif\":null}}", "{\"pccRuleId\":\"r1\",\"ddNotifCtrl2\":7}"].map (fun s => policyBookWithRemovals.fitsType "PccRule" (readJson s)) = [true, true, false] := by decide +kernel
+
 /-! Every type that a table names is in the book or is a common type, and no name of the book stands twice. Only one name has two meanings: `AtsssCapability` is an object in 29.571 and an enumeration here; the tables of 29.512 mean their own. -/
 example : policyBook.mentioned.all (fun t => policyBook.names.contains t || typeNames.contains t) = true := by decide +kernel
 example : policyBook.names.Nodup := by decide +kernel

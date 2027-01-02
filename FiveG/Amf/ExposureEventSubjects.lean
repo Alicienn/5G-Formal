@@ -52,9 +52,9 @@ def objectsOfStatisticsInReportsSubject : Subject where
 def meaningOfFlagsAndAbsentAttributesInEventExposureSubject : Subject where
   title := "5G AMF meaning of flags and absent attributes in event exposure"
   members := [⟨flagsOfEventExposureAreWrittenWithTheirMeaning.watch⟩, ⟨flagsOfEventExposureAreReadWithTheirMeaning.watch⟩, ⟨dispersionFlagShouldBeWrittenWithItsMeaning.watch⟩,
-    ⟨dispersionFlagShouldBeReadWithItsMeaning.watch⟩, ⟨absencesInEventExposureHaveTheirMeaning.watch⟩]
+    ⟨dispersionFlagHasItsMeaning.watch⟩, ⟨absencesInEventExposureHaveTheirMeaning.watch⟩]
   scenario := SmPolicy.courseOfPolicyValue 1 flagsOfEventExposureAreWrittenWithTheirMeaning.respected ++ SmPolicy.courseOfPolicyConclusion 2 flagsOfEventExposureAreReadWithTheirMeaning.respected ++
-    SmPolicy.courseOfPolicyValue 3 dispersionFlagShouldBeWrittenWithItsMeaning.respected ++ SmPolicy.courseOfPolicyConclusion 4 dispersionFlagShouldBeReadWithItsMeaning.respected ++
+    SmPolicy.courseOfPolicyValue 3 dispersionFlagShouldBeWrittenWithItsMeaning.respected ++ SmPolicy.courseOfPolicyConclusion 4 dispersionFlagHasItsMeaning.respected ++
     SmPolicy.courseOfPolicyConclusion 5 absencesInEventExposureHaveTheirMeaning.respected
   together := Or.inr (by decide +kernel)
 
@@ -82,12 +82,12 @@ def notesOnTheUEsOfAnEventSubscriptionSubject : Subject where
 
 def notesOnTheEventsOfASubscriptionSubject : Subject where
   title := "5G AMF notes on the events of a subscription"
-  members := [⟨setOfPresenceAreasHasItsIdentities.watch⟩, ⟨trendsOfTheLocationHaveTheirFilters.watch⟩, ⟨transactionsAreWantedInOneWay.watch⟩, ⟨currentLocationIsNotAskedForAtOnce.watch⟩,
+  members := [⟨setOfPresenceAreasHasItsIdentities.watch⟩, ⟨transactionsAreWantedInOneWay.watch⟩, ⟨currentLocationIsNotAskedForAtOnce.watch⟩,
     ⟨newSubscriptionCountsItsReportsInOnePlace.watch⟩, ⟨transferredSubscriptionTellsItsNumbers.watch⟩, ⟨oneReportInTheAnswerEndsTheSubscription.watch⟩]
-  scenario := SmPolicy.courseOfPolicyValue 1 setOfPresenceAreasHasItsIdentities.respected ++ SmPolicy.courseOfPolicyValue 2 trendsOfTheLocationHaveTheirFilters.respected ++
-    SmPolicy.courseOfPolicyValue 3 transactionsAreWantedInOneWay.respected ++ SmPolicy.courseOfPolicyValue 4 currentLocationIsNotAskedForAtOnce.respected ++
-    SmPolicy.courseOfPolicyValue 5 newSubscriptionCountsItsReportsInOnePlace.respected ++ SmPolicy.courseOfPolicyValue 6 transferredSubscriptionTellsItsNumbers.respected ++
-    SmPolicy.courseOfPolicyValue 7 oneReportInTheAnswerEndsTheSubscription.respected
+  scenario := SmPolicy.courseOfPolicyValue 1 setOfPresenceAreasHasItsIdentities.respected ++
+    SmPolicy.courseOfPolicyValue 2 transactionsAreWantedInOneWay.respected ++ SmPolicy.courseOfPolicyValue 3 currentLocationIsNotAskedForAtOnce.respected ++
+    SmPolicy.courseOfPolicyValue 4 newSubscriptionCountsItsReportsInOnePlace.respected ++ SmPolicy.courseOfPolicyValue 5 transferredSubscriptionTellsItsNumbers.respected ++
+    SmPolicy.courseOfPolicyValue 6 oneReportInTheAnswerEndsTheSubscription.respected
   together := Or.inr (by decide +kernel)
 
 def notesOnEventsWithANumberOfReportsOfTheirOwnSubject : Subject where

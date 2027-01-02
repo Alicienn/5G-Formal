@@ -464,24 +464,6 @@ abbrev warningSubscriptionMayNameItsConsumer : Rule (AmfSent "warning subscripti
   broken_ok := by decide +kernel
 def warningSubscriptionMayNameItsConsumer.watch : Watch warningSubscriptionMayNameItsConsumer where read := amfMessages "warning subscription may name its consumer"
 
-/-- When the identity is not there. -/
-def singleConsumerIsNotNamedContents : List ProcedureContent := [
-  ⟨"NonUeN2InfoSubscribe", 0, [["one CBCF or PWS-IWF alone is deployed in the network"]], [(["n2InformationClass"], "PWS")], [], ["nfId"], []⟩,
-  ⟨"NonUeN2InfoSubscribe", 0, [["one CBCF or PWS-IWF alone is deployed in the network"]], [(["n2InformationClass"], "PWS-BCAL")], [], ["nfId"], []⟩,
-  ⟨"NonUeN2InfoSubscribe", 0, [["one CBCF or PWS-IWF alone is deployed in the network"]], [(["n2InformationClass"], "PWS-RF")], [], ["nfId"], []⟩]
-/-- With one CBCF or PWS-IWF in the network, such a subscription does not have this identity. -/
-abbrev singleConsumerIsNotNamed : Rule (AmfSent "single consumer is not named") where
-  sources := [⟨"29.518", "5.2.2.4.2.2"⟩]
-  strength := .must
-  actors := ["NF service consumer"]
-  applies x := x.byNf && !(x.contents singleConsumerIsNotNamedContents).isEmpty
-  demands x := (x.contents singleConsumerIsNotNamedContents).all fun r => !x.contains r
-  respected := { sent := procedureAsk "NonUeN2InfoSubscribe" "{\"n2InformationClass\":\"PWS\",\"n2NotifyCallbackUri\":\"http://smf1.example.com/notify/7\"}", told := [("one CBCF or PWS-IWF alone is deployed in the network", true)] }
-  broken := { sent := procedureAsk "NonUeN2InfoSubscribe" "{\"n2InformationClass\":\"PWS-RF\",\"nfId\":{\"x\":1}}", told := [("one CBCF or PWS-IWF alone is deployed in the network", true)] }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def singleConsumerIsNotNamed.watch : Watch singleConsumerIsNotNamed where read := amfMessages "single consumer is not named"
-
 /-- What the AMF may do. -/
 def warningSubscriptionsMayBeKeptApartCases : List CommonDuty := [
   ⟨"stores the NF instance identity in the subscription", [["the subscription to N2 information about warnings has the identity of its consumer"]]⟩,

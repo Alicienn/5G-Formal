@@ -183,7 +183,7 @@ abbrev decisionObjectsHaveTheirAttributes : Rule (CommonValue "decision objects 
   strength := .must
   actors := ["PCF"]
   applies x := x.isOf decisionTypes && !(x.value matches .null)
-  demands x := policyBook.fitsType x.type x.value
+  demands x := policyBookWithRemovals.fitsType x.type x.value
   respected := { type := "PccRule", value := readJson "{\"pccRuleId\":\"r1\",\"refQosData\":[\"q1\"],\"refCondData\":null}" }
   broken := { type := "PccRule", value := readJson "{\"pccRuleId\":\"r1\",\"refQosData\":[\"q1\",\"q2\"]}" }
   respected_ok := by decide +kernel

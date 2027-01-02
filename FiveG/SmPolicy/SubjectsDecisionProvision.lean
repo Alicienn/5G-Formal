@@ -50,11 +50,11 @@ def decisionProvisionSubject6 : Subject where
 
 def decisionProvisionSubject7 : Subject where
   title := "5G session policies: the content of decisions: gates, authorized QoS and usage monitoring of a PCC rule, part 1"
-  members := [⟨flowStatusDescribesTheGates.watch⟩, ⟨gatesRuleThePackets.watch⟩, ⟨qosOfARuleReachesEachSide.watch⟩, ⟨qosMayBeGivenPerRule.watch⟩, ⟨qosOfARuleIsInQosData.watch⟩,
+  members := [⟨flowStatusDescribesTheGates.watch⟩, ⟨gatesRuleThePackets.watch⟩, ⟨qosOfARuleReachesEachSide.watch⟩, ⟨qosMayBeGivenPerRule.watch⟩,
     ⟨usageMayBeMonitoredPerRule.watch⟩, ⟨monitoredRuleRefersToItsInstance.watch⟩]
   scenario := courseOfPolicyValue 1 flowStatusDescribesTheGates.respected ++ courseOfPolicyDeed 2 gatesRuleThePackets.respected ++ courseOfPolicyDeed 3 qosOfARuleReachesEachSide.respected ++
-    courseOfPolicyDeed 4 qosMayBeGivenPerRule.respected ++ courseOfPolicyValue 5 qosOfARuleIsInQosData.respected ++ courseOfPolicyDeed 6 usageMayBeMonitoredPerRule.respected ++
-    courseOfPolicyValue 7 monitoredRuleRefersToItsInstance.respected
+    courseOfPolicyDeed 4 qosMayBeGivenPerRule.respected ++ courseOfPolicyDeed 5 usageMayBeMonitoredPerRule.respected ++
+    courseOfPolicyValue 6 monitoredRuleRefersToItsInstance.respected
   together := Or.inr (by decide +kernel)
 
 def decisionProvisionSubject8 : Subject where

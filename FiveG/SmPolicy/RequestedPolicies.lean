@@ -177,19 +177,19 @@ abbrev markingSaysItsDirection : Rule (CommonValue "marking says its direction")
   broken_ok := by decide +kernel
 def markingSaysItsDirection.watch : Watch markingSaysItsDirection where read := valuesInMessages policyBook "marking says its direction"
 
-/-- What the SMF or the UPF should do, and when. -/
+/-- What the new access network or the new PSA UPF should do, and when. -/
 def congestionExposureIsKeptTable : List CommonDuty := [
   ⟨"keeps the current method of congestion exposure", [[(feature "L4S"), "the PSA UPF or the access network changed", "the current method of congestion exposure is available"]]⟩]
 
-/-- When the PSA UPF or the access network changes, the new ones should keep the method of exposing congestion that was in use. The SMF has them keep it. (`congestionExposureIsKeptTable`) -/
+/-- When the PSA UPF or the access network changes, the new ones should keep the method of exposing congestion that was in use, if they have it. (`congestionExposureIsKeptTable`) -/
 abbrev congestionExposureIsKept : Rule (PolicyDeed "congestion exposure is kept") where
   sources := [⟨"29.512", "4.2.6.2.21"⟩]
   strength := .should
-  actors := ["SMF", "UPF"]
-  applies x := x.isNf ["SMF", "UPF"] && x.isCalled congestionExposureIsKeptTable
+  actors := ["NG-RAN", "UPF"]
+  applies x := x.isNf ["NG-RAN", "UPF"] && x.isCalled congestionExposureIsKeptTable
   demands x := x.done
-  respected := { nfType := "SMF", deed := "keeps the current method of congestion exposure", told := [(feature "L4S", true), ("the PSA UPF or the access network changed", true), ("the current method of congestion exposure is available", true)], done := true }
-  broken := { nfType := "SMF", deed := "keeps the current method of congestion exposure", told := [(feature "L4S", true), ("the PSA UPF or the access network changed", true), ("the current method of congestion exposure is available", true)], done := false }
+  respected := { nfType := "UPF", deed := "keeps the current method of congestion exposure", told := [(feature "L4S", true), ("the PSA UPF or the access network changed", true), ("the current method of congestion exposure is available", true)], done := true }
+  broken := { nfType := "UPF", deed := "keeps the current method of congestion exposure", told := [(feature "L4S", true), ("the PSA UPF or the access network changed", true), ("the current method of congestion exposure is available", true)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def congestionExposureIsKept.watch : Watch congestionExposureIsKept where read := policyDeeds "congestion exposure is kept"

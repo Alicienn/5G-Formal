@@ -112,7 +112,7 @@ abbrev policyRequestsHaveNoQuery : Rule (PolicySent "policy requests have no que
 def policyRequestsHaveNoQuery.watch : Watch policyRequestsHaveNoQuery where read := policyMessages "policy requests have no query"
 
 /-- The body is one of the data types that the table of its operation has for it (`policyBodies`). -/
-def hasItsBody {a : String} (x : PolicySent a) : Bool := match x.op with | some o => (Json.read x.sent.body).any fun j => (formsOfBody o x.status).any fun f => policyBook.fitsIn 24 f j | none => false
+def hasItsBody {a : String} (x : PolicySent a) : Bool := match x.op with | some o => (Json.read x.sent.body).any fun j => (formsOfBody o x.status).any fun f => policyBookWithRemovals.fitsIn 24 f j | none => false
 /-- The body has to be there: in the requests to create and to update a policy, in both notifications, in the answers that bring a policy, in an answer 200 to an update of the policies, and in the answer 400 to it. -/
 def needsBody {a : String} (x : PolicySent a) : Bool := x.op.any fun o => !(formsOfBody o x.status).isEmpty && !(o == .delete)
 

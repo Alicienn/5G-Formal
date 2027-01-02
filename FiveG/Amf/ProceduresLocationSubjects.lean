@@ -5,12 +5,12 @@ namespace FiveG.Amf
 
 def positioningSubject : Subject where
   title := "5G AMF procedures: location of a UE"
-  members := [⟨locationIsAskedForInItsProcedures.watch⟩, ⟨otherLocationOperationsHaveTheirUse.watch⟩, ⟨locationRequestsHaveTheirMethodAndUri.watch⟩, ⟨lmfIsAskedForTheLocation.watch⟩,
+  members := [⟨locationIsAskedForInItsProcedures.watch⟩, ⟨unwantedLocationReportsAreCancelled.watch⟩, ⟨locationRequestsHaveTheirMethodAndUri.watch⟩, ⟨lmfIsAskedForTheLocation.watch⟩,
     ⟨locationRequestMayHaveItsOptions.watch⟩, ⟨wantedLocationEventsHaveTheirUri.watch⟩, ⟨severalLocationsMayBeAskedFor.watch⟩, ⟨singleLocationHasNoIntermediateOnes.watch⟩,
     ⟨locationSuccessHasItsCode.watch⟩, ⟨deferredLocationHasNoContent.watch⟩, ⟨locationAnswerMayHaveItsResults.watch⟩, ⟨locationAnswerNamesWhatFollows.watch⟩,
     ⟨directReportIsNotToldInVain.watch⟩, ⟨missingLmfShouldBeTold.watch⟩, ⟨missingLmfIsNotToldOtherwise.watch⟩, ⟨failedLocationRequestHasAListedCode.watch⟩,
     ⟨failedLocationRequestIsExplained.watch⟩]
-  scenario := courseOfAmfDeed 1 locationIsAskedForInItsProcedures.respected ++ courseOfAmfDeed 2 otherLocationOperationsHaveTheirUse.respected ++
+  scenario := courseOfAmfDeed 1 locationIsAskedForInItsProcedures.respected ++ courseOfAmfDeed 2 unwantedLocationReportsAreCancelled.respected ++
     courseOfAmfMessage 3 locationRequestsHaveTheirMethodAndUri.respected ++ courseOfAmfDeed 4 lmfIsAskedForTheLocation.respected ++ courseOfAmfMessage 5 locationRequestMayHaveItsOptions.respected ++
     courseOfAmfMessage 6 wantedLocationEventsHaveTheirUri.respected ++ courseOfAmfMessage 7 severalLocationsMayBeAskedFor.respected ++
     courseOfAmfMessage 8 singleLocationHasNoIntermediateOnes.respected ++ courseOfAmfMessage 9 locationSuccessHasItsCode.respected ++ courseOfAmfMessage 10 deferredLocationHasNoContent.respected ++

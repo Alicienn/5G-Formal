@@ -7696,5 +7696,615 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "5.7.3a.1": {
+  "text": "2b0fb9fa78d164f4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failEutraStarts": {
+    "digest": "ada17445143ea53867dd",
+    "match": true,
+    "observable": true,
+    "why": "The procedure reports an SCG failure of 36.331 5.6.13.2, and the joint rule starts it exactly when neither MCG nor SCG transmission is suspended."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3a.2": {
+  "text": "3cdf8d1f504fee03",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failEutraStarts": {
+    "digest": "ada17445143ea53867dd",
+    "match": true,
+    "observable": true,
+    "why": "Initiation upon the 36.331 SCG failure when neither NR MCG nor EUTRA SCG transmission is suspended, as the clause says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3a.3": {
+  "text": "9f61bce753c79e18",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failEutraContent": {
+    "digest": "7dbc139a996aaaca36c0",
+    "match": true,
+    "observable": true,
+    "why": "failureType and measResultSCG-FailureMRDC present, MRDC list ordered by RSRP, then RSRQ, then SINR with available fields, and locationInfo when available."
+   },
+   "FiveG.NrRrc.failEutraStarts": {
+    "digest": "ada17445143ea53867dd",
+    "match": true,
+    "observable": true,
+    "why": "Same initiation rule, with the submission of SCGFailureInformationEUTRA that this clause requires as part of the deed."
+   }
+  },
+  "missing": [
+   "The value of failureType must indicate the SCG failure as set by 36.331 5.6.13.4; the accepted item checks only that it is present."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.1": {
+  "text": "26199d6680ff4fa6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failStartsMcg": {
+    "digest": "dfb3b1ccfaf93df14333",
+    "match": true,
+    "observable": true,
+    "why": "Fast MCG recovery only upon MCG RLF in RRC_CONNECTED with AS security, SRB2 and a DRB/MRB (or IAB), T316 configured and not running, and transmissions not suspended."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.2": {
+  "text": "5f5063d54f25ec96",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failMcgFirst": {
+    "digest": "8d2eb6a51ac3a645b8c3",
+    "match": true,
+    "observable": true,
+    "why": "Stops T310/T312 if running, suspends MCG transmission, resets MCG MAC, stops CHO/CPC/LTM evaluation, then starts T316 and submits the message, as 5.7.3b.2 lists."
+   },
+   "FiveG.NrRrc.failStartsMcg": {
+    "digest": "dfb3b1ccfaf93df14333",
+    "match": true,
+    "observable": true,
+    "why": "All initiation conditions of 5.7.3b.2 (split SRB1 or SRB3, no suspension, SCG not deactivated, t316 configured, MCG RLF while T316 not running) joined by conjunction."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.3": {
+  "text": "3906f0ffa163660a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failMcgType": {
+    "digest": "7fc704265193decaf74b",
+    "match": true,
+    "observable": true,
+    "why": "failureType set to t310-Expiry, t312-Expiry, beamFailureRecoveryFailure, randomAccessProblem, rlc-MaxNumRetx, lbt-Failure or bh-RLF according to the cause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.4": {
+  "text": "13472e90af079752",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failMcgContent": {
+    "digest": "879e5f2790383108ee89",
+    "match": true,
+    "observable": true,
+    "why": "measResultFreqList per MeasObjectNR with ssbFrequency/refFreqCSI-RS, serving cell and ordered neighbours, EUTRA and UTRA-FDD lists in order, measResultSCG in NR-DC and measResultSCG-EUTRA in NE-DC."
+   },
+   "FiveG.NrRrc.failMcgEmbedded": {
+    "digest": "6940a36ac0844eff7673",
+    "match": true,
+    "observable": true,
+    "why": "When SRB3 is used, the MCGFailureInformation goes embedded in ULInformationTransferMRDC."
+   },
+   "FiveG.NrRrc.failMcgFirst": {
+    "digest": "8d2eb6a51ac3a645b8c3",
+    "match": true,
+    "observable": true,
+    "why": "The ordered actions of initiation and transmission, including the primaryPath change, starting T316 and submission via SRB1 or embedded via SRB3."
+   },
+   "FiveG.NrRrc.failMcgType": {
+    "digest": "7fc704265193decaf74b",
+    "match": true,
+    "observable": true,
+    "why": "failureType set according to 5.7.3b.3, as this clause requires."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.5": {
+  "text": "eba0681d2c1b53ee",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failT316Expires": {
+    "digest": "d5bdca618561267d7da3",
+    "match": true,
+    "observable": true,
+    "why": "On T316 expiry: pSCellId and mcg-RecoveryFailureCause t316-Expiry if RLF-Report for fast MCG recovery is supported, then re-establishment per 5.3.7."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3c.1": {
+  "text": "b40391cfc8ea4553",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failStartsPath": {
+    "digest": "188480a733c4b5d712f2",
+    "match": true,
+    "observable": true,
+    "why": "The MP remote UE reports an indirect path failure exactly under the initiation conditions of 5.7.3c.2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3c.2": {
+  "text": "dc4d8d4fd98981b4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failPathActs": {
+    "digest": "3554a57190d425b9d87a",
+    "match": true,
+    "observable": true,
+    "why": "Resets the sidelink MAC and stops T421 if running only for SL failures, suspends indirect path transmission and sends the message."
+   },
+   "FiveG.NrRrc.failStartsPath": {
+    "digest": "188480a733c4b5d712f2",
+    "match": true,
+    "observable": true,
+    "why": "SL or N3C indirect path failure triggers, with MP configured and neither MCG nor indirect path transmission suspended."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3c.3": {
+  "text": "a1c22df725230f88",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failPathContent": {
+    "digest": "e09beac21943ade607d2",
+    "match": true,
+    "observable": true,
+    "why": "failureTypeIndirectPath per cause, sl-MeasResultServingRelay and candidate relay entries for SL failures, n3c-RelayUE-InfoList if available for N3C failures."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3c.4": {
+  "text": "b76e815fc52bc11f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failPathActs": {
+    "digest": "3554a57190d425b9d87a",
+    "match": true,
+    "observable": true,
+    "why": "The transmission actions, including submission of IndirectPathFailureInformation to lower layers."
+   },
+   "FiveG.NrRrc.failPathContent": {
+    "digest": "e09beac21943ade607d2",
+    "match": true,
+    "observable": true,
+    "why": "Contents as 5.7.3c.4 sets them: failure type, serving relay and candidate relay results for SL, n3c relay info for N3C."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.1": {
+  "text": "20c4ec956b2ccbee",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistOnlyAsked": {
+    "digest": "2b3142c1bfa9524ba683",
+    "match": true,
+    "observable": true,
+    "why": "Each field the message carries belongs to a kind of assistance information the UE was triggered to provide."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.2": {
+  "text": "829d0c4d9be269d9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistIdcSteps": {
+    "digest": "2784c7b9b80fed979abb",
+    "match": true,
+    "observable": true,
+    "why": "For idc-Assistance, idc-FDM-Assistance and idc-TDM-Assistance: first problem since configured on the candidate lists, else a change, triggers transmission."
+   },
+   "FiveG.NrRrc.assistMayBegin": {
+    "digest": "cab736e79f4b9fd5bced",
+    "match": true,
+    "observable": true,
+    "why": "The kinds the clause says the UE may initiate are allowed on their stated occasions, with configuration where the text requires it."
+   },
+   "FiveG.NrRrc.assistMusimSteps": {
+    "digest": "73120d81dea5e0bd9f02",
+    "match": true,
+    "observable": true,
+    "why": "MUSIM leave, gap (with or without priority, T346h), cell restriction (T348), band/CC restriction (T346n), need-for-gaps and no-restriction triggers, with NOTE 3's exemption."
+   },
+   "FiveG.NrRrc.assistMustBegin": {
+    "digest": "31ae573b85c787436ee5",
+    "match": true,
+    "observable": true,
+    "why": "The kinds the clause ties to shall or initiates (RLM, BFD, propagation delay, UL traffic, closest locations, applicability lost, logging, nonSDT, N3C, gap cancellation ratio) must be initiated on their occasions."
+   },
+   "FiveG.NrRrc.assistNotUnconfigured": {
+    "digest": "4aa34c51e10dc16aab83",
+    "match": true,
+    "observable": true,
+    "why": "The UE does not initiate the procedure for a kind whose configuration it lacks, which the clause excludes by allowing it only if configured."
+   },
+   "FiveG.NrRrc.assistOtherSteps": {
+    "digest": "c1376bdd8aad8106e8fc",
+    "match": true,
+    "observable": true,
+    "why": "Sidelink CG, SL-PRS, flight path, UL traffic, N3C relay, applicability, logging and closest-location triggers, leaving flight path to the UE when no threshold is configured (NOTE 4)."
+   },
+   "FiveG.NrRrc.assistPowerSteps": {
+    "digest": "1c448ea96ed5cd8d37ea",
+    "match": true,
+    "observable": true,
+    "why": "For DRX, maxBW, maxCC, MIMO layers, scheduling offset and LP-WUS offset: first preference not yet sent, or change with the prohibit timer stopped, starts the timer and initiates transmission."
+   },
+   "FiveG.NrRrc.assistPreferenceSteps": {
+    "digest": "2f0ec38db45adbdbde82",
+    "match": true,
+    "observable": true,
+    "why": "Delay budget (T342), overheating (T345), release (T346f), reference time, FR2 UL gap, SCG deactivation (T346i), multi-Rx (T346m), fbs (T346q), gap ratio (T346o) and data collection triggers match."
+   },
+   "FiveG.NrRrc.assistPrioritiesTold": {
+    "digest": "b34555b6bc02c46fe7ab",
+    "match": true,
+    "observable": true,
+    "why": "musim-GapPriorityPreferenceList and musim-GapKeepPreference only when configured for gap priority, as the two branches of the MUSIM gap steps say."
+   },
+   "FiveG.NrRrc.assistStateSteps": {
+    "digest": "606f454141263ba71ba9",
+    "match": true,
+    "observable": true,
+    "why": "RLM/BFD relaxation (not stopped, first or change with T346j/T346k stopped), nonSDT indication, uplink data, RRM fulfilment and propagation delay difference are triggered as the clause says."
+   },
+   "FiveG.NrRrc.assistSubmits": {
+    "digest": "a65a122cd28b1d0864ca",
+    "match": true,
+    "observable": true,
+    "why": "UEAssistanceInformation is submitted only when the procedure was initiated to provide some kind of information."
+   },
+   "FiveG.NrRrc.assistUplinkBegins": {
+    "digest": "93273f1f8609783d3dd6",
+    "match": true,
+    "observable": true,
+    "why": "A UE with uplink data for a DRB without MCG RLC bearer while the SCG is deactivated shall initiate the procedure."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.3": {
+  "text": "3df697a7e61816be",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistApplicabilityTold": {
+    "digest": "f0c6959d9fdbe915481d",
+    "match": true,
+    "observable": true,
+    "why": "applicabilityReportList with entries per serving cell and configuration whose applicability changed, for 5.7.4.2 triggers."
+   },
+   "FiveG.NrRrc.assistBandLimitsTold": {
+    "digest": "27f43426dcab376b8d2a",
+    "match": true,
+    "observable": true,
+    "why": "musim-AffectedBandsList and musim-AvoidedBandsList with band entry indexes, and musim-CapabilityRestricted per affected band."
+   },
+   "FiveG.NrRrc.assistBandwidthTold": {
+    "digest": "af10452290af938bbcf0",
+    "match": true,
+    "observable": true,
+    "why": "maxBW-Preference (and FR2-2) with reducedMaxBW groups only when preferred."
+   },
+   "FiveG.NrRrc.assistBfdTold": {
+    "digest": "7a404a3ca948493581a8",
+    "match": true,
+    "observable": true,
+    "why": "One bit per serving cell at position servCellIndex+1, '1' when BFD is relaxed on it and '0' otherwise."
+   },
+   "FiveG.NrRrc.assistCarriersTold": {
+    "digest": "a5045535d5d22cf98001",
+    "match": true,
+    "observable": true,
+    "why": "maxCC-Preference included, with reducedMaxCCs and reducedCCsDL/UL only when the UE has a preference."
+   },
+   "FiveG.NrRrc.assistCellLimitsTold": {
+    "digest": "10680fd332240d8add85",
+    "match": true,
+    "observable": true,
+    "why": "musim-CellToRelease without PCell, scg-ReleasePreference, musim-CellToAffectList with the limits per cell, and musim-MaxCC values."
+   },
+   "FiveG.NrRrc.assistChoiceTold": {
+    "digest": "a05ba9065968448f580d",
+    "match": true,
+    "observable": true,
+    "why": "referenceTimeInfoPreference, scg-DeactivationPreference, rrm-MeasRelaxationFulfilment, multiRx-PreferenceFR2 and fbs-Preference set to the value matching the UE's state."
+   },
+   "FiveG.NrRrc.assistCollectionTold": {
+    "digest": "457f095d2d936ab673bd",
+    "match": true,
+    "observable": true,
+    "why": "dataCollectionRequest without stored candidates, preferred candidate lists per cell otherwise, and stop lists when no longer preferring collection."
+   },
+   "FiveG.NrRrc.assistCombosTold": {
+    "digest": "cabe0133019ff5bd7306",
+    "match": true,
+    "observable": true,
+    "why": "victimSystemType for each listed combination, combinations only among affected candidates, mandatory for UL CA with wlan or bluetooth."
+   },
+   "FiveG.NrRrc.assistDelayTold": {
+    "digest": "dad6aac6cc0324585831",
+    "match": true,
+    "observable": true,
+    "why": "delayBudgetReport set to type1 with the desired value."
+   },
+   "FiveG.NrRrc.assistDelaysTold": {
+    "digest": "36c9ca0d148bd30dc739",
+    "match": true,
+    "observable": true,
+    "why": "propagationDelayDifference included for each neighbour cell of neighCellInfoList."
+   },
+   "FiveG.NrRrc.assistDrxTold": {
+    "digest": "afcc4c8b707c2c322f07",
+    "match": true,
+    "observable": true,
+    "why": "drx-Preference included with the preferred DRX parameters, none without preference."
+   },
+   "FiveG.NrRrc.assistFlowTimers": {
+    "digest": "a6d6ee21643cf1b6fe45",
+    "match": true,
+    "observable": true,
+    "why": "T346l is stopped per flow only for 5.3.5.3 triggers and started for each reported flow whose timer is not running."
+   },
+   "FiveG.NrRrc.assistFreqsTold": {
+    "digest": "b31a29b6ccdc3c5187cd",
+    "match": true,
+    "observable": true,
+    "why": "affectedCarrierFreqList with one entry per affected candidate frequency, each with interferenceDirection."
+   },
+   "FiveG.NrRrc.assistGapNeedsTold": {
+    "digest": "4ae3811f19c3ab44e9ad",
+    "match": true,
+    "observable": true,
+    "why": "intraFreq-needForGap per serving cell and interFreq-needForGap per band filtered by requestedTargetBandFilterNR, not when NR-DC or NE-DC is configured."
+   },
+   "FiveG.NrRrc.assistGapsTold": {
+    "digest": "ea8ffa6e9d0a411125df",
+    "match": true,
+    "observable": true,
+    "why": "Periodic gaps with length and repetition/offset, at most one aperiodic gap with optional starting SFN, list of at most 4."
+   },
+   "FiveG.NrRrc.assistHeatTold": {
+    "digest": "0befec9f33760fce2093",
+    "match": true,
+    "observable": true,
+    "why": "overheatingAssistance with the reduced groups while overheating, none of them once the overheating is over."
+   },
+   "FiveG.NrRrc.assistLayersTold": {
+    "digest": "e7f8947524b5198c6020",
+    "match": true,
+    "observable": true,
+    "why": "maxMIMO-LayerPreference (and FR2-2) with the reduced layer groups only when preferred."
+   },
+   "FiveG.NrRrc.assistLeaveTold": {
+    "digest": "19e01db5c0497b5a4874",
+    "match": true,
+    "observable": true,
+    "why": "musim-PreferredRRC-State set to the preferred state when the UE wants to leave RRC_CONNECTED."
+   },
+   "FiveG.NrRrc.assistLocationsTold": {
+    "digest": "cd8bf9d48ac60feac261",
+    "match": true,
+    "observable": true,
+    "why": "assisted-SSB-MTC-MG-Report marks with '1' the closest reference locations, as the 7-bit string of the ASN.1."
+   },
+   "FiveG.NrRrc.assistLoggingTold": {
+    "digest": "51104003375e33d996f7",
+    "match": true,
+    "observable": true,
+    "why": "lowPowerState true on low power, memoryStatus full or aboveThreshold as the clause says."
+   },
+   "FiveG.NrRrc.assistOffsetTold": {
+    "digest": "d7efd909b70585babe88",
+    "match": true,
+    "observable": true,
+    "why": "minSchedulingOffsetPreference and minSchedulingOffsetPreferenceExt with the preferred K0/K2 values per SCS, omitted when there is no preference."
+   },
+   "FiveG.NrRrc.assistOnlyAsked": {
+    "digest": "2b3142c1bfa9524ba683",
+    "match": true,
+    "observable": true,
+    "why": "Each field the message carries belongs to a kind of assistance information the UE was triggered to provide."
+   },
+   "FiveG.NrRrc.assistPresenceTold": {
+    "digest": "2f4022650e7437687ff8",
+    "match": true,
+    "observable": true,
+    "why": "uplinkData and flightPathInfoAvailable are included when the transmission was initiated for them."
+   },
+   "FiveG.NrRrc.assistPrioritiesTold": {
+    "digest": "b34555b6bc02c46fe7ab",
+    "match": true,
+    "observable": true,
+    "why": "musim-GapPriorityPreferenceList for the periodic gaps only with a priority preference, musim-GapKeepPreference when keeping colliding gaps is preferred."
+   },
+   "FiveG.NrRrc.assistRangesTold": {
+    "digest": "c607bbd61e1ad9ce1cac",
+    "match": true,
+    "observable": true,
+    "why": "affectedCarrierFreqRangeList and affectedCarrierFreqRangeCombList with centerFreq, affectedBandwidth, interferenceDirection and optional victimSystemType for affected ranges overlapping candidates."
+   },
+   "FiveG.NrRrc.assistRatioTold": {
+    "digest": "a60bc887753988242f3b",
+    "match": true,
+    "observable": true,
+    "why": "perUE, fr1 and fr2 set only when the corresponding gaps are configured and a preference exists, and per-measGapId ratios when gapToAddModList is configured."
+   },
+   "FiveG.NrRrc.assistRelaysTold": {
+    "digest": "cc80751d2c6fec86314d",
+    "match": true,
+    "observable": true,
+    "why": "n3c-RelayUE-InfoList included with the available relay UE information."
+   },
+   "FiveG.NrRrc.assistReleaseTold": {
+    "digest": "25e460e78b0ac8a2e9b9",
+    "match": true,
+    "observable": true,
+    "why": "releasePreference included with preferredRRC-State set to the desired state."
+   },
+   "FiveG.NrRrc.assistRlmTold": {
+    "digest": "33042660b9fd732581b8",
+    "match": true,
+    "observable": true,
+    "why": "rlm-MeasRelaxationState true when the UE relaxes RLM on the cell group, false otherwise."
+   },
+   "FiveG.NrRrc.assistSdtTold": {
+    "digest": "e566eabef144c41e2bef",
+    "match": true,
+    "observable": true,
+    "why": "nonSDT-DataIndication included, with resumeCause from upper layers if provided."
+   },
+   "FiveG.NrRrc.assistSidelinkTold": {
+    "digest": "84e1c6750d211cfb59ce",
+    "match": true,
+    "observable": true,
+    "why": "sl-UE-AssistanceInformationNR and sl-PRS-UE-AssistanceInformationNR included when configured."
+   },
+   "FiveG.NrRrc.assistSubmits": {
+    "digest": "a65a122cd28b1d0864ca",
+    "match": true,
+    "observable": true,
+    "why": "UEAssistanceInformation is submitted only when the procedure was initiated to provide some kind of information."
+   },
+   "FiveG.NrRrc.assistTakesWay": {
+    "digest": "0e84c620b34245503ebc",
+    "match": true,
+    "observable": true,
+    "why": "Submission via ULInformationTransferIRAT, SRB1, SRB3 or ULInformationTransferMRDC following the ordered conditions at the end of the clause."
+   },
+   "FiveG.NrRrc.assistTdmTold": {
+    "digest": "9a9fde7dcea592a4b392",
+    "match": true,
+    "observable": true,
+    "why": "idc-TDM-Assistance included only with an IDC problem, an affected list included and the TDM configuration set, carrying the UE's TDM pattern."
+   },
+   "FiveG.NrRrc.assistTrafficTold": {
+    "digest": "15587af8e070598bdf4d",
+    "match": true,
+    "observable": true,
+    "why": "pdu-SessionID per session, qfi per flow with T346l not running, and jitter, arrival time, periodicity, PDU set and PSI fields only when new or changed."
+   },
+   "FiveG.NrRrc.assistUlGapTold": {
+    "digest": "f185725476327d76e4ff",
+    "match": true,
+    "observable": true,
+    "why": "ul-GapFR2-PatternPreference set to the preferred pattern, absent without preference."
+   },
+   "FiveG.NrRrc.assistWakeUpTold": {
+    "digest": "6be44480a83c3fe6c674",
+    "match": true,
+    "observable": true,
+    "why": "lpwus-OffsetPreference included with timeOffset when the UE has a preference."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.3a": {
+  "text": "82ca7021d8f48661",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistScgHeatTold": {
+    "digest": "7892a1680e3b2091bf98",
+    "match": true,
+    "observable": true,
+    "why": "SCG OverheatingAssistance groups included with DL and UL values exactly when preferred (field names as in the ASN.1)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.4": {
+  "text": "98e5a9832818b201",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistCriterion": {
+    "digest": "81dd4c739f1ac08c213a",
+    "match": true,
+    "observable": false,
+    "why": "The criterion is met exactly when SS-RSRPRef minus SS-RSRP is below SSearchDeltaP-StationaryConnected."
+   },
+   "FiveG.NrRrc.assistReference": {
+    "digest": "ca29fb81baabc8bcac23",
+    "match": true,
+    "observable": false,
+    "why": "The reference is reset after the reconfiguration, RACH, RACH-less or LTM occasions, when SS-RSRP exceeds it, or after TSearchDeltaP without the criterion."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
  }
 }

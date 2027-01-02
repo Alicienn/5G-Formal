@@ -758,30 +758,34 @@
  "B.2.2.2": {
   "text": "8b303088bc8c1a46",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.NrPdcp.frOnlyWhenCompressed": {
     "digest": "94e63d7e8819cbec6b88",
     "match": true,
     "observable": true,
-    "why": "Same as item 102: FR does not count in an FU=0 packet."
+    "why": "FR is used only when FU is 1 (B.1), so an uncompressed packet does not make the decompressor reset its buffer."
    },
    "FiveG.NrPdcp.udcSaysNoReset": {
     "digest": "27fc34dcf935c5dfc0c9",
     "match": true,
     "observable": true,
-    "why": "FR=0: the buffer was not reset."
+    "why": "FR = 0 means the buffer was not reset."
    },
    "FiveG.NrPdcp.udcSaysReset": {
     "digest": "7c1c23ce2a077161bbb0",
     "match": true,
     "observable": true,
-    "why": "FR=1: first compressed packet after a buffer reset."
+    "why": "FR = 1 means the buffer has been reset."
+   },
+   "FiveG.NrPdcp.udcSaysResetOfReestablishment": {
+    "digest": "b1f8f61aa59a78786446",
+    "match": true,
+    "observable": true,
+    "why": "After the buffer is reset at re-establishment, the first compressed packet carries FR = 1."
    }
   },
-  "missing": [
-   "FR=1 marks the first compressed packet after any buffer reset, but after the reset at PDCP re-establishment (reset = none) no item requires FR=1 on the first compressed packet or FR=0 on later ones."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1286,304 +1290,306 @@
  "5.1.2": {
   "text": "0e83fcf3cd292973",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.NrPdcp.associatesTxNext": {
     "digest": "9ea28e2f940ea43675fa",
     "match": true,
     "observable": true,
-    "why": "The COUNT associated with an SDU is TX_NEXT at the time, within the range left by discarded SDUs."
+    "why": "SDUs considered as received from upper layers are associated with COUNT values taken from TX_NEXT."
    },
    "FiveG.NrPdcp.bufferFilledWithZeros": {
     "digest": "273dc6192636882fc1b4",
     "match": true,
     "observable": true,
-    "why": "The UDC buffer is reset to all zeros when no dictionary is used."
+    "why": "Without a dictionary, the buffer is reset to all zeros of the configured size."
    },
    "FiveG.NrPdcp.bufferPrefilled": {
     "digest": "e6fe67a848ed66fad5a6",
     "match": true,
     "observable": true,
-    "why": "The UDC buffer is prefilled with the dictionary when one is configured."
+    "why": "The buffer is first zeroed and then prefilled with the configured dictionary, as 5.1.2 and 5.14.2 require."
    },
    "FiveG.NrPdcp.cipheringApplied": {
     "digest": "3107a4a6e8d0ea00604e",
     "match": true,
     "observable": true,
-    "why": "Ciphering uses the new key when active."
+    "why": "Ciphering with the algorithm and key provided at re-establishment is applied wherever ciphering is active and applicable."
    },
    "FiveG.NrPdcp.compressorStartsInIr": {
     "digest": "fcc40976db5f97d167aa",
     "match": true,
     "observable": true,
-    "why": "The uplink ROHC restarts in IR state in U-mode."
+    "why": "After the reset, the ROHC compressor starts in the IR state in U-mode."
    },
    "FiveG.NrPdcp.confirmedIsNotSentAgain": {
     "digest": "7b20ae5a0971349ee332",
     "match": true,
     "observable": true,
-    "why": "An SDU confirmed as delivered is not retransmitted."
+    "why": "SDUs discarded because their delivery was confirmed below the first unconfirmed one are not retransmitted."
    },
    "FiveG.NrPdcp.decompressesStoredEhc": {
     "digest": "71f59846fdba1dc5ef73",
     "match": true,
     "observable": true,
-    "why": "For AM DRBs and AM MRBs stored SDUs are EHC-decompressed if drb-ContinueEHC-DL is not configured."
+    "why": "For AM DRBs and AM MRBs on Uu, the text requires EHC decompression of all stored SDUs when drb-ContinueEHC-DL is not configured."
    },
    "FiveG.NrPdcp.decompressesStoredRohc": {
     "digest": "c71ede2b9eb988286487",
     "match": true,
     "observable": true,
-    "why": "For AM DRBs and AM MRBs on Uu, stored SDUs are ROHC-decompressed if drb-ContinueROHC is not configured."
+    "why": "For AM DRBs and AM MRBs on Uu, the text requires ROHC decompression of all stored SDUs when drb-ContinueROHC is not configured."
    },
    "FiveG.NrPdcp.decompressesStoredSidelink": {
     "digest": "38a6af1068cb0b695504",
     "match": true,
     "observable": true,
-    "why": "For AM DRBs on PC5 all stored IP SDUs are ROHC-decompressed."
+    "why": "For AM DRBs on PC5, stored IP SDUs are decompressed with ROHC, with no condition on continuation."
    },
    "FiveG.NrPdcp.decompressorStartsInNc": {
     "digest": "cc848710bf9a07cde692",
     "match": true,
     "observable": true,
-    "why": "The downlink ROHC restarts in NC state in U-mode."
+    "why": "After the reset, the ROHC decompressor starts in the NC state in U-mode, for DRBs and MRBs."
    },
    "FiveG.NrPdcp.ehcCompresses": {
     "digest": "381fad97a2073a5740d7",
     "match": true,
     "observable": true,
-    "why": "EHC compression is performed on resubmitted SDUs."
+    "why": "SDUs transmitted or retransmitted go through EHC when EHC is configured, as 5.12.4 specifies."
    },
    "FiveG.NrPdcp.integrityApplied": {
     "digest": "ea3c193dc4bc0165b541",
     "match": true,
     "observable": true,
-    "why": "Integrity protection uses the new key when active."
+    "why": "Integrity protection with the algorithm and key provided is applied wherever it is active and applicable."
    },
    "FiveG.NrPdcp.newPduHasNextSn": {
     "digest": "d9d684cc0b74f7d50c68",
     "match": true,
     "observable": true,
-    "why": "The SN of a new PDU is TX_NEXT modulo the SN space (5.2.1)."
+    "why": "An SDU considered as received from upper layers is associated with TX_NEXT, and its SN is that COUNT modulo 2^SN size; the range only allows for discarded SDUs still waiting."
    },
    "FiveG.NrPdcp.otherwiseKeepsStored": {
     "digest": "760f694f4ad10ea3fc2e",
     "match": true,
     "observable": true,
-    "why": "Stored SDUs are delivered only in the listed cases (UM bearers with t-Reordering running, and the release/suspend cases)."
+    "why": "Stored SDUs are delivered only for UM bearers with t-Reordering running; in every other case the reset delivers nothing."
    },
    "FiveG.NrPdcp.reestablishContinuesEhcReceive": {
     "digest": "c384cd0c56b4b1d0e03e",
     "match": true,
     "observable": true,
-    "why": "With drb-ContinueEHC-DL the downlink EHC protocol is not reset."
+    "why": "The EHC downlink reset is tied to drb-ContinueEHC-DL being absent, so the text excludes resetting it when that option is configured."
    },
    "FiveG.NrPdcp.reestablishContinuesEhcSend": {
     "digest": "a8df047180db325f113c",
     "match": true,
     "observable": true,
-    "why": "With drb-ContinueEHC-UL the uplink EHC protocol is not reset."
+    "why": "The EHC uplink reset is tied to drb-ContinueEHC-UL being absent, so the reset is excluded when that option is configured."
    },
    "FiveG.NrPdcp.reestablishContinuesRohcReceive": {
     "digest": "8deea2d380c50485548f",
     "match": true,
     "observable": true,
-    "why": "With drb-ContinueROHC the downlink ROHC is not reset."
+    "why": "The ROHC downlink reset is tied to drb-ContinueROHC being absent, so it is excluded when that option is configured."
    },
    "FiveG.NrPdcp.reestablishContinuesRohcSend": {
     "digest": "3e444201b0778eded8e7",
     "match": true,
     "observable": true,
-    "why": "With drb-ContinueROHC the uplink ROHC is not reset."
+    "why": "The ROHC uplink reset is tied to drb-ContinueROHC being absent, so it is excluded when that option is configured."
    },
    "FiveG.NrPdcp.reestablishContinuesUdc": {
     "digest": "1ad03d51a1d0acc21600",
     "match": true,
     "observable": true,
-    "why": "With drb-ContinueUDC the UDC buffer is not reset."
+    "why": "The UDC buffer reset is tied to drb-ContinueUDC being absent, so it is excluded when that option is configured."
    },
    "FiveG.NrPdcp.reestablishDelivers": {
     "digest": "af07b8902775dba276b1",
     "match": true,
     "observable": true,
-    "why": "For UM DRBs and UM MRBs with t-Reordering running, all stored SDUs are delivered in COUNT order."
+    "why": "For UM DRBs and UM MRBs with t-Reordering running, all stored SDUs are delivered in ascending COUNT order."
    },
    "FiveG.NrPdcp.reestablishKeepsReceive": {
     "digest": "a1e15c846fa1bb475d94",
     "match": true,
     "observable": true,
-    "why": "The clause resets RX_NEXT and RX_DELIV only for SRBs, UM DRBs and MRBs with initialRX-DELIV, so AM DRBs keep them."
+    "why": "AM DRBs, and MRBs without initialRX-DELIV, are not among the bearers that reset RX_NEXT and RX_DELIV, so they keep both."
    },
    "FiveG.NrPdcp.reestablishKeepsReordering": {
     "digest": "70101d7bf84ff16b295e",
     "match": true,
     "observable": true,
-    "why": "The clause stops t-Reordering only for SRBs and UM bearers, so not for AM bearers."
+    "why": "Only SRBs, UM DRBs and UM MRBs stop t-Reordering at re-establishment, so a non-SRB AM bearer leaves it untouched."
    },
    "FiveG.NrPdcp.reestablishKeepsTxNext": {
     "digest": "c753381332a4de4c0480",
     "match": true,
     "observable": true,
-    "why": "TX_NEXT is reset only for SRBs and UM DRBs, so it is kept otherwise."
+    "why": "Only SRBs and UM DRBs reset TX_NEXT, so other bearers keep its value."
    },
    "FiveG.NrPdcp.reestablishResetsEhcReceive": {
     "digest": "45670f220a19d428e2f2",
     "match": true,
     "observable": true,
-    "why": "For DRBs and MRBs the downlink EHC protocol is reset if drb-ContinueEHC-DL is not configured."
+    "why": "For DRBs and MRBs, the EHC downlink protocol is reset when drb-ContinueEHC-DL is not configured."
    },
    "FiveG.NrPdcp.reestablishResetsEhcSend": {
     "digest": "c4e8e23974e5c330c3ba",
     "match": true,
     "observable": true,
-    "why": "For DRBs the uplink EHC protocol is reset if drb-ContinueEHC-UL is not configured."
+    "why": "For UM and AM DRBs, the EHC uplink protocol is reset when drb-ContinueEHC-UL is not configured."
    },
    "FiveG.NrPdcp.reestablishResetsReceive": {
     "digest": "755faa1690148f4b226a",
     "match": true,
     "observable": true,
-    "why": "For SRBs, UM DRBs and MRBs with initialRX-DELIV, RX_NEXT and RX_DELIV are set to the initial value."
+    "why": "For SRBs, UM DRBs and MRBs with initialRX-DELIV, RX_NEXT and RX_DELIV are set to the initial values that 7.1 defines."
    },
    "FiveG.NrPdcp.reestablishResetsRohcReceive": {
     "digest": "eab0b9fd54480285415c",
     "match": true,
     "observable": true,
-    "why": "For DRBs and MRBs the downlink ROHC protocol is reset if drb-ContinueROHC is not configured."
+    "why": "For UM and AM DRBs and MRBs, the ROHC downlink protocol is reset when drb-ContinueROHC is not configured."
    },
    "FiveG.NrPdcp.reestablishResetsRohcSend": {
     "digest": "1bd5847b92c600d2c874",
     "match": true,
     "observable": true,
-    "why": "For DRBs the uplink ROHC protocol is reset if drb-ContinueROHC is not configured."
+    "why": "For UM and AM DRBs, the ROHC uplink protocol is reset when drb-ContinueROHC is not configured."
    },
    "FiveG.NrPdcp.reestablishResetsTxNext": {
     "digest": "28b0b1fd25ff460743b7",
     "match": true,
     "observable": true,
-    "why": "For SRBs and UM DRBs TX_NEXT is set to its initial value."
+    "why": "For SRBs and UM DRBs, TX_NEXT is set to its initial value, which is 0 or the value stored under continuation."
    },
    "FiveG.NrPdcp.reestablishResetsUdc": {
     "digest": "c440c61db96079022694",
     "match": true,
     "observable": true,
-    "why": "For AM DRBs the UDC buffer is reset if drb-ContinueUDC is not configured."
+    "why": "For AM DRBs, the UDC buffer is reset when drb-ContinueUDC is not configured."
    },
    "FiveG.NrPdcp.reestablishmentSendsAgain": {
     "digest": "76ab1c7fe1a19cdcd8f5",
     "match": true,
     "observable": true,
-    "why": "All SDUs due for retransmission after re-establishment are retransmitted."
+    "why": "All SDUs due from the first unconfirmed one onward must be retransmitted or transmitted, so none should remain due once the entity has settled."
    },
    "FiveG.NrPdcp.resetIsNotSent": {
     "digest": "cdb1ea5a8908758f08ae",
     "match": true,
     "observable": true,
-    "why": "SDUs discarded at SRB re-establishment are not transmitted afterwards."
+    "why": "SDUs and PDUs that an SRB discarded at re-establishment must not be transmitted afterwards."
    },
    "FiveG.NrPdcp.resetStopsReordering": {
     "digest": "152a6bf3efbe2e52c976",
     "match": true,
     "observable": true,
-    "why": "For SRBs, UM DRBs and UM MRBs a running t-Reordering is stopped and reset (also at suspend, 5.1.4)."
+    "why": "For SRBs and UM bearers at re-establishment (and at suspension, from the other source), a running t-Reordering is stopped and reset."
    },
    "FiveG.NrPdcp.resubmitsBeforeNew": {
     "digest": "9a6d67e96e89b063e30b",
     "match": true,
     "observable": true,
-    "why": "Retransmissions go in ascending COUNT order, so before SDUs with later COUNTs."
+    "why": "Retransmission goes in ascending COUNT order, so new SDUs with higher COUNTs wait until nothing is due."
    },
    "FiveG.NrPdcp.resubmitsInOrder": {
     "digest": "5dcedc931622ffa1958f",
     "match": true,
     "observable": true,
-    "why": "Resubmission goes in ascending order of the COUNT values."
+    "why": "Due SDUs are sent in ascending order of their COUNT values."
    },
    "FiveG.NrPdcp.resubmitsOnlyWhatIsDue": {
     "digest": "cf640bb27afd3794c8a2",
     "match": true,
     "observable": true,
-    "why": "Only SDUs due after re-establishment (or extra duplication links) are submitted again."
+    "why": "An SDU already submitted is sent again only when a retransmission covers it (or when duplication adds a link), matching retransmission from the first unconfirmed SDU."
    },
    "FiveG.NrPdcp.resubmittedKeepsCount": {
     "digest": "fb373b5f6382a17b374d",
     "match": true,
     "observable": true,
-    "why": "A retransmitted PDU keeps the COUNT, hence the SN, associated before."
+    "why": "Retransmitted SDUs keep the COUNT associated with them before re-establishment, so their SN is that COUNT modulo 2^SN size."
    },
    "FiveG.NrPdcp.rohcCompresses": {
     "digest": "8269dbdc0324eeb3dbd1",
     "match": true,
     "observable": true,
-    "why": "ROHC compression is performed on resubmitted IP SDUs."
+    "why": "SDUs that are retransmitted or transmitted at re-establishment, as well as new ones, go through ROHC when ROHC is configured, as 5.7.4 specifies."
    },
    "FiveG.NrPdcp.sendingOrder": {
     "digest": "d16c3de68deae047ed9b",
     "match": true,
     "observable": true,
-    "why": "Header compression comes before UDC, then integrity protection, then ciphering (5.1.2, 5.2.1)."
+    "why": "The steps go in the listed order: header compression, then UDC, then integrity protection, then ciphering."
    },
    "FiveG.NrPdcp.sendsEverySdu": {
     "digest": "1610d7a2c3345a0f3472",
     "match": true,
     "observable": true,
-    "why": "Every SDU, including those resubmitted at re-establishment, is transmitted."
+    "why": "Every SDU that is due, and every SDU considered as received, must end up submitted to lower layers."
    },
    "FiveG.NrPdcp.srbForgetsAll": {
     "digest": "1c2d12b093e1bb8543e6",
     "match": true,
     "observable": true,
-    "why": "For SRBs all stored SDUs and PDUs are discarded at transmission side."
+    "why": "For SRBs, the transmitting entity discards all stored SDUs and PDUs."
    },
    "FiveG.NrPdcp.srbForgetsReceived": {
     "digest": "ab877d094f259d03c9e4",
     "match": true,
     "observable": true,
-    "why": "For SRBs the receiving side discards all stored SDUs and PDUs."
+    "why": "For SRBs, the receiving entity discards all stored SDUs and PDUs."
    },
    "FiveG.NrPdcp.storesTheOthers": {
     "digest": "d2ca33b7318923541c28",
     "match": true,
     "observable": true,
-    "why": "PDUs received due to lower-layer re-establishment are processed as in 5.2.2.1, which stores a new valid PDU."
+    "why": "PDUs received because lower layers were re-established are processed as in 5.2.2.1, which keeps a valid new PDU."
    },
    "FiveG.NrPdcp.timerNotRestarted": {
-    "digest": "bf5d6f0fce4d076f1733",
+    "digest": "71d1bccc83cc4d6a40e2",
     "match": true,
     "observable": true,
-    "why": "Resubmission is done without restarting the discard timers."
+    "why": "SDUs transmitted again are sent without restarting discardTimer or discardTimerForLowImportance."
    },
    "FiveG.NrPdcp.udcCompresses": {
     "digest": "38c70b65c5e3fdb8fa43",
     "match": true,
     "observable": true,
-    "why": "UDC compression is performed on SDUs not compressed before."
+    "why": "The SDU is UDC-compressed again unless drb-ContinueUDC is configured and it was compressed before; udcDone captures exactly that exception."
    },
    "FiveG.NrPdcp.udcNotCompressedTwice": {
     "digest": "27a4b568de85a8fdcb22",
     "match": true,
     "observable": true,
-    "why": "With drb-ContinueUDC the previously compressed SDU is reused rather than compressed again."
+    "why": "With drb-ContinueUDC configured and an SDU compressed before, the previously compressed packet is submitted unchanged."
    },
    "FiveG.NrPdcp.usesConfiguredAlgorithm": {
     "digest": "e640757e90b1e1fbcd0f",
     "match": true,
     "observable": true,
-    "why": "The algorithm and key given by upper layers are applied."
+    "why": "After re-establishment, the algorithm used must be the one that upper layers provided."
    },
    "FiveG.NrPdcp.usesCount": {
     "digest": "8fe9d57fb5f54b31272f",
     "match": true,
     "observable": true,
-    "why": "Security uses the COUNT associated with the SDU, whose SN part is the PDU's SN (5.8, 5.9)."
+    "why": "Protection uses the COUNT associated with the SDU, and that COUNT is consistent with the SN carried."
    },
    "FiveG.NrPdcp.waitingGoInOrder": {
     "digest": "b4c365ffa8c2094b3acf",
     "match": true,
     "observable": true,
-    "why": "SDUs to be retransmitted are sent in ascending COUNT order before later SDUs."
+    "why": "SDUs considered as received from upper layers are transmitted in ascending order of their earlier COUNT, so no new SDU may overtake one of them."
    }
   },
-  "missing": [],
+  "missing": [
+   "The receiving entity decompresses stored SDUs with ROHC (or EHC) for AM DRBs and AM MRBs on Uu only when drb-ContinueROHC (or drb-ContinueEHC-DL) is not configured, and no item objects when it does so while the continuation option is configured."
+  ],
   "out": null,
   "failed": 0
  },
@@ -2842,234 +2848,242 @@
  "5.1.5": {
   "text": "b00d8f1829b3d22f",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.NrPdcp.compressesForCell": {
     "digest": "1ec62318eee297068c31",
     "match": true,
     "observable": true,
-    "why": "On a DAPS bearer, compression uses the ROHC of the cell the SDU is sent to (5.7.4; 5.1.5 establishes that ROHC)."
+    "why": "With DAPS, each cell has its own header compression protocol, and a PDU sent towards a cell must use that cell's protocol."
    },
    "FiveG.NrPdcp.dapsConfigurationAdds": {
     "digest": "b1685f787d3e5cff08cf",
     "match": true,
     "observable": true,
-    "why": "On configuring DAPS the UE has two ciphering functions, two integrity functions and, with ROHC, two header compression protocols, as the clause says."
+    "why": "Configuring DAPS establishes a second ciphering function, a second integrity function and, when compression is used, a second protocol."
    },
    "FiveG.NrPdcp.dapsReleaseKeepsOtherCell": {
     "digest": "e02c695011187950c188",
     "match": true,
     "observable": true,
-    "why": "After DAPS release, the remaining security and ROHC are those of the cell kept, so the released cell's functions are gone."
+    "why": "After DAPS release, only the functions of the RLC entity that remains may still be used."
    },
    "FiveG.NrPdcp.dapsReleaseRemoves": {
     "digest": "96b5523d2fda092b84f8",
     "match": true,
     "observable": true,
-    "why": "On releasing DAPS the UE keeps one ciphering function, one integrity function and at most one header compression protocol."
+    "why": "Releasing DAPS releases the functions tied to the released RLC entity, leaving one ciphering function, one integrity function and at most one compression protocol."
    },
    "FiveG.NrPdcp.decompressesForCell": {
     "digest": "347e2cc7713af896b691",
     "match": true,
     "observable": true,
-    "why": "On a DAPS bearer, decompression uses the ROHC of the cell the PDU came from (5.7.5; 5.1.5 establishes that ROHC)."
+    "why": "On reception, each cell's PDUs are decompressed with that cell's protocol."
+   },
+   "FiveG.NrPdcp.oneSetWithoutDaps": {
+    "digest": "f14db252a430c7a375f7",
+    "match": true,
+    "observable": true,
+    "why": "Without DAPS, a bearer has at most one function of each kind."
    },
    "FiveG.NrPdcp.targetRohcAsConfigured": {
     "digest": "23aedea04c455911f827",
     "match": true,
     "observable": true,
-    "why": "The target ROHC is used with the CID limit and profiles given by upper layers, as in 'apply the header compression configuration provided by upper layers'."
+    "why": "The target protocol applies the header compression configuration that upper layers provided."
    },
    "FiveG.NrPdcp.usesConfiguredAlgorithm": {
     "digest": "e640757e90b1e1fbcd0f",
     "match": true,
     "observable": true,
-    "why": "Security uses the algorithm and key that upper layers provided for the cell concerned, as the clause and 5.8/5.9 say."
+    "why": "Each function applies the algorithm and key that upper layers provided for it."
    }
   },
-  "missing": [
-   "Establishing the second ciphering, integrity and header compression functions is tied to configuring DAPS, yet no item objects when the entity has two sets of functions while DAPS is not configured."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "5.2.1": {
   "text": "5454e1ab60148bbd",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.NrPdcp.associatesTxNext": {
     "digest": "9ea28e2f940ea43675fa",
     "match": true,
     "observable": true,
-    "why": "The COUNT associated with a new SDU is the one corresponding to TX_NEXT, allowing for SDUs discarded ahead of it."
+    "why": "Each SDU is associated with the COUNT corresponding to TX_NEXT."
    },
    "FiveG.NrPdcp.carriesGivenSdu": {
     "digest": "23a96b7c2ed2b9acbd86",
     "match": true,
     "observable": true,
-    "why": "Same as item 23."
+    "why": "A Data PDU is built only from an SDU received from upper layers."
    },
    "FiveG.NrPdcp.controlToPrimary": {
     "digest": "0262a87fed1934c327f5",
     "match": true,
     "observable": true,
-    "why": "Same as item 6."
+    "why": "With duplication active, a Control PDU goes to the primary RLC entity."
    },
    "FiveG.NrPdcp.dapsSource": {
     "digest": "382b14ca2c8348747e6f",
     "match": true,
     "observable": true,
-    "why": "Same as item 2."
+    "why": "Before uplink data switching, a DAPS bearer submits its PDUs to the source RLC entity."
    },
    "FiveG.NrPdcp.dapsSourceControl": {
     "digest": "d524bb05983fa6fe788f",
     "match": true,
     "observable": true,
-    "why": "Same as item 17."
+    "why": "After switching, a Control PDU tied to the source cell goes to the source RLC entity."
    },
    "FiveG.NrPdcp.dapsTarget": {
     "digest": "a00b37b848695c973862",
     "match": true,
     "observable": true,
-    "why": "Same as item 24: after switching, DAPS data goes to the target-cell RLC entity."
+    "why": "After switching, a Data PDU of a DAPS bearer goes to the target RLC entity."
    },
    "FiveG.NrPdcp.dapsTargetControl": {
     "digest": "429468ffb60ef4185267",
     "match": true,
     "observable": true,
-    "why": "Same as item 15."
+    "why": "After switching, a Control PDU that is not tied to the source cell goes to the target RLC entity."
    },
    "FiveG.NrPdcp.duplicates": {
     "digest": "5a1a9a3c36647d7c6306",
     "match": true,
     "observable": true,
-    "why": "Same as item 18: duplicated data goes once to each activated RLC entity."
+    "why": "With duplication active, a Data PDU goes to each RLC entity activated for duplication."
    },
    "FiveG.NrPdcp.ehcCompresses": {
     "digest": "381fad97a2073a5740d7",
     "match": true,
     "observable": true,
-    "why": "Same as item 31: EHC compression of a new SDU when EHC is configured."
+    "why": "Header compression with EHC applies to each SDU."
    },
    "FiveG.NrPdcp.incrementsTxNext": {
     "digest": "f3b22e3e08f9f9ec9134",
     "match": true,
     "observable": true,
-    "why": "TX_NEXT only goes up with the SDUs processed, which is the 'increment TX_NEXT by one' step."
+    "why": "TX_NEXT only grows, by one for each SDU processed, so its reported value stays in that range."
    },
    "FiveG.NrPdcp.multiPathControlToPrimary": {
     "digest": "e317e6d7ed2d5807c549",
     "match": true,
     "observable": true,
-    "why": "Same as item 27: with multi-path duplication, a Control PDU goes to the MP primary path."
+    "why": "With multi-path duplication active, a Control PDU goes to the MP primary path, which is the primary RLC or the SRAP/N3C."
    },
    "FiveG.NrPdcp.multiPathDuplicates": {
     "digest": "20e34a5648d87a9edc9c",
     "match": true,
     "observable": true,
-    "why": "Same as item 10."
+    "why": "With duplication active, a multi-path Data PDU goes once to each activated path."
    },
    "FiveG.NrPdcp.multiPathPrimary": {
     "digest": "ea22434aab9921b08ecc",
     "match": true,
     "observable": true,
-    "why": "Same as item 16: multi-path below the threshold goes to the MP primary path."
+    "why": "Below the threshold without duplication, a multi-path PDU goes to the MP primary path, whether that path is the primary RLC or the SRAP/N3C."
    },
    "FiveG.NrPdcp.multiPathSplits": {
     "digest": "56f9f0456f3a399ba177",
     "match": true,
     "observable": true,
-    "why": "Same as item 8."
+    "why": "At or above the threshold, a multi-path PDU goes to either the Uu RLC entity or the SRAP/N3C."
    },
    "FiveG.NrPdcp.newPduHasNextSn": {
     "digest": "d9d684cc0b74f7d50c68",
     "match": true,
     "observable": true,
-    "why": "Same as item 7: SN = TX_NEXT modulo 2^pdcp-SN-SizeUL."
+    "why": "The SN of a new PDU is TX_NEXT modulo 2^pdcp-SN-SizeUL."
    },
    "FiveG.NrPdcp.resubmitsOnlyWhatIsDue": {
     "digest": "cf640bb27afd3794c8a2",
     "match": true,
     "observable": true,
-    "why": "A PDU that is sent again is one due for retransmission or a duplicate on a new link."
+    "why": "Transmission covers new SDUs, and a PDU is sent again only when a retransmission or an added duplicate path calls for it."
    },
    "FiveG.NrPdcp.rohcCompresses": {
     "digest": "8269dbdc0324eeb3dbd1",
     "match": true,
     "observable": true,
-    "why": "Same as item 25."
+    "why": "Header compression with ROHC applies to each SDU."
    },
    "FiveG.NrPdcp.sendingOrder": {
     "digest": "d16c3de68deae047ed9b",
     "match": true,
     "observable": true,
-    "why": "Processing order at transmission: header compression, then UDC, then integrity protection, then ciphering, as 5.2.1 lists."
+    "why": "The processing order is compression, then UDC, then integrity protection, then ciphering."
    },
    "FiveG.NrPdcp.sendsEverySdu": {
     "digest": "1610d7a2c3345a0f3472",
     "match": true,
     "observable": true,
-    "why": "Same as item 33."
+    "why": "Every SDU must end up processed and submitted to lower layers."
    },
    "FiveG.NrPdcp.sidelinkDuplicates": {
     "digest": "f3919c8e7f4ca40a9ec9",
     "match": true,
     "observable": true,
-    "why": "With two sidelink RLC entities, duplication is active and each data PDU goes once to each of them."
+    "why": "A sidelink PDCP entity with two RLC entities duplicates each Data PDU to both of them."
    },
    "FiveG.NrPdcp.splits": {
     "digest": "7d99700d7651bb3676c1",
     "match": true,
     "observable": true,
-    "why": "Same as item 14: split at or above the threshold, to the primary or the split secondary RLC entity."
+    "why": "At or above the threshold with a split secondary RLC, the PDU goes to the primary or the split secondary entity."
    },
    "FiveG.NrPdcp.startsDiscardTimer": {
     "digest": "ca16f4ed13eaa37aa6b2",
     "match": true,
     "observable": true,
-    "why": "Same as item 11."
+    "why": "Outside the low importance case, the configured discardTimer is started."
    },
    "FiveG.NrPdcp.startsLowImportanceTimer": {
     "digest": "e681b3c63e988869d1b4",
     "match": true,
     "observable": true,
-    "why": "Same as item 3: the low-importance discard timer is started when it applies."
+    "why": "When it is configured, PSI-based discard is active and the SDU belongs to a low importance PDU Set, discardTimerForLowImportance starts."
    },
    "FiveG.NrPdcp.startsNoDiscardTimer": {
     "digest": "d17e262d898f52136938",
     "match": true,
     "observable": true,
-    "why": "With neither discard timer to start, no timer is started ('start the discardTimer (if configured)')."
+    "why": "The discardTimer is started only if it is configured, so without it no timer starts."
+   },
+   "FiveG.NrPdcp.timerNotRestarted": {
+    "digest": "71d1bccc83cc4d6a40e2",
+    "match": true,
+    "observable": true,
+    "why": "The discard timer is started only at reception of the SDU, so it is not restarted later."
    },
    "FiveG.NrPdcp.toPrimary": {
     "digest": "f2a814f632bae1b251f0",
     "match": true,
     "observable": true,
-    "why": "Same as item 13: with no split, duplication or DAPS, the PDU goes to the primary RLC entity."
+    "why": "With no duplication, no split above the threshold and no DAPS, the PDU goes to the primary RLC entity."
    },
    "FiveG.NrPdcp.toTheOnlyOne": {
     "digest": "a1660d702f9e06951504",
     "match": true,
     "observable": true,
-    "why": "With one associated RLC or SRAP entity, the PDU is submitted to that entity."
+    "why": "With a single associated entity, whether SRAP or RLC, the PDU goes to that entity."
    },
    "FiveG.NrPdcp.udcCompresses": {
     "digest": "38c70b65c5e3fdb8fa43",
     "match": true,
     "observable": true,
-    "why": "Same as item 29."
+    "why": "The transmitting entity applies UDC to each SDU when UDC is configured."
    },
    "FiveG.NrPdcp.usesCount": {
     "digest": "8fe9d57fb5f54b31272f",
     "match": true,
     "observable": true,
-    "why": "Integrity and ciphering use the COUNT associated with the SDU, whose low bits are the SN sent."
+    "why": "Integrity protection and ciphering use the COUNT taken from TX_NEXT, which matches the SN."
    }
   },
-  "missing": [
-   "The discardTimer and the discardTimerForLowImportance are started at reception of the SDU from upper layers, yet no item objects when such a timer is started or restarted at another time, for example on retransmission."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -3934,61 +3948,61 @@
  "7.3": {
   "text": "c143891d9368819b",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.NrPdcp.discardTimersOnlyForDrbs": {
     "digest": "3b376ae85215c8fcefb2",
     "match": true,
     "observable": true,
-    "why": "The discard timers are configured only for DRBs."
+    "why": "Both discard timers are configured only for DRBs."
    },
    "FiveG.NrPdcp.maintainsDiscardTimers": {
     "digest": "687ebf527e3243270ee5",
     "match": true,
     "observable": true,
-    "why": "The transmitting side maintains discardTimer and discardTimerForLowImportance when configured."
+    "why": "The transmitting entity maintains whichever discard timers are configured."
    },
    "FiveG.NrPdcp.maintainsReordering": {
     "digest": "d00179e63eb121e25489",
     "match": true,
     "observable": true,
-    "why": "The receiving side maintains t-Reordering."
+    "why": "The receiving entity maintains t-Reordering."
    },
    "FiveG.NrPdcp.startsDiscardTimer": {
     "digest": "ca16f4ed13eaa37aa6b2",
     "match": true,
     "observable": true,
-    "why": "discardTimer is started at reception of an SDU otherwise."
+    "why": "A new discardTimer starts at reception of an SDU."
    },
    "FiveG.NrPdcp.startsLowImportanceTimer": {
     "digest": "e681b3c63e988869d1b4",
     "match": true,
     "observable": true,
-    "why": "discardTimerForLowImportance is started for an SDU of a low importance PDU Set."
+    "why": "A new discardTimerForLowImportance starts at reception of an SDU of a low importance PDU Set."
    },
    "FiveG.NrPdcp.startsReordering": {
     "digest": "d8b7307bd0bbac2ecb8d",
     "match": true,
     "observable": true,
-    "why": "t-Reordering is started when its condition holds."
+    "why": "When the start conditions hold, t-Reordering is started."
    },
    "FiveG.NrPdcp.startsReorderingOnlyThen": {
     "digest": "28cc6f8a98f0f7bdb8e3",
     "match": true,
     "observable": true,
-    "why": "t-Reordering is not started while running, nor without its condition."
+    "why": "t-Reordering must not be started outside its conditions, and never while it is already running."
    },
    "FiveG.NrPdcp.timerLeftAlone": {
     "digest": "c8322414b0839f5fd269",
     "match": true,
     "observable": true,
-    "why": "t-Reordering is started and stopped only as the procedures say."
+    "why": "Outside the events that govern it, t-Reordering is neither started nor stopped."
    },
    "FiveG.NrPdcp.timerNotRestarted": {
-    "digest": "bf5d6f0fce4d076f1733",
+    "digest": "71d1bccc83cc4d6a40e2",
     "match": true,
     "observable": true,
-    "why": "A discard timer is started once, at reception of the SDU, and not restarted."
+    "why": "A discard timer is started only once, at reception of its SDU."
    }
   },
   "missing": [],
@@ -4846,48 +4860,52 @@
  "5.14.3": {
   "text": "a5b19a023e2b12ec",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.NrPdcp.bufferIsFifo": {
     "digest": "c6d5a2ce4cc62b8925d4",
     "match": true,
     "observable": true,
-    "why": "The compression buffer holds exactly the latest compressed SDUs, FIFO, and only compressed packets are stored."
+    "why": "Only compressed packets enter the buffer, so its content is the configured window of those packets."
    },
    "FiveG.NrPdcp.udcChecksumIsRight": {
     "digest": "7c753950904f6e41f17e",
     "match": true,
     "observable": true,
-    "why": "The checksum is the one's complement of the 4 LSBs of the nibble sum of the first 4 and last 4 buffer bytes before the packet is put in (B.2.2.3)."
+    "why": "The checksum is the one's complement of the 4 LSBs of the sum of the nibbles of the buffer's first and last 4 bytes, taken before the packet is put in (B.2.2.3)."
+   },
+   "FiveG.NrPdcp.udcHeaderAfterSdapHeader": {
+    "digest": "34ee09b728cbb75722e1",
+    "match": true,
+    "observable": true,
+    "why": "When SDAP and UDC are both configured, the UDC header follows the SDAP header."
    },
    "FiveG.NrPdcp.udcReservedBitsZero": {
     "digest": "0257a7f831371f12c728",
     "match": true,
     "observable": true,
-    "why": "The reserved bits of the UDC header are 0."
+    "why": "Reserved bits of the UDC header are set to 0."
    },
    "FiveG.NrPdcp.udcSaysNoReset": {
     "digest": "27fc34dcf935c5dfc0c9",
     "match": true,
     "observable": true,
-    "why": "A compressed packet sent when the buffer has not been reset has FR=0."
+    "why": "A compressed packet sent when no reset is pending carries FR = 0."
    },
    "FiveG.NrPdcp.udcSaysReset": {
     "digest": "7c1c23ce2a077161bbb0",
     "match": true,
     "observable": true,
-    "why": "The first compressed packet after a reset has FR=1."
+    "why": "The first compressed packet after a reset carries FR = 1."
    },
    "FiveG.NrPdcp.udcUncompressedPacket": {
     "digest": "3d9e62aa564b60e6bed7",
     "match": true,
     "observable": true,
-    "why": "A packet with FU=0 carries the original SDU (without the SDAP header) as its data block."
+    "why": "When FU is 0, the data block carries the original SDU (B.1), without the SDAP header."
    }
   },
-  "missing": [
-   "If both SDAP and UDC are configured for a DRB, the UDC header shall be located after the SDAP header; no item checks where the UDC header is, the watches just assume it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },

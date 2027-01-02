@@ -14,7 +14,7 @@ abbrev decisionsHaveTheirStructure : Rule (PolicySent "decisions have their stru
   strength := .must
   actors := ["PCF"]
   applies x := x.byNf && (x.answersTo [.create, .update] || x.asksFor [.notifyUpdate]) && x.is "it provides policy decisions"
-  demands x := (if x.isRequest then x.json.values "smPolicyDecision" else [x.json]).any fun j => j.isObject && policyBook.fitsIn 24 (one "SmPolicyDecision") j
+  demands x := (if x.isRequest then x.json.values "smPolicyDecision" else [x.json]).any fun j => j.isObject && policyBookWithRemovals.fitsIn 24 (one "SmPolicyDecision") j
   respected := { sent := policyAnswer .create 201 "{\"pccRules\":{\"r1\":{\"pccRuleId\":\"r1\"}}}", told := [("it provides policy decisions", true)] }
   broken := { sent := policyAsk .notifyUpdate "{\"resourceUri\":\"https://pcf1.example.com/npcf-smpolicycontrol/v1/sm-policies/p7\",\"pccRules\":{}}", told := [("it provides policy decisions", true)] }
   respected_ok := by decide +kernel
@@ -606,24 +606,6 @@ abbrev qosMayBeGivenPerRule : Rule (PolicyDeed "qos may be given per rule") wher
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def qosMayBeGivenPerRule.watch : Watch qosMayBeGivenPerRule where read := policyDeeds "qos may be given per rule"
-
-/-- What a value has, and when. -/
-def qosOfARuleIsInQosDataTable : List PolicyContent := [
-  ⟨"SmPolicyDecision", ["the PCF provides the authorized QoS of a PCC rule that it provisions", (notSo "the QoS data was provisioned before")], [(["qosDecs", "*", "qosId"], "")]⟩]
-example : contentsExist qosOfARuleIsInQosDataTable = true := by decide +kernel
-
-/-- The authorized QoS that the PCF provides for a PCC rule of its own is in a QosData of `qosDecs`. (`qosOfARuleIsInQosDataTable`) -/
-abbrev qosOfARuleIsInQosData : Rule (CommonValue "qos of arule is in qos data") where
-  sources := [⟨"29.512", "4.2.6.2.3"⟩]
-  strength := .must
-  actors := ["PCF"]
-  applies x := !(contentsIn qosOfARuleIsInQosDataTable x).isEmpty
-  demands x := hasContents qosOfARuleIsInQosDataTable x
-  respected := { type := "SmPolicyDecision", value := readJson "{\"qosDecs\":{\"q1\":{\"qosId\":\"q1\"}}}", told := [("the PCF provides the authorized QoS of a PCC rule that it provisions", true), ("the QoS data was provisioned before", false)] }
-  broken := { type := "SmPolicyDecision", value := readJson "{}", told := [("the PCF provides the authorized QoS of a PCC rule that it provisions", true), ("the QoS data was provisioned before", false)] }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def qosOfARuleIsInQosData.watch : Watch qosOfARuleIsInQosData where read := valuesInMessages policyBook "qos of arule is in qos data"
 
 /-- What the SMF or the PCF may do, and when. -/
 def usageMayBeMonitoredPerRuleTable : List CommonDuty := [
