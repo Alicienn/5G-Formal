@@ -10017,5 +10017,1087 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "4.2.6.1": {
+  "text": "893c0a507a262d7a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.changesAreDescribed": {
+    "digest": "e47e45351d3be1d858b4",
+    "match": true,
+    "observable": true,
+    "why": "Modified map entries in update answers and notifications are given under their key with the same identifier and the changes, as bullets 1 to 3 ask."
+   },
+   "FiveG.SmPolicy.dataForFutureRulesMayStay": {
+    "digest": "ab26efacb7043378a4fe",
+    "match": true,
+    "observable": true,
+    "why": "Both cases in which the PCF may keep decision or condition data valid for future rules are stated."
+   },
+   "FiveG.SmPolicy.dataOfFailedRulesMayStay": {
+    "digest": "766f5e3b07d24d5362a1",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may keep the decision or condition data of failed new rules applicable until the PCF removes it."
+   },
+   "FiveG.SmPolicy.decisionMayHaveTheseParts": {
+    "digest": "a13d5925c7ae3dec4160",
+    "match": true,
+    "observable": true,
+    "why": "Each optional part of the decision is allowed in its attribute, with slice usage control tied to NetSliceUsageCtrl."
+   },
+   "FiveG.SmPolicy.decisionsHaveTheirStructure": {
+    "digest": "533946eeda315744d397",
+    "match": true,
+    "observable": true,
+    "why": "Policy decisions in Create and Update answers and in UpdateNotify requests are encoded as SmPolicyDecision."
+   },
+   "FiveG.SmPolicy.deletedDecisionsAreNull": {
+    "digest": "bcf726726e0c1d49cb3b",
+    "match": true,
+    "observable": true,
+    "why": "Deleting a map entry or attribute in an update is done by giving NULL as the value."
+   },
+   "FiveG.SmPolicy.firstDecisionIsWhole": {
+    "digest": "f3b5bd8bc924510db200",
+    "match": true,
+    "observable": true,
+    "why": "The Create answer must describe all policy decisions in full."
+   },
+   "FiveG.SmPolicy.leftDataIsRemovedAtOnce": {
+    "digest": "79233cc3d142f602e2e7",
+    "match": true,
+    "observable": true,
+    "why": "Data left applicable after failed rules must be removed immediately unless the PCF keeps it for future rules."
+   },
+   "FiveG.SmPolicy.newDecisionsAreGivenWhole": {
+    "digest": "f638bd5b590322eda645",
+    "match": true,
+    "observable": true,
+    "why": "A new map entry or attribute is created with the complete content under a new identifier."
+   },
+   "FiveG.SmPolicy.referredDataIsNotRemoved": {
+    "digest": "466850be6d14537600d8",
+    "match": true,
+    "observable": true,
+    "why": "The PCF must not remove decision or condition data whose references from PCC or session rules are still valid, except usage monitoring data of predefined rules."
+   },
+   "FiveG.SmPolicy.someDecisionsAreNeverUpdated": {
+    "digest": "4477ed0528f67fd59ad9",
+    "match": true,
+    "observable": true,
+    "why": "Redundant session indication, default charging method, offline-only indication, charging information, reflective QoS timer and IP index are never changed in updates."
+   },
+   "FiveG.SmPolicy.unchangedDecisionsMayBeLeftOut": {
+    "digest": "3285d453141d43b637de",
+    "match": true,
+    "observable": true,
+    "why": "Unmodified map entries and attributes need not be provided in an update."
+   },
+   "FiveG.SmPolicy.unusedDataIsRemoved": {
+    "digest": "a2ee1efc39cd479f2eb7",
+    "match": true,
+    "observable": true,
+    "why": "When the PCF removes all rules referring to the data and does not keep it for future rules, it must remove the data."
+   }
+  },
+  "missing": [
+   "No item allows the policy provisioning for XR and Interactive Media Services, the last entry of the list of what policy decisions may include."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.1": {
+  "text": "5064a8a385233412",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.attributesLeftOutStayValid": {
+    "digest": "6c5edf494b9afddf8db1",
+    "match": true,
+    "observable": true,
+    "why": "Attributes not supplied in a modified PCC rule stay valid."
+   },
+   "FiveG.SmPolicy.changesAreDescribed": {
+    "digest": "e47e45351d3be1d858b4",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 1, which this clause supports for modified PCC rules and decision data."
+   },
+   "FiveG.SmPolicy.decisionDataMayBeReplacedWhole": {
+    "digest": "4810df8ff9db429d385a",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may replace decision or condition data wholesale by a new reference."
+   },
+   "FiveG.SmPolicy.defaultFlowHasARule": {
+    "digest": "dc4b66152ccc607d694d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF keeps at least one PCC rule on the default QoS flow, activating and binding an unknown predefined rule when the PCF provisions none."
+   },
+   "FiveG.SmPolicy.defaultRuleHasItsPacketFilters": {
+    "digest": "dc1528764dadfb34fc90",
+    "match": true,
+    "observable": true,
+    "why": "The default QoS rule carries either a match-all packet filter set or one generated from the packetFilterUsage filters, and nothing else."
+   },
+   "FiveG.SmPolicy.deletedDecisionsAreNull": {
+    "digest": "bcf726726e0c1d49cb3b",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 6: removal of a PCC rule is a NULL map entry value."
+   },
+   "FiveG.SmPolicy.guaranteedDefaultFlowHasOneRule": {
+    "digest": "460df755eee35e470be6",
+    "match": true,
+    "observable": true,
+    "why": "With a GBR or delay-critical GBR default QoS the PCF must indicate exactly one rule bound to the default QoS flow as 4.2.6.2.10 says."
+   },
+   "FiveG.SmPolicy.guaranteedDefaultFlowTakesNoOtherRule": {
+    "digest": "cb6d2418422378ee0a66",
+    "match": true,
+    "observable": true,
+    "why": "With a GBR or delay-critical GBR default QoS, the SMF must not bind any rule other than the indicated one to the default QoS flow."
+   },
+   "FiveG.SmPolicy.handledRulesAreInTheirMap": {
+    "digest": "5e66ec94893ea164dbe5",
+    "match": true,
+    "observable": true,
+    "why": "Handled rules are entries of pccRules keyed by pccRuleId, with a PccRule value or NULL for deactivation or removal."
+   },
+   "FiveG.SmPolicy.newDecisionsAreGivenWhole": {
+    "digest": "f638bd5b590322eda645",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 8: new entries come whole."
+   },
+   "FiveG.SmPolicy.newRuleHasItsParts": {
+    "digest": "6f64beec75e2f7fbb5af",
+    "match": true,
+    "observable": true,
+    "why": "A new dynamic PCC rule has flowInfos or appId, one refQosData and one refTcData."
+   },
+   "FiveG.SmPolicy.newRuleIdentifiesItsTrafficInOneWay": {
+    "digest": "6d3c132178d79f14761a",
+    "match": true,
+    "observable": true,
+    "why": "The rule includes either flowInfos or appId, read as exclusive, so not both."
+   },
+   "FiveG.SmPolicy.newRuleMayHaveMore": {
+    "digest": "b8a92d4d78327d8b878a",
+    "match": true,
+    "observable": true,
+    "why": "Precedence, alternative QoS, charging, usage monitoring, QoS monitoring, condition references and traffParaData with PowerSaving are optional for a new dynamic rule."
+   },
+   "FiveG.SmPolicy.packetFiltersFollowTheBinding": {
+    "digest": "9ec6a7f0959e5d5b092a",
+    "match": true,
+    "observable": true,
+    "why": "The SMF signals packet filters that reflect the binding, except for inspection beyond what can be signalled, and explicitly when packetFilterUsage is true."
+   },
+   "FiveG.SmPolicy.predefinedRulesAreOnlyNamed": {
+    "digest": "71705f86b600effacb19",
+    "match": true,
+    "observable": true,
+    "why": "Activating a predefined rule gives only pccRuleId and, when applicable, refCondData."
+   },
+   "FiveG.SmPolicy.redundantFiltersMayBeSignalled": {
+    "digest": "e1ff0de23fa324310a96",
+    "match": true,
+    "observable": true,
+    "why": "When packetFilterUsage is absent or false, signalling redundant packet filters is the SMF's choice."
+   },
+   "FiveG.SmPolicy.referredDataIsProvided": {
+    "digest": "2727ea3bad4061cdcbfc",
+    "match": true,
+    "observable": true,
+    "why": "Every decision or condition data referred to and not provisioned before must be included in its map attribute."
+   },
+   "FiveG.SmPolicy.rulesHaveFewReferences": {
+    "digest": "bb2d23ba62c6bbfa68c6",
+    "match": true,
+    "observable": true,
+    "why": "At most one reference each to QoS, traffic control, charging and usage monitoring data, and up to three QoS monitoring references only with EnQoSMon."
+   },
+   "FiveG.SmPolicy.severalRulesMayBeHandledTogether": {
+    "digest": "31cd11fd89ded575d0f3",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may act on a group of PCC rules and combine several operations in one message."
+   },
+   "FiveG.SmPolicy.signalledRulesDifferInPrecedence": {
+    "digest": "d475f9a7d907ae4fa700",
+    "match": true,
+    "observable": true,
+    "why": "PCC rules whose packet filters have packetFilterUsage true must get different precedence values within the PDU session."
+   }
+  },
+  "missing": [
+   "Nothing objects when a PCC rule carries traffParaData although the PowerSaving feature is not supported."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.2": {
+  "text": "e9751fd2fe2dde8c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.flowStatusDescribesTheGates": {
+    "digest": "2a676e829efdefa3f15f",
+    "match": true,
+    "observable": true,
+    "why": "flowStatus of the referred TrafficControlData must describe which uplink and downlink gates are open or closed."
+   },
+   "FiveG.SmPolicy.gatesRuleThePackets": {
+    "digest": "2e2f7c4a7bb04e007391",
+    "match": true,
+    "observable": true,
+    "why": "An open gate lets the flow pass and a closed gate drops it at the user plane."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.3": {
+  "text": "560e92d29c5f4948",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.newRuleHasItsParts": {
+    "digest": "6f64beec75e2f7fbb5af",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 22, including refQosData when the PCF provides the authorized QoS of a dynamic rule."
+   },
+   "FiveG.SmPolicy.qosMayBeGivenPerRule": {
+    "digest": "d431e6e2a079aa34ba96",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may provide the authorized QoS per PCC rule."
+   },
+   "FiveG.SmPolicy.qosOfARuleIsInQosData": {
+    "digest": "0bb80b5c80617af6c40b",
+    "match": false,
+    "observable": true,
+    "why": "It only checks that some QoS decision with a qosId is in qosDecs, not that the QosData referred to by the PCC rule is included, so it is weaker."
+   },
+   "FiveG.SmPolicy.qosOfARuleReachesEachSide": {
+    "digest": "890a1fe9341e61c9204e",
+    "match": true,
+    "observable": true,
+    "why": "Given the authorized QoS of a rule, the SMF derives the QoS profile and QoS rule where applicable and the QoS information with the PDRs."
+   },
+   "FiveG.SmPolicy.referredDataIsProvided": {
+    "digest": "2727ea3bad4061cdcbfc",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 20; the QoS data referred to by refQosData must be in qosDecs when not provided before."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.4": {
+  "text": "1ae932eae103729b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.additionalRedirectionsAreSeveral": {
+    "digest": "ff0f404bb92d84505c57",
+    "match": false,
+    "observable": true,
+    "why": "Requiring two entries in addRedirectInfo itself is stronger than the 1..N cardinality of 5.6.2.10, under which redirectInfo plus one additional entry covers the IPv4/IPv6 case."
+   },
+   "FiveG.SmPolicy.redirectedRuleRefersToItsInstructions": {
+    "digest": "0fe900bddc3136a61121",
+    "match": true,
+    "observable": true,
+    "why": "A dynamic rule to be redirected refers to a traffic control decision, and redirect instructions are encoded in redirectInfo."
+   },
+   "FiveG.SmPolicy.redirectionIsNotLeftOn": {
+    "digest": "f6d40fe93a0ebf80a36e",
+    "match": true,
+    "observable": true,
+    "why": "Redirection of an installed rule is disabled only by pointing to traffic control data without redirectInfo or by setting redirectEnabled to false."
+   },
+   "FiveG.SmPolicy.redirectionIsOrdered": {
+    "digest": "89fcb436307f026d4d87",
+    "match": true,
+    "observable": true,
+    "why": "The SMF orders the redirection from the UPF, the PCF address overrides the preconfigured one, and predefined rules carry and keep their redirection while active."
+   },
+   "FiveG.SmPolicy.redirectionMayBeAskedFor": {
+    "digest": "2454fa88407b38c2717f",
+    "match": true,
+    "observable": true,
+    "why": "With ADC the PCF may provide redirect instructions for dynamic PCC rules."
+   },
+   "FiveG.SmPolicy.redirectionMayBeSwitchedLater": {
+    "digest": "5af3c69f9f9f55002c05",
+    "match": true,
+    "observable": true,
+    "why": "redirectEnabled may be included in later updates to enable or disable redirection."
+   },
+   "FiveG.SmPolicy.redirectionMayGiveItsAddress": {
+    "digest": "c2b1a5c8fa7280f13677",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may give the redirect address as redirectAddressType and redirectServerAddress."
+   },
+   "FiveG.SmPolicy.redirectionOrdersNeedTheirFeature": {
+    "digest": "f691721ebc0c19c8c9c4",
+    "match": true,
+    "observable": true,
+    "why": "Redirect instructions need ADC, and addRedirectInfo needs ADCmultiRedirection and the IPv4/IPv6 case."
+   },
+   "FiveG.SmPolicy.redirectionStartsEnabled": {
+    "digest": "3eafe184d05e7cfee5b8",
+    "match": true,
+    "observable": true,
+    "why": "redirectEnabled is included and set to true when the redirection is first provisioned."
+   },
+   "FiveG.SmPolicy.ruleErrorsAreReported": {
+    "digest": "ba2d8654341f936aa21e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF reports a PCC rule error when no redirect server address is given or preconfigured."
+   },
+   "FiveG.SmPolicy.ruleErrorsHaveTheirCode": {
+    "digest": "6614b73142cab45dd848",
+    "match": true,
+    "observable": true,
+    "why": "That error report carries failureCode MISS_REDI_SER_ADDR."
+   },
+   "FiveG.SmPolicy.severalRedirectionsMayBeGiven": {
+    "digest": "1b9bb72d0b8907ba7e77",
+    "match": true,
+    "observable": true,
+    "why": "With ADCmultiRedirection and IPv4 and IPv6 flow information for the same application, addRedirectInfo may be given."
+   },
+   "FiveG.SmPolicy.sharedRedirectionIsNotSwitchedOff": {
+    "digest": "8baad6bdb1ac2b25fabd",
+    "match": true,
+    "observable": true,
+    "why": "redirectEnabled false in shared traffic control data is only allowed when redirection stops for all rules that refer to it."
+   }
+  },
+  "missing": [
+   "Nothing objects when the SMF reports MISS_REDI_SER_ADDR although redirectServerAddress was provided or a redirect address is preconfigured for the rule."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.5": {
+  "text": "e907ca2440847198",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.monitoredRuleRefersToItsInstance": {
+    "digest": "157823c797dfb922cfe3",
+    "match": true,
+    "observable": true,
+    "why": "A dynamic PCC rule under usage monitoring refers to its instance in refUmData."
+   },
+   "FiveG.SmPolicy.usageIsMonitoredWhileRulesAreActive": {
+    "digest": "0df9598c29ecd4bfe630",
+    "match": true,
+    "observable": true,
+    "why": "The SMF monitors usage of active predefined and dynamic rules, predefined rules holding the reference in their definition."
+   },
+   "FiveG.SmPolicy.usageMayBeMonitoredPerRule": {
+    "digest": "769f62c825a055b3e92a",
+    "match": true,
+    "observable": true,
+    "why": "Usage monitoring may be done for the flows of one or more PCC rules."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.6": {
+  "text": "1d57108ffc52ceb3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.steeringMayBeOrdered": {
+    "digest": "c92aab779966b56a6b39",
+    "match": true,
+    "observable": true,
+    "why": "Each steering purpose, the combinations and the UP path event subscription are allowed with their features."
+   },
+   "FiveG.SmPolicy.steeringNeedsItsFeature": {
+    "digest": "c09b7e6a156c1e025489",
+    "match": true,
+    "observable": true,
+    "why": "Steering without TSC, SFC, CommonEASDNAI or HeaderHandling, or outside the allowed roaming scenarios, is not done."
+   }
+  },
+  "missing": [
+   "Nothing objects when, in the home-routed roaming scenario, the PCF combines payload header handling with traffic steering other than AF influenced service function chaining.",
+   "Nothing objects when the PCF gives endpoint information for the NEF on the UEs of a traffic correlation without the CommonEASDNAI feature."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.6.1": {
+  "text": "e3f8797175699746",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.chainingMayUseTheAfsWords": {
+    "digest": "9a8ef95f37b2364f3ddc",
+    "match": true,
+    "observable": true,
+    "why": "Steering policy identifiers may come from the AF's SFC IDs, metadata may be added, and predefined rules may be activated."
+   },
+   "FiveG.SmPolicy.chainingNeedsItsPermission": {
+    "digest": "d150ef14553bc5702aea",
+    "match": true,
+    "observable": true,
+    "why": "When the UDR indication does not allow it, no PCC rules are generated from the SFC request."
+   },
+   "FiveG.SmPolicy.chainingRequestsFindTheirSession": {
+    "digest": "1b938c37bc61adad4fbc",
+    "match": true,
+    "observable": true,
+    "why": "With SFC, the PCF finds the impacted session by binding or from the UDR, authorizes the request, considers the UDR indication and generates the rules with their traffic control data."
+   },
+   "FiveG.SmPolicy.referredDataIsProvided": {
+    "digest": "2727ea3bad4061cdcbfc",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 20; the referred traffic control data is included if not provided before."
+   },
+   "FiveG.SmPolicy.ruleErrorsAreReported": {
+    "digest": "ba2d8654341f936aa21e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF reports a PCC rule error when the traffic steering policy is invalid or unknown or its enforcement failed."
+   },
+   "FiveG.SmPolicy.ruleErrorsHaveTheirCode": {
+    "digest": "6614b73142cab45dd848",
+    "match": true,
+    "observable": true,
+    "why": "The steering error report carries TRAFFIC_STEERING_ERROR."
+   },
+   "FiveG.SmPolicy.steeringNeedsItsFeature": {
+    "digest": "c09b7e6a156c1e025489",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 65."
+   },
+   "FiveG.SmPolicy.steeringToFunctionsHasItsPolicy": {
+    "digest": "8012a0953cb5f1a3d6e0",
+    "match": true,
+    "observable": true,
+    "why": "A steering PCC rule has appId or flowInfos and refTcData, and its traffic control data a DL and/or UL steering policy identifier."
+   }
+  },
+  "missing": [
+   "Nothing objects when the Traffic Control Data decision carries metadata that the AF did not provide."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.6.2": {
+  "text": "4bd010e96b437d78",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.anchorOfThePreservedAddressStays": {
+    "digest": "9537d721ddaa96075ae0",
+    "match": true,
+    "observable": true,
+    "why": "With address preservation the SMF should not reselect the PSA UPF when that is needed to keep the address."
+   },
+   "FiveG.SmPolicy.areaOfInterestMayBeSmaller": {
+    "digest": "cf8037642f41e77df2e8",
+    "match": true,
+    "observable": true,
+    "why": "The area of interest may be the whole spatial validity area or a subset, and on leaving the PCF may remove or update the rules."
+   },
+   "FiveG.SmPolicy.correlationHasItsParts": {
+    "digest": "bc658050598b2313b744",
+    "match": true,
+    "observable": true,
+    "why": "For COMMON_DNAI and COMMON_EAS, tfcCorreInfo carries corrType, tfcCorrId, the EAS addresses or FQDN range, and notifUri/notifCorrId when the NEF added them."
+   },
+   "FiveG.SmPolicy.dnaiOfAFixedApplicationStays": {
+    "digest": "23684a7cc89019d87ea5",
+    "match": true,
+    "observable": true,
+    "why": "Once a DNAI is selected for an application with appReloc true, the SMF must not change it."
+   },
+   "FiveG.SmPolicy.doubleRoutingMayBeSplit": {
+    "digest": "59b3ab7c864371d6588b",
+    "match": true,
+    "observable": true,
+    "why": "With both a routing profile and N6 routing information for a DNAI, one or two RouteToLocation instances may be used."
+   },
+   "FiveG.SmPolicy.eventsGoWhereTheRequestSays": {
+    "digest": "f976f99d20e46db37b3e",
+    "match": true,
+    "observable": true,
+    "why": "Notification URIs and correlation ids come from TrafficInfluData or from the AfRoutingRequirement subscriptions, as the source of the routing information dictates."
+   },
+   "FiveG.SmPolicy.eventsOfTheAfAreInTheirAttribute": {
+    "digest": "f0d6f86604fa4cb8ba2f",
+    "match": true,
+    "observable": true,
+    "why": "Event subscriptions identify the traffic, refer to traffic control data and carry their URI, correlation id, DNAI change type and afAckInd with their features."
+   },
+   "FiveG.SmPolicy.everyPlaceHasItsPolicy": {
+    "digest": "0bf9903529e73612a256",
+    "match": true,
+    "observable": true,
+    "why": "Each RouteToLocation has a DNAI and a routeProfId and/or routeInfo."
+   },
+   "FiveG.SmPolicy.featuresOfTheAfMayBePassedOn": {
+    "digest": "b54b1a3d261e8b375118",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may pass the NEF/AF feature support in nscSuppFeats."
+   },
+   "FiveG.SmPolicy.presenceInTheAreaIsReported": {
+    "digest": "3b1b6fd1581e1493195d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF notifies the PCF when the UE enters or leaves the subscribed area of interest."
+   },
+   "FiveG.SmPolicy.routedTrafficHasItsPlaces": {
+    "digest": "56616b5bb20972ec9935",
+    "match": true,
+    "observable": true,
+    "why": "Routing rules identify traffic, refer to traffic control data with routeToLocs (DNAI plus profile or routing info), and add maxAllowedUpLat and easIpReplaceInfos with their features when available."
+   },
+   "FiveG.SmPolicy.routingBindsTheSmf": {
+    "digest": "19a186639a9c67091d1b",
+    "match": true,
+    "observable": true,
+    "why": "The DNAI of a non-relocatable application stays, a single DNAI is the common one, the PSA UPF is set up for EAS address replacement, and correlation information is notified."
+   },
+   "FiveG.SmPolicy.routingFreesTheSmf": {
+    "digest": "6df9c5ab6dd43ef4be85",
+    "match": true,
+    "observable": true,
+    "why": "The optional SMF actions on installed routing rules are listed with their conditions."
+   },
+   "FiveG.SmPolicy.routingGuidesTheSmf": {
+    "digest": "a39cdf63d134d963f25f",
+    "match": true,
+    "observable": true,
+    "why": "The SMF should preserve the IP address, select a common DNAI and match fqdnRange as the text recommends."
+   },
+   "FiveG.SmPolicy.routingNeedsItsPermission": {
+    "digest": "5701d972ca79d9dc669f",
+    "match": true,
+    "observable": true,
+    "why": "Without permission from the local routing indication no routing PCC rules are generated."
+   },
+   "FiveG.SmPolicy.routingRequestsFindTheirSession": {
+    "digest": "77a47b34beb97265b643",
+    "match": true,
+    "observable": true,
+    "why": "The PCF finds the impacted session, authorizes, considers the local routing indication, generates and provides the rules and determines the steering policy per DNAI."
+   },
+   "FiveG.SmPolicy.ruleErrorsAreReported": {
+    "digest": "ba2d8654341f936aa21e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF reports a PCC rule error when routeToLocs is invalid, unknown or not applicable, or DNAI steering failed."
+   },
+   "FiveG.SmPolicy.ruleErrorsHaveTheirCode": {
+    "digest": "6614b73142cab45dd848",
+    "match": true,
+    "observable": true,
+    "why": "The DNAI steering error report carries DNAI_STEERING_ERROR."
+   },
+   "FiveG.SmPolicy.satelliteEventsComeToThePcf": {
+    "digest": "0e986dfecbb20079659e",
+    "match": true,
+    "observable": true,
+    "why": "With UeSatUeComm and a request from the P-CSCF, the PCF generates its own notification address and correlation id."
+   },
+   "FiveG.SmPolicy.steeringNeedsItsFeature": {
+    "digest": "c09b7e6a156c1e025489",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 65."
+   },
+   "FiveG.SmPolicy.validityIsEvaluated": {
+    "digest": "276545474538990b0937",
+    "match": true,
+    "observable": true,
+    "why": "Temporal validity is evaluated to install or remove rules, spatial validity uses location and PRA reports, and session-specific policies go first."
+   },
+   "FiveG.SmPolicy.wishesOfTheAfAreInTheRule": {
+    "digest": "125053d4171fe0bf3ae5",
+    "match": true,
+    "observable": true,
+    "why": "appReloc, easRedisInd, addrPreserInd and traffCorreInd are set with their traffic identification when the AF request says so."
+   },
+   "FiveG.SmPolicy.wishesOfTheAfMayBeInTheRule": {
+    "digest": "4eef0631df30ad038b52",
+    "match": true,
+    "observable": true,
+    "why": "simConnInd, simConnTerm and n6DelayInd may be set with their features as the AF indicates."
+   }
+  },
+  "missing": [
+   "Nothing objects when the PCF has the PCC rules of an AF request with a temporal validity condition installed before that condition is fulfilled.",
+   "Nothing objects when upPathChgEvent carries afAckInd although neither URLLC nor UeSatUeComm is supported."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.7": {
+  "text": "e488df4c061241b4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.deferredRuleHasItsCondition": {
+    "digest": "40b7a98bba4d3e99cfe8",
+    "match": true,
+    "observable": true,
+    "why": "A deferred rule refers to its ConditionData, which has activationTime and/or deactivationTime."
+   },
+   "FiveG.SmPolicy.deferredRuleHasItsState": {
+    "digest": "0b14bf663b7243aacc81",
+    "match": true,
+    "observable": true,
+    "why": "stateAt reproduces cases 1 to 6 of the SMF handling, leaving equal times to the error case."
+   },
+   "FiveG.SmPolicy.deferredRulesAreOnTheDefaultFlow": {
+    "digest": "005f5facc6ca540bc42c",
+    "match": true,
+    "observable": true,
+    "why": "A rule with deferred times is bound only to the QoS flow of a default QoS rule that allows all UL packets, and QoS changes that need signalling are not applied."
+   },
+   "FiveG.SmPolicy.deferredTimesAreDeletedWithTheirReference": {
+    "digest": "cadf7521cd47ab431cc4",
+    "match": true,
+    "observable": true,
+    "why": "Deleting deferred times sets refCondData to NULL."
+   },
+   "FiveG.SmPolicy.deferredTimesMayBeChangedInTwoWays": {
+    "digest": "b66ca24cd5bd27e7dce7",
+    "match": true,
+    "observable": true,
+    "why": "Deferred times may be changed by a new reference or by updating the condition data, which may be deleted when no other rule refers to it."
+   },
+   "FiveG.SmPolicy.referredDataIsProvided": {
+    "digest": "2727ea3bad4061cdcbfc",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 20; referenced ConditionData is in conds if not provisioned before."
+   },
+   "FiveG.SmPolicy.ruleErrorsAreReported": {
+    "digest": "ba2d8654341f936aa21e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF reports errors for equal activation and deactivation times and for a deferred rule not bound to a default QoS rule flow."
+   },
+   "FiveG.SmPolicy.ruleErrorsHaveTheirCode": {
+    "digest": "6614b73142cab45dd848",
+    "match": true,
+    "observable": true,
+    "why": "INCORRECT_COND_DATA and NO_QOS_FLOW_BOUND are the failure codes of the two condition errors."
+   },
+   "FiveG.SmPolicy.rulesMayBeDeferred": {
+    "digest": "01056bf70969353b3ad0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may control when a rule changes state, set, modify or delete deferred times, and use the UE time zone."
+   },
+   "FiveG.SmPolicy.sharedConditionIsNotDeleted": {
+    "digest": "bf861b510ef3e0ddc520",
+    "match": true,
+    "observable": true,
+    "why": "Condition data still referred to by another PCC rule is not deleted."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.8": {
+  "text": "522b1fe2c12b8054",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.equalKeysShareResources": {
+    "digest": "3ca43ffe6ec2e7092956",
+    "match": true,
+    "observable": true,
+    "why": "With two or more rules on a flow sharing a key, the SMF applies sharing and polices each rule by its own MBR."
+   },
+   "FiveG.SmPolicy.sharedRateIsTheHighest": {
+    "digest": "ff4dcb32727f27963e88",
+    "match": true,
+    "observable": true,
+    "why": "The input to the common GBR is the highest GBR of the rules on the same flow with the same key."
+   },
+   "FiveG.SmPolicy.sharingHasItsKey": {
+    "digest": "1cf2a90239e0208ec6f1",
+    "match": true,
+    "observable": true,
+    "why": "With ResShare the QosData of sharing rules carries sharingKeyDl and/or sharingKeyUl."
+   },
+   "FiveG.SmPolicy.sharingMayBeAskedFor": {
+    "digest": "6675d4f13813a23a72f7",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may ask for sharing, and the SMF may use the highest MBR and adjust sharing after a key change."
+   },
+   "FiveG.SmPolicy.sharingNeedsItsFeature": {
+    "digest": "1c257e9ccdce8a8f7a1e",
+    "match": true,
+    "observable": true,
+    "why": "Resource sharing is not indicated without ResShare."
+   }
+  },
+  "missing": [
+   "No item says that the SMF considers the uplink and downlink GBR separately, so the two highest values may come from different PCC rules."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.9": {
+  "text": "ffbedda9c20fc2e0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.failedReservationsAreChecked": {
+    "digest": "c88e9fce272b0baaf000",
+    "match": true,
+    "observable": true,
+    "why": "On a resource failure with MCPTT-Preemption, the PCF checks whether pre-emption control applies and the derived rule's capability, and the ARP and sharing indicator are stored."
+   },
+   "FiveG.SmPolicy.failedRuleIsTriedAgain": {
+    "digest": "7a57156dc5c1df9329fb",
+    "match": true,
+    "observable": true,
+    "why": "After removing a lower-priority rule the PCF retries the failed provisioning or modification."
+   },
+   "FiveG.SmPolicy.failureWithoutPreemptionGoesToTheAf": {
+    "digest": "8335c2bb67f21a88ae6e",
+    "match": true,
+    "observable": true,
+    "why": "The AF is told the allocation failed when the derived rule lacks pre-emption capability or no rule can be removed."
+   },
+   "FiveG.SmPolicy.preemptionTakesTheRightRule": {
+    "digest": "67e991f486cb801af8f8",
+    "match": true,
+    "observable": true,
+    "why": "The rule removed is the single lower-priority vulnerable one, the lowest priority among several with the AF condition for ties, or a matching same-level one."
+   },
+   "FiveG.SmPolicy.sharedPriorityIsDerived": {
+    "digest": "a3597ff6d98f2de9aada",
+    "match": true,
+    "observable": true,
+    "why": "The shared ARP takes the lowest priority level value, MAY_PREEMPT if any rule may pre-empt, and PREEMPTABLE only if all are."
+   },
+   "FiveG.SmPolicy.suggestedPreemptionMayCount": {
+    "digest": "c70cbe2554afe38d4e7e",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may take the suggested pre-emption values into account."
+   }
+  },
+  "missing": [
+   "No item requires the PCF to rederive the shared ARP of the impacted PCC rules when the 5QI or ARP of a rule that shares priority changes."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.10": {
+  "text": "d322f4fc8d67bb1d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.bindingToTheDefaultIsSaid": {
+    "digest": "5f3f794e0cb3ed79b536",
+    "match": true,
+    "observable": true,
+    "why": "defQosFlowIndication is set to true to bind and to false to end the binding."
+   },
+   "FiveG.SmPolicy.bindingToTheDefaultMayBeAskedFor": {
+    "digest": "a1855e9b8fb21ec012f0",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may indicate that a rule is bound to the default QoS flow."
+   },
+   "FiveG.SmPolicy.defaultBindingIgnoresTheRest": {
+    "digest": "7450e126e0a0a8b4118b",
+    "match": true,
+    "observable": true,
+    "why": "With defQosFlowIndication true the SMF ignores the other QoS attributes and keeps the binding until the rule is removed."
+   },
+   "FiveG.SmPolicy.defaultBindingIsFollowed": {
+    "digest": "036b316afde05668c24b",
+    "match": true,
+    "observable": true,
+    "why": "The SMF binds on true and, after false, evaluates the full QoS data as 4.2.6.2.3 says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.11": {
+  "text": "5df7f1ac54e0f6ec",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.changeOfMutingIsRejected": {
+    "digest": "42adb1aef9d4e287132f",
+    "match": true,
+    "observable": true,
+    "why": "The SMF rejects an update that changes the mute indication of a provisioned rule."
+   },
+   "FiveG.SmPolicy.detectedApplicationIsNamed": {
+    "digest": "46bfea36839d1f704613",
+    "match": true,
+    "observable": true,
+    "why": "Dynamic detection rules carry appId, and muting uses refTcData to traffic control data with muteNotif true."
+   },
+   "FiveG.SmPolicy.detectionHasItsConditions": {
+    "digest": "d06146e34420cd2edd2d",
+    "match": true,
+    "observable": true,
+    "why": "No application detection without ADC, subscription consent or an IP PDU session."
+   },
+   "FiveG.SmPolicy.detectionHasItsTriggers": {
+    "digest": "20a28be200f7d81b5cd2",
+    "match": true,
+    "observable": true,
+    "why": "APP_STA and APP_STO are provisioned when notification is needed and withdrawn after the consumer unsubscribes unless used otherwise."
+   },
+   "FiveG.SmPolicy.detectionMayBeAskedFor": {
+    "digest": "f91fa9e40a62c6c27302",
+    "match": true,
+    "observable": true,
+    "why": "With ADC and subscription consent the PCF may have applications detected and may mute notifications for dynamic rules."
+   },
+   "FiveG.SmPolicy.predefinedDetectionNamesItsApplication": {
+    "digest": "0906fc9a956d595fe630",
+    "match": true,
+    "observable": true,
+    "why": "Predefined detection rules hold the application identifier in their definition."
+   },
+   "FiveG.SmPolicy.ruleErrorsAreReported": {
+    "digest": "ba2d8654341f936aa21e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF reports PCC rule errors for an invalid appId and for a change of the mute indication."
+   },
+   "FiveG.SmPolicy.ruleErrorsHaveTheirCode": {
+    "digest": "6614b73142cab45dd848",
+    "match": true,
+    "observable": true,
+    "why": "These errors carry APP_ID_ERR and MUTE_CHG_NOT_ALLOWED."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.12.1": {
+  "text": "5d4227b40de42e5e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.defaultFlowIsNoWorseThanPriorityRules": {
+    "digest": "9bf7e21e29f4c8959464",
+    "match": true,
+    "observable": true,
+    "why": "The default flow ARP priority is at least as high as any priority-service rule, with pre-emption capability enabled if any rule has it."
+   },
+   "FiveG.SmPolicy.imsPriorityIsForItsDnn": {
+    "digest": "fbb12bb8e5a629ba3693",
+    "match": true,
+    "observable": true,
+    "why": "For a DNN not dedicated to IMS, the ARP is derived without IMS signalling priority."
+   },
+   "FiveG.SmPolicy.prioritizedRulesHaveTheirQos": {
+    "digest": "14d5458f84ccd54c4a8d",
+    "match": true,
+    "observable": true,
+    "why": "Priority-service rules get suitable ARP and 5QI, raised on invocation, and other rules follow normal procedures."
+   },
+   "FiveG.SmPolicy.prioritizedRulesMayUseAny5qi": {
+    "digest": "3c05f428eb930bf4b1fe",
+    "match": true,
+    "observable": true,
+    "why": "The PCF may authorize a standardized 5QI, one with a specific priority level, or a non-standardized 5QI with signalled characteristics."
+   },
+   "FiveG.SmPolicy.prioritySubscriptionIsFollowed": {
+    "digest": "06fc0c80a58c5a1fbd3f",
+    "match": false,
+    "observable": true,
+    "why": "The MPS ARP for the default flow and IMS signalling rules is tied to an extra condition 'the subscriber has MPS' that the text does not set, so it is weaker."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.12.2": {
+  "text": "f1fa9839ad8c386c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.priorityConnectivityIsInvoked": {
+    "digest": "8422a29be29361d1bcff",
+    "match": true,
+    "observable": true,
+    "why": "On invocation the PCF sets rules and default QoS flow ARP and 5QI for the priority service and provisions them."
+   },
+   "FiveG.SmPolicy.priorityConnectivityIsRevoked": {
+    "digest": "abf9353fb236ddba0981",
+    "match": true,
+    "observable": true,
+    "why": "On revocation the PCF deletes the priority rules and resets the default flow and active rule ARP and 5QI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.12.3": {
+  "text": "db2c7142d2062523",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.imsPriorityIsFollowed": {
+    "digest": "b01300aafff7a109fcd3",
+    "match": true,
+    "observable": true,
+    "why": "On IMS priority activation and release the PCF derives or deletes the rules and adjusts default and signalling QoS."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.12.4": {
+  "text": "f886d45279cb9da8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.transportPriorityFailureIsReported": {
+    "digest": "6536c43f8d9f9c6dcb41",
+    "match": true,
+    "observable": true,
+    "why": "The SMF reports an MPS for DTS failure per 4.2.4.21 when the AF asked for it."
+   },
+   "FiveG.SmPolicy.transportPriorityIsFollowed": {
+    "digest": "a25e847c2f8252b34c79",
+    "match": true,
+    "observable": true,
+    "why": "With MPSforDTS the PCF sets and restores the default QoS flow ARP and 5QI, provisions them, requests SUCC_QOS_UPDATE and informs the AF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.13": {
+  "text": "eb5d811603fd8a43",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.dataMayBeSponsored": {
+    "digest": "c73e8b2c2b6ae274785c",
+    "match": true,
+    "observable": true,
+    "why": "Sponsored data connectivity may be provisioned when the AF gave sponsor and ASP and did not disable it."
+   },
+   "FiveG.SmPolicy.endedSponsoringMayChangeTheCharging": {
+    "digest": "3e63000be12c31ce4066",
+    "match": true,
+    "observable": true,
+    "why": "When sponsoring ends the PCF may change the reporting level to SER_ID_LEVEL or RAT_GR_LEVEL or change the rating group."
+   },
+   "FiveG.SmPolicy.endedSponsoringNamesNoSponsor": {
+    "digest": "860cc011faf218def86a",
+    "match": true,
+    "observable": true,
+    "why": "When sponsoring ends and the reporting level changes, sponsorId and appSvcProvId may be left out."
+   },
+   "FiveG.SmPolicy.sponsoredDataNamesItsSponsor": {
+    "digest": "73fb4a52b336aaf66563",
+    "match": true,
+    "observable": true,
+    "why": "Sponsored rules and SPON_CON_LEVEL charging data carry sponsorId and appSvcProvId."
+   },
+   "FiveG.SmPolicy.sponsoredUsageIsMonitored": {
+    "digest": "727e99d10d9a079d54d5",
+    "match": true,
+    "observable": true,
+    "why": "umId is generated from the sponsor, usage monitoring is requested, and disabled when sponsoring ends."
+   },
+   "FiveG.SmPolicy.sponsoringNeedsTheAf": {
+    "digest": "117083d0dcf2e9a91bb3",
+    "match": true,
+    "observable": true,
+    "why": "No sponsored data connectivity without the AF's sponsor and ASP or once the AF disabled it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2.14": {
+  "text": "dce6655dfb35865f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.SmPolicy.modifiedVersionIsWholeAndNew": {
+    "digest": "9d80f5add26f1c3932b5",
+    "match": true,
+    "observable": true,
+    "why": "A modified versioned rule carries all applicable attributes and a new, never-used contVer."
+   },
+   "FiveG.SmPolicy.reportedVersionsStandAlone": {
+    "digest": "e55e1850358d797c48b3",
+    "match": true,
+    "observable": true,
+    "why": "Reports for versioned rules carry contVers and one pccRuleIds entry per RuleReport."
+   },
+   "FiveG.SmPolicy.rulesComeWithTheirModifiedData": {
+    "digest": "6ad5cb72652ec3a3287b",
+    "match": true,
+    "observable": true,
+    "why": "When only referenced data changes, the versioned rules referring to it are provided with contVer."
+   },
+   "FiveG.SmPolicy.rulesHaveTheirVersion": {
+    "digest": "bdab02f115a65ede88e7",
+    "match": true,
+    "observable": true,
+    "why": "With RuleVersioning and operator policy, generated rules and modified versioned rules carry contVer."
+   },
+   "FiveG.SmPolicy.severalVersionsHaveOneFinalStatus": {
+    "digest": "f8d4c90d3982234c1286",
+    "match": true,
+    "observable": true,
+    "why": "With several versions reported for one rule, ruleStatus gives its final status."
+   },
+   "FiveG.SmPolicy.severalVersionsMayBeReported": {
+    "digest": "ffd2ea96f9029bf7ec67",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may report more than one content version for one rule."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
  }
 }
