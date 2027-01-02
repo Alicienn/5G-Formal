@@ -17224,6 +17224,638 @@
   "why": ""
  },
  {
+  "id": "29.512/78",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 4.2.6.1",
+   "29.512 4.2.6.5.7"
+  ],
+  "problem": "The timer of reflective QoS is among what the PCF never updates after the creation, but 4.2.6.5.7 lets the PCF give it in the answer to an update, when the UE indicates its support only then.",
+  "quotes": [
+   [
+    "29.512 4.2.6.5.7",
+    "the PCF may provision the Reflective QoS Timer by including the \"reflectiveQoSTimer\" attribute"
+   ]
+  ],
+  "reading": "A timer given for the first time in the answer to an update is allowed; one that was given before is not changed.",
+  "rules": [
+   "FiveG.SmPolicy.someDecisionsAreNeverUpdated",
+   "FiveG.SmPolicy.reflectiveQosMayBeEnabled"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/79",
+  "kind": "reference",
+  "clauses": [
+   "29.512 4.2.6.2.9"
+  ],
+  "problem": "The report of a failed PCC rule is sought in 4.2.3.1.6, which does not exist; 4.2.3.16 is meant.",
+  "quotes": [
+   [
+    "29.512 4.2.6.2.9",
+    "as defined in clauses 4.2.3.1.6 and 4.2.4.15 (PCC Rule Error Report)"
+   ]
+  ],
+  "reading": "The report of a failed PCC rule of 4.2.3.16 is meant.",
+  "rules": [
+   "FiveG.SmPolicy.failedReservationsAreChecked"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/80",
+  "kind": "reference",
+  "clauses": [
+   "29.512 4.2.6.2.12.2",
+   "29.512 4.2.6.2.19.2"
+  ],
+  "problem": "The provision of the PCC rules for a data session with priority is sent to 4.5.6.2, which does not exist.",
+  "quotes": [
+   [
+    "29.512 4.2.6.2.12.2",
+    "for the PCC Rules shall be performed as described in clause 4.5.6.2"
+   ],
+   [
+    "29.512 4.2.6.2.19.2",
+    "for the PCC Rules shall be performed as described in clause 4.5.6.2"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/81",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 4.2.6.2.11"
+  ],
+  "problem": "The PCF may mute the notifications for an application, without a word that this is only at the installation; the SMF rejects every update of the mute indication.",
+  "quotes": [
+   [
+    "29.512 4.2.6.2.11",
+    "The SMF shall reject the update of the mute indication for a provisioned PCC rule"
+   ]
+  ],
+  "reading": "The PCF mutes the notifications when it installs the rule; a later change is rejected.",
+  "rules": [
+   "FiveG.SmPolicy.changeOfMutingIsRejected"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/82",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.512 4.2.6.2.17"
+  ],
+  "problem": "The transport mode is excluded when the steering functionality is not MPQUIC-UDP, or when EnATSSS_v3 is supported and it is not MPQUIC-IP or MPQUIC-E. Read word for word, the second half excludes it for MPQUIC-UDP with EnATSSS_v3, and the first for MPQUIC-IP.",
+  "quotes": [
+   [
+    "29.512 4.2.6.2.17",
+    "the steering functionality is not MPQUIC-IP or MPQUIC-E, the transport mode shall not be included"
+   ]
+  ],
+  "reading": "The transport mode is excluded only for a functionality that is none of the MPQUIC ones.",
+  "rules": [
+   "FiveG.SmPolicy.transportModeStaysWithMpquic"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/83",
+  "kind": "gap",
+  "clauses": [
+   "29.512 4.2.6.3.2.4",
+   "29.512 4.2.6.3.2.1"
+  ],
+  "problem": "A session rule may have a time condition and an access condition at once. What is enforced is told for conditions on the access alone and for times alone; nothing is said when such a combined rule is met together with one that has a single kind of condition.",
+  "quotes": [
+   [
+    "29.512 4.2.6.3.2.4",
+    "the session rule related to the most strict matching condition is enforced"
+   ]
+  ],
+  "reading": "The choice is judged only when the rules have access conditions alone, or times alone.",
+  "rules": [
+   "FiveG.SmPolicy.matchingSessionRuleIsEnforced",
+   "FiveG.SmPolicy.latestTimedSessionRuleIsEnforced"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/84",
+  "kind": "wording",
+  "clauses": [
+   "29.512 4.2.6.3.1"
+  ],
+  "problem": "The sentence on attributes that stay valid in a modified session rule speaks of the modified PCC rule.",
+  "quotes": [
+   [
+    "29.512 4.2.6.3.1",
+    "Previously supplied attributes not supplied in the modified PCC rule instance shall remain valid"
+   ]
+  ],
+  "reading": "The session rule is meant.",
+  "rules": [],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/85",
+  "kind": "wording",
+  "clauses": [
+   "29.512 4.2.6.3.2.1",
+   "29.512 5.6.2.37"
+  ],
+  "problem": "The report on a session rule is said to have INCORRECT_UM in failureCode; the attribute of a SessionRuleReport is sessRuleFailureCode.",
+  "quotes": [
+   [
+    "29.512 4.2.6.3.2.1",
+    "shall set the \"failureCode\" attribute to \"INCORRECT_UM\""
+   ]
+  ],
+  "reading": "The code is in sessRuleFailureCode.",
+  "rules": [
+   "FiveG.SmPolicy.ruleErrorsHaveTheirCode"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/86",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.512 4.2.6.5.3.2"
+  ],
+  "problem": "The ways to disable usage monitoring are joined by either, or and several points, and it is not clear whether the thresholds set to null suffice for a predefined PCC rule, whose reference the PCF cannot take away.",
+  "quotes": [
+   [
+    "29.512 4.2.6.5.3.2",
+    "the PCF shall provide either the SMF with the corresponding applicable attributes"
+   ]
+  ],
+  "reading": "Each of the ways is enough by itself.",
+  "rules": [
+   "FiveG.SmPolicy.monitoringEndsInAKnownWay"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/87",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.512 4.2.6.5.3.3"
+  ],
+  "problem": "The request for accumulated usage can be in a request of the PCF or in its answer, but the next sentence can be read as if it were only in an answer.",
+  "quotes": [
+   [
+    "29.512 4.2.6.5.3.3",
+    "only in a response to received HTTP POST request from the SMF"
+   ]
+  ],
+  "reading": "Only limits what an answer may ask for: no usage that the request just gave. The notification stays allowed.",
+  "rules": [
+   "FiveG.SmPolicy.usageRequestsHaveTheirInstances",
+   "FiveG.SmPolicy.usageInHandIsNotAskedFor"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/88",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 4.2.6.8.2"
+  ],
+  "problem": "The remaining data rate reaches the threshold from above when it comes close to zero. The recovery is said to begin when it returns below the threshold, where it is already; above must be meant.",
+  "quotes": [
+   [
+    "29.512 4.2.6.8.2",
+    "returns to a value below the (operator defined) threshold"
+   ]
+  ],
+  "reading": "The recovery is allowed when the remaining rate is back on the other side of the threshold.",
+  "rules": [
+   "FiveG.SmPolicy.ratesMayBringStricterPolicies"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/89",
+  "kind": "gap",
+  "clauses": [
+   "29.512 4.2.6.8.2"
+  ],
+  "problem": "The utilized rate is deducted when the remaining rate is higher, and the PCF may reject when it is not sufficient. When both are equal, the remaining rate is sufficient but not higher.",
+  "quotes": [
+   [
+    "29.512 4.2.6.8.2",
+    "the Remaining Maximum Slice Data Rate is higher than the calculated utilized data rate"
+   ]
+  ],
+  "reading": "Equal counts as not higher: the deduction is not demanded, and the rejection is allowed.",
+  "rules": [
+   "FiveG.SmPolicy.ratesAreCheckedAndUpdated",
+   "FiveG.SmPolicy.ratesMayBringStricterPolicies"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/90",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.512 4.2.6.9.1",
+   "29.512 4.2.6.8.2"
+  ],
+  "problem": "For a slice the PCF may reject a request whose rate does not fit; for a group it is said to return the error, with shall. It is not clear whether the rejection itself is then demanded.",
+  "quotes": [
+   [
+    "29.512 4.2.6.9.1",
+    "the PCF shall return the \"EXCEEDED_GROUP_DATA_RATE\" application error within the \"403 Forbidden\" error response"
+   ]
+  ],
+  "reading": "The rejection stays an option; the error has this name if the PCF rejects.",
+  "rules": [
+   "FiveG.SmPolicy.rateRefusalsNameTheirLimit",
+   "FiveG.SmPolicy.ratesMayBringStricterPolicies"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/91",
+  "kind": "wording",
+  "clauses": [
+   "29.512 4.2.6.8.3"
+  ],
+  "problem": "The heading of 4.2.7 is at the end of the note, in the same paragraph.",
+  "quotes": [
+   [
+    "29.512 4.2.6.8.3",
+    "but their policy decisions can be different.4.2.7 Detection and handling of late arriving requests"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/92",
+  "kind": "wording",
+  "clauses": [
+   "29.512 4.2.6.10.5",
+   "29.512 5.6.2.14"
+  ],
+  "problem": "The information on multiplexed media is said to be in the PCC rule; its attributes are in the flow information of the rule.",
+  "quotes": [
+   [
+    "29.512 4.2.6.10.5",
+    "in the PCC rules refers to the \"mpxMediaUlInfos\" and/or \"mpxMediaDlInfos\" attributes"
+   ]
+  ],
+  "reading": "The attributes are in FlowInformation.",
+  "rules": [
+   "FiveG.SmPolicy.multiplexedMediaHaveTheirPlace"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/93",
+  "kind": "wording",
+  "clauses": [
+   "29.512 B.3.2.1",
+   "29.512 B.3.4.3"
+  ],
+  "problem": "The location in UTRAN and GERAN is named utraLocationInfo and geraLocationInfo at the creation, utraLocation and geraLocation after a handover. Only the last two are attributes of UserLocation.",
+  "quotes": [
+   [
+    "29.512 B.3.2.1",
+    "user location information within the \"utraLocationInfo\" attribute"
+   ],
+   [
+    "29.512 B.3.4.3",
+    "within the \"geraLocation\" attribute or \"utraLocation\" attribute"
+   ]
+  ],
+  "reading": "The names of the data type count.",
+  "rules": [
+   "FiveG.SmPolicy.epcLocationHasItsPlace"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/94",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 B.3.3.1",
+   "29.512 B.3.4.2.1",
+   "29.512 5.6.2.36"
+  ],
+  "problem": "The reports on session rules of a suspended UE are said to be within a RuleReport. That type has no such attribute: sessRuleReports stands beside ruleReports, in the ErrorReport or the update.",
+  "quotes": [
+   [
+    "29.512 B.3.3.1",
+    "the SMF shall within a RuleReport data structure include the \"sessRuleReports\" attribute"
+   ]
+  ],
+  "reading": "sessRuleReports is in the ErrorReport and in the update.",
+  "rules": [
+   "FiveG.SmPolicy.outageReportsNameTheRules"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/95",
+  "kind": "reference",
+  "clauses": [
+   "29.512 B.3.3.3",
+   "29.512 B.3.4.9"
+  ],
+  "problem": "The end of the policy association that the PCF starts is sought in 4.2.4.3, on triggers in an update; 4.2.3.3 is about it.",
+  "quotes": [
+   [
+    "29.512 B.3.3.3",
+    "termination from the PCF as described in clause 4.2.4.3"
+   ]
+  ],
+  "reading": "Any termination that the PCF started is meant.",
+  "rules": [
+   "FiveG.SmPolicy.connectionsWaitForTheirGateway"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/96",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.512 B.3.3.3",
+   "29.512 B.3.4.9"
+  ],
+  "problem": "The SMF accepts a decision that only removes PCC rules or session rules while the S-GW has failed. The PCF may start only one that removes PCC rules; nothing is said of session rules there.",
+  "quotes": [
+   [
+    "29.512 B.3.3.3",
+    "for the PCC rule removal only and/or session rule removal only"
+   ]
+  ],
+  "reading": "Taken word for word: the PCF starts no modification that removes session rules, and the SMF does not reject one.",
+  "rules": [
+   "FiveG.SmPolicy.nothingIsModifiedDuringAnOutage",
+   "FiveG.SmPolicy.decisionsAreRejectedDuringAnOutage"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/97",
+  "kind": "wording",
+  "clauses": [
+   "29.512 B.3.4.9",
+   "29.512 5.6.3.9"
+  ],
+  "problem": "The code for PCC rules that could not be enforced in time is written RESOURCE_ALLOCATION_FAILURE; the enumeration has RES_ALLO_FAIL. The first note writes the code AN_GW_FAILE of PCC rules with a D at its end.",
+  "quotes": [
+   [
+    "29.512 B.3.4.9",
+    "with the \"failureCode\" attribute set to \"RESOURCE_ALLOCATION_FAILURE\""
+   ]
+  ],
+  "reading": "The value of the enumeration is demanded.",
+  "rules": [
+   "FiveG.SmPolicy.lateFailuresHaveTheirCode"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/98",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 B.3.4.0",
+   "29.512 B.3.4.10"
+  ],
+  "problem": "The trigger RES_MO_RE is said not to be supported for a PDN connection through E-UTRAN, and the SMF rejects the modification of the UE. B.3.4.10 has the SMF send this trigger for the requests of a UE for bearer resources by 24.301.",
+  "quotes": [
+   [
+    "29.512 B.3.4.0",
+    "trigger \"RES_MO_RE\" is not supported when the PDN connection is established through the EPC/E-UTRAN network"
+   ],
+   [
+    "29.512 B.3.4.10",
+    "include the \"RES_MO_RE\" within the \"repPolicyCtrlReqTriggers\" attribute"
+   ]
+  ],
+  "reading": "The first is taken for a modification of the PDU session, the second for the requests of 24.301 6.5.3 and 6.5.4.",
+  "rules": [
+   "FiveG.SmPolicy.eutranHasNoSessionModificationByTheUe",
+   "FiveG.SmPolicy.bearerRequestsArePassedOn"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/99",
+  "kind": "reference",
+  "clauses": [
+   "29.512 B.3.5.2"
+  ],
+  "problem": "The report of the release causes at the end of the policy association is sought in 4.2.5.4.7, which does not exist; 4.2.5.4 is about it.",
+  "quotes": [
+   [
+    "29.512 B.3.5.2",
+    "cause(s) as specified in clause 4.2.5.4.7"
+   ]
+  ],
+  "reading": "The report with the end of the policy association is meant.",
+  "rules": [
+   "FiveG.SmPolicy.epsCausesAreReported"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/100",
+  "kind": "reference",
+  "clauses": [
+   "29.512 B.3.4.11a"
+  ],
+  "problem": "TS 29.519 is cited with the number 17 of the references, which is TS 29.514.",
+  "quotes": [
+   [
+    "29.512 B.3.4.11a",
+    "as specified in 3GPP TS 29.519 [17]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/101",
+  "kind": "reference",
+  "clauses": [
+   "29.512 B.3.7.1"
+  ],
+  "problem": "The handling of colliding requests is sought in 4.2.7.1, which does not exist; 4.2.7 has no subclauses.",
+  "quotes": [
+   [
+    "29.512 B.3.7.1",
+    "the PCF shall perform the behaviour as defined in clause 4.2.7.1"
+   ]
+  ],
+  "reading": "4.2.7 is meant.",
+  "rules": [
+   "FiveG.SmPolicy.epcTimesAreChecked"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/102",
+  "kind": "reference",
+  "clauses": [
+   "29.512 C.2.1.6"
+  ],
+  "problem": "TS 23.316 is cited with the number 57 of the references, which is TS 29.525.",
+  "quotes": [
+   [
+    "29.512 C.2.1.6",
+    "as specified in 3GPP TS 23.316 [57]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/103",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 C.2.1.5"
+  ],
+  "problem": "PS_DA_OFF is in the list of triggers that are not supported over W-5GAN, and may apply there in hybrid access.",
+  "quotes": [
+   [
+    "29.512 C.2.1.5",
+    "The PS_DA_OFF Policy Control Request Trigger may apply for the 5G-RG"
+   ]
+  ],
+  "reading": "Hybrid access is an exception to the list.",
+  "rules": [
+   "FiveG.SmPolicy.wirelineHasFewerTriggers",
+   "FiveG.SmPolicy.dataOffMayComeOverWireline"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/104",
+  "kind": "wording",
+  "clauses": [
+   "29.512 C.3.2.1"
+  ],
+  "problem": "The Global Line Identifier is placed in userLoc of PolicyAssociationRequest, a structure of TS 29.507; at the creation of a session policy it can only be in userLocationInfo of SmPolicyContextData.",
+  "quotes": [
+   [
+    "29.512 C.3.2.1",
+    "attribute included in the \"userLoc\" attribute within the PolicyAssociationRequest data structure"
+   ]
+  ],
+  "reading": "The identifier is in userLocationInfo of SmPolicyContextData.",
+  "rules": [
+   "FiveG.SmPolicy.gatewayLocationHasItsPlace"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/105",
+  "kind": "wording",
+  "clauses": [
+   "29.512 C.3.4.1"
+  ],
+  "problem": "The data of an update are once named SmPolicyContextUpdateData.",
+  "quotes": [
+   [
+    "29.512 C.3.4.1",
+    "attribute of the SmPolicyContextUpdateData type"
+   ]
+  ],
+  "reading": "SmPolicyUpdateContextData is meant.",
+  "rules": [
+   "FiveG.SmPolicy.wirelineTechnologyMayBeGiven"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/106",
+  "kind": "reference",
+  "clauses": [
+   "29.512 C.3.6.2.3"
+  ],
+  "problem": "The steering in an update is sought in 4.2.4.25.8, which does not exist; 4.2.4.25 is about it.",
+  "quotes": [
+   [
+    "29.512 C.3.6.2.3",
+    "as described in clauses 4.2.2.17, 4.2.3.21, and 4.2.4.25.8 with the following differences"
+   ]
+  ],
+  "reading": "The clauses on the steering of the main part are meant.",
+  "rules": [
+   "FiveG.SmPolicy.gatewaySessionsAreSteered"
+  ],
+  "found_by": "author of 29.512 policy decisions, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.518/1",
   "kind": "reference",
   "clauses": [
@@ -33770,6 +34402,46 @@
   "found_by": "reader of 38.473, Opus 5.5",
   "check": "confirmed",
   "why": "8.14.9.2 says the gNB-CU 'indicated the resource for the failure with an appropriate cause value', a slip for the reason (and the tense)."
+ },
+ {
+  "id": "38.473/126",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.2.9.7",
+   "38.473 9.4.7"
+  ],
+  "problem": "The tabular range bound maxnoofULUPTNLInformationforIAB is 32768, but the ASN.1 constant is 32678, probably a transposed digit.",
+  "quotes": [
+   [
+    "38.473 9.2.9.7",
+    "the maximum value is 32768"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/127",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.4.5",
+   "38.473 9.3.1.127"
+  ],
+  "problem": "The ASN.1 comment on averagingWindow in DynamicPQIDescriptor ties its presence to the GBR QoS Flow Information IE, which does not exist in PC5 QoS Parameters; the tabular condition uses the PC5 QoS Flow Bit Rates IE.",
+  "quotes": [
+   [
+    "38.473 9.4.5",
+    "The above IE shall be present if the GBR QoS Flow Information IE is present"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "38.523-1/1",
