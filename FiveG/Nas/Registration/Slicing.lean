@@ -114,7 +114,7 @@ def handlesFullSlicesCases : List StepCase :=
 
 /-- For a UE that supports the extended rejected NSSAI, requested S-NSSAIs that have reached the maximum number of UEs go in the Extended rejected NSSAI IE with this cause. -/
 abbrev handlesFullSlices : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase handlesFullSlicesCases

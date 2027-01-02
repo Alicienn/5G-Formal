@@ -135,18 +135,18 @@ abbrev severalRedirectionsMayBeGiven : Rule (CommonValue "several redirections m
   broken_ok := by decide +kernel
 def severalRedirectionsMayBeGiven.watch : Watch severalRedirectionsMayBeGiven where read := valuesInMessages policyBook "several redirections may be given"
 
-/-- When `addRedirectInfo` is given, it has more than one RedirectInformation, and comes together with `redirectInfo`, which is in the same data or was supplied before. -/
-abbrev additionalRedirectionsAreSeveral : Rule (CommonValue "additional redirections are several") where
+/-- When `addRedirectInfo` is given, it adds at least one RedirectInformation to that of `redirectInfo`, which is in the same data or was supplied before: together they are several. -/
+abbrev additionalRedirectionsHaveAFirst : Rule (CommonValue "additional redirections have a first") where
   sources := [⟨"29.512", "4.2.6.2.4"⟩]
   strength := .must
   actors := ["PCF"]
   applies x := x.type == "TrafficControlData" && countIn x.value "addRedirectInfo" != 0
-  demands x := 2 ≤ countIn x.value "addRedirectInfo" && (x.value.has "redirectInfo" || holdsIn x [suppliedBefore "redirectInfo"])
-  respected := { type := "TrafficControlData", value := readJson "{\"tcId\":\"t1\",\"redirectInfo\":{\"redirectEnabled\":true},\"addRedirectInfo\":[{\"redirectEnabled\":true},{\"redirectEnabled\":true}]}", told := [] }
-  broken := { type := "TrafficControlData", value := readJson "{\"tcId\":\"t1\",\"redirectInfo\":{\"redirectEnabled\":true},\"addRedirectInfo\":[{\"redirectEnabled\":true}]}", told := [] }
+  demands x := x.value.has "redirectInfo" || holdsIn x [suppliedBefore "redirectInfo"]
+  respected := { type := "TrafficControlData", value := readJson "{\"tcId\":\"t1\",\"redirectInfo\":{\"redirectEnabled\":true},\"addRedirectInfo\":[{\"redirectEnabled\":true}]}", told := [] }
+  broken := { type := "TrafficControlData", value := readJson "{\"tcId\":\"t1\",\"addRedirectInfo\":[{\"redirectEnabled\":true}]}", told := [] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def additionalRedirectionsAreSeveral.watch : Watch additionalRedirectionsAreSeveral where read := valuesInMessages policyBook "additional redirections are several"
+def additionalRedirectionsHaveAFirst.watch : Watch additionalRedirectionsHaveAFirst where read := valuesInMessages policyBook "additional redirections have a first"
 
 /-- What the SMF does, and when. -/
 def redirectionIsOrderedTable : List CommonDuty := [

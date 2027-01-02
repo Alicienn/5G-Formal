@@ -228,23 +228,22 @@ def recoveredGatewayMayGetRules.watch : Watch recoveredGatewayMayGetRules where 
 /-! ## A failure of the S-GW -/
 
 /-- What the SMF does, and when. -/
-def restorationByTheSmfIsUsualTable : List CommonDuty := [
-  ⟨"accepts the policy decision as usual", [[(feature "SGWRest"), "the PDN connection is maintained during a failure of the S-GW", "the SMF triggers the S-GW restoration"]]⟩,
+def lateRestorationIsReportedTable : List CommonDuty := [
   ⟨"reports the error of the PCC rules as 29.512 4.2.4.15 says", [[(feature "SGWRest"), "the SMF triggers the S-GW restoration", "the SMF accepted the policy decision", "the policy decision is related to PCC rules", "the time that the operator configured for the PDN connection expired without its restoration"]]⟩,
   ⟨"reports the error of the session rules as 29.512 4.2.4.21 says", [[(feature "SGWRest"), "the SMF triggers the S-GW restoration", "the SMF accepted the policy decision", "the policy decision is related to session rules", "the time that the operator configured for the PDN connection expired without its restoration"]]⟩]
 
-/-- When the SMF triggers the restoration, it accepts the policy decision as usual. If the PDN connection is not restored in the time that the operator configured, it reports the errors of the PCC rules and of the session rules, as 4.2.4.15 and 4.2.4.21 say. (`restorationByTheSmfIsUsualTable`) -/
-abbrev restorationByTheSmfIsUsual : Rule (PolicyDeed "restoration by the smf is usual") where
+/-- When the SMF triggers the restoration and accepted the policy decision, but the PDN connection is not restored in the time that the operator configured, it reports the errors of the PCC rules and of the session rules, as 4.2.4.15 and 4.2.4.21 say. (`lateRestorationIsReportedTable`) -/
+abbrev lateRestorationIsReported : Rule (PolicyDeed "late restoration is reported") where
   sources := [⟨"29.512", "B.3.3.3"⟩, ⟨"29.512", "B.3.4.9"⟩]
   strength := .must
   actors := ["SMF"]
-  applies x := x.isNf ["SMF"] && x.isCalled restorationByTheSmfIsUsualTable
+  applies x := x.isNf ["SMF"] && x.isCalled lateRestorationIsReportedTable
   demands x := x.done
-  respected := { nfType := "SMF", deed := "accepts the policy decision as usual", told := [(feature "SGWRest", true), ("the PDN connection is maintained during a failure of the S-GW", true), ("the SMF triggers the S-GW restoration", true)], done := true }
+  respected := { nfType := "SMF", deed := "reports the error of the PCC rules as 29.512 4.2.4.15 says", told := [(feature "SGWRest", true), ("the SMF triggers the S-GW restoration", true), ("the SMF accepted the policy decision", true), ("the policy decision is related to PCC rules", true), ("the time that the operator configured for the PDN connection expired without its restoration", true)], done := true }
   broken := { nfType := "SMF", deed := "reports the error of the session rules as 29.512 4.2.4.21 says", told := [(feature "SGWRest", true), ("the SMF triggers the S-GW restoration", true), ("the SMF accepted the policy decision", true), ("the policy decision is related to session rules", true), ("the time that the operator configured for the PDN connection expired without its restoration", true)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def restorationByTheSmfIsUsual.watch : Watch restorationByTheSmfIsUsual where read := policyDeeds "restoration by the smf is usual"
+def lateRestorationIsReported.watch : Watch lateRestorationIsReported where read := policyDeeds "late restoration is reported"
 
 /-- What a value has, and when. -/
 def lateFailuresHaveTheirCodeTable : List PolicyContent := [

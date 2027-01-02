@@ -7696,5 +7696,4240 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "5.7.3a.1": {
+  "text": "2b0fb9fa78d164f4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failEutraStarts": {
+    "digest": "ada17445143ea53867dd",
+    "match": true,
+    "observable": true,
+    "why": "The procedure reports an SCG failure of 36.331 5.6.13.2, and the joint rule starts it exactly when neither MCG nor SCG transmission is suspended."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3a.2": {
+  "text": "3cdf8d1f504fee03",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failEutraStarts": {
+    "digest": "ada17445143ea53867dd",
+    "match": true,
+    "observable": true,
+    "why": "Initiation upon the 36.331 SCG failure when neither NR MCG nor EUTRA SCG transmission is suspended, as the clause says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3a.3": {
+  "text": "9f61bce753c79e18",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failEutraContent": {
+    "digest": "7dbc139a996aaaca36c0",
+    "match": true,
+    "observable": true,
+    "why": "failureType and measResultSCG-FailureMRDC present, MRDC list ordered by RSRP, then RSRQ, then SINR with available fields, and locationInfo when available."
+   },
+   "FiveG.NrRrc.failEutraStarts": {
+    "digest": "ada17445143ea53867dd",
+    "match": true,
+    "observable": true,
+    "why": "Same initiation rule, with the submission of SCGFailureInformationEUTRA that this clause requires as part of the deed."
+   }
+  },
+  "missing": [
+   "The value of failureType must indicate the SCG failure as set by 36.331 5.6.13.4; the accepted item checks only that it is present."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.1": {
+  "text": "26199d6680ff4fa6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failStartsMcg": {
+    "digest": "dfb3b1ccfaf93df14333",
+    "match": true,
+    "observable": true,
+    "why": "Fast MCG recovery only upon MCG RLF in RRC_CONNECTED with AS security, SRB2 and a DRB/MRB (or IAB), T316 configured and not running, and transmissions not suspended."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.2": {
+  "text": "5f5063d54f25ec96",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failMcgFirst": {
+    "digest": "8d2eb6a51ac3a645b8c3",
+    "match": true,
+    "observable": true,
+    "why": "Stops T310/T312 if running, suspends MCG transmission, resets MCG MAC, stops CHO/CPC/LTM evaluation, then starts T316 and submits the message, as 5.7.3b.2 lists."
+   },
+   "FiveG.NrRrc.failStartsMcg": {
+    "digest": "dfb3b1ccfaf93df14333",
+    "match": true,
+    "observable": true,
+    "why": "All initiation conditions of 5.7.3b.2 (split SRB1 or SRB3, no suspension, SCG not deactivated, t316 configured, MCG RLF while T316 not running) joined by conjunction."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.3": {
+  "text": "3906f0ffa163660a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failMcgType": {
+    "digest": "7fc704265193decaf74b",
+    "match": true,
+    "observable": true,
+    "why": "failureType set to t310-Expiry, t312-Expiry, beamFailureRecoveryFailure, randomAccessProblem, rlc-MaxNumRetx, lbt-Failure or bh-RLF according to the cause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.4": {
+  "text": "13472e90af079752",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failMcgContent": {
+    "digest": "879e5f2790383108ee89",
+    "match": true,
+    "observable": true,
+    "why": "measResultFreqList per MeasObjectNR with ssbFrequency/refFreqCSI-RS, serving cell and ordered neighbours, EUTRA and UTRA-FDD lists in order, measResultSCG in NR-DC and measResultSCG-EUTRA in NE-DC."
+   },
+   "FiveG.NrRrc.failMcgEmbedded": {
+    "digest": "6940a36ac0844eff7673",
+    "match": true,
+    "observable": true,
+    "why": "When SRB3 is used, the MCGFailureInformation goes embedded in ULInformationTransferMRDC."
+   },
+   "FiveG.NrRrc.failMcgFirst": {
+    "digest": "8d2eb6a51ac3a645b8c3",
+    "match": true,
+    "observable": true,
+    "why": "The ordered actions of initiation and transmission, including the primaryPath change, starting T316 and submission via SRB1 or embedded via SRB3."
+   },
+   "FiveG.NrRrc.failMcgType": {
+    "digest": "7fc704265193decaf74b",
+    "match": true,
+    "observable": true,
+    "why": "failureType set according to 5.7.3b.3, as this clause requires."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3b.5": {
+  "text": "eba0681d2c1b53ee",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failT316Expires": {
+    "digest": "d5bdca618561267d7da3",
+    "match": true,
+    "observable": true,
+    "why": "On T316 expiry: pSCellId and mcg-RecoveryFailureCause t316-Expiry if RLF-Report for fast MCG recovery is supported, then re-establishment per 5.3.7."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3c.1": {
+  "text": "b40391cfc8ea4553",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failStartsPath": {
+    "digest": "188480a733c4b5d712f2",
+    "match": true,
+    "observable": true,
+    "why": "The MP remote UE reports an indirect path failure exactly under the initiation conditions of 5.7.3c.2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3c.2": {
+  "text": "dc4d8d4fd98981b4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failPathActs": {
+    "digest": "3554a57190d425b9d87a",
+    "match": true,
+    "observable": true,
+    "why": "Resets the sidelink MAC and stops T421 if running only for SL failures, suspends indirect path transmission and sends the message."
+   },
+   "FiveG.NrRrc.failStartsPath": {
+    "digest": "188480a733c4b5d712f2",
+    "match": true,
+    "observable": true,
+    "why": "SL or N3C indirect path failure triggers, with MP configured and neither MCG nor indirect path transmission suspended."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3c.3": {
+  "text": "a1c22df725230f88",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failPathContent": {
+    "digest": "e09beac21943ade607d2",
+    "match": true,
+    "observable": true,
+    "why": "failureTypeIndirectPath per cause, sl-MeasResultServingRelay and candidate relay entries for SL failures, n3c-RelayUE-InfoList if available for N3C failures."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3c.4": {
+  "text": "b76e815fc52bc11f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failPathActs": {
+    "digest": "3554a57190d425b9d87a",
+    "match": true,
+    "observable": true,
+    "why": "The transmission actions, including submission of IndirectPathFailureInformation to lower layers."
+   },
+   "FiveG.NrRrc.failPathContent": {
+    "digest": "e09beac21943ade607d2",
+    "match": true,
+    "observable": true,
+    "why": "Contents as 5.7.3c.4 sets them: failure type, serving relay and candidate relay results for SL, n3c relay info for N3C."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.1": {
+  "text": "20c4ec956b2ccbee",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistOnlyAsked": {
+    "digest": "2b3142c1bfa9524ba683",
+    "match": true,
+    "observable": true,
+    "why": "Each field the message carries belongs to a kind of assistance information the UE was triggered to provide."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.2": {
+  "text": "829d0c4d9be269d9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistIdcSteps": {
+    "digest": "2784c7b9b80fed979abb",
+    "match": true,
+    "observable": true,
+    "why": "For idc-Assistance, idc-FDM-Assistance and idc-TDM-Assistance: first problem since configured on the candidate lists, else a change, triggers transmission."
+   },
+   "FiveG.NrRrc.assistMayBegin": {
+    "digest": "cab736e79f4b9fd5bced",
+    "match": true,
+    "observable": true,
+    "why": "The kinds the clause says the UE may initiate are allowed on their stated occasions, with configuration where the text requires it."
+   },
+   "FiveG.NrRrc.assistMusimSteps": {
+    "digest": "73120d81dea5e0bd9f02",
+    "match": true,
+    "observable": true,
+    "why": "MUSIM leave, gap (with or without priority, T346h), cell restriction (T348), band/CC restriction (T346n), need-for-gaps and no-restriction triggers, with NOTE 3's exemption."
+   },
+   "FiveG.NrRrc.assistMustBegin": {
+    "digest": "31ae573b85c787436ee5",
+    "match": true,
+    "observable": true,
+    "why": "The kinds the clause ties to shall or initiates (RLM, BFD, propagation delay, UL traffic, closest locations, applicability lost, logging, nonSDT, N3C, gap cancellation ratio) must be initiated on their occasions."
+   },
+   "FiveG.NrRrc.assistNotUnconfigured": {
+    "digest": "4aa34c51e10dc16aab83",
+    "match": true,
+    "observable": true,
+    "why": "The UE does not initiate the procedure for a kind whose configuration it lacks, which the clause excludes by allowing it only if configured."
+   },
+   "FiveG.NrRrc.assistOtherSteps": {
+    "digest": "c1376bdd8aad8106e8fc",
+    "match": true,
+    "observable": true,
+    "why": "Sidelink CG, SL-PRS, flight path, UL traffic, N3C relay, applicability, logging and closest-location triggers, leaving flight path to the UE when no threshold is configured (NOTE 4)."
+   },
+   "FiveG.NrRrc.assistPowerSteps": {
+    "digest": "1c448ea96ed5cd8d37ea",
+    "match": true,
+    "observable": true,
+    "why": "For DRX, maxBW, maxCC, MIMO layers, scheduling offset and LP-WUS offset: first preference not yet sent, or change with the prohibit timer stopped, starts the timer and initiates transmission."
+   },
+   "FiveG.NrRrc.assistPreferenceSteps": {
+    "digest": "2f0ec38db45adbdbde82",
+    "match": true,
+    "observable": true,
+    "why": "Delay budget (T342), overheating (T345), release (T346f), reference time, FR2 UL gap, SCG deactivation (T346i), multi-Rx (T346m), fbs (T346q), gap ratio (T346o) and data collection triggers match."
+   },
+   "FiveG.NrRrc.assistPrioritiesTold": {
+    "digest": "b34555b6bc02c46fe7ab",
+    "match": true,
+    "observable": true,
+    "why": "musim-GapPriorityPreferenceList and musim-GapKeepPreference only when configured for gap priority, as the two branches of the MUSIM gap steps say."
+   },
+   "FiveG.NrRrc.assistStateSteps": {
+    "digest": "606f454141263ba71ba9",
+    "match": true,
+    "observable": true,
+    "why": "RLM/BFD relaxation (not stopped, first or change with T346j/T346k stopped), nonSDT indication, uplink data, RRM fulfilment and propagation delay difference are triggered as the clause says."
+   },
+   "FiveG.NrRrc.assistSubmits": {
+    "digest": "a65a122cd28b1d0864ca",
+    "match": true,
+    "observable": true,
+    "why": "UEAssistanceInformation is submitted only when the procedure was initiated to provide some kind of information."
+   },
+   "FiveG.NrRrc.assistUplinkBegins": {
+    "digest": "93273f1f8609783d3dd6",
+    "match": true,
+    "observable": true,
+    "why": "A UE with uplink data for a DRB without MCG RLC bearer while the SCG is deactivated shall initiate the procedure."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.3": {
+  "text": "3df697a7e61816be",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistApplicabilityTold": {
+    "digest": "f0c6959d9fdbe915481d",
+    "match": true,
+    "observable": true,
+    "why": "applicabilityReportList with entries per serving cell and configuration whose applicability changed, for 5.7.4.2 triggers."
+   },
+   "FiveG.NrRrc.assistBandLimitsTold": {
+    "digest": "27f43426dcab376b8d2a",
+    "match": true,
+    "observable": true,
+    "why": "musim-AffectedBandsList and musim-AvoidedBandsList with band entry indexes, and musim-CapabilityRestricted per affected band."
+   },
+   "FiveG.NrRrc.assistBandwidthTold": {
+    "digest": "af10452290af938bbcf0",
+    "match": true,
+    "observable": true,
+    "why": "maxBW-Preference (and FR2-2) with reducedMaxBW groups only when preferred."
+   },
+   "FiveG.NrRrc.assistBfdTold": {
+    "digest": "7a404a3ca948493581a8",
+    "match": true,
+    "observable": true,
+    "why": "One bit per serving cell at position servCellIndex+1, '1' when BFD is relaxed on it and '0' otherwise."
+   },
+   "FiveG.NrRrc.assistCarriersTold": {
+    "digest": "a5045535d5d22cf98001",
+    "match": true,
+    "observable": true,
+    "why": "maxCC-Preference included, with reducedMaxCCs and reducedCCsDL/UL only when the UE has a preference."
+   },
+   "FiveG.NrRrc.assistCellLimitsTold": {
+    "digest": "10680fd332240d8add85",
+    "match": true,
+    "observable": true,
+    "why": "musim-CellToRelease without PCell, scg-ReleasePreference, musim-CellToAffectList with the limits per cell, and musim-MaxCC values."
+   },
+   "FiveG.NrRrc.assistChoiceTold": {
+    "digest": "a05ba9065968448f580d",
+    "match": true,
+    "observable": true,
+    "why": "referenceTimeInfoPreference, scg-DeactivationPreference, rrm-MeasRelaxationFulfilment, multiRx-PreferenceFR2 and fbs-Preference set to the value matching the UE's state."
+   },
+   "FiveG.NrRrc.assistCollectionTold": {
+    "digest": "457f095d2d936ab673bd",
+    "match": true,
+    "observable": true,
+    "why": "dataCollectionRequest without stored candidates, preferred candidate lists per cell otherwise, and stop lists when no longer preferring collection."
+   },
+   "FiveG.NrRrc.assistCombosTold": {
+    "digest": "cabe0133019ff5bd7306",
+    "match": true,
+    "observable": true,
+    "why": "victimSystemType for each listed combination, combinations only among affected candidates, mandatory for UL CA with wlan or bluetooth."
+   },
+   "FiveG.NrRrc.assistDelayTold": {
+    "digest": "dad6aac6cc0324585831",
+    "match": true,
+    "observable": true,
+    "why": "delayBudgetReport set to type1 with the desired value."
+   },
+   "FiveG.NrRrc.assistDelaysTold": {
+    "digest": "36c9ca0d148bd30dc739",
+    "match": true,
+    "observable": true,
+    "why": "propagationDelayDifference included for each neighbour cell of neighCellInfoList."
+   },
+   "FiveG.NrRrc.assistDrxTold": {
+    "digest": "afcc4c8b707c2c322f07",
+    "match": true,
+    "observable": true,
+    "why": "drx-Preference included with the preferred DRX parameters, none without preference."
+   },
+   "FiveG.NrRrc.assistFlowTimers": {
+    "digest": "a6d6ee21643cf1b6fe45",
+    "match": true,
+    "observable": true,
+    "why": "T346l is stopped per flow only for 5.3.5.3 triggers and started for each reported flow whose timer is not running."
+   },
+   "FiveG.NrRrc.assistFreqsTold": {
+    "digest": "b31a29b6ccdc3c5187cd",
+    "match": true,
+    "observable": true,
+    "why": "affectedCarrierFreqList with one entry per affected candidate frequency, each with interferenceDirection."
+   },
+   "FiveG.NrRrc.assistGapNeedsTold": {
+    "digest": "4ae3811f19c3ab44e9ad",
+    "match": true,
+    "observable": true,
+    "why": "intraFreq-needForGap per serving cell and interFreq-needForGap per band filtered by requestedTargetBandFilterNR, not when NR-DC or NE-DC is configured."
+   },
+   "FiveG.NrRrc.assistGapsTold": {
+    "digest": "ea8ffa6e9d0a411125df",
+    "match": true,
+    "observable": true,
+    "why": "Periodic gaps with length and repetition/offset, at most one aperiodic gap with optional starting SFN, list of at most 4."
+   },
+   "FiveG.NrRrc.assistHeatTold": {
+    "digest": "0befec9f33760fce2093",
+    "match": true,
+    "observable": true,
+    "why": "overheatingAssistance with the reduced groups while overheating, none of them once the overheating is over."
+   },
+   "FiveG.NrRrc.assistLayersTold": {
+    "digest": "e7f8947524b5198c6020",
+    "match": true,
+    "observable": true,
+    "why": "maxMIMO-LayerPreference (and FR2-2) with the reduced layer groups only when preferred."
+   },
+   "FiveG.NrRrc.assistLeaveTold": {
+    "digest": "19e01db5c0497b5a4874",
+    "match": true,
+    "observable": true,
+    "why": "musim-PreferredRRC-State set to the preferred state when the UE wants to leave RRC_CONNECTED."
+   },
+   "FiveG.NrRrc.assistLocationsTold": {
+    "digest": "cd8bf9d48ac60feac261",
+    "match": true,
+    "observable": true,
+    "why": "assisted-SSB-MTC-MG-Report marks with '1' the closest reference locations, as the 7-bit string of the ASN.1."
+   },
+   "FiveG.NrRrc.assistLoggingTold": {
+    "digest": "51104003375e33d996f7",
+    "match": true,
+    "observable": true,
+    "why": "lowPowerState true on low power, memoryStatus full or aboveThreshold as the clause says."
+   },
+   "FiveG.NrRrc.assistOffsetTold": {
+    "digest": "d7efd909b70585babe88",
+    "match": true,
+    "observable": true,
+    "why": "minSchedulingOffsetPreference and minSchedulingOffsetPreferenceExt with the preferred K0/K2 values per SCS, omitted when there is no preference."
+   },
+   "FiveG.NrRrc.assistOnlyAsked": {
+    "digest": "2b3142c1bfa9524ba683",
+    "match": true,
+    "observable": true,
+    "why": "Each field the message carries belongs to a kind of assistance information the UE was triggered to provide."
+   },
+   "FiveG.NrRrc.assistPresenceTold": {
+    "digest": "2f4022650e7437687ff8",
+    "match": true,
+    "observable": true,
+    "why": "uplinkData and flightPathInfoAvailable are included when the transmission was initiated for them."
+   },
+   "FiveG.NrRrc.assistPrioritiesTold": {
+    "digest": "b34555b6bc02c46fe7ab",
+    "match": true,
+    "observable": true,
+    "why": "musim-GapPriorityPreferenceList for the periodic gaps only with a priority preference, musim-GapKeepPreference when keeping colliding gaps is preferred."
+   },
+   "FiveG.NrRrc.assistRangesTold": {
+    "digest": "c607bbd61e1ad9ce1cac",
+    "match": true,
+    "observable": true,
+    "why": "affectedCarrierFreqRangeList and affectedCarrierFreqRangeCombList with centerFreq, affectedBandwidth, interferenceDirection and optional victimSystemType for affected ranges overlapping candidates."
+   },
+   "FiveG.NrRrc.assistRatioTold": {
+    "digest": "a60bc887753988242f3b",
+    "match": true,
+    "observable": true,
+    "why": "perUE, fr1 and fr2 set only when the corresponding gaps are configured and a preference exists, and per-measGapId ratios when gapToAddModList is configured."
+   },
+   "FiveG.NrRrc.assistRelaysTold": {
+    "digest": "cc80751d2c6fec86314d",
+    "match": true,
+    "observable": true,
+    "why": "n3c-RelayUE-InfoList included with the available relay UE information."
+   },
+   "FiveG.NrRrc.assistReleaseTold": {
+    "digest": "25e460e78b0ac8a2e9b9",
+    "match": true,
+    "observable": true,
+    "why": "releasePreference included with preferredRRC-State set to the desired state."
+   },
+   "FiveG.NrRrc.assistRlmTold": {
+    "digest": "33042660b9fd732581b8",
+    "match": true,
+    "observable": true,
+    "why": "rlm-MeasRelaxationState true when the UE relaxes RLM on the cell group, false otherwise."
+   },
+   "FiveG.NrRrc.assistSdtTold": {
+    "digest": "e566eabef144c41e2bef",
+    "match": true,
+    "observable": true,
+    "why": "nonSDT-DataIndication included, with resumeCause from upper layers if provided."
+   },
+   "FiveG.NrRrc.assistSidelinkTold": {
+    "digest": "84e1c6750d211cfb59ce",
+    "match": true,
+    "observable": true,
+    "why": "sl-UE-AssistanceInformationNR and sl-PRS-UE-AssistanceInformationNR included when configured."
+   },
+   "FiveG.NrRrc.assistSubmits": {
+    "digest": "a65a122cd28b1d0864ca",
+    "match": true,
+    "observable": true,
+    "why": "UEAssistanceInformation is submitted only when the procedure was initiated to provide some kind of information."
+   },
+   "FiveG.NrRrc.assistTakesWay": {
+    "digest": "0e84c620b34245503ebc",
+    "match": true,
+    "observable": true,
+    "why": "Submission via ULInformationTransferIRAT, SRB1, SRB3 or ULInformationTransferMRDC following the ordered conditions at the end of the clause."
+   },
+   "FiveG.NrRrc.assistTdmTold": {
+    "digest": "9a9fde7dcea592a4b392",
+    "match": true,
+    "observable": true,
+    "why": "idc-TDM-Assistance included only with an IDC problem, an affected list included and the TDM configuration set, carrying the UE's TDM pattern."
+   },
+   "FiveG.NrRrc.assistTrafficTold": {
+    "digest": "15587af8e070598bdf4d",
+    "match": true,
+    "observable": true,
+    "why": "pdu-SessionID per session, qfi per flow with T346l not running, and jitter, arrival time, periodicity, PDU set and PSI fields only when new or changed."
+   },
+   "FiveG.NrRrc.assistUlGapTold": {
+    "digest": "f185725476327d76e4ff",
+    "match": true,
+    "observable": true,
+    "why": "ul-GapFR2-PatternPreference set to the preferred pattern, absent without preference."
+   },
+   "FiveG.NrRrc.assistWakeUpTold": {
+    "digest": "6be44480a83c3fe6c674",
+    "match": true,
+    "observable": true,
+    "why": "lpwus-OffsetPreference included with timeOffset when the UE has a preference."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.3a": {
+  "text": "82ca7021d8f48661",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistScgHeatTold": {
+    "digest": "7892a1680e3b2091bf98",
+    "match": true,
+    "observable": true,
+    "why": "SCG OverheatingAssistance groups included with DL and UL values exactly when preferred (field names as in the ASN.1)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.4.4": {
+  "text": "98e5a9832818b201",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistCriterion": {
+    "digest": "81dd4c739f1ac08c213a",
+    "match": true,
+    "observable": false,
+    "why": "The criterion is met exactly when SS-RSRPRef minus SS-RSRP is below SSearchDeltaP-StationaryConnected."
+   },
+   "FiveG.NrRrc.assistReference": {
+    "digest": "ca29fb81baabc8bcac23",
+    "match": true,
+    "observable": false,
+    "why": "The reference is reset after the reconfiguration, RACH, RACH-less or LTM occasions, when SS-RSRP exceeds it, or after TSearchDeltaP without the criterion."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.10.1": {
+  "text": "8e3cf371391eb65f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failSupervision": {
+    "digest": "4c9bd759c4e0ec55464d",
+    "match": true,
+    "observable": true,
+    "why": "Starts T310 on N310 out-of-sync indications under the DAPS and the timer conditions, and stops T310 and T312 on N311 in-sync indications, as the two clauses say."
+   }
+  },
+  "missing": [
+   "No item says whether T310 may be started for one SpCell on N310 out-of-sync indications while T304 runs only for the other cell group: the accepted items leave this case out."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.10.2": {
+  "text": "06dd84bdcf8bebd6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failSupervision": {
+    "digest": "4c9bd759c4e0ec55464d",
+    "match": true,
+    "observable": true,
+    "why": "Stops T310 and, if running, T312 on N311 in-sync indications while T310 runs, and starts T310 as 5.3.10.1 says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.10.3": {
+  "text": "9687c6d017360200",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failMcg": {
+    "digest": "757fa96cd61ee91a47da",
+    "match": true,
+    "observable": true,
+    "why": "Covers the MCG branch: RLC failure report, MCG RLF, segment discard, RRC_IDLE with the right causes, storing of the report, MCG failure information or re-establishment, and the VarRLF-Report fields."
+   },
+   "FiveG.NrRrc.failN3cRelayTells": {
+    "digest": "7392ef5abd800a8d210f",
+    "match": true,
+    "observable": true,
+    "why": "An N3C relay UE indicates the radio link failure to the N3C remote UE."
+   },
+   "FiveG.NrRrc.failPsCell": {
+    "digest": "d22b2bfd1a92cd60066b",
+    "match": true,
+    "observable": true,
+    "why": "Sets pSCellId and scg-FailureCause in VarRLF-Report in the MCG branch (SCG deactivated or suspended) and after an SCG failure while T316 runs, as the clause says."
+   },
+   "FiveG.NrRrc.failRelayTells": {
+    "digest": "272e05901803366a62cb",
+    "match": true,
+    "observable": true,
+    "why": "A relay UE must either inform upper layers or send NotificationMessageSidelink on radio link failure."
+   },
+   "FiveG.NrRrc.failScg": {
+    "digest": "85113b69806026944298",
+    "match": true,
+    "observable": true,
+    "why": "Covers the SCG branch: RLC failure report, SCG RLF, stop of RLM and BFD when deactivated, SCG failure information or re-establishment, and the VarRLF-Report fields."
+   },
+   "FiveG.NrRrc.failSourceRlf": {
+    "digest": "b7b7fe0c615680b287c0",
+    "match": true,
+    "observable": true,
+    "why": "Source RLF under DAPS with T304 running: consider source RLF, suspend source DRBs/MRBs, reset source MAC, release the source connection."
+   }
+  },
+  "missing": [
+   "No item requires the MCG RLF actions (RLF detection, segment discard, storing of the report, RRC_IDLE, MCG failure information or re-establishment) upon T310 or T312 expiry in the PCell while T304 runs only for the SCG.",
+   "No item covers the MCG RLF actions when T316 is configured and T316 is running, or neither split SRB1 nor SRB3 is configured: item 6 leaves out the whole case."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.10.4": {
+  "text": "79dd1148fdccce1c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failCause": {
+    "digest": "d465a82f7f749a542a0e",
+    "match": true,
+    "observable": true,
+    "why": "Sets rlf-Cause from the trigger of the MCG RLF, in the order and with the values of the clause, when the report is stored."
+   },
+   "FiveG.NrRrc.failReportHof": {
+    "digest": "97cf364cede6752b0e24",
+    "match": true,
+    "observable": true,
+    "why": "Sets the handover-failure fields of VarRLF-Report, including the source rlf-Cause per 5.3.10.4 in a DAPS handover, as 5.3.10.5 says."
+   }
+  },
+  "missing": [
+   "No item requires setting rlf-Cause for an MCG RLF declared while T304 runs only for the SCG (e.g. t310-Expiry)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.10.5": {
+  "text": "edd1d0a8db95b9f3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failCause": {
+    "digest": "d465a82f7f749a542a0e",
+    "match": true,
+    "observable": true,
+    "why": "Sets rlf-Cause of the RLF report per 5.3.10.4."
+   },
+   "FiveG.NrRrc.failClearsFirst": {
+    "digest": "cee11a386422aeadc789",
+    "match": true,
+    "observable": true,
+    "why": "VarRLF-Report is cleared before any of its fields is set."
+   },
+   "FiveG.NrRrc.failReportAccess": {
+    "digest": "361c44777639ab15720b",
+    "match": true,
+    "observable": true,
+    "why": "Sets ra-InformationCommon, bwp-Info and the RLM bitmaps under the conditions of the clause, leaving aside the DAPS handover failure with source RLF."
+   },
+   "FiveG.NrRrc.failReportBase": {
+    "digest": "cdb054899a1ad31f5f44",
+    "match": true,
+    "observable": true,
+    "why": "Clears VarRLF-Report and sets the PLMN/SNPN lists, last serving cell and PSCell results, RSSI, physCellId for NTN, c-RNTI and location as the clause says."
+   },
+   "FiveG.NrRrc.failReportCandidates": {
+    "digest": "53bd61eace36998debee",
+    "match": true,
+    "observable": true,
+    "why": "Sets choConfig, firstTriggeredEvent, timeBetweenEvents and the two distances for candidate neighbour cells as the clause says."
+   },
+   "FiveG.NrRrc.failReportExpires": {
+    "digest": "de303185d5c67b0b3496",
+    "match": true,
+    "observable": true,
+    "why": "The UE may release VarRLF-Report 48 hours after the failure."
+   },
+   "FiveG.NrRrc.failReportHof": {
+    "digest": "97cf364cede6752b0e24",
+    "match": true,
+    "observable": true,
+    "why": "Sets the handover-failure fields of VarRLF-Report as the clause says."
+   },
+   "FiveG.NrRrc.failReportInOrder": {
+    "digest": "9273bc1b00b3b6c7568c",
+    "match": true,
+    "observable": true,
+    "why": "Fills the beam and neighbour lists with the available results in the order of the clause, excluding the last PCell and, where due, the last PSCell."
+   },
+   "FiveG.NrRrc.failReportMob": {
+    "digest": "f197a38b3a5d330e9f67",
+    "match": true,
+    "observable": true,
+    "why": "Sets connectionFailureType, eutraFailedPCellId, nrPreviousCell, timeConnFailure and voiceFallbackHO for a mobility from NR failure."
+   },
+   "FiveG.NrRrc.failReportPsCell": {
+    "digest": "5f88a0ca9d27d479b298",
+    "match": true,
+    "observable": true,
+    "why": "Sets pSCellId for CHO with candidate SCGs when fast MCG recovery reporting does not apply, from the source PSCell or the PSCell."
+   },
+   "FiveG.NrRrc.failReportRlf": {
+    "digest": "79d0e7d1f9470fa084e5",
+    "match": true,
+    "observable": true,
+    "why": "Sets the RLF fields of VarRLF-Report: type, failed PCell, previous cell, lastHO-Type, timeConnFailure, and the CHO fields."
+   },
+   "FiveG.NrRrc.failReportScgCho": {
+    "digest": "89e1792c0a65bd91245c",
+    "match": true,
+    "observable": true,
+    "why": "Fills cho-WithCandidateSCGInfoList entries with firstFulfilledConfig, times, pCellId, psCellId and fulfilledConfigWhenChoOnly as the clause says."
+   }
+  },
+  "missing": [
+   "No item requires ra-InformationCommon for a DAPS handover failure with radio link failure in the source PCell when a random access was triggered for the failed reconfiguration with sync.",
+   "No item requires ssbRLMConfigBitmap/csi-rsRLMConfigBitmap when rlf-Cause is set to t310-Expiry or t312-Expiry for the source RLF of a DAPS handover failure."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.2.1": {
+  "text": "b8108a4d59af148e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mobHandsToNr": {
+    "digest": "ec4c29fbc0575249c8b3",
+    "match": true,
+    "observable": true,
+    "why": "A handover to NR is done with SRBs in the other RAT, integrity in E-UTRA, SRBs and DRBs re-established, and ciphering activated if not yet."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.2.2": {
+  "text": "ddcef3f7625b93d2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mobHandsToNr": {
+    "digest": "ec4c29fbc0575249c8b3",
+    "match": true,
+    "observable": true,
+    "why": "Same rule: ciphering activated if not yet active, SRBs and DRBs re-established, and the prerequisites of the handover to NR."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.2.3": {
+  "text": "fdb22c770aebfaa4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mobEntersNr": {
+    "digest": "9bb9a3da62d1654a0e61",
+    "match": true,
+    "observable": true,
+    "why": "On RRCReconfiguration in a handover to NR the UE applies default L1 and MAC configuration and performs 5.3.5."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.3.1": {
+  "text": "96c2cff422ac24e0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mobCommandReady": {
+    "digest": "781c09cab3c4ac968c1d",
+    "match": true,
+    "observable": true,
+    "why": "MobilityFromNRCommand only in RRC_CONNECTED with AS security, SRB2 and a DRB/MRB up and not suspended, no DAPS bearer, and carrying the target RAT resources."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.3.2": {
+  "text": "9769b629d9f6cb5d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mobCommandAnswers": {
+    "digest": "a981083fff074aafc4dd",
+    "match": true,
+    "observable": true,
+    "why": "The network may send MobilityFromNRCommand in response to a MeasurementReport or MCGFailureInformation when the prerequisites hold."
+   },
+   "FiveG.NrRrc.mobCommandReady": {
+    "digest": "781c09cab3c4ac968c1d",
+    "match": true,
+    "observable": true,
+    "why": "MobilityFromNRCommand only when AS security is active, SRB2 and a DRB/MRB are up and not suspended, and no DAPS bearer is configured."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.3.3": {
+  "text": "9845b090d01e690a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mobObeys": {
+    "digest": "43c930cf3e2dbc403134",
+    "match": true,
+    "observable": true,
+    "why": "Stops T310/T312/T316/T390 with the T316 report or clearing, 5.3.14.4, the target RAT, nas-SecurityParamFromNR and the access to the target cell as the clause says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.3.4": {
+  "text": "79f03b6f871117d7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mobEnds": {
+    "digest": "7dce27d55e7f0eb5e4a4",
+    "match": true,
+    "observable": true,
+    "why": "Successful mobility from NR: 5.7.10.6 when due, MAC reset, timers stopped except T325/T330/T400, releases, application layer and CSI log handling, and release indication."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.3.5": {
+  "text": "4c23b531a3a60a4c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mobFailure": {
+    "digest": "9d6423637e7419af9bae",
+    "match": true,
+    "observable": true,
+    "why": "Stores the failure information for E-UTRA, attempts E-UTRA selection for voice or emergency fallback, goes to RRC_IDLE or reverts and re-establishes as the clause says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5a.1.1": {
+  "text": "bd2015948016a577",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.logConfiguredInConnected": {
+    "digest": "f03f74f27db098076b62",
+    "match": true,
+    "observable": true,
+    "why": "LoggedMeasurementConfiguration is sent only to a logged-measurement-capable UE in RRC_CONNECTED."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5a.1.2": {
+  "text": "53532f80ebdb0167",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.logConfiguredInConnected": {
+    "digest": "f03f74f27db098076b62",
+    "match": true,
+    "observable": true,
+    "why": "NG-RAN sends LoggedMeasurementConfiguration to a capable UE in RRC_CONNECTED."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5a.1.3": {
+  "text": "13e74303efa420e8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.logDiscardsFirst": {
+    "digest": "51e99dfbb8e7317b9fc3",
+    "match": true,
+    "observable": true,
+    "why": "The discard of 5.5a.2 comes before storing the new configuration and starting T330."
+   },
+   "FiveG.NrRrc.logStoresConfiguration": {
+    "digest": "31f4ab090d9b76d4bd4d",
+    "match": true,
+    "observable": true,
+    "why": "Discards per 5.5a.2, stores the fields in VarLogMeasConfig/VarLogMeasReport, sets the PLMN/SNPN lists and starts T330 with loggingDuration."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5a.1.4": {
+  "text": "d3be85d7448e0bcb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.logEnds": {
+    "digest": "4bb2e4a233cb8aeffe72",
+    "match": true,
+    "observable": true,
+    "why": "Releases VarLogMeasConfig on T330 expiry, and stops T330 and releases both variables on the triggers of 5.5a.2.2 and on full memory."
+   },
+   "FiveG.NrRrc.logMayDiscard": {
+    "digest": "5ff9d79783232a30f2ad",
+    "match": true,
+    "observable": true,
+    "why": "The UE may release VarLogMeasReport 48 hours after T330 expiry."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5a.2.1": {
+  "text": "5b5f7844bb6a1248",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.logEnds": {
+    "digest": "4bb2e4a233cb8aeffe72",
+    "match": true,
+    "observable": true,
+    "why": "Stops T330 and releases the logging variables on the triggers of 5.5a.2.2, and VarLogMeasConfig on T330 expiry or full memory."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5a.2.2": {
+  "text": "10798344ecd6f893",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.logEnds": {
+    "digest": "4bb2e4a233cb8aeffe72",
+    "match": true,
+    "observable": true,
+    "why": "On a new logged configuration, power off or deregistration: stop T330 and release VarLogMeasConfig and VarLogMeasReport if stored."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5a.3.1": {
+  "text": "30910a2ed4b6c1cd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.logWhen": {
+    "digest": "17dda76c2993d7076e76",
+    "match": true,
+    "observable": true,
+    "why": "Logs, or resumes logging, under the reportType, state, network, area and NTN conditions of 5.5a.3.2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5a.3.2": {
+  "text": "30ca839c6f11fe0f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.logEnds": {
+    "digest": "4bb2e4a233cb8aeffe72",
+    "match": true,
+    "observable": true,
+    "why": "When the memory for logged information is full, stops T330 and releases VarLogMeasConfig as on T330 expiry."
+   },
+   "FiveG.NrRrc.logEntry": {
+    "digest": "6eb0d76ad18c3aa5efcc",
+    "match": true,
+    "observable": true,
+    "why": "Fills the logged entry: IDC indication and suspension, timestamp, location, any cell selection, NSAG fields, serving cell identity and results."
+   },
+   "FiveG.NrRrc.logNeighbours": {
+    "digest": "6e447ab89bb5fa675806",
+    "match": true,
+    "observable": true,
+    "why": "Neighbour results per frequency follow SIB4/SIB5, measIdleCarrierList, interFreqTargetInfo, the 6/3 limits and the ranking order."
+   },
+   "FiveG.NrRrc.logWhen": {
+    "digest": "17dda76c2993d7076e76",
+    "match": true,
+    "observable": true,
+    "why": "Logs, or resumes logging, under the reportType, state, network, area and NTN conditions of the clause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.6.1.1": {
+  "text": "e0c15b8d1f603af9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.capSends": {
+    "digest": "f124dc1fecfab0f1af0b",
+    "match": true,
+    "observable": true,
+    "why": "Segments UECapabilityInformation with 16 or rrc-MaxCapaSegAllowed segments when too large, else submits it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.6.1.2": {
+  "text": "b246f370bddd3a01",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.capAskedInConnected": {
+    "digest": "b6ac256b8b37bd400ff0",
+    "match": true,
+    "observable": true,
+    "why": "The network sends UECapabilityEnquiry to a UE in RRC_CONNECTED."
+   },
+   "FiveG.NrRrc.capAskedSecurely": {
+    "digest": "22355d5f52083f3e66fa",
+    "match": true,
+    "observable": true,
+    "why": "The network should retrieve UE capabilities only after AS security activation."
+   },
+   "FiveG.NrRrc.capNotForwarded": {
+    "digest": "d9cb5a1d54711d31485c",
+    "match": true,
+    "observable": true,
+    "why": "The network does not forward to the CN capabilities retrieved before AS security activation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.6.1.3": {
+  "text": "45ae842bca73d207",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.capContents": {
+    "digest": "31f1cf00408a2d1b96da",
+    "match": true,
+    "observable": true,
+    "why": "Includes one container of the right type per requested and supported rat-Type, with its lists, and none for the others."
+   },
+   "FiveG.NrRrc.capEutraContainer": {
+    "digest": "da2e057173996a8a185f",
+    "match": true,
+    "observable": true,
+    "why": "The E-UTRA container is the terrestrial one and follows the received capabilityRequestFilter."
+   },
+   "FiveG.NrRrc.capSends": {
+    "digest": "f124dc1fecfab0f1af0b",
+    "match": true,
+    "observable": true,
+    "why": "Segments UECapabilityInformation with 16 or rrc-MaxCapaSegAllowed segments when too large, else submits it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.6.1.4": {
+  "text": "42f54fd1624b7a6a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.capCandidates": {
+    "digest": "240b8c97392bacdcdcc8",
+    "match": true,
+    "observable": true,
+    "why": "The candidate band combination list holds exactly the combinations passing the filters, without fallbacks, in the order of frequencyBandListFilter."
+   },
+   "FiveG.NrRrc.capConsistent": {
+    "digest": "3bf75e13cc7efbb16460",
+    "match": true,
+    "observable": true,
+    "why": "Feature set IDs are consistent across containers queried with the same filters, and none is undefined."
+   },
+   "FiveG.NrRrc.capFields": {
+    "digest": "a6fd0bea5725222a4928",
+    "match": true,
+    "observable": true,
+    "why": "Sets the SRS, feature set combination, sidelink, feature set, appliedFreqBandListFilter and receivedFilters fields under the conditions of the clause."
+   },
+   "FiveG.NrRrc.capKeepsOthers": {
+    "digest": "ccdd7a323f8fae680545",
+    "match": true,
+    "observable": true,
+    "why": "Feature sets may be left out only for limits that were received."
+   },
+   "FiveG.NrRrc.capMayLeaveOut": {
+    "digest": "c3688925cb9c2ded2a33",
+    "match": true,
+    "observable": true,
+    "why": "The UE may leave out feature sets exceeding a received limit."
+   },
+   "FiveG.NrRrc.capReports": {
+    "digest": "8e2e8d874acfdebbb284",
+    "match": true,
+    "observable": true,
+    "why": "The reported band combination lists take as many matching candidates as possible, from the first entry."
+   },
+   "FiveG.NrRrc.capSetsOnce": {
+    "digest": "1598a15dd71417c531f8",
+    "match": true,
+    "observable": true,
+    "why": "The procedure is invoked once per requested (and supported) rat-Type nr, eutra-nr or eutra."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.1.1": {
+  "text": "ad8da889186816bb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoDownlink": {
+    "digest": "4ffe7165b8f2ba05f685",
+    "match": true,
+    "observable": true,
+    "why": "The network sends DLInformationTransfer when there is NAS or F1-C information and the UE can receive it, carrying that information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.1.2": {
+  "text": "5cd52fa8fde777c9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoDownlink": {
+    "digest": "4ffe7165b8f2ba05f685",
+    "match": true,
+    "observable": true,
+    "why": "The network sends DLInformationTransfer whenever it needs to transfer NAS or F1-C information, carrying it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.1.3": {
+  "text": "2e5f1fa129bf46bc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoIgnoresSib9": {
+    "digest": "b3f6a9d5b184be626010",
+    "match": true,
+    "observable": true,
+    "why": "After referenceTimeInfo in DLInformationTransfer, further SIB9 referenceTimeInfo is ignored."
+   },
+   "FiveG.NrRrc.infoObeysDownlink": {
+    "digest": "a0a76c57a264f048cbdb",
+    "match": true,
+    "observable": true,
+    "why": "Each action on DLInformationTransfer is done exactly under the condition the clause gives."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.1a.1": {
+  "text": "4f587fa6ce09f171",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoObeysMrdc": {
+    "digest": "3ce6d610787fd147b855",
+    "match": true,
+    "observable": true,
+    "why": "The UE performs the procedure for the first embedded message in the order of 5.7.1a.3."
+   },
+   "FiveG.NrRrc.infoSendsMrdc": {
+    "digest": "6b889e299a249bc61be2",
+    "match": true,
+    "observable": true,
+    "why": "The network sends DLInformationTransferMRDC with the embedded NR or E-UTRA message during fast MCG link recovery."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.1a.2": {
+  "text": "3c252618bf7c9553",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoSendsMrdc": {
+    "digest": "6b889e299a249bc61be2",
+    "match": true,
+    "observable": true,
+    "why": "The network sends DLInformationTransferMRDC whenever an RRC message must be transferred during fast MCG link recovery."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.1a.3": {
+  "text": "ae2c0d61807e1ee2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoObeysMrdc": {
+    "digest": "3ce6d610787fd147b855",
+    "match": true,
+    "observable": true,
+    "why": "The UE performs the procedure for the embedded message in the order of the clause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2.1": {
+  "text": "17946c31c8c4853a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoUplink": {
+    "digest": "d9e2f72b32bac82c1ae8",
+    "match": true,
+    "observable": true,
+    "why": "ULInformationTransfer is sent when NAS or F1-C information must be transferred under the state and SRB2 conditions, with the matching fields."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2.2": {
+  "text": "5e189730c87b150a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoUplink": {
+    "digest": "d9e2f72b32bac82c1ae8",
+    "match": true,
+    "observable": true,
+    "why": "ULInformationTransfer is sent when NAS or F1-C information must be transferred under the state and SRB2 conditions, with the matching fields."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2.3": {
+  "text": "ed4d47c57d623007",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoUplink": {
+    "digest": "d9e2f72b32bac82c1ae8",
+    "match": true,
+    "observable": true,
+    "why": "dedicatedNAS-Message and dedicatedInfoF1c are set from what must be transferred, and the message is submitted."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2.4": {
+  "text": "c3bc50fc4e6b1f8e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoTellsLoss": {
+    "digest": "ca79a5a0c97b3e641832",
+    "match": true,
+    "observable": true,
+    "why": "Upper layers are informed of a possible delivery failure on RLF without AS security or PDCP re-establishment with unconfirmed messages, unless only F1-C."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2a.1": {
+  "text": "771e07ca3b9e0119",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoUplinkMrdc": {
+    "digest": "6e391bae9a1a806c7af4",
+    "match": true,
+    "observable": true,
+    "why": "ULInformationTransferMRDC is sent in RRC_CONNECTED outside reconfigurations (except intra-SN CPC) with the NR or E-UTRA field."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2a.2": {
+  "text": "a554e31c2aa5ce2e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoUplinkMrdc": {
+    "digest": "6e391bae9a1a806c7af4",
+    "match": true,
+    "observable": true,
+    "why": "ULInformationTransferMRDC is used in RRC_CONNECTED but not during an NR or E-UTRA reconfiguration, except intra-SN CPC."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2a.3": {
+  "text": "38c362d82903c1b8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoUplinkMrdc": {
+    "digest": "6e391bae9a1a806c7af4",
+    "match": true,
+    "observable": true,
+    "why": "Sets ul-DCCH-MessageNR or ul-DCCH-MessageEUTRA from the information to transfer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2b.1": {
+  "text": "fd4b468bdffa2338",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoUplinkIrat": {
+    "digest": "e0d6992724558579183d",
+    "match": true,
+    "observable": true,
+    "why": "ULInformationTransferIRAT is sent in RRC_CONNECTED with the E-UTRA information in ul-DCCH-MessageEUTRA."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2b.2": {
+  "text": "519a1e59c8a5ce72",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoUplinkIrat": {
+    "digest": "e0d6992724558579183d",
+    "match": true,
+    "observable": true,
+    "why": "ULInformationTransferIRAT is sent in RRC_CONNECTED whenever inter-RAT information must be transferred."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.2b.3": {
+  "text": "aa40510cffd12a0c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoUplinkIrat": {
+    "digest": "e0d6992724558579183d",
+    "match": true,
+    "observable": true,
+    "why": "Sets ul-DCCH-MessageEUTRA with the V2X information and submits the message."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3.1": {
+  "text": "c6a6efc1261876d7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failStartsScg": {
+    "digest": "8b6dc998e17b873a42b5",
+    "match": true,
+    "observable": true,
+    "why": "Initiates the SCG failure information procedure on PSCell beam failure while deactivated and on SRB3 integrity failure, when neither group is suspended."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3.2": {
+  "text": "10410df93366307b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failNotWhileSuspended": {
+    "digest": "244c47c6735f9af9ba51",
+    "match": true,
+    "observable": true,
+    "why": "The SCG failure information procedure is not initiated while MCG or SCG transmission is suspended."
+   },
+   "FiveG.NrRrc.failScgFirst": {
+    "digest": "b424b6a72b93a8ea32fc",
+    "match": true,
+    "observable": true,
+    "why": "On initiation: suspend SCG and reset SCG MAC except for beam failure, stop T304 and conditional evaluations, send the NR or EN-DC message, release successPSCell-Config."
+   },
+   "FiveG.NrRrc.failStartsScg": {
+    "digest": "8b6dc998e17b873a42b5",
+    "match": true,
+    "observable": true,
+    "why": "Initiates the procedure on PSCell beam failure while deactivated and SRB3 integrity failure, when neither group is suspended."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3.3": {
+  "text": "f11f9c01d1c4ff24",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failScgTypeNr": {
+    "digest": "edb2f9a12a9f8171a14e",
+    "match": false,
+    "observable": true,
+    "why": "For SCGFailureInformationNR, a 36.331 message, the value for a reconfiguration failure is scg-reconfigFailure (text and 36.331 ASN.1), not scg-ReconfigFailure."
+   }
+  },
+  "missing": [
+   "SCGFailureInformationNR due to T310 expiry: failureType t310-Expiry.",
+   "Due to T312 expiry: failureType any value and failureType-v1610 t312-Expiry.",
+   "Reconfiguration with sync failure of the SCG: failureType synchReconfigFailureSCG.",
+   "Random access problem for beam failure recovery: failureType randomAccessProblem and failureType-v1610 beamFailureRecoveryFailure; otherwise failureType randomAccessProblem.",
+   "Maximum number of RLC retransmissions: failureType rlc-MaxNumRetx.",
+   "SRB3 integrity check failure: failureType srb3-IntegrityFailure.",
+   "Reconfiguration failure of an NR RRC reconfiguration message: failureType scg-reconfigFailure.",
+   "Consistent uplink LBT failures: failureType any value and failureType-v1610 scg-lbtFailure.",
+   "IAB-node with a BH RLF indication from the SCG: failureType any value and failureType-v1610 bh-RLF.",
+   "Beam failure of the PSCell while the SCG is deactivated: failureType any value and failureType-v1610 beamFailure."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3.4": {
+  "text": "bbcdc41f428b76f0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failScgEvents": {
+    "digest": "c6ff69a99f7edd915197",
+    "match": true,
+    "observable": true,
+    "why": "firstTriggeredEvent and timeBetweenEvents for CPC candidate cells in measResultSCG-Failure when the UE supports it."
+   },
+   "FiveG.NrRrc.failScgResults": {
+    "digest": "d060d0dc7e1a6a5a295f",
+    "match": true,
+    "observable": true,
+    "why": "One measResultPerMOList entry per SCG MeasObjectNR with measId and results, with frequencies, serving cell, ordered neighbours, and locationInfo from the SCG."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.3.5": {
+  "text": "34a9d672119dfdbd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failMcgEvents": {
+    "digest": "d8c84df17fcda6450842",
+    "match": true,
+    "observable": true,
+    "why": "firstTriggeredEvent and timeBetweenEvents for CPA/CPC and CHO with candidate SCG candidate cells in measResultFreqList."
+   },
+   "FiveG.NrRrc.failMcgResults": {
+    "digest": "c2e6b18408c26b51739e",
+    "match": true,
+    "observable": true,
+    "why": "measResultSCG-Failure included, one measResultFreqList entry per MCG MeasObjectNR with results, and locationInfo from the MCG."
+   },
+   "FiveG.NrRrc.failPsCells": {
+    "digest": "36a546cb562b83cfd921",
+    "match": true,
+    "observable": true,
+    "why": "perRAInfoList, failedPSCellId, timeSCGFailure and previousPSCellId as the clause gives them for MRO-capable UEs."
+   },
+   "FiveG.NrRrc.failScgChoEntries": {
+    "digest": "d24f3c93b335e9aebf6f",
+    "match": true,
+    "observable": true,
+    "why": "One cho-WithCandidateSCGInfoList entry per entry with both conditions, with the fields the clause gives."
+   },
+   "FiveG.NrRrc.failScgFirst": {
+    "digest": "b424b6a72b93a8ea32fc",
+    "match": true,
+    "observable": true,
+    "why": "On initiation: suspend SCG and reset SCG MAC except for beam failure, stop T304 and evaluations, submit SCGFailureInformation and release successPSCell-Config."
+   },
+   "FiveG.NrRrc.failScgType": {
+    "digest": "aab19967ff1756953f2a",
+    "match": true,
+    "observable": true,
+    "why": "failureType and failureType-v1610 for each trigger as the clause gives them, with the 38.331 ASN.1 value scg-ReconfigFailure."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "UEInformationRequest": {
+  "text": "23539e661d57d791",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoCefReports": {
+    "digest": "8e3ef5b48b2adf5daff2",
+    "match": true,
+    "observable": true,
+    "why": "The connection establishment failure reports are copied when the UE holds one for the registered network, with timeSinceFailure capped at 172800 s, and left out otherwise."
+   },
+   "FiveG.NrRrc.ueInfoCellHistory": {
+    "digest": "b90d666e2fe1d6e8826b",
+    "match": true,
+    "observable": true,
+    "why": "The report puts the current PCell first, then at most 15 stored entries, with its identity and timeSpent capped at 4095 s."
+   },
+   "FiveG.NrRrc.ueInfoCoarseLocation": {
+    "digest": "7cba687d772276609ce6",
+    "match": true,
+    "observable": true,
+    "why": "coarseLocationInfo is included when available, with the about 2 km granularity that the field description requires."
+   },
+   "FiveG.NrRrc.ueInfoCsiLogs": {
+    "digest": "8f39bcaed683596632cf",
+    "match": true,
+    "observable": true,
+    "why": "The CSI log report gives the first logged entries, sets csi-MoreLogMeasAvailable exactly when entries remain, gives the CGI or else PCI-ARFCN, and is left out when nothing is logged."
+   },
+   "FiveG.NrRrc.ueInfoFlightPath": {
+    "digest": "6203b2cfc02b1e6e8189",
+    "match": true,
+    "observable": true,
+    "why": "The flight path report lists at most maxWayPointNumber waypoints of the path, with timestamps only when includeTimeStamp asks and they are available."
+   },
+   "FiveG.NrRrc.ueInfoHoReport": {
+    "digest": "85aad48c8aea2b2eb39b",
+    "match": true,
+    "observable": true,
+    "why": "successHO-Report is copied for the registered network, with upInterruptionTimeAtHO only for a DAPS handover and timeSinceSHR only after a MobilityFromNRCommand, both capped."
+   },
+   "FiveG.NrRrc.ueInfoIdleResults": {
+    "digest": "b702c8aac39b1319d1aa",
+    "match": true,
+    "observable": true,
+    "why": "The idle results are sent only with results for cells other than the PCell, in the validated form with validityStatus when validatedMeasurementsReq and measIdleValidityDuration are present, else as stored."
+   },
+   "FiveG.NrRrc.ueInfoLogs": {
+    "digest": "23f1db23e8eedd5036d8",
+    "match": true,
+    "observable": true,
+    "why": "With logMeasReportReq and a log for the registered network, the UE includes logMeasReport with absoluteTimeStamp, the trace fields and the first logged entries, and leaves it out otherwise, as 5.7.10.3 and the field description say."
+   },
+   "FiveG.NrRrc.ueInfoOnlyAsked": {
+    "digest": "804454c87a8b83c3e927",
+    "match": true,
+    "observable": true,
+    "why": "Each report is tied to its request field, which tells whether the UE shall report it, so no report is sent without its request."
+   },
+   "FiveG.NrRrc.ueInfoPsCellReport": {
+    "digest": "53417107c45a8a8cd6a9",
+    "match": true,
+    "observable": true,
+    "why": "successPSCell-Report is copied when the UE holds one for the registered network and left out otherwise."
+   },
+   "FiveG.NrRrc.ueInfoRaReports": {
+    "digest": "11e28b23164cb5b1ba74",
+    "match": true,
+    "observable": true,
+    "why": "ra-ReportList is copied for the registered network, with timeSinceSdt-Execution capped at 172800 s for failed SDT entries, and left out otherwise."
+   },
+   "FiveG.NrRrc.ueInfoRequestBearer": {
+    "digest": "5fccfb08f0bcd566b47b",
+    "match": true,
+    "observable": true,
+    "why": "The message table gives SRB1 as the only bearer of UEInformationRequest, sent by the network."
+   },
+   "FiveG.NrRrc.ueInfoReselection": {
+    "digest": "139a61fa075fbc71b076",
+    "match": true,
+    "observable": true,
+    "why": "The reselection results follow the validated or plain branch, limited to measReselectionCarrierListNR when present, with validityStatus only in the validated case."
+   },
+   "FiveG.NrRrc.ueInfoRlfReport": {
+    "digest": "44c1f6c030309e3405e0",
+    "match": true,
+    "observable": true,
+    "why": "The NR RLF report is copied with timeSinceFailure capped, otherwise the E-UTRA report is sent for a UE capable of cross-RAT reporting, otherwise no rlf-Report."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "UEInformationResponse": {
+  "text": "55f7e2775f15f157",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoCefReports": {
+    "digest": "8e3ef5b48b2adf5daff2",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 2."
+   },
+   "FiveG.NrRrc.ueInfoCoarseLocation": {
+    "digest": "7cba687d772276609ce6",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 4, backed by the coarseLocationInfo description."
+   },
+   "FiveG.NrRrc.ueInfoCommonAttempts": {
+    "digest": "9ac185b723746fc33eec",
+    "match": true,
+    "observable": true,
+    "why": "The per-attempt fields skip LBT-blocked attempts and set contentionDetected, fallbackToFourStepRA and dlRSRPAboveThreshold as 5.7.10.5 says."
+   },
+   "FiveG.NrRrc.ueInfoCommonExtensions": {
+    "digest": "fb16eedde0a32e19dffd",
+    "match": true,
+    "observable": true,
+    "why": "perRAInfoList-v1660 and -v1800 have the entries of perRAInfoList in its order, and a CSI-RS index above 95 is the sum of the two index fields."
+   },
+   "FiveG.NrRrc.ueInfoCommonFeatures": {
+    "digest": "2287883b8de0caf1450f",
+    "match": true,
+    "observable": true,
+    "why": "triggeredFeatureCombination lists the triggering features and S-NSSAIs, and usedFeatureCombination appears only when the used combination differs."
+   },
+   "FiveG.NrRrc.ueInfoCommonLbt": {
+    "digest": "53dd7e1ca06dde7f2fd5",
+    "match": true,
+    "observable": true,
+    "why": "numberOfLBT-Failures is capped at 128 and absent without any LBT failure, and attemptedBWP-InfoList lists the BWPs with consistent LBT failures."
+   },
+   "FiveG.NrRrc.ueInfoCommonPartition": {
+    "digest": "5c0bfcfc1d489f290a5e",
+    "match": true,
+    "observable": true,
+    "why": "startPreambleForThisPartition and numberOfPreamblesPerSSB-ForThisPartition appear only for feature specific random access, copied from the partition used."
+   },
+   "FiveG.NrRrc.ueInfoCommonPlace": {
+    "digest": "f41a37e4f7296ac245e6",
+    "match": true,
+    "observable": true,
+    "why": "absoluteFrequencyPointA, locationAndBandwidth and subcarrierSpacing are always set from the random access used."
+   },
+   "FiveG.NrRrc.ueInfoCommonResources": {
+    "digest": "1b75926fba0108e6b460",
+    "match": true,
+    "observable": true,
+    "why": "The frequency start and FDM fields of contention based and contention free resources follow 5.7.10.5, msg1 values only when they differ from the msgA values."
+   },
+   "FiveG.NrRrc.ueInfoCommonRuns": {
+    "digest": "9cb315bb1b858b1928a4",
+    "match": true,
+    "observable": true,
+    "why": "Each perRAInfoList entry gives the beam index and attempt count and sets allPreamblesBlocked and lbt-Detected as 5.7.10.5 says, with the count left open when all preambles were blocked."
+   },
+   "FiveG.NrRrc.ueInfoCommonSi": {
+    "digest": "b015a3b66e9249fa4c48",
+    "match": true,
+    "observable": true,
+    "why": "intendedSIBs, ssbsForSI-Acquisition and onDemandSISuccess appear only for an on-demand SI request, the last one only if it succeeded."
+   },
+   "FiveG.NrRrc.ueInfoCommonSpacing": {
+    "digest": "fb8166201fe1355ccf88",
+    "match": true,
+    "observable": true,
+    "why": "The subcarrier spacing fields follow the branches of 5.7.10.5 and the descriptions of the fields derived from the PRACH configuration index."
+   },
+   "FiveG.NrRrc.ueInfoCommonTwoStep": {
+    "digest": "865ef7e54a221b63e8bb",
+    "match": true,
+    "observable": true,
+    "why": "dlPathlossRSRP, msgA-TransMax and msgA-PUSCH-PayloadSize appear only for a 2-step random access, msgA-TransMax from the dedicated or common configuration."
+   },
+   "FiveG.NrRrc.ueInfoCsiLogs": {
+    "digest": "8f39bcaed683596632cf",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 8."
+   },
+   "FiveG.NrRrc.ueInfoEntryCells": {
+    "digest": "87647f9736d9044d6b68",
+    "match": true,
+    "observable": true,
+    "why": "cellId names the cell of the random access, and spCellID the PCell or PSCell as its description says."
+   },
+   "FiveG.NrRrc.ueInfoEntryPurpose": {
+    "digest": "4dd23202951564f6c51a",
+    "match": true,
+    "observable": true,
+    "why": "raPurpose and ra-InformationCommon are always present, raPurpose follows its description, and SCG entries use only the purposes allowed for the SCG."
+   },
+   "FiveG.NrRrc.ueInfoEntrySdt": {
+    "digest": "8460a5c3324254836cf2",
+    "match": true,
+    "observable": true,
+    "why": "The SDT fields of an RA report entry follow their descriptions: sdt-Failed on SDT failure, the failure cause, and the RSRP and data volume on initiation failure, capped at 96000."
+   },
+   "FiveG.NrRrc.ueInfoFailureAccess": {
+    "digest": "fe917cbcf18ce977a285",
+    "match": true,
+    "observable": true,
+    "why": "ra-InformationCommon of the RLF report appears only for a hof with random access, or an rlf with one of the random access related causes."
+   },
+   "FiveG.NrRrc.ueInfoFailureBitmaps": {
+    "digest": "2f869bc62ac5d176240a",
+    "match": true,
+    "observable": true,
+    "why": "The RLM bitmaps appear only with a RadioLinkMonitoringConfig and mark the configured SSB and CSI-RS indexes, the second CSI-RS bitmap from index 96."
+   },
+   "FiveG.NrRrc.ueInfoFailureCandidates": {
+    "digest": "8620bc2e87882c7518af",
+    "match": true,
+    "observable": true,
+    "why": "choCandidateCellList leaves out cells in measResultNeighCells, and choCellId and ltm-RecoveryCellId name the candidate selected while T311 ran."
+   },
+   "FiveG.NrRrc.ueInfoFailureCause": {
+    "digest": "1cf05351a2fbdf48dcbc",
+    "match": true,
+    "observable": true,
+    "why": "connectionFailureType tells rlf or hof, and rlf-Cause is fixed for an RLF or a source failure during DAPS, otherwise free."
+   },
+   "FiveG.NrRrc.ueInfoFailureCells": {
+    "digest": "fb200ce4b579a5102dea",
+    "match": true,
+    "observable": true,
+    "why": "failedPCellId, previousPCellId and reconnectCellId use the NR or E-UTRA choice that their descriptions assign."
+   },
+   "FiveG.NrRrc.ueInfoFailureFlags": {
+    "digest": "8a45cb99f03710281e0a",
+    "match": true,
+    "observable": true,
+    "why": "noSuitableCellFound, voiceFallbackHO, scg-FailedAfterMCG and bwp-Info are set under the conditions their descriptions give."
+   },
+   "FiveG.NrRrc.ueInfoFailureLastType": {
+    "digest": "878883d64c8c3a6567e7",
+    "match": true,
+    "observable": true,
+    "why": "lastHO-Type takes the value that matches the type of the last executed handover."
+   },
+   "FiveG.NrRrc.ueInfoFailureMeasures": {
+    "digest": "3a7ce14aad9b078d0dcf",
+    "match": true,
+    "observable": true,
+    "why": "The L1 results appear only with an MCG ltm-Config and the RSSI of neighbour frequencies only in shared spectrum, with the values held."
+   },
+   "FiveG.NrRrc.ueInfoFailureOtherCells": {
+    "digest": "6f8a17e40b597666c106",
+    "match": true,
+    "observable": true,
+    "why": "reestablishmentCellId and pSCellId appear only in the cases their descriptions give, with the right cells."
+   },
+   "FiveG.NrRrc.ueInfoFailureTimes": {
+    "digest": "ff08c3dcd33e4e8e1415",
+    "match": true,
+    "observable": true,
+    "why": "The time and distance fields of the RLF report carry the held values capped at their maxima, distanceFromReference1 only with condEventD2."
+   },
+   "FiveG.NrRrc.ueInfoFlightPath": {
+    "digest": "6203b2cfc02b1e6e8189",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 11, which the flightPathInfoReport description supports."
+   },
+   "FiveG.NrRrc.ueInfoGoodBeams": {
+    "digest": "331742db9126eb4642cc",
+    "match": true,
+    "observable": true,
+    "why": "numberOfGoodSSB counts beams above absThreshSS-BlocksConsolidation, is one for a serving cell without any, and is absent for such a neighbour cell."
+   },
+   "FiveG.NrRrc.ueInfoHoCells": {
+    "digest": "f671f0c68dd584259bc1",
+    "match": true,
+    "observable": true,
+    "why": "The source and target cell identities and the C-RNTIs of the successful handover report are set as the field descriptions and 5.7.10.6 say."
+   },
+   "FiveG.NrRrc.ueInfoHoDapsFailure": {
+    "digest": "25441480934ac01e2c69",
+    "match": true,
+    "observable": true,
+    "why": "rlf-InSourceDAPS is set exactly when a radio link failure hit the source cell of a DAPS handover while T304 ran."
+   },
+   "FiveG.NrRrc.ueInfoHoEutra": {
+    "digest": "a4978efc1ce0d33b9a7c",
+    "match": true,
+    "observable": true,
+    "why": "The E-UTRA target measurements and the best measured E-UTRA neighbour cells, ranked by RSRP then RSRQ, follow 5.7.10.6."
+   },
+   "FiveG.NrRrc.ueInfoHoL1": {
+    "digest": "e557a45e9f30a0825b27",
+    "match": true,
+    "observable": true,
+    "why": "The L1 results of the source, target and LTM candidate cells, ordered by highest L1-RSRP, appear only with MCG ltm-Config and support for the report."
+   },
+   "FiveG.NrRrc.ueInfoHoPsCells": {
+    "digest": "cea813099394529394d2",
+    "match": true,
+    "observable": true,
+    "why": "The source and target PSCell of a CHO with candidate SCG are set, and only then."
+   },
+   "FiveG.NrRrc.ueInfoHoRachLess": {
+    "digest": "eab5cf2ec848287eb2f0",
+    "match": true,
+    "observable": true,
+    "why": "rach-Less is included exactly for a report triggered by a RACH-less MCG LTM cell switch in a UE supporting that report."
+   },
+   "FiveG.NrRrc.ueInfoHoReport": {
+    "digest": "85aad48c8aea2b2eb39b",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 15."
+   },
+   "FiveG.NrRrc.ueInfoHoRssi": {
+    "digest": "49af534ef5eef79594e8",
+    "match": true,
+    "observable": true,
+    "why": "The serving and neighbour RSSI averages are reported only for frequencies with measRSSI-ReportConfig, with their available optional fields."
+   },
+   "FiveG.NrRrc.ueInfoLogEntries": {
+    "digest": "121d924cef77d9ac3734",
+    "match": true,
+    "observable": true,
+    "why": "relativeTimeStamp, anyCellSelectionDetected, inDeviceCoexDetected, nsag-ID and reselectedCellId follow their descriptions."
+   },
+   "FiveG.NrRrc.ueInfoLogs": {
+    "digest": "23f1db23e8eedd5036d8",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 1."
+   },
+   "FiveG.NrRrc.ueInfoOnlyAsked": {
+    "digest": "804454c87a8b83c3e927",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 5."
+   },
+   "FiveG.NrRrc.ueInfoPsCellReport": {
+    "digest": "53417107c45a8a8cd6a9",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 14."
+   },
+   "FiveG.NrRrc.ueInfoPsCells": {
+    "digest": "e92b36f426bf34b6eb0b",
+    "match": true,
+    "observable": true,
+    "why": "pCellId, targetPCellID, c-RNTI and the PSCell identities of the successful PSCell report follow their descriptions."
+   },
+   "FiveG.NrRrc.ueInfoPsInitiator": {
+    "digest": "6b2f0f2326894001d9fc",
+    "match": true,
+    "observable": true,
+    "why": "sn-InitiatedPSCellChange is present exactly when the logged PSCell change was initiated by the SN."
+   },
+   "FiveG.NrRrc.ueInfoRaListShort": {
+    "digest": "764bc401fc834bc02c11",
+    "match": true,
+    "observable": true,
+    "why": "ra-ReportList holds at most maxRAReport-r16 (8) entries, or 2 for an eRedCap UE."
+   },
+   "FiveG.NrRrc.ueInfoRaReports": {
+    "digest": "11e28b23164cb5b1ba74",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 10."
+   },
+   "FiveG.NrRrc.ueInfoRlfReport": {
+    "digest": "44c1f6c030309e3405e0",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 9."
+   },
+   "FiveG.NrRrc.ueInfoSuccessCauses": {
+    "digest": "24a85d271cd32e5b752f",
+    "match": true,
+    "observable": true,
+    "why": "The t304, t310, t312 and sourceDAPS-Failure causes and ra-InformationCommon follow the threshold comparisons of 5.7.10.6."
+   },
+   "FiveG.NrRrc.ueInfoSuccessMeasures": {
+    "digest": "daeacdc734cfdf2849de",
+    "match": true,
+    "observable": true,
+    "why": "The measurements of the source and target cells come from the cells the report concerns and are left out for the others."
+   },
+   "FiveG.NrRrc.ueInfoSuccessNeighbours": {
+    "digest": "2d9c8534ef84b8785cfe",
+    "match": true,
+    "observable": true,
+    "why": "The NR neighbour results per measObjectNR rank the best cells by SSB quantities and then by CSI-RS quantities for the rest, excluding source and target."
+   },
+   "FiveG.NrRrc.ueInfoSuccessSince": {
+    "digest": "ce50ae982de7da118919",
+    "match": true,
+    "observable": true,
+    "why": "timeSinceCHO-Reconfig or timeSinceCPAC-Reconfig is set, capped at 1023, exactly when the applied reconfiguration came from condRRCReconfig."
+   },
+   "FiveG.NrRrc.ueInfoTakesBearer": {
+    "digest": "bb8e30d4a5656f18b3c5",
+    "match": true,
+    "observable": true,
+    "why": "The response goes on SRB2 with logged measurements, SRB6 with CSI logged measurements, and SRB1 otherwise."
+   },
+   "FiveG.NrRrc.ueInfoTimeGap": {
+    "digest": "3f58ace86b8762f72c02",
+    "match": true,
+    "observable": true,
+    "why": "timeGap appears only after a gap longer than the logging periodicity."
+   },
+   "FiveG.NrRrc.ueInfoWhichThreshold": {
+    "digest": "343120794ffdc0f71c3a",
+    "match": true,
+    "observable": true,
+    "why": "The threshold used for dlRSRPAboveThreshold follows the order of the field description for 4-step and 2-step random access."
+   }
+  },
+  "missing": [
+   "Nothing checks the c-RNTI of an NR rlf-Report, which must be the C-RNTI used in the PCell at the radio link failure or in the source PCell at the handover failure.",
+   "Nothing checks measResultLastServCellRSSI, the RSSI taken for the frequency of the PCell at the radio link failure or of the source PCell at the handover failure.",
+   "Nothing checks that the UE sets the ARFCN in failedPCellId according to the frequency band used when the failure occurred.",
+   "Nothing checks numberOfConnFail, the latest number of consecutive failed RRCSetup or RRCResume procedures in the same cell."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "VisitedCellInfoList": {
+  "text": "21533fa60a93fb7b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoCellHistory": {
+    "digest": "b90d666e2fe1d6e8826b",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 7: at most 16 cells, the newest first, timeSpent capped at 4095 s."
+   },
+   "FiveG.NrRrc.ueInfoPsCellHistory": {
+    "digest": "fad5d7af7caf5e87ed49",
+    "match": true,
+    "observable": true,
+    "why": "PSCell history gives the current PSCell first, or time without a PSCell, at most 16 PSCell entries in all, timeSpent and scgActiveDuration capped at 4095 s."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.1.1": {
+  "text": "10a37e457c71521a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.timersExpire": {
+    "digest": "56285fa92ead180b8efe",
+    "match": true,
+    "observable": true,
+    "why": "The actions at expiry listed per timer and case match the At expiry column."
+   },
+   "FiveG.NrRrc.timersMayRestrict": {
+    "digest": "bda4f3c83e19863093f5",
+    "match": true,
+    "observable": true,
+    "why": "At T348 expiry the UE may apply the last musim-CapRestriction, and the SCG restriction when the PSCell was among the cells to release."
+   },
+   "FiveG.NrRrc.timersNoAction": {
+    "digest": "c0b27919b4f0dcfd93f7",
+    "match": true,
+    "observable": true,
+    "why": "The timers whose expiry column says No action lead to no action."
+   },
+   "FiveG.NrRrc.timersPerThing": {
+    "digest": "3de0f7d37c284d0435bd",
+    "match": true,
+    "observable": true,
+    "why": "One instance per cell group for T346a-e, j, k and p, per QoS flow for T346l and per Access Category for T390, as the table says."
+   },
+   "FiveG.NrRrc.timersStart": {
+    "digest": "ce23a6a797ff907fd76d",
+    "match": true,
+    "observable": true,
+    "why": "A timer is started on each of the start events of its row."
+   },
+   "FiveG.NrRrc.timersStop": {
+    "digest": "224eb7645455a32c2931",
+    "match": true,
+    "observable": true,
+    "why": "A running timer is stopped on each of the stop events of its row."
+   }
+  },
+  "missing": [
+   "Nothing objects when the UE starts one of the timers without any of the start events of its row.",
+   "Nothing objects when the UE stops a running timer without any of the stop events of its row.",
+   "Nothing objects when, at T348 expiry, the UE applies the restriction that the SCG is not supported although the ServCellIndex of the PSCell was not in the MUSIM-CellToRelease it sent."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.1.2": {
+  "text": "1b6a3e5ed35a18a6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.timersZero": {
+    "digest": "274e3fcd16e4b7557833",
+    "match": true,
+    "observable": true,
+    "why": "A zero value starts the timer and makes it expire at once unless stated otherwise, and no other value does."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.2": {
+  "text": "30b686671509eecf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.timersAtMaximum": {
+    "digest": "0146303f837db7384292",
+    "match": true,
+    "observable": true,
+    "why": "Reaching N310 starts T310 and reaching N311 stops it, for the cell group concerned."
+   },
+   "FiveG.NrRrc.timersCounters": {
+    "digest": "00820778c61661fabf00",
+    "match": true,
+    "observable": true,
+    "why": "N310 and N311 are reset and incremented on exactly the events of the table, with the T310 condition."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.3": {
+  "text": "e9645b442cbe1d27",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.timersAtMaximum": {
+    "digest": "0146303f837db7384292",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 84: 7.3 gives what N310 and N311 count and 7.2 gives the action at the maximum."
+   },
+   "FiveG.NrRrc.timersCounters": {
+    "digest": "00820778c61661fabf00",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 83: the counters counted against the constants of 7.3 follow 7.2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.12.1": {
+  "text": "9191473c7da9ff66",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoIabWay": {
+    "digest": "8d0f1be7033a7521af78",
+    "match": true,
+    "observable": true,
+    "why": "The IAB-MT submits IABOtherInformation via SRB3, via ULInformationTransferMRDC on the E-UTRA or NR MCG, or plainly, exactly in the cases of 5.7.12.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.12.2": {
+  "text": "12d0e25499efad52",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoIabWay": {
+    "digest": "8d0f1be7033a7521af78",
+    "match": true,
+    "observable": true,
+    "why": "The IAB-MT submits IABOtherInformation via SRB3, via ULInformationTransferMRDC on the E-UTRA or NR MCG, or plainly, exactly in the cases of 5.7.12.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.12.3": {
+  "text": "bcae6c42f521c0c5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoIabContent": {
+    "digest": "b370db7c1ec0f45e88cc",
+    "match": true,
+    "observable": true,
+    "why": "Each request or report field of IABOtherInformation is present exactly for the usages requested or reported, with the number, true, or the addresses, and prefixes only when IPv6 addresses are not concerned."
+   },
+   "FiveG.NrRrc.infoIabWay": {
+    "digest": "8d0f1be7033a7521af78",
+    "match": true,
+    "observable": true,
+    "why": "The IAB-MT submits IABOtherInformation via SRB3, via ULInformationTransferMRDC on the E-UTRA or NR MCG, or plainly, exactly in the cases of 5.7.12.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.13.0": {
+  "text": "ef5620468c554dc9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoMayRelax": {
+    "digest": "02a431905e2dc3f77a73",
+    "match": false,
+    "observable": true,
+    "why": "The permission is narrowed: with a short DRX cycle of at most 80 ms and a long one above 80 ms it allows relaxation only while drx-ShortCycleTimer runs, whereas the clause extends relaxation to that time and does not withdraw it during the long cycle."
+   },
+   "FiveG.NrRrc.infoRelaxesOnlyThen": {
+    "digest": "0314498690cae3bffd87",
+    "match": false,
+    "observable": true,
+    "why": "The prohibition is too strong: it forbids relaxation during the long DRX cycle when the DRX cycles are mixed, although the first two paragraphs allow it once the criteria are met."
+   },
+   "FiveG.NrRrc.infoSilentOnDrx": {
+    "digest": "614b45d1177d584ca936",
+    "match": true,
+    "observable": true,
+    "why": "With mixed DRX cycles, the UE does not initiate a relaxation state report because drx-ShortCycleTimer starts or stops."
+   }
+  },
+  "missing": [
+   "When both the low mobility and the good serving cell criteria are configured, the UE may relax RLM and/or BFD only when both criteria are met.",
+   "When only the good serving cell criterion is configured, the UE may relax RLM and/or BFD when that criterion is met.",
+   "With a short DRX cycle of at most 80 ms and a long DRX cycle above 80 ms, the UE may also relax while drx-ShortCycleTimer is running, provided the criteria are met, without losing the permission during the long cycle."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.13.1": {
+  "text": "d65002cd2c888850",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoCriteria": {
+    "digest": "0071858c214495d6d499",
+    "match": true,
+    "observable": true,
+    "why": "Low mobility: (SS-RSRPRef - SS-RSRP) < SSearchDeltaP-Connected; good serving cell: quality better than Qin + X."
+   },
+   "FiveG.NrRrc.infoReference": {
+    "digest": "fbb8dacab34f1c87b695",
+    "match": true,
+    "observable": true,
+    "why": "SS-RSRPRef is set to the current SS-RSRP after configuration, after random access or RACH-less/LTM completion while configured, when SS-RSRP exceeds the reference, and when the criterion was not met for TSearchDeltaP-Connected."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.13.2": {
+  "text": "b7b0a90627423b12",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoCriteria": {
+    "digest": "0071858c214495d6d499",
+    "match": true,
+    "observable": true,
+    "why": "The good serving cell criterion is quality better than Qin + X for RLM or BFD, and the low mobility part is the strict inequality of 5.7.13.1."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.14.1": {
+  "text": "574b12ba4eedc732",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoTegMay": {
+    "digest": "f6a36b9e4cc1911300db",
+    "match": true,
+    "observable": true,
+    "why": "A capable UE in RRC_CONNECTED may initiate the procedure when configured to provide the association."
+   },
+   "FiveG.NrRrc.infoTegSends": {
+    "digest": "d29e0e9730de076dcdc4",
+    "match": true,
+    "observable": true,
+    "why": "The UE stores associations on each change and sends on each period expiry when periodicReporting is configured, and identifies and sends only once with oneShot."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.14.2": {
+  "text": "03296a7e4406f974",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoTegMay": {
+    "digest": "f6a36b9e4cc1911300db",
+    "match": true,
+    "observable": true,
+    "why": "A capable UE in RRC_CONNECTED may initiate the procedure when configured to provide the association."
+   },
+   "FiveG.NrRrc.infoTegOnly": {
+    "digest": "1daaf871ced6daebef37",
+    "match": true,
+    "observable": true,
+    "why": "The procedure is initiated only by a capable UE in RRC_CONNECTED upon being configured to provide the association."
+   },
+   "FiveG.NrRrc.infoTegSends": {
+    "digest": "d29e0e9730de076dcdc4",
+    "match": true,
+    "observable": true,
+    "why": "The UE stores associations on each change and sends on each period expiry when periodicReporting is configured, and identifies and sends only once with oneShot."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.14.3": {
+  "text": "9d9df94c67ea25d6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoTegList": {
+    "digest": "105dd61c9fd31afe42d7",
+    "match": true,
+    "observable": true,
+    "why": "The message carries the results in ue-TxTEG-AssociationList, in both the periodic and the oneShot cases."
+   },
+   "FiveG.NrRrc.infoTegMargin": {
+    "digest": "f23ee835da5f6cee2f95",
+    "match": true,
+    "observable": true,
+    "why": "The UE may include one ue-TxTEG-TimingErrorMarginValue per message."
+   },
+   "FiveG.NrRrc.infoTegSends": {
+    "digest": "d29e0e9730de076dcdc4",
+    "match": true,
+    "observable": true,
+    "why": "The UE stores associations on each change and sends on each period expiry when periodicReporting is configured, and identifies and sends only once with oneShot."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.16.1": {
+  "text": "45542dd17eea6afc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoAppMay": {
+    "digest": "66f9e8f2110e89c04057",
+    "match": true,
+    "observable": true,
+    "why": "A capable UE in RRC_CONNECTED with an application layer measurement configuration and SRB4 or SRB5 may initiate the procedure."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.16.2": {
+  "text": "aae06c4f23907cd8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoAppContent": {
+    "digest": "720753709ab96f0c1dc1",
+    "match": true,
+    "observable": true,
+    "why": "Each part of MeasurementReportAppLayer is filled exactly as the clause says: idle configuration and session status, stored and new containers unless suspended, session status, and the RAN visible values in order."
+   },
+   "FiveG.NrRrc.infoAppMay": {
+    "digest": "66f9e8f2110e89c04057",
+    "match": true,
+    "observable": true,
+    "why": "A capable UE in RRC_CONNECTED with measConfigAppLayer and SRB4 and/or SRB5 may initiate the procedure."
+   },
+   "FiveG.NrRrc.infoAppOnly": {
+    "digest": "e109bbdbad7706a1f647",
+    "match": true,
+    "observable": true,
+    "why": "Initiation is tied to capability, RRC_CONNECTED, a measConfigAppLayer and SRB4 and/or SRB5, so it is excluded otherwise."
+   },
+   "FiveG.NrRrc.infoAppSeparate": {
+    "digest": "60fadf8deecd980f422d",
+    "match": true,
+    "observable": true,
+    "why": "When reportingSRB and ran-VisibleReportingSRB differ, measReportAppLayerContainer and appLayerSessionStatus are not in the same message as ran-VisibleMeasurements."
+   },
+   "FiveG.NrRrc.infoAppWay": {
+    "digest": "42dccc663d4178e60352",
+    "match": true,
+    "observable": true,
+    "why": "An encoded message for SRB4 or SRB5 is segmented if too large and segmentation is allowed, discarded if too large otherwise, and submitted on that SRB if not too large."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.17": {
+  "text": "01dbcff6ae159e92",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoPathlossReference": {
+    "digest": "2abb7b07e4fad49a2dd8",
+    "match": true,
+    "observable": true,
+    "why": "Upon the request in RRC_INACTIVE, the UE acquires SIB2 if not valid and derives the pathloss reference from the highest beam or from the linear average of up to nrofSS-BlocksToAverage beams above the threshold."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.19": {
+  "text": "5f4f431020420590",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoSatObtained": {
+    "digest": "4208fcc013e5983633bb",
+    "match": true,
+    "observable": true,
+    "why": "The UE informs lower layers when UL synchronisation is obtained after the satellite switch."
+   },
+   "FiveG.NrRrc.infoSatStarts": {
+    "digest": "b30d432ab6e34a504b83",
+    "match": true,
+    "observable": true,
+    "why": "A hard-switch capable UE in RRC_CONNECTED initiates the procedure exactly when SIB19 includes SatSwitchWithReSync and t-Service."
+   },
+   "FiveG.NrRrc.infoSatSwitches": {
+    "digest": "ccd111446312a8ce83a6",
+    "match": true,
+    "observable": true,
+    "why": "At t-ServiceStart a soft-switch capable UE starts DL acquisition; at t-Service it stops T430 if running, informs lower layers, synchronises if needed and starts T430 with ntn-UlSyncValidityDuration from epochTime."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.20": {
+  "text": "dabfdd4e8324d8db",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoSrsInArea": {
+    "digest": "4ef2a182c5324f98e797",
+    "match": true,
+    "observable": true,
+    "why": "After RRCRelease following an RRCResumeRequest with srs-PosConfigOrActivationReq, in a cell of a validity area, the UE applies the preconfigured SRS and instructs lower layers to start transmission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.1.1": {
+  "text": "f41a8613085dcee3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresWhen": {
+    "digest": "187d39464bce26dcc56d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies MCCH or multicast MCCH acquisition on becoming interested, entering a cell with SIB20, receiving sCellSIB20, the relevant change notifications, PTM update and entry into a SIB24 cell, as 5.9.2.2 and 5.10.2.2 say."
+   },
+   "FiveG.NrRrc.mbsNoDisruption": {
+    "digest": "882e116783ad99dad50f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may acquire MBS broadcast only if this does not disrupt unicast, SDT or multicast reception, so it must not when it would."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.1.2": {
+  "text": "a522c648153eee21",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsEachSsb": {
+    "digest": "0c8ff3eb02f5f7728e1d",
+    "match": true,
+    "observable": true,
+    "why": "In each transmission window, the network transmits the PDCCH for the MCCH message in at least one occasion for each transmitted SSB, as the UE assumes."
+   },
+   "FiveG.NrRrc.mbsOccasionOfSsb": {
+    "digest": "46786c7943b9b5dcc394",
+    "match": true,
+    "observable": true,
+    "why": "A monitoring occasion numbered j among those not overlapping UL symbols maps to the ((j - 1) mod N) + 1-th transmitted SSB, as the [x*N+K] rule says."
+   },
+   "FiveG.NrRrc.mbsOccasions": {
+    "digest": "ffe81cd276a61f07996b",
+    "match": true,
+    "observable": true,
+    "why": "With the search space set to zero the UE uses the SIB1 occasions, otherwise those of the indicated search space."
+   },
+   "FiveG.NrRrc.mbsPeriodic": {
+    "digest": "90d5903a02ac2dcba75a",
+    "match": true,
+    "observable": true,
+    "why": "MCCH and multicast MCCH messages are transmitted in each configured transmission window and only there."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.1.3": {
+  "text": "8a2a4b566098d64f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresFrom": {
+    "digest": "90e422465e0bdcaaa01e",
+    "match": true,
+    "observable": true,
+    "why": "After a change notification acquisition starts from the slot of the notification; after entering a SIB20 or SIB24 cell, sCellSIB20, GroupPaging or the RRCRelease case, at the next repetition period."
+   },
+   "FiveG.NrRrc.mbsAcquiresWhen": {
+    "digest": "187d39464bce26dcc56d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies MCCH or multicast MCCH acquisition on becoming interested, entering a cell with SIB20, receiving sCellSIB20, the relevant change notifications, PTM update and entry into a SIB24 cell, as 5.9.2.2 and 5.10.2.2 say."
+   },
+   "FiveG.NrRrc.mbsChangesAtPeriod": {
+    "digest": "9e850c81e696ad5f7ee9",
+    "match": true,
+    "observable": true,
+    "why": "MCCH information changes only at the beginning of a modification period."
+   },
+   "FiveG.NrRrc.mbsKeepsOld": {
+    "digest": "7c1d3f0d1fac95704a91",
+    "match": true,
+    "observable": true,
+    "why": "After a change notification the UE keeps applying the previous MCCH information until it has acquired the new one."
+   },
+   "FiveG.NrRrc.mbsNotifiesChange": {
+    "digest": "23114ebc0193fedd7760",
+    "match": true,
+    "observable": true,
+    "why": "The network notifies a change in every repetition of the modification period where it occurs, with MSB for new services and LSB for other changes, and LSB for multicast."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.2.1": {
+  "text": "f376342b1f180326",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresWhen": {
+    "digest": "187d39464bce26dcc56d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies MCCH or multicast MCCH acquisition on becoming interested, entering a cell with SIB20, receiving sCellSIB20, the relevant change notifications, PTM update and entry into a SIB24 cell, as 5.9.2.2 and 5.10.2.2 say."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.2.2": {
+  "text": "c84b7eb17e9a4031",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresWhen": {
+    "digest": "187d39464bce26dcc56d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies MCCH or multicast MCCH acquisition on becoming interested, entering a cell with SIB20, receiving sCellSIB20, the relevant change notifications, PTM update and entry into a SIB24 cell, as 5.9.2.2 and 5.10.2.2 say."
+   },
+   "FiveG.NrRrc.mbsReplaces": {
+    "digest": "8ca8d23058e58cc5bbaf",
+    "match": true,
+    "observable": true,
+    "why": "A new MCCH or multicast MCCH message overwrites all stored information of its kind unless explicitly stated otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.2.3": {
+  "text": "fa5230bdfb79e6b4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresFrom": {
+    "digest": "90e422465e0bdcaaa01e",
+    "match": true,
+    "observable": true,
+    "why": "After a change notification acquisition starts from the slot of the notification; after entering a SIB20 or SIB24 cell, sCellSIB20, GroupPaging or the RRCRelease case, at the next repetition period."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.3.1": {
+  "text": "a347bd78cc092cba",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsEstablishesWhen": {
+    "digest": "4b039a6cb0df6f9cb62d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies the broadcast MRB establishment procedure to start receiving a session, and only if it is one of the UEs to which 5.9.3.1 says the procedure applies."
+   },
+   "FiveG.NrRrc.mbsReleasesWhen": {
+    "digest": "a7525e38044b56c18b7a",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies the broadcast MRB release procedure to stop receiving a session of an MBS broadcast service."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.3.2": {
+  "text": "b4780a75facffe60",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsEstablishesWhen": {
+    "digest": "4b039a6cb0df6f9cb62d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies the broadcast MRB establishment procedure to start receiving a session, and only if it is one of the UEs to which 5.9.3.1 says the procedure applies."
+   },
+   "FiveG.NrRrc.mbsReleasesWhen": {
+    "digest": "a7525e38044b56c18b7a",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies the broadcast MRB release procedure to stop receiving a session of an MBS broadcast service."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.3.3": {
+  "text": "127ee0834e59f1d6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsEstablishes": {
+    "digest": "9c4de729ac8fd85bd83c",
+    "match": true,
+    "observable": true,
+    "why": "On MRB establishment the UE sets up PDCP and RLC, MAC if mtch-SchedulingInfo is included, the physical layer, SDAP and the upper layer indication if absent, and receives DL-SCH with g-RNTI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.3.4": {
+  "text": "d3a8f2b37e735f12",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsReleases": {
+    "digest": "3e0b138453939cb60b49",
+    "match": true,
+    "observable": true,
+    "why": "On MRB release the UE releases PDCP, RLC, MAC and physical layer configuration, and the SDAP entity with an upper layer indication when no MRB remains."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.4.1": {
+  "text": "6dcc53160856670a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAfterSecurity": {
+    "digest": "301125fedbc8ca02b70d",
+    "match": true,
+    "observable": true,
+    "why": "MBSInterestIndication is sent only in RRC_CONNECTED and after AS security activation."
+   },
+   "FiveG.NrRrc.mbsMayIndicate": {
+    "digest": "73de14c9c10a7c60a74c",
+    "match": true,
+    "observable": true,
+    "why": "An MBS capable UE in RRC_CONNECTED may initiate the procedure on the listed occasions."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.4.2": {
+  "text": "97345d45ac1ca0af",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAfterSecurity": {
+    "digest": "301125fedbc8ca02b70d",
+    "match": true,
+    "observable": true,
+    "why": "MBSInterestIndication is sent only in RRC_CONNECTED and after AS security activation."
+   },
+   "FiveG.NrRrc.mbsMayIndicate": {
+    "digest": "73de14c9c10a7c60a74c",
+    "match": true,
+    "observable": true,
+    "why": "An MBS capable UE in RRC_CONNECTED may initiate the procedure on the listed occasions."
+   },
+   "FiveG.NrRrc.mbsSendsAgain": {
+    "digest": "cecf81ec791f4e18f2e8",
+    "match": true,
+    "observable": true,
+    "why": "Having sent an indication without the CFR information and subcarrier spacing of the non-serving cell, the UE sends another one once it acquires them."
+   },
+   "FiveG.NrRrc.mbsSendsWhen": {
+    "digest": "72b32ec0c1150fbb2621",
+    "match": true,
+    "observable": true,
+    "why": "After initiation the UE acquires SIB21 if needed and sends MBSInterestIndication exactly in the fresh case with frequencies of interest, or on the listed differences, or in the SIB20 cases."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.4.3": {
+  "text": "df0e673fda5e18d1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsFrequencies": {
+    "digest": "97461e9f11e359a5564a",
+    "match": true,
+    "observable": true,
+    "why": "A frequency is of interest exactly when a wanted session is ongoing or about to start, the frequency is mapped in SIB21 or only in the USD, and a supported band combination includes it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.4.4": {
+  "text": "d92c06cd188c62f9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsServices": {
+    "digest": "e9dd79bbcb181ec1d936",
+    "match": true,
+    "observable": true,
+    "why": "A service is of interest exactly when it is wanted, its session is ongoing or about to start, and it is mapped in SIB21 of the PCell or only in the USD."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.9.4.5": {
+  "text": "bbbd847d9e0d174b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsContent": {
+    "digest": "b751c6a1163d4e23f3dd",
+    "match": true,
+    "observable": true,
+    "why": "mbs-FreqList, mbs-Priority, mbs-ServiceList, freqInfoMBS, cfr-InfoMBS and subcarrierSpacing are present exactly when due, and both lists are sorted by decreasing interest."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.10.1.1": {
+  "text": "a82e47eea47b8c4f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresWhen": {
+    "digest": "187d39464bce26dcc56d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies MCCH or multicast MCCH acquisition on becoming interested, entering a cell with SIB20, receiving sCellSIB20, the relevant change notifications, PTM update and entry into a SIB24 cell, as 5.9.2.2 and 5.10.2.2 say."
+   },
+   "FiveG.NrRrc.mbsStopsMonitoring": {
+    "digest": "ef9de55a0aea4e057fbb",
+    "match": true,
+    "observable": true,
+    "why": "The UE stops monitoring the Multicast MCCH-RNTI in the cell only when told to stop monitoring the G-RNTIs of all joined sessions."
+   },
+   "FiveG.NrRrc.mbsToldToStop": {
+    "digest": "b68ed128f0ef609793ea",
+    "match": true,
+    "observable": true,
+    "why": "When an active multicast session has no data for now or is deactivated, the network tells the UE in MBSMulticastConfiguration to stop monitoring its G-RNTI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.10.1.2": {
+  "text": "a5978ea542e48532",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsEachSsb": {
+    "digest": "0c8ff3eb02f5f7728e1d",
+    "match": true,
+    "observable": true,
+    "why": "In each transmission window, the network transmits the PDCCH for the MCCH message in at least one occasion for each transmitted SSB, as the UE assumes."
+   },
+   "FiveG.NrRrc.mbsOccasionOfSsb": {
+    "digest": "46786c7943b9b5dcc394",
+    "match": true,
+    "observable": true,
+    "why": "A monitoring occasion numbered j among those not overlapping UL symbols maps to the ((j - 1) mod N) + 1-th transmitted SSB, as the [x*N+K] rule says."
+   },
+   "FiveG.NrRrc.mbsOccasions": {
+    "digest": "ffe81cd276a61f07996b",
+    "match": true,
+    "observable": true,
+    "why": "With the search space set to zero the UE uses the SIB1 occasions, otherwise those of the indicated search space."
+   },
+   "FiveG.NrRrc.mbsPeriodic": {
+    "digest": "90d5903a02ac2dcba75a",
+    "match": true,
+    "observable": true,
+    "why": "MCCH and multicast MCCH messages are transmitted in each configured transmission window and only there."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.10.1.3": {
+  "text": "ed1e9a40c0ade00a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresFrom": {
+    "digest": "90e422465e0bdcaaa01e",
+    "match": true,
+    "observable": true,
+    "why": "After a change notification acquisition starts from the slot of the notification; after entering a SIB20 or SIB24 cell, sCellSIB20, GroupPaging or the RRCRelease case, at the next repetition period."
+   },
+   "FiveG.NrRrc.mbsAcquiresWhen": {
+    "digest": "187d39464bce26dcc56d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies MCCH or multicast MCCH acquisition on becoming interested, entering a cell with SIB20, receiving sCellSIB20, the relevant change notifications, PTM update and entry into a SIB24 cell, as 5.9.2.2 and 5.10.2.2 say."
+   },
+   "FiveG.NrRrc.mbsChangesAtPeriod": {
+    "digest": "9e850c81e696ad5f7ee9",
+    "match": true,
+    "observable": true,
+    "why": "MCCH information changes only at the beginning of a modification period."
+   },
+   "FiveG.NrRrc.mbsKeepsOld": {
+    "digest": "7c1d3f0d1fac95704a91",
+    "match": true,
+    "observable": true,
+    "why": "After a change notification the UE keeps applying the previous MCCH information until it has acquired the new one."
+   },
+   "FiveG.NrRrc.mbsNotifiesChange": {
+    "digest": "23114ebc0193fedd7760",
+    "match": true,
+    "observable": true,
+    "why": "The network notifies a change in every repetition of the modification period where it occurs, with MSB for new services and LSB for other changes, and LSB for multicast."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.10.2.1": {
+  "text": "860f1af39d2f9d0d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresWhen": {
+    "digest": "187d39464bce26dcc56d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies MCCH or multicast MCCH acquisition on becoming interested, entering a cell with SIB20, receiving sCellSIB20, the relevant change notifications, PTM update and entry into a SIB24 cell, as 5.9.2.2 and 5.10.2.2 say."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.10.2.2": {
+  "text": "21d5ea233a9e39bb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresWhen": {
+    "digest": "187d39464bce26dcc56d",
+    "match": true,
+    "observable": true,
+    "why": "The UE applies MCCH or multicast MCCH acquisition on becoming interested, entering a cell with SIB20, receiving sCellSIB20, the relevant change notifications, PTM update and entry into a SIB24 cell, as 5.9.2.2 and 5.10.2.2 say."
+   },
+   "FiveG.NrRrc.mbsMayOnPaging": {
+    "digest": "4beea94a4651f201a25d",
+    "match": true,
+    "observable": true,
+    "why": "A UE configured for multicast in RRC_INACTIVE may apply multicast MCCH acquisition upon GroupPaging."
+   },
+   "FiveG.NrRrc.mbsReplaces": {
+    "digest": "8ca8d23058e58cc5bbaf",
+    "match": true,
+    "observable": true,
+    "why": "A new MCCH or multicast MCCH message overwrites all stored information of its kind unless explicitly stated otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.10.2.3": {
+  "text": "8ab12e86256f053c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsAcquiresFrom": {
+    "digest": "90e422465e0bdcaaa01e",
+    "match": true,
+    "observable": true,
+    "why": "After a change notification acquisition starts from the slot of the notification; after entering a SIB20 or SIB24 cell, sCellSIB20, GroupPaging or the RRCRelease case, at the next repetition period."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.10.3.1": {
+  "text": "7cf6146982352714",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsMayChange": {
+    "digest": "50fed760609358c64b8f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may modify or release and re-establish a multicast MRB on PTM update or on a move to a non-synchronised cell, and may modify it on a move to a synchronised cell."
+   },
+   "FiveG.NrRrc.mbsMayGoOn": {
+    "digest": "4e9416a781d32543cdff",
+    "match": true,
+    "observable": true,
+    "why": "On RRC_CONNECTED to RRC_INACTIVE in the same cell the UE can continue using its multicast MRBs with the same LCIDs."
+   },
+   "FiveG.NrRrc.mbsMovesCell": {
+    "digest": "3dcc2b8faf4b62d5c070",
+    "match": true,
+    "observable": true,
+    "why": "On cell selection or reselection the UE resets MAC and indicates PDCP COUNT non-synchronisation to lower layers when the cell is not synchronised."
+   },
+   "FiveG.NrRrc.mbsReturns": {
+    "digest": "845b0393e49f588aab48",
+    "match": true,
+    "observable": true,
+    "why": "On return to RRC_CONNECTED the UE releases the MRBs configured in RRCRelease or multicast MCCH and applies delta configuration unless told to do a full configuration."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.10.3.2": {
+  "text": "943eef34d002d79c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsEstablishes": {
+    "digest": "9c4de729ac8fd85bd83c",
+    "match": true,
+    "observable": true,
+    "why": "On MRB establishment the UE sets up PDCP and RLC, MAC if mtch-SchedulingInfo is included, the physical layer, SDAP and the upper layer indication if absent, and receives DL-SCH with g-RNTI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.10.3.3": {
+  "text": "5aa98c0d57f571ea",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.mbsReleases": {
+    "digest": "3e0b138453939cb60b49",
+    "match": true,
+    "observable": true,
+    "why": "On MRB release the UE releases PDCP, RLC, MAC and physical layer configuration, and the SDAP entity with an upper layer indication when no MRB remains."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "UEAssistanceInformation": {
+  "text": "7445048e4458a844",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.assistAbilityUnknown": {
+    "digest": "3a41f974a113f4f9cffc",
+    "match": true,
+    "observable": true,
+    "why": "Before receiving pdu-SetIdentification or psi-Identification for a QoS flow, the network assumes the value false."
+   },
+   "FiveG.NrRrc.assistAnyBandwidth": {
+    "digest": "26be9dd5e7f379262f93",
+    "match": true,
+    "observable": true,
+    "why": "Without candidateBandwidth configured, the UE may report an affected range of any bandwidth as indicated by affectedBandwidth."
+   },
+   "FiveG.NrRrc.assistApplicabilityTold": {
+    "digest": "f0c6959d9fdbe915481d",
+    "match": true,
+    "observable": true,
+    "why": "applicabilityReportList has one entry per serving cell and configuration whose status changed, with the status and releaseConfigurationPreference only for an inapplicable one the UE wants released."
+   },
+   "FiveG.NrRrc.assistBandLimitsTold": {
+    "digest": "27f43426dcab376b8d2a",
+    "match": true,
+    "observable": true,
+    "why": "musim-AffectedBandsList and musim-AvoidedBandsList carry a valid musim-bandEntryIndex for each band, and musim-CapabilityRestricted for each affected band."
+   },
+   "FiveG.NrRrc.assistBandwidthTold": {
+    "digest": "af10452290af938bbcf0",
+    "match": true,
+    "observable": true,
+    "why": "maxBW-Preference and maxBW-PreferenceFR2-2 carry reducedMaxBW-FR1, -FR2 and -FR2-2 with both values exactly when the UE prefers a reduction there."
+   },
+   "FiveG.NrRrc.assistBfdTold": {
+    "digest": "7a404a3ca948493581a8",
+    "match": true,
+    "observable": true,
+    "why": "The (servCellIndex+1)-th bit from the MSB is 1 exactly when the UE relaxes BFD on that serving cell, and 0 otherwise or for unconfigured cells."
+   },
+   "FiveG.NrRrc.assistCarriersTold": {
+    "digest": "a5045535d5d22cf98001",
+    "match": true,
+    "observable": true,
+    "why": "maxCC-Preference is included, with reducedMaxCCs and both values exactly when the UE has a preference."
+   },
+   "FiveG.NrRrc.assistCellLimitsTold": {
+    "digest": "10680fd332240d8add85",
+    "match": true,
+    "observable": true,
+    "why": "musim-CapRestriction carries the serving cells to release except the PCell, the SCG release preference, the restricted serving cells with their limits and musim-MaxCC, as the UE prefers."
+   },
+   "FiveG.NrRrc.assistChoiceTold": {
+    "digest": "a05ba9065968448f580d",
+    "match": true,
+    "observable": true,
+    "why": "referenceTimeInfoPreference, scg-DeactivationPreference, rrm-MeasRelaxationFulfilment, multiRx-PreferenceFR2 and fbs-Preference take the value given by the UE preference or status."
+   },
+   "FiveG.NrRrc.assistCollectionTold": {
+    "digest": "457f095d2d936ab673bd",
+    "match": true,
+    "observable": true,
+    "why": "dataCollectionPreference carries dataCollectionRequest with no stored candidates, the preferred candidates per cell, or the configurations to stop, as the UE prefers."
+   },
+   "FiveG.NrRrc.assistColliding": {
+    "digest": "7c113a1915a077a7cd77",
+    "match": true,
+    "observable": true,
+    "why": "Without musim-GapKeepPreference, the colliding MUSIM gaps of lower priority are dropped as 38.133 says."
+   },
+   "FiveG.NrRrc.assistCombosTold": {
+    "digest": "cabe0133019ff5bd7306",
+    "match": true,
+    "observable": true,
+    "why": "Each combination included has a victimSystemType, and UL CA combinations with wlan or bluetooth victims are all included."
+   },
+   "FiveG.NrRrc.assistConnectedOnlyAsked": {
+    "digest": "c970fafdbd622b3a09d8",
+    "match": true,
+    "observable": true,
+    "why": "preferredRRC-State connected can only be indicated when connectedReporting is configured."
+   },
+   "FiveG.NrRrc.assistDelayTold": {
+    "digest": "dad6aac6cc0324585831",
+    "match": true,
+    "observable": true,
+    "why": "delayBudgetReport is set to type1 with the desired value."
+   },
+   "FiveG.NrRrc.assistDelaysTold": {
+    "digest": "36c9ca0d148bd30dc739",
+    "match": true,
+    "observable": true,
+    "why": "propagationDelayDifference gives, in the order of neighCellInfoList, the neighbour delay minus the serving cell delay."
+   },
+   "FiveG.NrRrc.assistDrxConsistent": {
+    "digest": "b0d81db9b72556573034",
+    "match": true,
+    "observable": true,
+    "why": "preferredDRX-LongCycle is a multiple of preferredDRX-ShortCycle, and a short cycle timer preference comes with a short cycle preference."
+   },
+   "FiveG.NrRrc.assistDrxTold": {
+    "digest": "afcc4c8b707c2c322f07",
+    "match": true,
+    "observable": true,
+    "why": "drx-Preference is included with exactly the preferred DRX parameters."
+   },
+   "FiveG.NrRrc.assistFreqsTold": {
+    "digest": "b31a29b6ccdc3c5187cd",
+    "match": true,
+    "observable": true,
+    "why": "affectedCarrierFreqList has an entry for each affected candidate frequency, each with interferenceDirection."
+   },
+   "FiveG.NrRrc.assistGapNeedsTold": {
+    "digest": "4ae3811f19c3ab44e9ad",
+    "match": true,
+    "observable": true,
+    "why": "musim-NeedForGapsInfoNR has the intra-frequency need for each serving cell and the inter-frequency need for each supported band, filtered by requestedTargetBandFilterNR, and is not used with NR-DC or NE-DC."
+   },
+   "FiveG.NrRrc.assistGapsTold": {
+    "digest": "ea8ffa6e9d0a411125df",
+    "match": true,
+    "observable": true,
+    "why": "musim-GapPreferenceList has the preferred gaps, at most four and at most one aperiodic, with length and repetition/offset, and a starting SFN only for the aperiodic gap."
+   },
+   "FiveG.NrRrc.assistHeatTold": {
+    "digest": "0befec9f33760fce2093",
+    "match": true,
+    "observable": true,
+    "why": "overheatingAssistance is included, with each reduction it prefers when overheating and none when no longer overheated."
+   },
+   "FiveG.NrRrc.assistLayersTold": {
+    "digest": "e7f8947524b5198c6020",
+    "match": true,
+    "observable": true,
+    "why": "maxMIMO-LayerPreference and its FR2-2 variant carry each reduced MIMO layer group exactly when preferred."
+   },
+   "FiveG.NrRrc.assistLeaveTold": {
+    "digest": "19e01db5c0497b5a4874",
+    "match": true,
+    "observable": true,
+    "why": "musim-PreferredRRC-State is set to the preferred state, idle, inactive or outOfConnected, only when the UE prefers to leave."
+   },
+   "FiveG.NrRrc.assistLocationsTold": {
+    "digest": "cd8bf9d48ac60feac261",
+    "match": true,
+    "observable": true,
+    "why": "Each of the 7 bits is 1 exactly when the reference location at that position of refLocList is among the closest."
+   },
+   "FiveG.NrRrc.assistLoggingTold": {
+    "digest": "51104003375e33d996f7",
+    "match": true,
+    "observable": true,
+    "why": "lowPowerState is true after entering a low power state, and memoryStatus is full, else aboveThreshold when the threshold is configured and reached."
+   },
+   "FiveG.NrRrc.assistNetworkRespects": {
+    "digest": "09b626b7b49c2a4f6b71",
+    "match": true,
+    "observable": true,
+    "why": "The network should respect the avoided and restricted band combinations when configuring bands that contain them."
+   },
+   "FiveG.NrRrc.assistNoZeroBandwidth": {
+    "digest": "de8986b064bab8a4666b",
+    "match": true,
+    "observable": true,
+    "why": "Value mhz0 is not used for reducedMaxBW-FR1 when indicated to address overheating."
+   },
+   "FiveG.NrRrc.assistNotAboveActive": {
+    "digest": "353064ec25d12858cde4",
+    "match": true,
+    "observable": true,
+    "why": "For power saving, reducedCCs, reducedBW and reduced MIMO layers range only up to the current active configuration of the cell group."
+   },
+   "FiveG.NrRrc.assistOffsetLongEnough": {
+    "digest": "e209a09a380482efb50d",
+    "match": true,
+    "observable": true,
+    "why": "The reported timeOffset is equal to or longer than the minimum time gap of the UE capability."
+   },
+   "FiveG.NrRrc.assistOffsetTold": {
+    "digest": "d7efd909b70585babe88",
+    "match": true,
+    "observable": true,
+    "why": "minSchedulingOffsetPreference and its Ext carry exactly the preferred K0 and K2 values per subcarrier spacing."
+   },
+   "FiveG.NrRrc.assistOnlyAsked": {
+    "digest": "2b3142c1bfa9524ba683",
+    "match": true,
+    "observable": true,
+    "why": "A UEAssistanceInformation field is included only when the transmission was initiated to provide that kind of information."
+   },
+   "FiveG.NrRrc.assistOnlyServedRanges": {
+    "digest": "9dd1f9972fbe7ff13b0e",
+    "match": true,
+    "observable": true,
+    "why": "Reduced bandwidth and MIMO fields of a frequency range, and multiRx-PreferenceFR2, are reported only when a serving cell is configured on that range or on FR2."
+   },
+   "FiveG.NrRrc.assistPrioritiesTold": {
+    "digest": "b34555b6bc02c46fe7ab",
+    "match": true,
+    "observable": true,
+    "why": "musim-GapPriorityPreferenceList lists the priorities of the periodic gaps in the order of musim-GapPreferenceList, and musim-GapKeepPreference is included only with a gap preference and the keep preference."
+   },
+   "FiveG.NrRrc.assistRangesTold": {
+    "digest": "c607bbd61e1ad9ce1cac",
+    "match": true,
+    "observable": true,
+    "why": "affectedCarrierFreqRangeList and affectedCarrierFreqRangeCombList have each affected range or combination, with centerFreq, affectedBandwidth, interferenceDirection and optionally victimSystemType."
+   },
+   "FiveG.NrRrc.assistRelaysTold": {
+    "digest": "cc80751d2c6fec86314d",
+    "match": true,
+    "observable": true,
+    "why": "n3c-RelayUE-InfoList is included with the available N3C relay UEs."
+   },
+   "FiveG.NrRrc.assistReleaseTold": {
+    "digest": "25e460e78b0ac8a2e9b9",
+    "match": true,
+    "observable": true,
+    "why": "releasePreference is included with preferredRRC-State set to the desired state."
+   },
+   "FiveG.NrRrc.assistRlmTold": {
+    "digest": "33042660b9fd732581b8",
+    "match": true,
+    "observable": true,
+    "why": "rlm-MeasRelaxationState is true exactly when the UE relaxes RLM measurements on the cell group."
+   },
+   "FiveG.NrRrc.assistSdtTold": {
+    "digest": "e566eabef144c41e2bef",
+    "match": true,
+    "observable": true,
+    "why": "nonSDT-DataIndication is included with resumeCause from upper layers, if provided."
+   },
+   "FiveG.NrRrc.assistSidelinkTold": {
+    "digest": "84e1c6750d211cfb59ce",
+    "match": true,
+    "observable": true,
+    "why": "sl-UE-AssistanceInformationNR and sl-PRS-UE-AssistanceInformationNR are included when configured, with their mandatory fields."
+   },
+   "FiveG.NrRrc.assistSilenceMeans": {
+    "digest": "589bd20e5219868e8aed",
+    "match": true,
+    "observable": true,
+    "why": "The network takes an absent DRX, bandwidth, timeOffset or per-SCS K0/K2 field of a present IE as no preference."
+   },
+   "FiveG.NrRrc.assistTdmTold": {
+    "digest": "9a9fde7dcea592a4b392",
+    "match": true,
+    "observable": true,
+    "why": "idc-TDM-Assistance is included with its four fields exactly when there is an IDC problem, an affected list is included and idc-TDM-AssistanceConfig is set."
+   },
+   "FiveG.NrRrc.assistTrafficConsistent": {
+    "digest": "cf83be176c3928114e79",
+    "match": true,
+    "observable": true,
+    "why": "jitterRange is reported only with or after burstArrivalTime, and psi-Identification is true only if pdu-SetIdentification is, or was, true."
+   },
+   "FiveG.NrRrc.assistTrafficTold": {
+    "digest": "15587af8e070598bdf4d",
+    "match": true,
+    "observable": true,
+    "why": "pdu-SessionID and qfi are given for each flow whose T346l is not running, and each measured value or ability is given when not given before or changed."
+   },
+   "FiveG.NrRrc.assistUlGapTold": {
+    "digest": "f185725476327d76e4ff",
+    "match": true,
+    "observable": true,
+    "why": "ul-GapFR2-Preference carries the preferred pattern, or no pattern without a preference."
+   },
+   "FiveG.NrRrc.assistWakeUpTold": {
+    "digest": "6be44480a83c3fe6c674",
+    "match": true,
+    "observable": true,
+    "why": "lpwus-OffsetPreference is included, with timeOffset only when the UE has a preference."
+   },
+   "FiveG.NrRrc.assistWithinCapability": {
+    "digest": "deabc2f6d1c47d4ea709",
+    "match": true,
+    "observable": true,
+    "why": "Bands in musim-AffectedBandsList and musim-AvoidedBandsList are supported in the UE capability, and the restricted values range up to that capability."
+   }
+  },
+  "missing": [
+   "UEAssistanceInformation is sent only on SRB1 or SRB3, on DCCH with RLC AM.",
+   "For a band or band combination with restricted capability, the lowest of the musim value and the UE capability gives the supported maximum MIMO layers and bandwidth.",
+   "The ASN.1 value ranges and list sizes, for example propagationDelayDifference within -270..270 with at most 4 entries and musim-GapPriorityPreferenceList with at most 3 entries, are stated by no item."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.5.1": {
+  "text": "f0a0040d6edaf72b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failInformationWay": {
+    "digest": "76cc9a1626524048cacd",
+    "match": true,
+    "observable": true,
+    "why": "The transmission path follows 5.7.5.3: SRB1 for MCG RLC or DAPS failure, SRB3 for SCG failure with SRB3, else ULInformationTransferMRDC (E-UTRA in EN-DC, NR otherwise), each done exactly when due."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.5.2": {
+  "text": "53a231ee5c7f92b3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failInformationWay": {
+    "digest": "76cc9a1626524048cacd",
+    "match": true,
+    "observable": true,
+    "why": "The transmission path follows 5.7.5.3: SRB1 for MCG RLC or DAPS failure, SRB3 for SCG failure with SRB3, else ULInformationTransferMRDC (E-UTRA in EN-DC, NR otherwise), each done exactly when due."
+   }
+  },
+  "missing": [
+   "The UE initiates the failure information procedure upon detecting failure of an RLC bearer (5.3.10.3) or DAPS handover failure (5.3.5.8.3); no item demands the initiation."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.5.3": {
+  "text": "2114ccc926ca73df",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.failInformationContent": {
+    "digest": "32a0830f2b5379f88a97",
+    "match": true,
+    "observable": true,
+    "why": "FailureInfoRLC-Bearer carries the failing bearer's LCID, cellGroupId and rlc-failure, FailureInfoDAPS daps-failure, each only in its own case, as 5.7.5.3 sets."
+   },
+   "FiveG.NrRrc.failInformationWay": {
+    "digest": "76cc9a1626524048cacd",
+    "match": true,
+    "observable": true,
+    "why": "The transmission path follows 5.7.5.3: SRB1 for MCG RLC or DAPS failure, SRB3 for SCG failure with SRB3, else ULInformationTransferMRDC (E-UTRA in EN-DC, NR otherwise), each done exactly when due."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.6.1": {
+  "text": "4610ca5039e247c3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoCutsDownlink": {
+    "digest": "a22683af4662a3d5f21f",
+    "match": true,
+    "observable": true,
+    "why": "The network sends DLDedicatedMessageSegment exactly when the encoded RRC message exceeds the maximum PDCP SDU size."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.6.2": {
+  "text": "9af47c7225df7c5d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoCutsDownlink": {
+    "digest": "a22683af4662a3d5f21f",
+    "match": true,
+    "observable": true,
+    "why": "The network sends DLDedicatedMessageSegment exactly when the encoded RRC message exceeds the maximum PDCP SDU size."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.6.3": {
+  "text": "278f3e1ce1ca3317",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoAssembles": {
+    "digest": "9288e053d611701ef92f",
+    "match": true,
+    "observable": true,
+    "why": "Stores each segment, and once all are received assembles, processes per 5.3.5.3 or 5.3.13.4 by message, and discards the segments, as 5.7.6.3 says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.7.1": {
+  "text": "98d99510e3565204",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoCutsUplink": {
+    "digest": "eab326dd7a9684bbb9b6",
+    "match": true,
+    "observable": true,
+    "why": "The UE initiates UL segmentation of UECapabilityInformation or MeasurementReportAppLayer exactly when in RRC_CONNECTED, capable, segmentation enabled for the message and the message exceeds the PDCP SDU size."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.7.2": {
+  "text": "c75d7c32f8ed8cb6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoCutsUplink": {
+    "digest": "eab326dd7a9684bbb9b6",
+    "match": true,
+    "observable": true,
+    "why": "The UE initiates UL segmentation of UECapabilityInformation or MeasurementReportAppLayer exactly when in RRC_CONNECTED, capable, segmentation enabled for the message and the message exceeds the PDCP SDU size."
+   },
+   "FiveG.NrRrc.infoSegments": {
+    "digest": "c8eac0d16379d3c879c3",
+    "match": true,
+    "observable": true,
+    "why": "Each ULDedicatedMessageSegment has segmentNumber counting from 0 in order, the matching segment, lastSegment only on the last, and the count is the minimum and within the allowed maximum."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.7.3": {
+  "text": "eaee736c8ae13e83",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoSegments": {
+    "digest": "c8eac0d16379d3c879c3",
+    "match": true,
+    "observable": true,
+    "why": "Each ULDedicatedMessageSegment has segmentNumber counting from 0 in order, the matching segment, lastSegment only on the last, and the count is the minimum and within the allowed maximum."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.8.1": {
+  "text": "9463098c9fac3313",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoMeasuresIdle": {
+    "digest": "5d69265345c9ef559d77",
+    "match": true,
+    "observable": true,
+    "why": "While idle or inactive with T331 running and no SDT, the UE measures each configured carrier whose RAT is enabled in SIB1 and pairing is supported (NR only with ssb-MeasConfig), with the stated sorting quantity, 5.5.3.3 cell quality and beam averaging; the carve-outs follow notes 2 to 4."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.8.1a": {
+  "text": "1369a70de04c2423",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoStartsUpdate": {
+    "digest": "78328bea2bf6bc412c60",
+    "match": true,
+    "observable": true,
+    "why": "5.7.8.1a starts on cell selection at entry to idle or inactive or on SIB4/SIB11 update, with T331 running and no SDT; 5.7.8.1b on cell selection or SIB11 update without SDT, both only in RRC_IDLE or RRC_INACTIVE."
+   },
+   "FiveG.NrRrc.infoUpdatesIdle": {
+    "digest": "37f4982bf088a2632da6",
+    "match": true,
+    "observable": true,
+    "why": "Lists and validity duration are stored from SIB11 or removed if stored, only when not received in RRCRelease and the UE supports the report, then measurements follow 5.7.8.2a."
+   },
+   "FiveG.NrRrc.infoUpdatesSsb": {
+    "digest": "4a8a01ae2d6ce1240e22",
+    "match": true,
+    "observable": true,
+    "why": "For each NR entry without dedicated ssb-MeasConfig, the stored one is deleted and replaced from SIB11, else from SIB4 for the same carrier and spacing, else just removed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.8.1b": {
+  "text": "38d9fd39e250d8dd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoStartsUpdate": {
+    "digest": "78328bea2bf6bc412c60",
+    "match": true,
+    "observable": true,
+    "why": "5.7.8.1a starts on cell selection at entry to idle or inactive or on SIB4/SIB11 update, with T331 running and no SDT; 5.7.8.1b on cell selection or SIB11 update without SDT, both only in RRC_IDLE or RRC_INACTIVE."
+   },
+   "FiveG.NrRrc.infoUpdatesReselection": {
+    "digest": "8598fdd3a0e4541d8580",
+    "match": true,
+    "observable": true,
+    "why": "measReselectionCarrierListNR and measReselectionValidityDuration are stored from SIB11 or removed if stored, only when not received in RRCRelease and reselection measurement reporting is supported."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.8.2a": {
+  "text": "20ce6a9ac4fc793f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoMeasuresIdle": {
+    "digest": "5d69265345c9ef559d77",
+    "match": true,
+    "observable": true,
+    "why": "While idle or inactive with T331 running and no SDT, the UE measures each configured carrier whose RAT is enabled in SIB1 and pairing is supported (NR only with ssb-MeasConfig), with the stated sorting quantity, 5.5.3.3 cell quality and beam averaging; the carve-outs follow notes 2 to 4."
+   },
+   "FiveG.NrRrc.infoStoresBeamsOf": {
+    "digest": "40b54a3a3f92d729cdd6",
+    "match": true,
+    "observable": true,
+    "why": "Beam results are stored for a measured cell (or the serving cell) exactly when beamMeasConfigIdle is present and the FR is supported, with up to maxNrofRS-IndexesToReport best beams above the consolidation threshold (from SIB2 for the serving cell) and quantities only when includeBeamMeasurements is true."
+   },
+   "FiveG.NrRrc.infoStoresEach": {
+    "digest": "96651e65d7f456b7ccad",
+    "match": true,
+    "observable": true,
+    "why": "After measuring a carrier of a list, the UE stores its results in VarMeasIdleReport."
+   },
+   "FiveG.NrRrc.infoStoresResults": {
+    "digest": "dbb1d7895b89a297603a",
+    "match": true,
+    "observable": true,
+    "why": "Stored cells are those of measCellList or the up to 8 strongest, filtered by qualityThreshold, in decreasing order of the sorting quantity, with the reportQuantities asked."
+   },
+   "FiveG.NrRrc.infoStoresServing": {
+    "digest": "fc8c851570e6685d2d92",
+    "match": true,
+    "observable": true,
+    "why": "Serving cell RSRP and RSRQ are stored exactly when measurements were performed on a carrier of either list."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.8.3": {
+  "text": "77ea36988ac8f721",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoT331Over": {
+    "digest": "10b023558e3e63acdf6d",
+    "match": true,
+    "observable": true,
+    "why": "On T331 expiry or stop, the UE releases VarMeasIdleConfig."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.8.4": {
+  "text": "90a93b963a0b5414",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoLeavesArea": {
+    "digest": "8f66582fc8c19c896055",
+    "match": true,
+    "observable": true,
+    "why": "On intra-RAT selection outside the validity area (frequency not listed, or cell not in validityCellList) or on inter-RAT selection while T331 runs, the UE stops T331 and performs 5.7.8.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.9.1": {
+  "text": "1ff8e4c04fec29f5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoCellHistory": {
+    "digest": "0e5aab1ba545e65bc1a6",
+    "match": true,
+    "observable": true,
+    "why": "A visitedCellInfoList entry is added on change of suitable cell or the listed state changes, oldest removed if full, with global or physical cell id and timeSpent, and for return to camped normally only the time in any cell selection."
+   },
+   "FiveG.NrRrc.infoDropsHistory": {
+    "digest": "656d195dc233a6e67337",
+    "match": true,
+    "observable": true,
+    "why": "A UE supporting mobility history releases VarMobilityHistoryReport upon deregistration, if stored."
+   },
+   "FiveG.NrRrc.infoPsHistory": {
+    "digest": "26af1183d4c0fb0ec1ca",
+    "match": true,
+    "observable": true,
+    "why": "A visitedPSCellInfoList entry is added on each PSCell addition, change or release and on PCell change or leaving RRC_CONNECTED, oldest removed from the oldest report or the list, with the PSCell id, time in the PSCell or time without PSCell, scgActiveDuration if supported and available, then the list moves into the latest PCell entry."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.9.2": {
+  "text": "a9e279ca7990af72",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoCellHistory": {
+    "digest": "0e5aab1ba545e65bc1a6",
+    "match": true,
+    "observable": true,
+    "why": "A visitedCellInfoList entry is added on change of suitable cell or the listed state changes, oldest removed if full, with global or physical cell id and timeSpent, and for return to camped normally only the time in any cell selection."
+   },
+   "FiveG.NrRrc.infoHistoryOrder": {
+    "digest": "0f08b135677652259dd4",
+    "match": true,
+    "observable": true,
+    "why": "visitedPSCellInfoList moves into the entry of the latest PCell only after that entry and any due PSCell entry are added, and is removed only after moving."
+   },
+   "FiveG.NrRrc.infoPsHistory": {
+    "digest": "26af1183d4c0fb0ec1ca",
+    "match": true,
+    "observable": true,
+    "why": "A visitedPSCellInfoList entry is added on each PSCell addition, change or release and on PCell change or leaving RRC_CONNECTED, oldest removed from the oldest report or the list, with the PSCell id, time in the PSCell or time without PSCell, scgActiveDuration if supported and available, then the list moves into the latest PCell entry."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.9.3": {
+  "text": "30ef42f261e13e98",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.infoDropsHistory": {
+    "digest": "656d195dc233a6e67337",
+    "match": true,
+    "observable": true,
+    "why": "A UE supporting mobility history releases VarMobilityHistoryReport upon deregistration, if stored."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.10.1": {
+  "text": "e32a5d04aacb4689",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoRequests": {
+    "digest": "fa1b4b3231131ce4a1d9",
+    "match": true,
+    "observable": true,
+    "why": "The network initiates the UE information procedure by sending UEInformationRequest."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.10.2": {
+  "text": "dffe04e28a30b856",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoAsksSecured": {
+    "digest": "9047fcac3a5b5cf35bed",
+    "match": true,
+    "observable": true,
+    "why": "The network should not initiate the procedure before AS security is activated."
+   },
+   "FiveG.NrRrc.ueInfoRequests": {
+    "digest": "fa1b4b3231131ce4a1d9",
+    "match": true,
+    "observable": true,
+    "why": "The network initiates the UE information procedure by sending UEInformationRequest."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.10.3": {
+  "text": "d912bc452f9018e6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoCefReports": {
+    "digest": "8e3ef5b48b2adf5daff2",
+    "match": true,
+    "observable": true,
+    "why": "connEstFailReport and the list are copied with timeSinceFailure capped at 172800 exactly when the report matches the registered network, else left out."
+   },
+   "FiveG.NrRrc.ueInfoCellHistory": {
+    "digest": "b90d666e2fe1d6e8826b",
+    "match": true,
+    "observable": true,
+    "why": "mobilityHistoryReport has the current PCell first then up to 15 stored entries, with its id and timeSpent capped at 4095."
+   },
+   "FiveG.NrRrc.ueInfoCoarseLocation": {
+    "digest": "7cba687d772276609ce6",
+    "match": true,
+    "observable": true,
+    "why": "coarseLocationInfo is included if available, with about 2 km accuracy."
+   },
+   "FiveG.NrRrc.ueInfoCsiLogs": {
+    "digest": "8f39bcaed683596632cf",
+    "match": true,
+    "observable": true,
+    "why": "With csi-LogMeasReportReq, the first logged CSI entries are reported with csi-MoreLogMeasAvailable when some remain, and nothing when none is logged."
+   },
+   "FiveG.NrRrc.ueInfoDiscardsReported": {
+    "digest": "c87cbc7c6e61bfeeceb7",
+    "match": true,
+    "observable": true,
+    "why": "Reported variables are discarded upon delivery confirmed by lower layers, not at reception of the request."
+   },
+   "FiveG.NrRrc.ueInfoFlightPath": {
+    "digest": "6203b2cfc02b1e6e8189",
+    "match": true,
+    "observable": true,
+    "why": "flightPathInfoReport lists up to maxWayPointNumber waypoints along the path, with timestamps only when includeTimeStamp is true and available."
+   },
+   "FiveG.NrRrc.ueInfoHoReport": {
+    "digest": "85aad48c8aea2b2eb39b",
+    "match": true,
+    "observable": true,
+    "why": "successHO-Report is copied when available for the network, with upInterruptionTimeAtHO for DAPS and timeSinceSHR for MobilityFromNRCommand."
+   },
+   "FiveG.NrRrc.ueInfoIdleResults": {
+    "digest": "b702c8aac39b1319d1aa",
+    "match": true,
+    "observable": true,
+    "why": "measResultIdleEUTRA and NR carry valid results with validityStatus when validated and a duration is configured, else the stored results, and nothing without stored results."
+   },
+   "FiveG.NrRrc.ueInfoLogs": {
+    "digest": "23f1db23e8eedd5036d8",
+    "match": true,
+    "observable": true,
+    "why": "logMeasReport, for the RPLMN or registered SNPN and with entries, carries absoluteTimeStamp, trace fields, tce-Id and the first logged entries."
+   },
+   "FiveG.NrRrc.ueInfoMoreLogs": {
+    "digest": "7ea4f66252a9394c765d",
+    "match": true,
+    "observable": true,
+    "why": "logMeasAvailable, logMeasAvailableBT and logMeasAvailableWLAN are present exactly when entries, or entries with BT or WLAN location, remain unreported."
+   },
+   "FiveG.NrRrc.ueInfoOnlyAsked": {
+    "digest": "804454c87a8b83c3e927",
+    "match": true,
+    "observable": true,
+    "why": "Each report appears only when its request field is present, since 5.7.10.3 sets each under its request."
+   },
+   "FiveG.NrRrc.ueInfoPsCellHistory": {
+    "digest": "fad5d7af7caf5e87ed49",
+    "match": true,
+    "observable": true,
+    "why": "With PSCell history support, the current PSCell or no-PSCell entry and the stored visitedPSCellInfoList go into the newest PCell entry, within 16 entries, with id, timeSpent capped at 4095 and scgActiveDuration if supported."
+   },
+   "FiveG.NrRrc.ueInfoPsCellReport": {
+    "digest": "53417107c45a8a8cd6a9",
+    "match": true,
+    "observable": true,
+    "why": "successPSCell-Report is copied exactly when requested information is available for the RPLMN or registered SNPN."
+   },
+   "FiveG.NrRrc.ueInfoRaReports": {
+    "digest": "11e28b23164cb5b1ba74",
+    "match": true,
+    "observable": true,
+    "why": "With ra-ReportReq and RA information for the RPLMN or registered SNPN, ra-ReportList is copied with timeSinceSdt-Execution capped at 172800 for failed SDT entries; otherwise it is left out."
+   },
+   "FiveG.NrRrc.ueInfoRemovesDuration": {
+    "digest": "9a8d1e5a66a442236685",
+    "match": true,
+    "observable": true,
+    "why": "measIdleValidityDuration is removed after a secured request with idleModeMeasurementReq when idle results for cells other than the PCell are stored."
+   },
+   "FiveG.NrRrc.ueInfoReplies": {
+    "digest": "def1b84ca080f52a5c55",
+    "match": true,
+    "observable": true,
+    "why": "The UE answers UEInformationRequest only after successful security activation."
+   },
+   "FiveG.NrRrc.ueInfoReselection": {
+    "digest": "139a61fa075fbc71b076",
+    "match": true,
+    "observable": true,
+    "why": "measResultReselectionNR has valid results with validityStatus when validated and a duration is configured, else the results, restricted to the listed carriers when present."
+   },
+   "FiveG.NrRrc.ueInfoRlfReport": {
+    "digest": "44c1f6c030309e3405e0",
+    "match": true,
+    "observable": true,
+    "why": "rlf-Report copies the NR report with timeSinceFailure, else with cross-RAT support the E-UTRA report with failedPCellId-EUTRA, else nothing."
+   },
+   "FiveG.NrRrc.ueInfoTakesBearer": {
+    "digest": "bb8e30d4a5656f18b3c5",
+    "match": true,
+    "observable": true,
+    "why": "UEInformationResponse goes via SRB2 with logMeasReport, else SRB6 with csi-LogMeasReport, else SRB1."
+   }
+  },
+  "missing": [
+   "VarMeasIdleReport is to be discarded upon confirmed delivery whenever idleModeMeasurementReq was served, even if no (valid) result was included; the item only asks it when measResultIdle fields were sent.",
+   "Each logMeasInfoList entry included must carry all information stored in the corresponding VarLogMeasReport entry; no item checks the entry contents."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.10.4": {
+  "text": "e605ec0b7d3d5470",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoAppendsIfRoom": {
+    "digest": "245de35f152396ecb174",
+    "match": true,
+    "observable": true,
+    "why": "A new RA entry is appended only with fewer than 8 entries and fewer than 12 networks listed, or 12 that already contain the equivalent list."
+   },
+   "FiveG.NrRrc.ueInfoClearsForeign": {
+    "digest": "ffba418a45f6acd0e61e",
+    "match": true,
+    "observable": true,
+    "why": "VarRA-Report is cleared when it is not empty and lists neither the registered nor the selected network."
+   },
+   "FiveG.NrRrc.ueInfoEntryCells": {
+    "digest": "87647f9736d9044d6b68",
+    "match": true,
+    "observable": true,
+    "why": "cellId is the global id with TAC else PCI and frequency, and spCellID follows the MCG SCell, SCG SCell and PSCell cases when supported."
+   },
+   "FiveG.NrRrc.ueInfoEntryNetwork": {
+    "digest": "e3644244c299d3450aec",
+    "match": true,
+    "observable": true,
+    "why": "The entry lists the equivalent networks, including the registered one, within 12, or the selected network when none is stored."
+   },
+   "FiveG.NrRrc.ueInfoEntryPurpose": {
+    "digest": "4dd23202951564f6c51a",
+    "match": true,
+    "observable": true,
+    "why": "raPurpose reflects the trigger, ra-InformationCommon is set, and SCG RA uses only the SCG purposes."
+   },
+   "FiveG.NrRrc.ueInfoEntrySdt": {
+    "digest": "8460a5c3324254836cf2",
+    "match": true,
+    "observable": true,
+    "why": "sdt-Failed for failed SDT, sdt-FailureCause when supported, sdt-DL-Rsrp-Info and sdt-UL-DataVolume (cap 96000) when MO-SDT conditions were unmet and supported."
+   },
+   "FiveG.NrRrc.ueInfoMayForget": {
+    "digest": "d783eea0ef99356b1ec1",
+    "match": true,
+    "observable": true,
+    "why": "The UE may release VarRA-Report, VarSuccessHO-Report or VarSuccessPSCell-Report 48 hours after the last addition, the last also upon deregistration."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.10.5": {
+  "text": "08bbe396c9daf364",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoCommonAttempts": {
+    "digest": "9ac185b723746fc33eec",
+    "match": true,
+    "observable": true,
+    "why": "perRAAttemptInfoList lists non-blocked attempts on SSB with contentionDetected, fallbackToFourStepRA and dlRSRPAboveThreshold as 5.7.10.5 and the field descriptions set."
+   },
+   "FiveG.NrRrc.ueInfoCommonFeatures": {
+    "digest": "2287883b8de0caf1450f",
+    "match": true,
+    "observable": true,
+    "why": "triggeredFeatureCombination lists the triggering features with NSAG and S-NSSAIs for slicing, and usedFeatureCombination appears only when the used features differ."
+   },
+   "FiveG.NrRrc.ueInfoCommonLbt": {
+    "digest": "53dd7e1ca06dde7f2fd5",
+    "match": true,
+    "observable": true,
+    "why": "numberOfLBT-Failures (cap 128) when any LBT failure occurred, and attemptedBWP-InfoList with the BWPs in chronological order."
+   },
+   "FiveG.NrRrc.ueInfoCommonPartition": {
+    "digest": "5c0bfcfc1d489f290a5e",
+    "match": true,
+    "observable": true,
+    "why": "startPreambleForThisPartition and numberOfPreamblesPerSSB-ForThisPartition come from the FeatureCombinationPreambles used, only when features apply."
+   },
+   "FiveG.NrRrc.ueInfoCommonPlace": {
+    "digest": "f41a37e4f7296ac245e6",
+    "match": true,
+    "observable": true,
+    "why": "absoluteFrequencyPointA, locationAndBandwidth and subcarrierSpacing of the UL BWP used are set."
+   },
+   "FiveG.NrRrc.ueInfoCommonResources": {
+    "digest": "1b75926fba0108e6b460",
+    "match": true,
+    "observable": true,
+    "why": "The CBRA and CFRA frequency starts, FDM and msgA PUSCH fields follow 5.7.10.5, msg1 values omitted when equal to the msgA ones."
+   },
+   "FiveG.NrRrc.ueInfoCommonRuns": {
+    "digest": "9cb315bb1b858b1928a4",
+    "match": true,
+    "observable": true,
+    "why": "perRAInfoList has per beam the index, the number of preambles, allPreamblesBlocked or lbt-Detected as stated."
+   },
+   "FiveG.NrRrc.ueInfoCommonSi": {
+    "digest": "b015a3b66e9249fa4c48",
+    "match": true,
+    "observable": true,
+    "why": "intendedSIBs and ssbsForSI-Acquisition for on-demand SI purposes, onDemandSISuccess when acquisition succeeded."
+   },
+   "FiveG.NrRrc.ueInfoCommonSpacing": {
+    "digest": "fb8166201fe1355ccf88",
+    "match": true,
+    "observable": true,
+    "why": "msgA and msg1 subcarrier spacings or their derived values follow the branches of 5.7.10.5."
+   },
+   "FiveG.NrRrc.ueInfoCommonTwoStep": {
+    "digest": "865ef7e54a221b63e8bb",
+    "match": true,
+    "observable": true,
+    "why": "For 2-step RA, dlPathlossRSRP, msgA-PUSCH-PayloadSize and msgA-TransMax (dedicated for reconfigurationWithSync or ltm, else common) are set."
+   },
+   "FiveG.NrRrc.ueInfoWhichThreshold": {
+    "digest": "343120794ffdc0f71c3a",
+    "match": true,
+    "observable": true,
+    "why": "The threshold for dlRSRPAboveThreshold is chosen by RA type, beam failure recovery and FeatureCombinationPreambles as the field description says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.10.6": {
+  "text": "5b00918b797caa40",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoClearsFirst": {
+    "digest": "8883fce20d87d021abd1",
+    "match": true,
+    "observable": true,
+    "why": "The report variable is cleared exactly when a trigger condition is met."
+   },
+   "FiveG.NrRrc.ueInfoHoCells": {
+    "digest": "f671f0c68dd584259bc1",
+    "match": true,
+    "observable": true,
+    "why": "sourcePCellID, c-RNTI for intra-NR sync, targetPCellID or targetCell-PCI-ARFCN, and eutra-TargetCellInfo for mobility to E-UTRA, as 5.7.10.6 sets."
+   },
+   "FiveG.NrRrc.ueInfoHoChoOnly": {
+    "digest": "f8a96d80ef4e7ce6915b",
+    "match": true,
+    "observable": true,
+    "why": "fulfilledConfigWhenChoOnly is cho, cpac or neither only after a later CHO configuration for the same PCell."
+   },
+   "FiveG.NrRrc.ueInfoHoDapsFailure": {
+    "digest": "25441480934ac01e2c69",
+    "match": true,
+    "observable": true,
+    "why": "rlf-InSourceDAPS is set after a DAPS handover with RLF at the source while T304 ran."
+   },
+   "FiveG.NrRrc.ueInfoHoEutra": {
+    "digest": "a4978efc1ce0d33b9a7c",
+    "match": true,
+    "observable": true,
+    "why": "For E-UTRA targets and measObjectEUTRA of the source PCell, the best cells ordered by RSRP else RSRQ with their quantities are set."
+   },
+   "FiveG.NrRrc.ueInfoHoL1": {
+    "digest": "e557a45e9f30a0825b27",
+    "match": true,
+    "observable": true,
+    "why": "L1-RSRP results for source, target and LTM candidate cells are set only with LTM report support and MCG ltm-Config."
+   },
+   "FiveG.NrRrc.ueInfoHoPsCells": {
+    "digest": "cea813099394529394d2",
+    "match": true,
+    "observable": true,
+    "why": "sourcePSCellId and targetPSCellID only for CHO with candidate SCG."
+   },
+   "FiveG.NrRrc.ueInfoHoRachLess": {
+    "digest": "eab5cf2ec848287eb2f0",
+    "match": true,
+    "observable": true,
+    "why": "rach-Less is included for a RACH-less MCG LTM cell switch with LTM report support."
+   },
+   "FiveG.NrRrc.ueInfoHoRssi": {
+    "digest": "49af534ef5eef79594e8",
+    "match": true,
+    "observable": true,
+    "why": "measResultServCellRSSI and measResultNeighFreqListRSSI carry the averaged RSSI for frequencies with measRSSI-ReportConfig."
+   },
+   "FiveG.NrRrc.ueInfoHoTriggers": {
+    "digest": "b3246268a81f0c298e10",
+    "match": true,
+    "observable": true,
+    "why": "VarSuccessHO-Report is stored exactly when one of the trigger conditions of 5.7.10.6 holds."
+   },
+   "FiveG.NrRrc.ueInfoMayForget": {
+    "digest": "d783eea0ef99356b1ec1",
+    "match": true,
+    "observable": true,
+    "why": "The UE may release VarRA-Report, VarSuccessHO-Report or VarSuccessPSCell-Report 48 hours after the last addition, the last also upon deregistration."
+   },
+   "FiveG.NrRrc.ueInfoSuccessCandidates": {
+    "digest": "374b72beaf7a54358b8f",
+    "match": true,
+    "observable": true,
+    "why": "choCandidate is set for neighbours that were CHO candidates (A3/A5 of the source PCell, or A4 of the source PCell or source PSCell for a PSCell report)."
+   },
+   "FiveG.NrRrc.ueInfoSuccessCauses": {
+    "digest": "24a85d271cd32e5b752f",
+    "match": true,
+    "observable": true,
+    "why": "t304, t310, t312 causes and sourceDAPS-Failure are set exactly when their thresholds or conditions are met, ra-InformationCommon with the T304 cause after RACH."
+   },
+   "FiveG.NrRrc.ueInfoSuccessLocation": {
+    "digest": "b1e648a5b340a5b380ff",
+    "match": true,
+    "observable": true,
+    "why": "locationInfo is set if available, for a PSCell report per the otherConfig of the source PSCell or PCell."
+   },
+   "FiveG.NrRrc.ueInfoSuccessMeasures": {
+    "digest": "daeacdc734cfdf2849de",
+    "match": true,
+    "observable": true,
+    "why": "The source, target and PSCell measurements with rsIndexResults are set for the cells due in each case and absent otherwise."
+   },
+   "FiveG.NrRrc.ueInfoSuccessNeighbours": {
+    "digest": "2d9c8534ef84b8785cfe",
+    "match": true,
+    "observable": true,
+    "why": "measResultListNR per measObjectNR lists the best cells other than the source and target, SSB-ordered first then CSI-RS-ordered for the rest."
+   },
+   "FiveG.NrRrc.ueInfoSuccessNetworks": {
+    "digest": "d7cb736a39c9670fbbac",
+    "match": true,
+    "observable": true,
+    "why": "The report lists the equivalent PLMNs, or equivalent SNPNs in SNPN access mode, and not the other kind."
+   },
+   "FiveG.NrRrc.ueInfoSuccessPairs": {
+    "digest": "89cfb7f1709a9017d074",
+    "match": true,
+    "observable": true,
+    "why": "cho-WithCandidateSCGInfoList has one entry per condReconfig with both conditions, with firstFulfilledConfig, timeBetweenFulfillment and candidate cell ids."
+   },
+   "FiveG.NrRrc.ueInfoSuccessReleases": {
+    "digest": "5e0bb6713a20e7b209f8",
+    "match": true,
+    "observable": true,
+    "why": "successHO-Config, thresholdPercentageT304, successPSCell-Config and thresholdPercentageT304-SCG are released at the end of the determination."
+   },
+   "FiveG.NrRrc.ueInfoSuccessSince": {
+    "digest": "ce50ae982de7da118919",
+    "match": true,
+    "observable": true,
+    "why": "timeSinceCHO-Reconfig or timeSinceCPAC-Reconfig in units of 100 ms, capped at 1023, when the configuration came from condRRCReconfig."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.7.10.7": {
+  "text": "d802fc815c855634",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.NrRrc.ueInfoClearsFirst": {
+    "digest": "8883fce20d87d021abd1",
+    "match": true,
+    "observable": true,
+    "why": "The report variable is cleared exactly when a trigger condition is met."
+   },
+   "FiveG.NrRrc.ueInfoMayForget": {
+    "digest": "d783eea0ef99356b1ec1",
+    "match": true,
+    "observable": true,
+    "why": "The UE may release VarRA-Report, VarSuccessHO-Report or VarSuccessPSCell-Report 48 hours after the last addition, the last also upon deregistration."
+   },
+   "FiveG.NrRrc.ueInfoPsCells": {
+    "digest": "e92b36f426bf34b6eb0b",
+    "match": true,
+    "observable": true,
+    "why": "pCellId, targetPCellID and c-RNTI for CHO with candidate SCG, and the source and target PSCell ids, as 5.7.10.7 sets."
+   },
+   "FiveG.NrRrc.ueInfoPsInitiator": {
+    "digest": "6b2f0f2326894001d9fc",
+    "match": true,
+    "observable": true,
+    "why": "sn-InitiatedPSCellChange is included exactly when the change was SN-initiated."
+   },
+   "FiveG.NrRrc.ueInfoPsTriggers": {
+    "digest": "01a26a44c5ef1e61e915",
+    "match": true,
+    "observable": true,
+    "why": "VarSuccessPSCell-Report is stored exactly when the T304-SCG, T310-SCG or T312-SCG thresholds are exceeded, T310/T312 thresholds from the source PSCell or PCell."
+   },
+   "FiveG.NrRrc.ueInfoSuccessCandidates": {
+    "digest": "374b72beaf7a54358b8f",
+    "match": true,
+    "observable": true,
+    "why": "choCandidate is set for neighbours that were CHO candidates (A3/A5 of the source PCell, or A4 of the source PCell or source PSCell for a PSCell report)."
+   },
+   "FiveG.NrRrc.ueInfoSuccessCauses": {
+    "digest": "24a85d271cd32e5b752f",
+    "match": true,
+    "observable": true,
+    "why": "t304, t310, t312 causes and sourceDAPS-Failure are set exactly when their thresholds or conditions are met, ra-InformationCommon with the T304 cause after RACH."
+   },
+   "FiveG.NrRrc.ueInfoSuccessLocation": {
+    "digest": "b1e648a5b340a5b380ff",
+    "match": true,
+    "observable": true,
+    "why": "locationInfo is set if available, for a PSCell report per the otherConfig of the source PSCell or PCell."
+   },
+   "FiveG.NrRrc.ueInfoSuccessMeasures": {
+    "digest": "daeacdc734cfdf2849de",
+    "match": true,
+    "observable": true,
+    "why": "The source, target and PSCell measurements with rsIndexResults are set for the cells due in each case and absent otherwise."
+   },
+   "FiveG.NrRrc.ueInfoSuccessNeighbours": {
+    "digest": "2d9c8534ef84b8785cfe",
+    "match": true,
+    "observable": true,
+    "why": "measResultListNR per measObjectNR lists the best cells other than the source and target, SSB-ordered first then CSI-RS-ordered for the rest."
+   },
+   "FiveG.NrRrc.ueInfoSuccessNetworks": {
+    "digest": "d7cb736a39c9670fbbac",
+    "match": true,
+    "observable": true,
+    "why": "The report lists the equivalent PLMNs, or equivalent SNPNs in SNPN access mode, and not the other kind."
+   },
+   "FiveG.NrRrc.ueInfoSuccessPairs": {
+    "digest": "89cfb7f1709a9017d074",
+    "match": true,
+    "observable": true,
+    "why": "cho-WithCandidateSCGInfoList has one entry per condReconfig with both conditions, with firstFulfilledConfig, timeBetweenFulfillment and candidate cell ids."
+   },
+   "FiveG.NrRrc.ueInfoSuccessReleases": {
+    "digest": "5e0bb6713a20e7b209f8",
+    "match": true,
+    "observable": true,
+    "why": "successHO-Config, thresholdPercentageT304, successPSCell-Config and thresholdPercentageT304-SCG are released at the end of the determination."
+   },
+   "FiveG.NrRrc.ueInfoSuccessSince": {
+    "digest": "ce50ae982de7da118919",
+    "match": true,
+    "observable": true,
+    "why": "timeSinceCHO-Reconfig or timeSinceCPAC-Reconfig in units of 100 ms, capped at 1023, when the configuration came from condRRCReconfig."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
  }
 }

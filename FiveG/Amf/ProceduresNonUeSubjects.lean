@@ -29,10 +29,10 @@ def nonUeAnswerSubject : Subject where
 def nonUeSubscriptionSubject : Subject where
   title := "5G AMF procedures: subscription to N2 information of no UE"
   members := [⟨nonUeInformationMayBeSubscribedTo.watch⟩, ⟨warningInformationIsSubscribedTo.watch⟩, ⟨nonUeSubscriptionHasItsContent.watch⟩, ⟨warningSubscriptionMayNameItsConsumer.watch⟩,
-    ⟨singleConsumerIsNotNamed.watch⟩, ⟨warningSubscriptionsMayBeKeptApart.watch⟩, ⟨onlyDuplicatesAreRemoved.watch⟩]
+    ⟨warningSubscriptionsMayBeKeptApart.watch⟩, ⟨onlyDuplicatesAreRemoved.watch⟩]
   scenario := courseOfAmfDeed 1 nonUeInformationMayBeSubscribedTo.respected ++ courseOfAmfDeed 2 warningInformationIsSubscribedTo.respected ++ courseOfAmfMessage 3 nonUeSubscriptionHasItsContent.respected ++
-    courseOfAmfMessage 4 warningSubscriptionMayNameItsConsumer.respected ++ courseOfAmfMessage 5 singleConsumerIsNotNamed.respected ++
-    courseOfAmfDeed 6 warningSubscriptionsMayBeKeptApart.respected ++ courseOfAmfDeed 7 onlyDuplicatesAreRemoved.respected
+    courseOfAmfMessage 4 warningSubscriptionMayNameItsConsumer.respected ++
+    courseOfAmfDeed 5 warningSubscriptionsMayBeKeptApart.respected ++ courseOfAmfDeed 6 onlyDuplicatesAreRemoved.respected
   together := Or.inr (by decide +kernel)
 
 def nonUeNoticeSubject : Subject where

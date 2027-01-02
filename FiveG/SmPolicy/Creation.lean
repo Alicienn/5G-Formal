@@ -51,15 +51,15 @@ def creationProcedures : List String := [
   provisioning of SNPN credentials over the user plane", "data rate control of a slice", "reports of presence in areas", "data rate control of a group", "usage control of a slice",
   "offloading policy for a VPLMN", "local offloading policy", "replacement of a slice", "reports on the enforcement of URSP rules", "multiplexed media identification for (S)RTP"]
 
-/-- The SMF and the PCF use the operation Create for each of its procedures (`creationProcedures`), as far as they support the features that the procedure needs. `about`: the procedure. -/
+/-- The SMF and the PCF may use the operation Create for each of its procedures (`creationProcedures`), as far as they support the features that the procedure needs. `about`: the procedure. -/
 abbrev creationServesItsProcedures : Rule (PolicyDeed "creation serves its procedures") where
   sources := [⟨"29.512", "4.2.2.1"⟩]
-  strength := .must
+  strength := .may
   actors := ["SMF", "PCF"]
-  applies x := x.isNf ["SMF", "PCF"] && x.deed == "supports the procedure with Npcf_SMPolicyControl_Create" && creationProcedures.contains x.about && x.holds ["it supports the features that the procedure needs"]
+  applies x := x.isNf ["SMF", "PCF"] && x.deed == "uses Npcf_SMPolicyControl_Create for the procedure" && creationProcedures.contains x.about && x.holds ["it supports the features that the procedure needs"]
   demands x := x.done
-  respected := { nfType := "SMF", deed := "supports the procedure with Npcf_SMPolicyControl_Create", about := "multiplexed media identification for (S)RTP", told := [("it supports the features that the procedure needs", true)], done := true }
-  broken := { nfType := "PCF", deed := "supports the procedure with Npcf_SMPolicyControl_Create", about := "setting up a policy association", told := [("it supports the features that the procedure needs", true)], done := false }
+  respected := { nfType := "SMF", deed := "uses Npcf_SMPolicyControl_Create for the procedure", about := "multiplexed media identification for (S)RTP", told := [("it supports the features that the procedure needs", true)], done := true }
+  broken := { nfType := "PCF", deed := "uses Npcf_SMPolicyControl_Create for the procedure", about := "setting up a policy association", told := [("it supports the features that the procedure needs", true)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def creationServesItsProcedures.watch : Watch creationServesItsProcedures where read := policyDeeds "creation serves its procedures"

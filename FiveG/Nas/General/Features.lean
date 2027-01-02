@@ -329,19 +329,22 @@ abbrev uasUeDemands : Rule (Step ueUas) where
 def uasUeDemands.watch : Watch uasUeDemands where read := fun es => onlyAbout (uasUeDemandsCases.flatMap (·.2.2)) (ueSteps ueUas .whole es)
 
 def uasUeGivesCases : List StepCase :=
-  [([], [sgcOnNon3gpp], [givesUavId]),
-   ([ussAddressGiven], [sgcOnNon3gpp], [givesUssAddress]),
-   ([flightAuthGiven], [sgcOnNon3gpp], [givesFlightAuth])]
+  [([registersForUasServices], [sgcOnNon3gpp], [givesUavId]),
+   ([asksUssSession], [sgcOnNon3gpp], [givesUavId]),
+   ([authorizesC2], [sgcOnNon3gpp], [givesUavId]),
+   ([registersForUasServices, ussAddressGiven], [sgcOnNon3gpp], [givesUssAddress]),
+   ([asksUssSession, ussAddressGiven], [sgcOnNon3gpp], [givesUssAddress]),
+   ([authorizesC2, flightAuthGiven], [sgcOnNon3gpp], [givesFlightAuth])]
 
-/-- It gives its CAA-level UAV ID at registration and at establishment of a session for USS or C2 communication, the USS address and the flight authorization information when the upper layers give them. -/
+/-- Not over non-3GPP access, a UE supporting UAS services gives its CAA-level UAV ID when it registers for these services, asks for a PDU session for USS communication or has its C2 communication authorized; in the first two it also gives the USS address, and in the third the UAV flight authorization information, when the upper layers give them. -/
 abbrev uasUeGives : Rule (Step ueUas) where
   sources := [⟨"24.501", "4.22.2"⟩, ⟨"24.501", "4.22.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase uasUeGivesCases
   demands x := x.done = true
-  respected := { facts := [(sgcOnNon3gpp, false)], deed := givesUavId, done := true }
-  broken := { facts := [(sgcOnNon3gpp, false)], deed := givesUavId, done := false }
+  respected := { facts := [(registersForUasServices, true), (sgcOnNon3gpp, false)], deed := givesUavId, done := true }
+  broken := { facts := [(registersForUasServices, true), (sgcOnNon3gpp, false)], deed := givesUavId, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def uasUeGives.watch : Watch uasUeGives where read := fun es => onlyAbout (uasUeGivesCases.flatMap (·.2.2)) (ueSteps ueUas .whole es)

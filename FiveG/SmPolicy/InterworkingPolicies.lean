@@ -69,15 +69,15 @@ abbrev mappingFollowsThePolicyOfTheOperator : Rule (PolicyDeed "mapping follows 
   broken_ok := by decide +kernel
 def mappingFollowsThePolicyOfTheOperator.watch : Watch mappingFollowsThePolicyOfTheOperator where read := policyDeeds "mapping follows the policy of the operator"
 
-/-- The SMF maps a standardized authorized 5QI one to one to the QCI, and the subscribed default QCI one to one to the subscribed default 5QI: both have the same number. `about`: the authorized or the subscribed default one. -/
+/-- The SMF maps a standardized authorized 5QI one to one to the QCI, unless it is one for delay-critical flows, for which the text gives no QCI; and the subscribed default QCI one to one to the subscribed default 5QI: both have the same number. `about`: the authorized or the subscribed default one. -/
 abbrev standardizedQciIsThe5qi : Rule (PolicyDeed "standardized qci is the 5qi") where
   sources := [⟨"29.512", "B.3.6.1"⟩]
   strength := .must
   actors := ["SMF"]
-  applies x := x.isNf ["SMF"] && x.done && x.deed == "maps a 5QI and a QCI" && (x.about == "subscribed default" || (x.about == "authorized" && x.holds ["the authorized 5QI is standardized"])) && !(x.knows "5QI").isEmpty
+  applies x := x.isNf ["SMF"] && x.done && x.deed == "maps a 5QI and a QCI" && (x.about == "subscribed default" || (x.about == "authorized" && x.holds ["the authorized 5QI is standardized", "the authorized 5QI is not delay critical"])) && !(x.knows "5QI").isEmpty
   demands x := x.knows "QCI" == x.knows "5QI"
   respected := { nfType := "SMF", deed := "maps a 5QI and a QCI", about := "subscribed default", told := [], known := [("5QI", "5"), ("QCI", "5")], done := true }
-  broken := { nfType := "SMF", deed := "maps a 5QI and a QCI", about := "authorized", told := [("the authorized 5QI is standardized", true)], known := [("5QI", "7"), ("QCI", "9")], done := true }
+  broken := { nfType := "SMF", deed := "maps a 5QI and a QCI", about := "authorized", told := [("the authorized 5QI is standardized", true), ("the authorized 5QI is not delay critical", true)], known := [("5QI", "7"), ("QCI", "9")], done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def standardizedQciIsThe5qi.watch : Watch standardizedQciIsThe5qi where read := policyDeeds "standardized qci is the 5qi"

@@ -69,12 +69,12 @@ abbrev invokesOnlyIfUpdated : Rule (Step (toRequestService [])) where
   broken_ok := by decide +kernel
 def invokesOnlyIfUpdated.watch : Watch invokesOnlyIfUpdated where read := fun es => onlyAbout [comesToSend anyServiceRequest] (ueSteps (toRequestService []) .whole es)
 
-/-- In the state 5GMM-SERVICE-REQUEST-INITIATED, the UE does not invoke the service request procedure. Left out: a request of upper layers for emergency services or their fallback, for which it may abort the procedure under way first. -/
+/-- In the state 5GMM-SERVICE-REQUEST-INITIATED, the UE does not invoke the service request procedure. Left out: the one case that 5.6.1.1 sets apart, a request of upper layers for emergency services or their fallback while the pending request, sent in 5GMM-IDLE mode, has another service type: the UE may then abort this one and start again. -/
 abbrev invokesOnce : Rule (Step (toRequestService [])) where
   sources := [⟨"24.501", "5.6.1.1"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is servicePending ∧ x.isNot (serviceFor caseH) ∧ x.isNot forEmergency ∧ x.concerns [comesToSend anyServiceRequest]
+  applies x := x.is servicePending ∧ (x.isNot (serviceFor caseH) ∧ x.isNot forEmergency ∨ x.isNot fromIdle ∨ x.is urgent) ∧ x.concerns [comesToSend anyServiceRequest]
   demands x := x.done = false
   respected := { facts := [(servicePending, true), (serviceFor caseH, false), (forEmergency, false)], deed := comesToSend anyServiceRequest, done := false }
   broken := { facts := [(servicePending, true), (serviceFor caseH, false), (forEmergency, false)], deed := comesToSend anyServiceRequest, done := true }
@@ -110,10 +110,10 @@ def noReleaseInEmergency.watch : Watch noReleaseInEmergency where read := fun es
 
 /-- When the UE is outside the LADN service area, it does not use the procedure to initiate transfer of user data, or of CIoT user data via the control plane, for a PDU session for LADN, nor for PDU session management signalling related to it, other than its release or the indication of a change of 3GPP PS data off UE status. -/
 abbrev noServiceForDistantLadn : Rule (Step (toRequestService [])) where
-  sources := [⟨"24.501", "5.6.1.1"⟩, ⟨"24.501", "5.6.1.2.2"⟩]
+  sources := [⟨"24.501", "5.6.1.1"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := (x.is dataForDistantLadn ∨ x.is signallingForDistantLadn) ∧ x.concerns [comesToSend anyServiceRequest]
+  applies x := (x.is dataForDistantLadn ∨ x.is signallingForDistantLadn ∧ x.isNot ladnReleaseOrDataOff) ∧ x.concerns [comesToSend anyServiceRequest]
   demands x := x.done = false
   respected := { facts := [(dataForDistantLadn, true)], deed := comesToSend anyServiceRequest, done := false }
   broken := { facts := [(dataForDistantLadn, true)], deed := comesToSend anyServiceRequest, done := true }
@@ -240,7 +240,7 @@ def heldByT3448.watch : Watch heldByT3448 where read := fun es => onlyAbout [com
 
 /-- While T3346, T3447 or T3448 keeps the UE from starting the procedure, it stays in the current serving cell and applies the normal cell reselection process; for T3346, if it is in 5GMM-IDLE mode. -/
 abbrev heldStaysInCell : Rule (Step (toRequestService [])) where
-  sources := [⟨"24.501", "5.6.1.7"⟩, ⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.7"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.heldByT3346 ∧ x.isNot (connected .gpp) ∨ x.heldByT3447 ∨ x.heldByT3448) ∧ x.concerns [performs staysInCell, performs cellReselection]

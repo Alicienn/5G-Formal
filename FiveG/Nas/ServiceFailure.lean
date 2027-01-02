@@ -16,12 +16,12 @@ abbrev failureHandlesAuthentication : Rule (Step serviceFails) where
   broken_ok := by decide +kernel
 def failureHandlesAuthentication.watch : Watch failureHandlesAuthentication where read := fun es => onlyAbout [performs authenticationRejectHandling] (ueSteps serviceFails .whole es)
 
-/-- If the service request for initiating an emergency PDU session is not accepted, or fails due to AUTHENTICATION REJECT or the abnormal cases a, f or l of 5.6.1.7, and the UE is in the same selected PLMN where the last service request was attempted, it either informs upper layers of the failure, or de-registers locally, if not de-registered already, and attempts initial registration for emergency services. -/
+/-- If the service request for initiating an emergency PDU session fails due to AUTHENTICATION REJECT or the abnormal cases a, f or l of 5.6.1.7, and the UE is in the same selected PLMN where the last service request was attempted, it either informs upper layers of the failure, or de-registers locally, if not de-registered already, and attempts initial registration for emergency services. -/
 abbrev emergencyFailureNotice : Rule (Step serviceFails) where
   sources := [⟨"24.501", "5.6.1.6"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is forEmergency ∧ x.is samePlmnAsAttempt ∧ (∃ w ∈ [serviceRejectName, byAbnormalReject, byAuthentication, byExpiry, byCollision, byLowerLayers], x.is (failedBy w)) ∧ x.concerns [performs failureNoticeOrEmergencyRegistration]
+  applies x := x.is forEmergency ∧ x.is samePlmnAsAttempt ∧ (∃ w ∈ [byAuthentication, byExpiry, byCollision, byLowerLayers], x.is (failedBy w)) ∧ x.concerns [performs failureNoticeOrEmergencyRegistration]
   demands x := x.done = true
   respected := { facts := [(forEmergency, true), (samePlmnAsAttempt, true), (failedBy byExpiry, true)], deed := performs failureNoticeOrEmergencyRegistration, done := true }
   broken := { facts := [(forEmergency, true), (samePlmnAsAttempt, true), (failedBy byExpiry, true)], deed := performs failureNoticeOrEmergencyRegistration, done := false }
@@ -42,12 +42,12 @@ abbrev emergencyBarredNotice : Rule (Step serviceFails) where
   broken_ok := by decide +kernel
 def emergencyBarredNotice.watch : Watch emergencyBarredNotice where read := fun es => onlyAbout [performs failureNotice] (ueSteps serviceFails .whole es)
 
-/-- If the service request for initiating an emergency services fallback is not accepted or fails due to AUTHENTICATION REJECT, and the UE, without attempting to select an E-UTRA cell connected to EPC or 5GCN, is camped on an NR or E-UTRA cell connected to 5GCN in the PLMN where it last attempted a service request, it informs upper layers of the failure of the procedure. -/
+/-- If the service request for initiating an emergency services fallback fails due to AUTHENTICATION REJECT, and the UE, without attempting to select an E-UTRA cell connected to EPC or 5GCN, is camped on an NR or E-UTRA cell connected to 5GCN in the PLMN where it last attempted a service request, it informs upper layers of the failure of the procedure. -/
 abbrev fallbackFailureNotice : Rule (Step serviceFails) where
   sources := [⟨"24.501", "5.6.1.6A"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (serviceFor caseH) ∧ (∃ w ∈ [serviceRejectName, byAbnormalReject, byAuthentication], x.is (failedBy w)) ∧ x.isNot attemptsEutra ∧ x.is campedOn5gcn ∧ x.is samePlmnAsAttempt ∧ x.concerns [performs failureNotice]
+  applies x := x.is (serviceFor caseH) ∧ x.is (failedBy byAuthentication) ∧ x.isNot attemptsEutra ∧ x.is campedOn5gcn ∧ x.is samePlmnAsAttempt ∧ x.concerns [performs failureNotice]
   demands x := x.done = true
   respected := { facts := [(serviceFor caseH, true), (failedBy byAuthentication, true), (attemptsEutra, false), (campedOn5gcn, true), (samePlmnAsAttempt, true)], deed := performs failureNotice, done := true }
   broken := { facts := [(serviceFor caseH, true), (failedBy byAuthentication, true), (attemptsEutra, false), (campedOn5gcn, true), (samePlmnAsAttempt, true)], deed := performs failureNotice, done := false }

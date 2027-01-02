@@ -16,12 +16,12 @@ abbrev networkRejects : Rule (Step getsServiceRequest) where
   broken_ok := by decide +kernel
 def networkRejects.watch : Watch networkRejects where read := fun es => onlyAbout [comesToSend serviceRejectName] (networkSteps getsServiceRequest .whole es)
 
-/-- The 5GMM cause of SERVICE REJECT is #22 for general NAS level mobility management congestion control, operator determined barring in NB-N1 mode, service gap control, and congestion control for transport of user data via the control plane; #28 for service area restrictions; #31 for core network redirection for CIoT optimizations; #78 for a location where the network is not allowed to operate, via a satellite NG-RAN cell or, if the UE has indicated NonSATLSP supported, via a cell where the PLMN supports selected features of the satellite access; #15 for the access technology utilization control, for a UE that supports it and with a secure exchange of NAS messages; #76 for CAG restrictions, for a UE supporting CAG; and, when a disaster condition is no longer applicable, for a UE supporting MINT, #11 if the PLMN is a forbidden PLMN of the UE. Left out: a request with a protocol error. -/
+/-- The 5GMM cause of SERVICE REJECT is #22 for general NAS level mobility management congestion control, operator determined barring in NB-N1 mode, service gap control, these three for a service request for mobile originated services, and for congestion control for transport of user data via the control plane; #28 for service area restrictions; #31 for core network redirection for CIoT optimizations; #78 for a location where the network is not allowed to operate, via a satellite NG-RAN cell or, if the UE has indicated NonSATLSP supported, via a cell where the PLMN supports selected features of the satellite access; #15 for the access technology utilization control, for a UE that supports it and with a secure exchange of NAS messages; #76 for CAG restrictions, for a UE supporting CAG; and, when a disaster condition is no longer applicable, for a UE supporting MINT, #11 if the PLMN is a forbidden PLMN of the UE. Left out: a request with a protocol error. -/
 abbrev rejectionCause : Rule (Step answersService) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.is serviceRefused ∧ ¬ x.is malformed ∧ ((∃ p ∈ [(generalCongestion, 22), (operatorBarring, 22), (serviceGap, 22), (controlPlaneCongestion, 22), (areaRestriction, 28), (epcRedirection, 31), (locationNotAllowed, 78)], x.deed = givesCause p.2 ∧ x.is (rejectedBecause p.1) ∧ (p.2 ≠ 78 ∨ x.is satelliteAccess ∨ x.is satelliteFeatures ∧ x.is nonSatLspSupported)) ∨ x.deed = givesCause 15 ∧ x.is (rejectedBecause utilizationUpdate) ∧ x.is supportsUtilizationControl ∧ x.is secureExchange ∨ x.deed = givesCause 76 ∧ x.is (rejectedBecause cagRestrictions) ∧ x.is supportsCag ∨ x.deed = givesCause 11 ∧ x.is (rejectedBecause disasterOver) ∧ x.is supportsMint ∧ x.is forbiddenPlmn)
+  applies x := x.is serviceRefused ∧ ¬ x.is malformed ∧ ((∃ p ∈ [(generalCongestion, 22), (operatorBarring, 22), (serviceGap, 22), (controlPlaneCongestion, 22), (areaRestriction, 28), (epcRedirection, 31), (locationNotAllowed, 78)], x.deed = givesCause p.2 ∧ x.is (rejectedBecause p.1) ∧ (p.1 ∉ [generalCongestion, operatorBarring, serviceGap] ∨ x.is forOriginated) ∧ (p.2 ≠ 78 ∨ x.is satelliteAccess ∨ x.is satelliteFeatures ∧ x.is nonSatLspSupported)) ∨ x.deed = givesCause 15 ∧ x.is (rejectedBecause utilizationUpdate) ∧ x.is supportsUtilizationControl ∧ x.is secureExchange ∨ x.deed = givesCause 76 ∧ x.is (rejectedBecause cagRestrictions) ∧ x.is supportsCag ∨ x.deed = givesCause 11 ∧ x.is (rejectedBecause disasterOver) ∧ x.is supportsMint ∧ x.is forbiddenPlmn)
   demands x := x.done = true
   respected := { facts := [(serviceRefused, true), (rejectedBecause epcRedirection, true)], deed := givesCause 31, done := true }
   broken := { facts := [(serviceRefused, true), (rejectedBecause epcRedirection, true)], deed := givesCause 31, done := false }
@@ -42,15 +42,15 @@ abbrev disasterCause : Rule (Step answersService) where
   broken_ok := by decide +kernel
 def disasterCause.watch : Watch disasterCause where read := fun es => onlyAbout [givesCause 13] (networkSteps answersService .whole es)
 
-/-- For general NAS level mobility management congestion control and operator determined barring, the network assigns a value for the back-off timer T3346. -/
+/-- For a service request for mobile originated services rejected because of general NAS level mobility management congestion control or operator determined barring, the network assigns a value for the back-off timer T3346. -/
 abbrev assignsT3346 : Rule (Step answersService) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.is serviceRefused ∧ (x.is (rejectedBecause generalCongestion) ∨ x.is (rejectedBecause operatorBarring)) ∧ x.concerns [includes 0x5f]
+  applies x := x.is serviceRefused ∧ x.is forOriginated ∧ (x.is (rejectedBecause generalCongestion) ∨ x.is (rejectedBecause operatorBarring)) ∧ x.concerns [includes 0x5f]
   demands x := x.done = true
-  respected := { facts := [(serviceRefused, true), (rejectedBecause generalCongestion, true)], deed := includes 0x5f, done := true }
-  broken := { facts := [(serviceRefused, true), (rejectedBecause generalCongestion, true)], deed := includes 0x5f, done := false }
+  respected := { facts := [(serviceRefused, true), (forOriginated, true), (rejectedBecause generalCongestion, true)], deed := includes 0x5f, done := true }
+  broken := { facts := [(serviceRefused, true), (forOriginated, true), (rejectedBecause generalCongestion, true)], deed := includes 0x5f, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def assignsT3346.watch : Watch assignsT3346 where read := fun es => onlyAbout [includes 0x5f] (networkSteps answersService .whole es)
@@ -307,7 +307,7 @@ abbrev malformedCause : Rule (Step answersService) where
   sources := [⟨"24.501", "5.6.1.8"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.is malformed ∧ x.is serviceRefused ∧ x.deed ∈ rejectCauses.map givesCause ∧ x.deed ∉ [96, 99, 100, 111].map givesCause ∧ x.concerns [givesCause 22]
+  applies x := x.is malformed ∧ x.is serviceRefused ∧ x.concerns ((rejectCauses.filter (· ∉ [96, 99, 100, 111])).map givesCause)
   demands x := x.done = false
   respected := { facts := [(malformed, true), (serviceRefused, true)], deed := givesCause 22, done := false }
   broken := { facts := [(malformed, true), (serviceRefused, true)], deed := givesCause 22, done := true }

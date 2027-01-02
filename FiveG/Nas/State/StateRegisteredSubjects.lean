@@ -97,7 +97,7 @@ def stateRegistered3Scenario : List Event :=
   ++ story 1300 "StateRegistered3r0c3" (know [isUe, barringOver, deregStillNeeded] ++ on inUpdateNeeded [startsDeregSignalling] ++ ends)
   ++ story 1400 "StateRegistered3r0c4" (know [isUe, eCallOnly, eCallTimerExpired] ++ on inUpdateNeeded [performsECallInactivity] ++ ends)
   ++ story 1500 "StateRegistered3r1c0" (know [isUe] ++ on inUpdateNeeded [] [sendsUserData] ++ ends)
-  ++ story 1600 "StateRegistered3r1c1" (know [isUe] ++ lack [answeringPaging, signalsEmergency, barringOver] ++ on inUpdateNeeded [] [sendsSignalling] ++ ends)
+  ++ story 1600 "StateRegistered3r1c1" (know [isUe] ++ lack [requestAnswersPaging, signalsEmergency, barringOver] ++ on inUpdateNeeded [] [sendsSignalling] ++ ends)
 
 def stateRegistered3Subject : Subject where
   title := "What the UE does in each substate of 5GMM-REGISTERED, part 4"

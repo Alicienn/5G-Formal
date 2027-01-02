@@ -450,7 +450,7 @@ def smfTimersDerivedCases : List StepCase :=
 abbrev smfTimersDerived : Rule (Step setsSmfTimer) where
   sources := [⟨"24.501", "10.3"⟩]
   strength := .must
-  actors := ["AMF"]
+  actors := ["SMF"]
   applies x := x.inCase smfTimersDerivedCases
   demands x := x.done = true
   respected := { facts := [(addressLifetimeGiven, true)], deed := takesLifetime, done := true }

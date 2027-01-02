@@ -14,8 +14,8 @@ def steeredTrafficSubject1 : Subject where
 
 def steeredTrafficSubject2 : Subject where
   title := "5G session policies: steering of traffic: redirection, part 2"
-  members := [⟨additionalRedirectionsAreSeveral.watch⟩, ⟨redirectionIsOrdered.watch⟩, ⟨redirectionIsNotLeftOn.watch⟩, ⟨sharedRedirectionIsNotSwitchedOff.watch⟩]
-  scenario := courseOfPolicyValue 1 additionalRedirectionsAreSeveral.respected ++ courseOfPolicyDeed 2 redirectionIsOrdered.respected ++ courseOfPolicyDeed 3 redirectionIsNotLeftOn.respected ++
+  members := [⟨additionalRedirectionsHaveAFirst.watch⟩, ⟨redirectionIsOrdered.watch⟩, ⟨redirectionIsNotLeftOn.watch⟩, ⟨sharedRedirectionIsNotSwitchedOff.watch⟩]
+  scenario := courseOfPolicyValue 1 additionalRedirectionsHaveAFirst.respected ++ courseOfPolicyDeed 2 redirectionIsOrdered.respected ++ courseOfPolicyDeed 3 redirectionIsNotLeftOn.respected ++
     courseOfPolicyDeed 4 sharedRedirectionIsNotSwitchedOff.respected
   together := Or.inr (by decide +kernel)
 

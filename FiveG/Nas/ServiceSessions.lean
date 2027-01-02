@@ -203,10 +203,10 @@ abbrev mayTellCause : Rule (Step answersService) where
   sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "8.2.17.4"⟩]
   strength := .may
   actors := ["AMF", "network"]
-  applies x := x.isNot serviceRefused ∧ x.is (carries 0x26) ∧ x.concerns [includes 0x72]
+  applies x := x.isNot serviceRefused ∧ x.is (carries 0x26) ∧ x.is someResourcesNotBack ∧ x.concerns [includes 0x72]
   demands x := x.done = true
-  respected := { facts := [(serviceRefused, false), (carries 0x26, true)], deed := includes 0x72, done := true }
-  broken := { facts := [(serviceRefused, false), (carries 0x26, true)], deed := includes 0x72, done := false }
+  respected := { facts := [(serviceRefused, false), (carries 0x26, true), (someResourcesNotBack, true)], deed := includes 0x72, done := true }
+  broken := { facts := [(serviceRefused, false), (carries 0x26, true), (someResourcesNotBack, true)], deed := includes 0x72, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayTellCause.watch : Watch mayTellCause where read := fun es => onlyAbout [includes 0x72] (networkSteps answersService .whole es)

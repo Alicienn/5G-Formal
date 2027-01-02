@@ -572,12 +572,12 @@ def serviceNetworkReleasesSubject : Subject where
 
 /-- User-plane resources that the UE requests, re-established or not, for each cause. -/
 def serviceReactivationScenario : List Event :=
-  story 1000 "NW1" (know [isNetwork]
+  story 1000 "NW1" (know [isNetwork, someResourcesNotBack]
     ++ know ([sessionOn .gpp, ladnSession, userPlaneFailed, failsBecause outOfLadnArea].map (·.of (session 5)))
     ++ know ([sessionOn .gpp, userPlaneRestored].map (·.of (session 6)))
     ++ on (receives .gpp (serviceRequest 1 (tlv 0x40 [0x60, 0]))) [(asksSmfUserPlane).of (session 5), (asksSmfUserPlane).of (session 6), (forwardsLadnPresence).of (session 5), sends .gpp (serviceAccept (tlv 0x26 [0x20, 0] ++ tlvE 0x72 [5, 43]))]
     ++ ends)
-  ++ story 2000 "NW2" (know [isNetwork, serviceFor caseK, nbN1, exceedsMaximum]
+  ++ story 2000 "NW2" (know [isNetwork, someResourcesNotBack, serviceFor caseK, nbN1, exceedsMaximum]
     ++ know ([sessionOn .gpp, userPlaneFailed, failsBecause tooManyInNb].map (·.of (session 5)))
     ++ on (receives .gpp (controlPlaneRequest 0 (tlv 0x40 [0x20, 0]))) [sends .gpp (serviceAccept (tlv 0x26 [0x20, 0] ++ tlvE 0x72 [5, 92]))] [(asksSmfUserPlane).of (session 5)]
     ++ ends)
@@ -585,7 +585,7 @@ def serviceReactivationScenario : List Event :=
     ++ know ([sessionOn .non, downlinkData, userPlaneRestored].map (·.of (session 5)))
     ++ on (receives .gpp (serviceRequest 2 (tlv 0x25 [0x20, 0]))) [(notifiesSmf possible).of (session 5), sends .gpp (serviceAccept (tlv 0x26 [0, 0])), (associates .gpp).of (session 5)]
     ++ ends)
-  ++ story 4000 "NW4" (know [isNetwork]
+  ++ story 4000 "NW4" (know [isNetwork, someResourcesNotBack]
     ++ know ([sessionOn .gpp, userPlaneFailed, failsBecause outsideAos].map (·.of (session 5)))
     ++ on (receives .gpp (serviceRequest 1 (tlv 0x40 [0x20, 0]))) [(asksSmfUserPlane).of (session 5), sends .gpp (serviceAccept (tlv 0x26 [0x20, 0] ++ tlvE 0x72 [5, 69]))]
     ++ ends)
@@ -1231,7 +1231,7 @@ def serviceCollisionsSubject : Subject where
 
 /-- A rejection for each reason, with its 5GMM cause and its back-off timers. -/
 def serviceNetworkRejectsScenario : List Event :=
-  story 1000 "NW1" (know [isNetwork, cannotAccept, rejectedBecause generalCongestion, congestionControl]
+  story 1000 "NW1" (know [isNetwork, cannotAccept, rejectedBecause generalCongestion, forOriginated, congestionControl]
     ++ lack [dataCongestion]
     ++ on (receives .gpp (serviceRequest 0 ([]))) [sends .gpp (serviceReject 22 (tlv 0x5f [0x21]))]
     ++ ends)

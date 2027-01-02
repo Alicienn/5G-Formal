@@ -69,12 +69,11 @@ def coordination2Scenario : List Event :=
   ++ story 2900 "Coordination2r6c1" (know [isUe, acceptDeniesVoice] ++ on assessesVoice [deemsVoiceMissing] ++ ends)
   ++ story 3000 "Coordination2r6c2" (know [isUe, acceptGrantsVoice, imsSilent] ++ on assessesVoice [deemsVoiceMissing] ++ ends)
   ++ story 3100 "Coordination2r6c3" (know [isUe, acceptGrantsVoice, imsUnavailable] ++ on assessesVoice [deemsVoiceMissing] ++ ends)
-  ++ story 3200 "Coordination2r7c0" (know [isUe, acceptGrantsVoice, imsReady] ++ lack [noImsSupport, acceptDeniesVoice, imsSilent, imsUnavailable] ++ on assessesVoice [deemsVoiceAvailable] ++ ends)
   ++ story 3300 "Coordination2r8c0" (know [isUe] ++ on singleSetting [sharesSetting] ++ ends)
 
 def coordination2Subject : Subject where
   title := "The coordination of 5GMM with 5GSM and with EMM, the access technology restrictions, and the choice of domain by the usage setting, part 3"
-  members := [⟨techListApplied.watch⟩, ⟨storesTechEntry.watch⟩, ⟨keepsTechListClean.watch⟩, ⟨techListSurvivesOff.watch⟩, ⟨supportOfVoice.watch⟩, ⟨supportOfVoiceNot.watch⟩, ⟨voiceNotAvailable.watch⟩, ⟨voiceAvailable.watch⟩, ⟨oneUsageSetting.watch⟩]
+  members := [⟨techListApplied.watch⟩, ⟨storesTechEntry.watch⟩, ⟨keepsTechListClean.watch⟩, ⟨techListSurvivesOff.watch⟩, ⟨supportOfVoice.watch⟩, ⟨supportOfVoiceNot.watch⟩, ⟨voiceNotAvailable.watch⟩, ⟨oneUsageSetting.watch⟩]
   scenario := coordination2Scenario
   together := Or.inr (by decide +kernel)
 
@@ -181,7 +180,6 @@ theorem smAnswerMay_or_smAnswerNotOverIdle : Apart smAnswerMay smAnswerNotOverId
 theorem onlySubjectTechnologies_or_mayRestrictTechnologies : Apart onlySubjectTechnologies mayRestrictTechnologies := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsTechListClean_or_techListSurvivesOff : Apart keepsTechListClean techListSurvivesOff := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem supportOfVoice_or_supportOfVoiceNot : Apart supportOfVoice supportOfVoiceNot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem voiceNotAvailable_or_voiceAvailable : Apart voiceNotAvailable voiceAvailable := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 def voiceCentricLeavesN1_with_voiceCentricMayLeaveN1 : Agree voiceCentricLeavesN1 voiceCentricMayLeaveN1 := ⟨{ facts := [(voiceCentric, true), (singleRegistration, true), (noVoiceNgran, true), (only3gpp, true), (bothAccesses, true), (persistentSession, false), (noVoiceNon, false)], deed := disablesN1Gpp, done := true }, by decide +kernel⟩
 theorem voiceCentricLeavesN1_or_voiceCentricWaits : Apart voiceCentricLeavesN1 voiceCentricWaits := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem voiceCentricMayLeaveN1_or_voiceCentricWaits : Apart voiceCentricMayLeaveN1 voiceCentricWaits := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

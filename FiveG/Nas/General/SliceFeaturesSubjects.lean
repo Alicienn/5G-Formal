@@ -73,7 +73,7 @@ def genSliceFeatures2Subject : Subject where
 def genSliceFeatures3Scenario : List Event :=
   story 1000 "Sli3r0c0" (know [isNetwork, supportsUsageControl] ++ on nwInactivityExpires [dropsSliceLocally] ++ ends)
   ++ story 1100 "Sli3r0c1" (know [isNetwork] ++ lack [supportsUsageControl] ++ on nwInactivityExpires [commandsAllowedWithout] ++ ends)
-  ++ story 1200 "Sli3r0c2" (know [isNetwork, expiredInAlt] ++ on nwInactivityExpires [deletesAltEntryNw] ++ ends)
+  ++ story 1200 "Sli3r0c2" (know [isNetwork, supportsUsageControl, expiredInAlt] ++ on nwInactivityExpires [deletesAltEntryNw] ++ ends)
   ++ story 1300 "Sli3r1c0" (know [isNetwork, supportsUsageControl] ++ on nwInactivityExpires [commandsNewAllowed] ++ ends)
   ++ story 1400 "Sli3r2c0" (know [isUe] ++ on ueInactivityExpires [dropsSliceLocally] ++ ends)
   ++ story 1500 "Sli3r2c1" (know [isUe, sliceInAlternative] ++ on ueInactivityExpires [deletesAlternativeEntry] ++ ends)

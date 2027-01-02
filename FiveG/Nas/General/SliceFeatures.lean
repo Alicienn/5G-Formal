@@ -408,9 +408,9 @@ def mayGiveOnDemand.watch : Watch mayGiveOnDemand where read := fun es => onlyAb
 def expiresInAmfCases : List StepCase :=
   [([supportsUsageControl], [], [dropsSliceLocally]),
    ([], [supportsUsageControl], [commandsAllowedWithout]),
-   ([expiredInAlt], [], [deletesAltEntryNw])]
+   ([supportsUsageControl, expiredInAlt], [], [deletesAltEntryNw])]
 
-/-- At expiry in the AMF, the S-NSSAI leaves the allowed NSSAI of the access: locally for a UE supporting usage control, by a CONFIGURATION UPDATE COMMAND otherwise; a replaced or alternative S-NSSAI so removed loses its entry of the alternative NSSAI. -/
+/-- At expiry in the AMF, the S-NSSAI leaves the allowed NSSAI of the access: locally for a UE supporting usage control, by a CONFIGURATION UPDATE COMMAND otherwise; a replaced or alternative S-NSSAI removed locally loses its entry of the alternative NSSAI. -/
 abbrev expiresInAmf : Rule (Step nwInactivityExpires) where
   sources := [⟨"24.501", "4.6.2.9"⟩]
   strength := .must

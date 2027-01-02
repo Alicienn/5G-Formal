@@ -66,10 +66,10 @@ abbrev dispersionFlagShouldBeWrittenWithItsMeaning : Rule (CommonValue "dispersi
   broken_ok := by decide +kernel
 def dispersionFlagShouldBeWrittenWithItsMeaning.watch : Watch dispersionFlagShouldBeWrittenWithItsMeaning where read := exposureValues "dispersion flag should be written with its meaning"
 
-/-- The AMF should take `n3gaInd` as the table says: with true, the UEs count for non-3GPP access; with false or nothing, they do not. -/
-abbrev dispersionFlagShouldBeReadWithItsMeaning : Rule (CommonConclusion "dispersion flag should be read with its meaning") where
+/-- The AMF counts the UEs for non-3GPP access as `n3gaInd` says: with true, the UEs count for non-3GPP access; with false or nothing, they do not. -/
+abbrev dispersionFlagHasItsMeaning : Rule (CommonConclusion "dispersion flag has its meaning") where
   sources := [⟨"29.518", "6.2.6.2.31"⟩]
-  strength := .should
+  strength := .must
   actors := ["AMF"]
   applies x := !(meaningsRead (flagMeanings dispersionFlags) x).isEmpty
   demands x := (meaningsRead (flagMeanings dispersionFlags) x).any fun m => x.result == m.says
@@ -77,7 +77,7 @@ abbrev dispersionFlagShouldBeReadWithItsMeaning : Rule (CommonConclusion "disper
   broken := { type := "DispersionArea", value := readJson "{\"taiList\":[]}", field := "n3gaInd", result := "UEs count for non-3GPP access" }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def dispersionFlagShouldBeReadWithItsMeaning.watch : Watch dispersionFlagShouldBeReadWithItsMeaning where read := commonConclusions "dispersion flag should be read with its meaning"
+def dispersionFlagHasItsMeaning.watch : Watch dispersionFlagHasItsMeaning where read := commonConclusions "dispersion flag has its meaning"
 
 /-! ## Attributes that are not there -/
 

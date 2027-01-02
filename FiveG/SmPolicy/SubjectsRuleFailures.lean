@@ -26,8 +26,8 @@ def ruleFailuresSubject3 : Subject where
 
 def ruleFailuresSubject4 : Subject where
   title := "5G session policies: rules that the SMF cannot enforce: A failure of the S-GW"
-  members := [⟨restorationByTheSmfIsUsual.watch⟩, ⟨lateFailuresHaveTheirCode.watch⟩, ⟨otherRequestsTellTheFailure.watch⟩, ⟨connectionsWaitForTheirGateway.watch⟩, ⟨guaranteedBearersWaitToo.watch⟩]
-  scenario := courseOfPolicyDeed 1 restorationByTheSmfIsUsual.respected ++ courseOfPolicyValue 2 lateFailuresHaveTheirCode.respected ++ courseOfPolicyValue 3 otherRequestsTellTheFailure.respected ++
+  members := [⟨lateRestorationIsReported.watch⟩, ⟨lateFailuresHaveTheirCode.watch⟩, ⟨otherRequestsTellTheFailure.watch⟩, ⟨connectionsWaitForTheirGateway.watch⟩, ⟨guaranteedBearersWaitToo.watch⟩]
+  scenario := courseOfPolicyDeed 1 lateRestorationIsReported.respected ++ courseOfPolicyValue 2 lateFailuresHaveTheirCode.respected ++ courseOfPolicyValue 3 otherRequestsTellTheFailure.respected ++
     courseOfPolicyDeed 4 connectionsWaitForTheirGateway.respected ++ courseOfPolicyDeed 5 guaranteedBearersWaitToo.respected
   together := Or.inr (by decide +kernel)
 

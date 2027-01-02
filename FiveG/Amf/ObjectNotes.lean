@@ -345,10 +345,10 @@ abbrev releaseInTheOldAccessNamesIt : Rule (CommonValue "release in the old acce
   sources := [⟨"29.518", "6.1.6.2.18"⟩]
   strength := .must
   actors := ["SMF"]
-  applies x := x.type == "N1N2MessageTransferReqData" && x.holds [bySmf, "the N2 resources in the old access are released in a handover between access types"] && !(x.knows "old access type").isEmpty
+  applies x := x.type == "N1N2MessageTransferReqData" && x.holds [bySmf, "the N2 resources in the old access are released in a handover between 3GPP and non-3GPP access within one AMF"] && !(x.knows "old access type").isEmpty
   demands x := (x.knows "old access type").contains (x.text "targetAccess")
-  respected := { type := "N1N2MessageTransferReqData", value := readJson "{\"targetAccess\":\"NON_3GPP_ACCESS\"}", told := [(bySmf, true), ("the N2 resources in the old access are released in a handover between access types", true)], known := [("old access type", "NON_3GPP_ACCESS")] }
-  broken := { type := "N1N2MessageTransferReqData", value := readJson "{\"targetAccess\":\"3GPP_ACCESS\"}", told := [(bySmf, true), ("the N2 resources in the old access are released in a handover between access types", true)], known := [("old access type", "NON_3GPP_ACCESS")] }
+  respected := { type := "N1N2MessageTransferReqData", value := readJson "{\"targetAccess\":\"NON_3GPP_ACCESS\"}", told := [(bySmf, true), ("the N2 resources in the old access are released in a handover between 3GPP and non-3GPP access within one AMF", true)], known := [("old access type", "NON_3GPP_ACCESS")] }
+  broken := { type := "N1N2MessageTransferReqData", value := readJson "{\"targetAccess\":\"3GPP_ACCESS\"}", told := [(bySmf, true), ("the N2 resources in the old access are released in a handover between 3GPP and non-3GPP access within one AMF", true)], known := [("old access type", "NON_3GPP_ACCESS")] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def releaseInTheOldAccessNamesIt.watch : Watch releaseInTheOldAccessNamesIt where read := commValues "release in the old access names it"

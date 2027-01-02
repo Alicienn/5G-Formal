@@ -176,102 +176,106 @@
     "digest": "167ba11dca23ff4459bf",
     "match": true,
     "observable": true,
-    "why": "Age is inserted when a cached response is returned and its presence means the origin server did not generate the response, so it needs a cache or a received Age."
+    "why": "Age is for cached responses and its presence implies the response was not generated or validated by the origin server, so a fresh response must not carry it."
    },
    "FiveG.Sbi.allowListsTheMethods": {
     "digest": "abdf88a027080799c83c",
     "match": true,
     "observable": true,
-    "why": "Allow shall indicate the methods supported by the target resource, so a present Allow must list exactly those."
+    "why": "Allow shall indicate the methods supported by the target resource, so a present Allow must list exactly those methods."
    },
    "FiveG.Sbi.cacheDirectivesAreSupported": {
     "digest": "63846adb61e4755a5629",
     "match": true,
     "observable": true,
-    "why": "The directives no-cache, no-store, max-age and must-revalidate shall be supported."
+    "why": "The cache directives no-cache, no-store, max-age and must-revalidate shall be supported."
    },
    "FiveG.Sbi.conditionalHeadersFitTheMethod": {
     "digest": "7494994e40415963f4c7",
     "match": true,
     "observable": true,
-    "why": "If-Modified-Since and If-None-Match are for conditional GET requests and If-Match for conditional POST, PUT, DELETE or PATCH requests, which excludes them elsewhere."
+    "why": "If-Modified-Since and If-None-Match are tied to conditional GET and If-Match to POST, PUT, DELETE or PATCH requests."
    },
    "FiveG.Sbi.mandatoryHeadersAreProcessed": {
     "digest": "d8a26cbbbe661add82ce",
     "match": true,
     "observable": true,
-    "why": "The mandatory headers shall be supported, meaning their processing is mandatory to support, by the NFs."
+    "why": "NFs shall support processing of the mandatory standard headers, and of the mandatory custom headers."
    },
    "FiveG.Sbi.recommendedStandardHeadersAreThere": {
     "digest": "73d94472724f25e6b644",
     "match": true,
     "observable": true,
-    "why": "User-Agent should be in every request and Server should be inserted by the originator of an error response."
+    "why": "User-Agent should be in every originated request and Server should be inserted by the originator of an error response, as the tables say."
    },
    "FiveG.Sbi.relaysInsertVia": {
     "digest": "1507900a20d0c4b584d2",
     "match": true,
     "observable": true,
-    "why": "HTTP proxies shall insert Via, and SCPs and SEPPs shall insert it when relaying a request or an error response."
+    "why": "Proxies shall insert Via, and SCPs and SEPPs shall insert it when relaying a request or an error response."
+   },
+   "FiveG.Sbi.relaysProcessTheStandardHeaders": {
+    "digest": "6d1f0482a884ce05f826",
+    "match": true,
+    "observable": true,
+    "why": "The standard headers shall be supported on SBI, which includes processing by SCPs and SEPPs."
    },
    "FiveG.Sbi.requiredStandardHeadersAreThere": {
     "digest": "e13374595cc2516a17fc",
     "match": true,
     "observable": true,
-    "why": "User-Agent with reselection at the SCP, Authorization with an OAuth token, Content-Type with a body in responses and WWW-Authenticate on a 401 of a producer are all shall."
+    "why": "User-Agent in indirect requests with (re)selection at the SCP, Authorization with OAuth, Content-Type in responses and WWW-Authenticate in a 401 from a producer are shall."
    },
    "FiveG.Sbi.scpForwardsUserAgent": {
     "digest": "9fd9633fb920f1437cc5",
     "match": true,
     "observable": true,
-    "why": "An SCP forwarding a request shall forward the User-Agent header it received."
+    "why": "An SCP forwarding a request shall forward the User-Agent received in the incoming request."
    },
    "FiveG.Sbi.serverHasTheFormat": {
     "digest": "b801756c651036594b0a",
     "match": true,
     "observable": true,
-    "why": "The Server header of an originated response should read SCP-<FQDN>, SEPP-<FQDN> or <NFType>-<NF Instance ID>, as the response table recommends."
+    "why": "When inserted by an NF, SCP or SEPP, Server should be <NFType>-<NF Instance ID>, SCP-<FQDN> or SEPP-<FQDN>."
    },
    "FiveG.Sbi.serverNamesAKnownType": {
     "digest": "ea7a0f34f138fa41a243",
     "match": true,
     "observable": true,
-    "why": "The note of the response table obliges the NF type in the Server header to be a value of the NF type enumeration, ignoring case."
+    "why": "NOTE of Table 5.2.2.2-2: the NF type in the Server header of an NF shall be an enumeration value of TS 29.510."
    },
    "FiveG.Sbi.standardHeadersMayBeUsed": {
     "digest": "e9adca68fedf7bc58291",
     "match": true,
     "observable": true,
-    "why": "The listed standard headers are each allowed in the messages the two tables allow them in."
+    "why": "The headers listed are those the tables say may be used, in the messages where they may be used."
    },
    "FiveG.Sbi.userAgentStartsWithTheType": {
     "digest": "e246ce85f3874e39fb10",
     "match": true,
     "observable": true,
-    "why": "The User-Agent value should start with the NF type or SCP, optionally followed by a hyphen and more."
+    "why": "The User-Agent content should start with the NF type, or SCP for an SCP-originated request, optionally followed by a hyphen."
    },
    "FiveG.Sbi.userAgentTellsTheType": {
     "digest": "f5e2abb119fc2f274774",
     "match": true,
     "observable": true,
-    "why": "User-Agent shall identify the NF type of the client, with a type from the enumeration (NOTE 1), and shall identify the SCP in requests the SCP originates."
+    "why": "User-Agent shall identify the NF type of the client (SCP for an SCP-originated request) and the NF type shall be an enumeration value per NOTE 1."
    },
    "FiveG.Sbi.viaNamesTheRelay": {
     "digest": "4c890d43f573c11b654f",
     "match": true,
     "observable": true,
-    "why": "When an SCP or SEPP adds a Via entry it should read HTTP/2.0 or 2.0 followed by SCP-<FQDN> or SEPP-<FQDN>, in requests (by reference to the response table) and in responses."
+    "why": "When an SCP or SEPP inserts Via, the entry should read HTTP/2.0 or 2.0 followed by SCP-<FQDN> or SEPP-<FQDN>."
    },
    "FiveG.Sbi.viaNeedsARelay": {
     "digest": "3d97eef81678021f1fe0",
     "match": true,
     "observable": true,
-    "why": "Via is tied to relaying by proxies, SCPs and SEPPs, so a message that is originated carries no Via."
+    "why": "Via is inserted only by proxies, SCPs and SEPPs when relaying, so an originated message must not carry it."
    }
   },
-  "missing": [
-   "The standard headers of both tables shall be supported on every SBI, so SCPs and SEPPs too must be able to process them, while items 11 and 27 only bind NF service consumers and producers."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -330,37 +334,37 @@
     "digest": "17aab6be9f383d58ec06",
     "match": true,
     "observable": true,
-    "why": "Target-apiRoot is for requests to an SCP, to a SEPP or between SEPPs, so a request sent to the NF itself does not carry it."
+    "why": "3gpp-Sbi-Target-apiRoot is meant for requests to an SCP or a SEPP, not for a request sent to the target NF itself."
    },
    "FiveG.Sbi.callbackHeaderIsForCallbacks": {
     "digest": "cf1ca1660eb9fefc1a89",
     "match": true,
     "observable": true,
-    "why": "The Callback header indicates a callback, so a request known not to be a callback does not carry it."
+    "why": "3gpp-Sbi-Callback indicates that the message is a callback, so a request known not to be one must not carry it."
    },
    "FiveG.Sbi.configuredNetworkIsSaid": {
     "digest": "9a645ff170143cfdd3d9",
     "match": true,
     "observable": true,
-    "why": "The src part is present only when an SCP or SEPP derived the value from configuration, and a SEPP doing so shall indicate it to the peer (see 5.2.3.2.15)."
+    "why": "A SEPP deriving the network from configuration shall indicate it to the peer, which the src parameter does, and src is only for that case."
    },
    "FiveG.Sbi.confinedHeadersStayInPlace": {
     "digest": "f927e48e296682d369f7",
     "match": true,
     "observable": true,
-    "why": "Headers described only for some messages (Oci, Target-Nf-Id, Producer-Id, Access-Token, Target-Nf-Group-Id, Scp-apiRoot, Access-Scope and request-only ones) stay in those messages."
+    "why": "Each header of the list is tied by the table to the messages and senders given, so elsewhere it must not appear."
    },
    "FiveG.Sbi.consumerNrfMayHaveManagement": {
     "digest": "5327d03104d12ff0d42f",
     "match": true,
     "observable": true,
-    "why": "Nrf-Uri-Callback may carry the NRF NFManagement API URI in addition to the discovery one."
+    "why": "Nrf-Uri-Callback may also carry the NRF NFManagement URI, if available."
    },
    "FiveG.Sbi.consumerSendsNoLoad": {
     "digest": "3c646745700e4d88882f",
     "match": true,
     "observable": true,
-    "why": "Load Control Information is sent by the NF service producer only, so a consumer puts no 3gpp-Sbi-Lci in its service requests or notification responses."
+    "why": "LCI is sent by an NF service producer, so an NF acting as consumer must not send it in its service requests or notification responses."
    },
    "FiveG.Sbi.discoveryHeadersMayBeInAnyMessage": {
     "digest": "892cab878adccb75e576",
@@ -372,71 +376,71 @@
     "digest": "657ea70509d67b902f1f",
     "match": true,
     "observable": true,
-    "why": "Each listed mandatory custom header is allowed in the messages the table describes for it."
+    "why": "The listed mandatory custom headers may be used in the messages where the table places them."
    },
    "FiveG.Sbi.mandatoryHeadersAreProcessed": {
     "digest": "d8a26cbbbe661add82ce",
     "match": true,
     "observable": true,
-    "why": "NF services shall support the mandatory custom headers, as well as the standard ones."
+    "why": "NF services shall support the custom headers of Table 5.2.3.2.1-1."
    },
    "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
     "digest": "e8bc77ac7b386685ef29",
     "match": true,
     "observable": true,
-    "why": "The mandatory custom headers shall carry the values they are described as carrying, as the source network, the producer identities or the target apiRoot."
+    "why": "The mandatory custom headers shall carry the values the table describes, such as the source PLMN for Originating-Network-Id."
    },
    "FiveG.Sbi.networkIdIsNotInsertedTwice": {
     "digest": "7becb103ea12b420aaff",
     "match": true,
     "observable": true,
-    "why": "SCPs and SEPPs insert Originating-Network-Id only if it is not already present, so a relayed request keeps the received value."
+    "why": "The SCP and the SEPP insert Originating-Network-Id only if the header is not already present."
    },
    "FiveG.Sbi.producerGivesTheNrfOfTheConsumer": {
-    "digest": "e76d80051eaccb6cc06f",
-    "match": false,
+    "digest": "ab467b4b12407240e3b6",
+    "match": true,
     "observable": true,
-    "why": "The text asks this of a producer delegating consumer reselection to the SCP in any indirect communication, but the item only applies with delegated discovery."
+    "why": "When delegating consumer reselection to the SCP, the producer should put the NRF URIs received in Nrf-Uri-Callback into Nrf-Uri of the notifications."
    },
    "FiveG.Sbi.recommendedCustomHeadersAreThere": {
     "digest": "dbf6c52c43c81f0b2167",
     "match": true,
     "observable": true,
-    "why": "The Callback header in direct event notifications, NF-Peer-Info in every message and when relaying, and Originating-Network-Id inserted by an SCP towards the SEPP are all should."
+    "why": "Callback in direct event notifications, NF-Peer-Info from client, server and intermediaries, and Originating-Network-Id from an SCP towards the SEPP are should."
    },
    "FiveG.Sbi.relaysChangeOnlyTheirPeers": {
     "digest": "6238863343ee213c2698",
     "match": true,
     "observable": true,
-    "why": "Intermediaries should forward NF-Peer-Info, changing only destination NF parameters after (re)selection and the SCP or SEPP parameters."
+    "why": "Intermediaries should forward NF-Peer-Info, changing only the destination on (re)selection and the SCP/SEPP parameters."
    },
    "FiveG.Sbi.relaysMayUpdatePeers": {
     "digest": "2e3e09bc5a4050c555e6",
     "match": true,
     "observable": true,
-    "why": "Intermediaries may update the destination after (re)selection and the SCP or SEPP parameters of NF-Peer-Info."
+    "why": "Intermediaries may update the destination when the receiver is (re)selected and the SCP/SEPP parameters."
    },
    "FiveG.Sbi.requiredCustomHeadersAreThere": {
     "digest": "aaafb514ed076da1732e",
     "match": true,
     "observable": true,
-    "why": "Message priority when needed, Callback in POST callbacks via SEPP or indirect and when relayed, and Originating-Network-Id from originating NFs and from SEPPs are all shall."
+    "why": "Message-Priority when a priority is conveyed, Callback via the SEPP or in indirect communication and when forwarding, and Originating-Network-Id by the originating NF and the SEPP are shall."
    },
    "FiveG.Sbi.seppRejectsAnotherNetwork": {
     "digest": "cf2c870886abc400f73a",
     "match": true,
     "observable": true,
-    "why": "NOTE 2 obliges the SEPP to reject a header whose network is none that the sending SEPP represents, with ORIGINATING_NETWORK_ID_MISMATCH, a 403 per Table 5.2.7.4-1."
+    "why": "NOTE 2: a network ID not represented by the sending SEPP shall be rejected by the sending or receiving SEPP with ORIGINATING_NETWORK_ID_MISMATCH, which is 403."
    },
    "FiveG.Sbi.seppVerifiesTheNetwork": {
     "digest": "453e81a913f3a2db2726",
     "match": true,
     "observable": true,
-    "why": "NOTE 2 obliges the sending and receiving SEPP to verify the value of Originating-Network-Id."
+    "why": "NOTE 2: the sending and receiving SEPP shall verify the Originating-Network-Id value."
    }
   },
   "missing": [
-   "A producer that delegates consumer reselection to the SCP in indirect communication without delegated discovery should also include 3gpp-Sbi-Nrf-Uri with the URI received in 3gpp-Sbi-Nrf-Uri-Callback in its notifications."
+   "No item objects to 3gpp-Sbi-Target-apiRoot in a response other than one from an SCP that selected or reselected a new HTTP server and includes no Location header."
   ],
   "out": null,
   "failed": 0
@@ -1350,83 +1354,84 @@
     "digest": "faa7f700c9b309f65a21",
     "match": true,
     "observable": true,
-    "why": "Each optional header described for some messages only (Max-Rsp-Time, Response-Info, Request-Info, Selection-Info, Retry-Info, Other-Access-Scopes, Interplmn-Purpose, Notify-Restricted) stays in them."
+    "why": "Each optional header of the list is tied by the table to the messages and senders given."
    },
    "FiveG.Sbi.consumerHeadersStayInPlace": {
     "digest": "bebfe4ef6ae21dd7f403",
     "match": true,
     "observable": true,
-    "why": "Consumer-Info is for service requests that create a subscription or give a callback URI, and Notif-Accepted-Encoding is conveyed in requests."
+    "why": "Consumer-Info is for service requests creating a subscription or giving a callback URI, and Notif-Accepted-Encoding is conveyed by a request."
    },
    "FiveG.Sbi.idempotencyKeyIsForNonIdempotent": {
     "digest": "2f353c63b28c13a3fb2a",
     "match": true,
     "observable": true,
-    "why": "The idempotency key is for non-idempotent requests and is set by the client, relays only forwarding it."
+    "why": "The idempotency key is for non-idempotent requests, included by the NF as client and forwarded by the SCP unmodified."
    },
    "FiveG.Sbi.noRetriesMeansOnce": {
-    "digest": "5a97f46a9c08b3a7a864",
-    "match": false,
+    "digest": "ecb200ed504ce74ad03e",
+    "match": true,
     "observable": true,
-    "why": "The prohibition binds the SCP that forwards the request once (5.2.3.3.13), while the item also forbids the consumer itself to send the request again, which 6.10.3.4 expects it may do."
+    "why": "A request with Retry-Info shall be sent only once and not retried by the SCP."
    },
    "FiveG.Sbi.noRetryAtAlternatives": {
     "digest": "7b9e681f4213e5612ea9",
     "match": true,
     "observable": true,
-    "why": "With no-retry=true the failed request shall not be retried at alternative NF instances (see 5.2.3.3.8)."
+    "why": "no-retry=true means the failed request shall not be retried at alternative server instances (see 5.2.3.3.8)."
    },
    "FiveG.Sbi.optionalCustomHeadersMayBeUsed": {
     "digest": "99710ae67494abd882dd",
     "match": true,
     "observable": true,
-    "why": "Each optional custom header is allowed in the messages the table describes for it."
+    "why": "The listed optional custom headers may be used in the messages where the table places them."
    },
    "FiveG.Sbi.optionalHeadersTellTheTruth": {
     "digest": "9b5190070329a7de6af4",
     "match": true,
     "observable": true,
-    "why": "The optional custom headers shall carry the values they are described as carrying."
+    "why": "The optional custom headers shall carry the values the table describes."
    },
    "FiveG.Sbi.otherHeadersMayBeProcessed": {
     "digest": "2377ca7116e7b85e9271",
     "match": true,
     "observable": true,
-    "why": "NF services may support the optional custom headers."
+    "why": "NF services may support the optional custom headers and other non-mandatory headers."
    },
    "FiveG.Sbi.otherScopesAreOthers": {
     "digest": "4e8037842f7a5647bfcf",
     "match": true,
     "observable": true,
-    "why": "Other-Access-Scopes carries scopes in addition to those of Access-Scope, so none of them repeats a scope of Access-Scope."
+    "why": "Other-Access-Scopes carries scopes in addition to those of Access-Scope, not required by the request itself."
    },
    "FiveG.Sbi.purposeIsTheIntendedOne": {
     "digest": "2ef821b88d4bfc1b50f3",
     "match": true,
     "observable": true,
-    "why": "A client that includes Interplmn-Purpose shall set the intended purpose of the request."
+    "why": "If the client includes Interplmn-Purpose it shall set the intended purpose."
    },
    "FiveG.Sbi.restrictedNotificationHasNoBinding": {
     "digest": "a61898eee4b7385eb755",
     "match": true,
     "observable": true,
-    "why": "With the restriction, updated binding indications shall not be sent in the notifications."
+    "why": "When the subscription was created with Notify-Restricted, the updated binding shall not be sent via notifications."
    },
    "FiveG.Sbi.restrictionIsForSubscriptions": {
     "digest": "9115a40a2766f0c0314b",
     "match": true,
     "observable": true,
-    "why": "Binding-Indication-Notify-Restricted is inserted in a subscription creation request, not in other requests."
+    "why": "Binding-Indication-Notify-Restricted is for a subscription creation request."
    },
    "FiveG.Sbi.seppEvaluatesAReceivedPurpose": {
     "digest": "4cacc2dd7ffda6b861b6",
     "match": true,
     "observable": true,
-    "why": "A SEPP shall evaluate a received Interplmn-Purpose against its local policy."
+    "why": "The SEPP shall evaluate a received Interplmn-Purpose against local policy."
    }
   },
   "missing": [
-   "An SCP receiving a request with 3gpp-Sbi-Retry-Info must send it only once and must not retry it to the same or another endpoint."
+   "No item checks that 3gpp-Sbi-Sender-Timestamp gives the date and time at which the request or response was originated.",
+   "No item objects to a callback URI prefix in 3gpp-Sbi-Request-Info outside notification requests, or when binding procedures are supported."
   ],
   "out": null,
   "failed": 0
@@ -1846,25 +1851,25 @@
  "5.2.3.3.13": {
   "text": "77ec486b92cd1e83",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Sbi.boundedHeadersStayInPlace": {
     "digest": "faa7f700c9b309f65a21",
     "match": true,
     "observable": true,
-    "why": "3gpp-Sbi-Retry-Info appears only in requests for indirect communication."
+    "why": "Retry-Info is for requests in indirect communication, as the list ties it."
    },
    "FiveG.Sbi.customHeadersFollowTheirGrammar": {
     "digest": "b87252973342878313c9",
     "match": true,
     "observable": true,
-    "why": "3gpp-Sbi-Retry-Info follows its ABNF."
+    "why": "The header value shall follow its ABNF, here no-retries."
    },
    "FiveG.Sbi.noRetriesMeansOnce": {
-    "digest": "5a97f46a9c08b3a7a864",
+    "digest": "ecb200ed504ce74ad03e",
     "match": true,
     "observable": true,
-    "why": "With no-retries the request shall only be sent once and shall not be retried anywhere."
+    "why": "no-retries: the SCP shall send the request once and not retry it to the same, an alternative or another instance."
    }
   },
   "missing": [],
@@ -2260,88 +2265,90 @@
     "digest": "7093cb68a153097b5ce5",
     "match": true,
     "observable": true,
-    "why": "Each cause of the tables goes with its HTTP status code."
+    "why": "Each cause goes with the status code of its row in the table."
    },
    "FiveG.Sbi.congestionMayHaveRetryAfter": {
     "digest": "7b670062e76c4d95c69b",
     "match": true,
     "observable": true,
-    "why": "NOTE 4 allows a Retry-After header with NF_CONGESTION when the overload is temporary."
+    "why": "NOTE 4: on NF_CONGESTION the SCP/SEPP may include Retry-After."
    },
    "FiveG.Sbi.congestionRiskNeedsExcessiveTraffic": {
     "digest": "d00011a9cc57fcaad414",
     "match": true,
     "observable": true,
-    "why": "429 NF_CONGESTION_RISK is sent when the SCP or SEPP detects excessive traffic, which excludes sending it otherwise."
+    "why": "429 NF_CONGESTION_RISK is sent when excessive traffic is detected, which the either-or demand captures."
    },
    "FiveG.Sbi.excessiveTrafficIsRejected": {
-    "digest": "8834e66e064bc890ee55",
-    "match": false,
+    "digest": "cb2cda2d04a258a1e0d6",
+    "match": true,
     "observable": true,
-    "why": "The clause says when 429 NF_CONGESTION_RISK is used and allows redirecting instead, but does not oblige the SCP or SEPP to reject every request once excessive traffic is detected."
+    "why": "When rejecting a consumer for excessive traffic the SCP/SEPP sends 429 NF_CONGESTION_RISK."
    },
    "FiveG.Sbi.failoverMayReselect": {
     "digest": "5fbb8431c0e67492d008",
     "match": true,
     "observable": true,
-    "why": "With NF_FAILOVER or NF_SERVICE_FAILOVER the requester may trigger an immediate reselection."
+    "why": "On NF_FAILOVER or NF_SERVICE_FAILOVER the requester may trigger reselection of an alternative NF."
    },
    "FiveG.Sbi.failureIsTold": {
     "digest": "a3d3d77897b0553534e4",
     "match": true,
     "observable": true,
-    "why": "A failure that an SCP or SEPP generates a code for shall be answered with the cause and code of the table."
+    "why": "A failure with a table cause must be answered with its rejection."
    },
    "FiveG.Sbi.invalidParametersAreListed": {
     "digest": "45aac44559f99fe204e9",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 obliges invalidParams, naming the unsupported, missing or incorrect elements, for the causes that refer to it."
+    "why": "NOTE 1 of Table 5.2.7.4-1: invalidParams shall be included for the marked causes, listing the wrong IEs or headers."
    },
    "FiveG.Sbi.loopIsRejected": {
     "digest": "0b1badc48de74a9c2a2e",
     "match": true,
     "observable": true,
-    "why": "A detected loop should be rejected with 400 MSG_LOOP_DETECTED."
+    "why": "On a loop the SCP/SEPP should reject with 400 MSG_LOOP_DETECTED."
    },
    "FiveG.Sbi.relayForwardsStatusCodes": {
     "digest": "5bf8ad77f37b6fae4c24",
     "match": true,
     "observable": true,
-    "why": "The SCP or SEPP shall be able to forward the codes of Tables 5.2.7.1-1 and 5.2.7.2-1."
+    "why": "The SCP/SEPP shall be able to forward the status codes of Tables 5.2.7.1-1 and 5.2.7.2-1."
    },
    "FiveG.Sbi.relayGeneratesStatusCodes": {
     "digest": "4d091f3777aa006da202",
     "match": true,
     "observable": true,
-    "why": "The SCP or SEPP shall be able to generate the codes of Tables 5.2.7.4-1 and 5.2.7.4-2."
+    "why": "The SCP or SEPP shall be able to generate the status codes of Tables 5.2.7.4-1 and 5.2.7.4-2."
    },
    "FiveG.Sbi.relayMayRedirect": {
     "digest": "7800c7d53593e93034ec",
     "match": true,
     "observable": true,
-    "why": "An SCP or SEPP redirecting to another SCP or SEPP may send 307 or 308 with SCP_REDIRECTION or SEPP_REDIRECTION."
+    "why": "Redirecting to another SCP or SEPP may be done with 307/308 and cause SCP_REDIRECTION or SEPP_REDIRECTION."
    },
    "FiveG.Sbi.relayRejectsTooLarge": {
     "digest": "dc347f90b2a4e6708d0f",
     "match": true,
     "observable": true,
-    "why": "Content larger than the SCP or SEPP can process shall be rejected with 413 Content Too Large."
+    "why": "Content larger than the SCP or SEPP can process shall be rejected with 413."
    },
    "FiveG.Sbi.seppRejectsAnotherNetwork": {
     "digest": "cf2c870886abc400f73a",
     "match": true,
     "observable": true,
-    "why": "ORIGINATING_NETWORK_ID_MISMATCH with 403 is how the SEPP rejects a network it does not represent."
+    "why": "The SEPP rejects with 403 ORIGINATING_NETWORK_ID_MISMATCH as Table 5.2.7.4-1 pairs them."
    },
    "FiveG.Sbi.statusIsOfTheTables": {
     "digest": "0ef451793a8967a7d785",
     "match": true,
     "observable": true,
-    "why": "An SCP or SEPP should map status codes to the nearest code of the two tables, or else use 400 for client errors and 500 for server errors."
+    "why": "The SCP/SEPP should use the codes of the tables, else 400 for client-side errors and 500 for server-side errors."
    }
   },
-  "missing": [],
+  "missing": [
+   "No item objects to the cause SCP_REDIRECTION or SEPP_REDIRECTION in a 307/308 that does not redirect to another SCP or SEPP."
+  ],
   "out": null,
   "failed": 0
  },
@@ -6269,91 +6276,93 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Sbi.consumerDiscoversAndSelects": {
-    "digest": "087c1ed8c9ac40440743",
-    "match": false,
+    "digest": "d2c9033780ef04022ceb",
+    "match": true,
     "observable": true,
-    "why": "The sentence describes who discovers in Indirect Communication without Delegated Discovery, while the item makes it a shall that also applies outside indirect communication."
+    "why": "Without delegated discovery the consumer performs discovery and selection of the set or instance."
    },
    "FiveG.Sbi.consumerGivesTheFactors": {
     "digest": "830fa83000afedf4f86d",
     "match": true,
     "observable": true,
-    "why": "The consumer shall give the selected NF (Service) Set in the Discovery headers, among the factors it must give."
+    "why": "A consumer that selected a set shall give its identity in the discovery headers, with the other required cases."
    },
    "FiveG.Sbi.indicatedNrfIsUsed": {
     "digest": "f7ce510fe51ac852ae3d",
     "match": true,
     "observable": true,
-    "why": "The SCP invoking discovery should use the NRF indicated in 3gpp-Sbi-Nrf-Uri."
+    "why": "The SCP should use the NRF indicated in 3gpp-Sbi-Nrf-Uri when it invokes discovery."
    },
    "FiveG.Sbi.missingTargetIsSelected": {
     "digest": "9fe5234fd268af68ef8c",
     "match": true,
     "observable": true,
-    "why": "Without a selected apiRoot, or when reselecting, the SCP shall select an instance from the set and other factors."
+    "why": "Without an apiRoot of a selected instance, or when reselecting, the SCP shall select an instance."
    },
    "FiveG.Sbi.moreMayBeGiven": {
     "digest": "9b18039c15fa6d82be58",
     "match": true,
     "observable": true,
-    "why": "The consumer may indicate the NRF to use with 3gpp-Sbi-Nrf-Uri."
+    "why": "The consumer may indicate the NRF to use with 3gpp-Sbi-Nrf-Uri, with the other optional cases."
    },
    "FiveG.Sbi.producerIsNamed": {
     "digest": "04b4fa3d9a6abb2838d5",
     "match": true,
     "observable": true,
-    "why": "The SCP that reselected the target instance shall include Producer-Id with the NF Instance ID in the 2xx response or the error with context transferred."
+    "why": "The SCP that (re)selected the producer shall include Producer-Id with the NF Instance ID in the 2xx, or the context-transferred error, it forwards, as 6.10.3.4 referred to says."
    },
    "FiveG.Sbi.requestedServiceIsFirst": {
     "digest": "5584559fd85f1061f78d",
     "match": true,
     "observable": true,
-    "why": "With several service names, the one of the service request shall be listed first."
+    "why": "With several service names the one of the request shall be listed first."
    },
    "FiveG.Sbi.requiredFeaturesAreSupported": {
     "digest": "6b4a92291d2ec93ee141",
     "match": true,
     "observable": true,
-    "why": "SCPs shall support Indirect Communication without Delegated Discovery and reselection without a binding indication."
+    "why": "SCPs shall support indirect communication without delegated discovery and reselection without binding."
    },
    "FiveG.Sbi.scpCombinesTheCriteria": {
     "digest": "9480095ed7a9b69d3817",
     "match": true,
     "observable": true,
-    "why": "The SCP supporting Selection-Info shall use it together with Routing-Binding or the Discovery headers."
+    "why": "The SCP shall select with the discovery headers and, when it supports Selection-Info, use it together with Routing-Binding or discovery headers."
    },
    "FiveG.Sbi.scpSupportsTheFactors": {
     "digest": "582ad3eb191350418a38",
     "match": true,
     "observable": true,
-    "why": "SCPs shall support the listed target set and discovery headers, including target-nf-instance-id."
+    "why": "The SCP shall support the listed discovery headers, including target-nf-instance-id."
    },
    "FiveG.Sbi.selectedServiceInstanceIsNamed": {
     "digest": "e43ad430c1dc0c6bf120",
     "match": true,
     "observable": true,
-    "why": "Without delegated discovery, the Producer-Id shall contain the NF Instance ID and NF Service Instance ID of the producer selected by the SCP."
+    "why": "Without delegated discovery the SCP that reselected shall include Producer-Id with the NF Instance ID and the NF Service Instance ID."
    },
    "FiveG.Sbi.targetIsGivenToTheScp": {
     "digest": "05165c16d1c727b7d3ea",
     "match": true,
     "observable": true,
-    "why": "The consumer shall send Target-apiRoot set to the apiRoot of the instance it selected when the SCP is known."
+    "why": "The consumer shall send Target-apiRoot set to the apiRoot of the selected instance when it knows the SCP."
    },
    "FiveG.Sbi.uriIsThatOfTheHop": {
     "digest": "97443bcf3ad96d0520e2",
     "match": true,
     "observable": true,
-    "why": "The request is routed with the URI of the next hop and then of the selected instance, keeping the path after the apiRoot."
+    "why": "The request goes to the SCP at its apiRoot and the SCP routes it to the selected instance at the target apiRoot."
    },
    "FiveG.Sbi.usualFactorsAreGiven": {
     "digest": "0ccc0b80bb3d18ae3e22",
     "match": true,
     "observable": true,
-    "why": "With only a set selected, the target NF type, service name and S-NSSAI should be included."
+    "why": "A consumer that only selected a set should give target NF type, service name and S-NSSAI, with the other recommended cases."
    }
   },
-  "missing": [],
+  "missing": [
+   "No item objects to 3gpp-Sbi-Target-apiRoot in a request to the SCP when the consumer selected no specific NF service instance or does not know the SCP."
+  ],
   "out": null,
   "failed": 0
  },
@@ -6470,40 +6479,43 @@
  "6.10.7": {
   "text": "e56387157bad4f31",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Sbi.callbackHeaderHasTheVersion": {
     "digest": "036c94dfd717db3d1906",
     "match": true,
     "observable": true,
-    "why": "The 3gpp-Sbi-Callback header shall include the API major version if higher than 1."
+    "why": "The header shall carry the API major version if higher than 1."
    },
    "FiveG.Sbi.callbackHeaderMarksCallbacks": {
     "digest": "31f002ed12d5e40f2e6c",
     "match": true,
     "observable": true,
-    "why": "The SCP shall derive from the 3gpp-Sbi-Callback header that the request is a notification or callback."
+    "why": "The SCP shall derive from the presence of 3gpp-Sbi-Callback that the request is a notification or callback."
    },
    "FiveG.Sbi.callbackPrefixIsPassedOn": {
     "digest": "91545c8edefe651ff54c",
     "match": true,
     "observable": true,
-    "why": "Without binding support, the producer should give the callback URI prefix in 3gpp-Sbi-Request-Info."
+    "why": "With a prefixed callback URI and no binding support the producer should give the prefix in Request-Info."
    },
    "FiveG.Sbi.producerGivesTheNrfOfTheConsumer": {
-    "digest": "e76d80051eaccb6cc06f",
+    "digest": "ab467b4b12407240e3b6",
     "match": true,
     "observable": true,
-    "why": "A producer delegating consumer reselection should give the NRF URIs received in 3gpp-Sbi-Nrf-Uri-Callback in 3gpp-Sbi-Nrf-Uri."
+    "why": "The producer delegating consumer reselection should give the received NRF URIs in 3gpp-Sbi-Nrf-Uri."
    },
    "FiveG.Sbi.requiredCustomHeadersAreThere": {
     "digest": "aaafb514ed076da1732e",
     "match": true,
     "observable": true,
-    "why": "Notification and callback requests sent indirectly shall include the 3gpp-Sbi-Callback header."
+    "why": "Callback requests sent with indirect communication shall include 3gpp-Sbi-Callback."
    }
   },
-  "missing": [],
+  "missing": [
+   "No item checks that 3gpp-Sbi-Callback names the notification or callback service operation.",
+   "No item objects to an API version in 3gpp-Sbi-Callback when the API major version is 1."
+  ],
   "out": null,
   "failed": 0
  },
@@ -7030,13 +7042,13 @@
     "digest": "a44fe595524aa24f8e21",
     "match": true,
     "observable": true,
-    "why": "A token without all required scopes shall lead to 403 Forbidden with ACCESS_TOKEN_DENIED."
+    "why": "When the NRF grants a token without all required scopes the SCP shall reject with 403 ACCESS_TOKEN_DENIED."
    },
    "FiveG.Sbi.rejectingRelayIsNamed": {
     "digest": "1010c987dea75e14aeb5",
     "match": true,
     "observable": true,
-    "why": "The SCP shall include the Server header set to its identity, which 6.10.8.2 writes SCP-<FQDN>."
+    "why": "The SCP shall include Server set to its own identity, SCP-<FQDN>."
    },
    "FiveG.Sbi.returnedTokenIsKept": {
     "digest": "af23b3f5242b2cdc01b0",
@@ -7048,13 +7060,19 @@
     "digest": "570f403b00dba7c3347d",
     "match": true,
     "observable": true,
-    "why": "The consumer should use the access token received in a service response in later requests."
+    "why": "The consumer should use the access token received in a service response in subsequent service requests."
    },
    "FiveG.Sbi.tokenMayBeReturned": {
     "digest": "ea6da47271e316e57fc4",
     "match": true,
     "observable": true,
-    "why": "The SCP may include the access token it obtained in 3gpp-Sbi-Access-Token."
+    "why": "The SCP may include the token obtained from the NRF in 3gpp-Sbi-Access-Token."
+   },
+   "FiveG.Sbi.tokenRequestIsShownAsItWas": {
+    "digest": "fcd1becdb1501ae27f93",
+    "match": true,
+    "observable": true,
+    "why": "accessTokenRequest shall be the payload sent to the NRF and nrfId the FQDN of that NRF."
    },
    "FiveG.Sbi.tokenRequestMayBeShown": {
     "digest": "c945cbadbfd1c26001ab",
@@ -7063,9 +7081,7 @@
     "why": "The ProblemDetails may contain accessTokenRequest and nrfId."
    }
   },
-  "missing": [
-   "When present, accessTokenRequest must be the Access Token Request payload sent to the NRF and nrfId the FQDN of the NRF that rejected it; item 126 only checks their presence."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },

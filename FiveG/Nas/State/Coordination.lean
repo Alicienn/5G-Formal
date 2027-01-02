@@ -80,7 +80,6 @@ def acceptDeniesVoice := fact "told in the REGISTRATION ACCEPT that IMS voice ov
 def acceptGrantsVoice := fact "told in the REGISTRATION ACCEPT that IMS voice over PS sessions is supported"
 def imsSilent := fact "without an indication of the upper layers within its own period that it is available for voice calls in the IMS"
 def imsUnavailable := fact "told by the upper layers that it is not available for voice calls in the IMS"
-def imsReady := fact "told in time by the upper layers that it is available for voice calls in the IMS"
 def imsOverNr := fact "supporting IMS voice over NR connected to 5GCN"
 def imsOverEutra := fact "supporting IMS voice over E-UTRA connected to 5GCN"
 def imsInEps := fact "supporting IMS voice in EPS"
@@ -99,7 +98,6 @@ def epcCellNotFound := fact "without any E-UTRA cell connected to EPC found"
 def epcCellThere := fact "having found an E-UTRA cell connected to EPC"
 def noRetryInS1 := fact "told, with a back-off timer value, that it is not allowed to attempt the procedure again in S1 mode"
 def deemsVoiceMissing := genDeed "considers IMS voice as not available over the access"
-def deemsVoiceAvailable := genDeed "considers IMS voice as available over the access"
 def deemsSupport3gpp := genDeed "considers that it supports IMS voice over 3GPP access"
 def deemsSupportNon := genDeed "considers that it supports IMS voice over non-3GPP access"
 def disableN1Non := genDeed "disables its N1 mode capability for non-3GPP access, as 4.9.3 says"
@@ -524,22 +522,6 @@ abbrev voiceNotAvailable : Rule (Step assessesVoice) where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def voiceNotAvailable.watch : Watch voiceNotAvailable where read := fun es => onlyAbout (voiceNotAvailableCases.flatMap (·.2.2)) (ueSteps assessesVoice .whole es)
-
-def voiceAvailableCases : List StepCase :=
-  [([acceptGrantsVoice, imsReady], [noImsSupport, acceptDeniesVoice, imsSilent, imsUnavailable], [deemsVoiceAvailable])]
-
-/-- IMS voice is available over an access type when none of these conditions holds; the text leaves room for other conditions of the implementation. -/
-abbrev voiceAvailable : Rule (Step assessesVoice) where
-  sources := [⟨"24.501", "4.3.2"⟩]
-  strength := .should
-  actors := ["UE"]
-  applies x := x.inCase voiceAvailableCases
-  demands x := x.done = true
-  respected := { facts := [(acceptGrantsVoice, true), (imsReady, true), (noImsSupport, false), (acceptDeniesVoice, false), (imsSilent, false), (imsUnavailable, false)], deed := deemsVoiceAvailable, done := true }
-  broken := { facts := [(acceptGrantsVoice, true), (imsReady, true), (noImsSupport, false), (acceptDeniesVoice, false), (imsSilent, false), (imsUnavailable, false)], deed := deemsVoiceAvailable, done := false }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def voiceAvailable.watch : Watch voiceAvailable where read := fun es => onlyAbout (voiceAvailableCases.flatMap (·.2.2)) (ueSteps assessesVoice .whole es)
 
 def oneUsageSettingCases : List StepCase :=
   [([], [], [sharesSetting])]

@@ -99,7 +99,7 @@ def feedsLowerSlicesCases : List StepCase :=
    ([attemptIdleOrInactive, attemptWithoutSlice], [], [givesAttemptNoSlice]),
    ([attemptIdleOrInactive], [attemptByRegistration, attemptByService, attemptForSession, attemptWithoutSlice], [givesAttemptAllowed])]
 
-/-- The UE NAS layer gives the lower layers its latest NSAG information, the slices for network slice-based cell reselection, and for an access attempt in 5GMM-IDLE or with RRC inactive indication the S-NSSAIs for network slice-based random access: the requested NSSAI for a registration, the slices of the sessions in the status IEs for a service request, the slice of the session for its data or 5GSM message, none for de-registration, establishment without S-NSSAI, NAS transport of other containers or emergency services, and the allowed and partially allowed NSSAI otherwise. -/
+/-- The UE NAS layer gives the lower layers its latest NSAG information, the slices for network slice-based cell reselection, and for an access attempt in 5GMM-IDLE or with RRC inactive indication the S-NSSAIs for network slice-based random access: the requested NSSAI for a registration, the slices of the sessions in the status IEs for a service request, the slice of the session for its data or 5GSM message, none for de-registration, establishment without S-NSSAI, a service request for the NAS transport of SMS, LPP, UPP-CMI, SLPP, SOR, UE policy, UE parameters update or location services contents, or emergency services, and the allowed and partially allowed NSSAI otherwise. -/
 abbrev feedsLowerSlices : Rule (Step ueFeedsLowerSlices) where
   sources := [⟨"24.501", "4.6.2.6"⟩]
   strength := .must

@@ -404,17 +404,17 @@ def smfUsesTheElements.watch : Watch smfUsesTheElements where read := policyDeed
 
 /-- Where the transport mode is used. -/
 def transportWishes : List CommonDuty := [
-  ⟨"has the MPQUIC functionality apply the transport mode to the matching traffic", [["the PCC rule has a transport mode"]]⟩]
+  ⟨"applies with its MPQUIC functionality the transport mode to the matching traffic", [["the PCC rule has a transport mode"]]⟩]
 
-/-- The transport mode of a PCC rule should be applied to the matching traffic by the functionality MPQUIC-UDP, MPQUIC-IP or MPQUIC-E. -/
+/-- The transport mode of a PCC rule should be applied to the matching traffic by the functionality MPQUIC-UDP, MPQUIC-IP or MPQUIC-E, which the UE and the UPF have. -/
 abbrev transportModeIsApplied : Rule (PolicyDeed "transport mode is applied") where
   sources := [⟨"29.512", "4.1.4.2.1"⟩]
   strength := .should
-  actors := ["SMF"]
-  applies x := x.isNf ["SMF"] && x.isDue transportWishes
+  actors := ["UE", "UPF"]
+  applies x := x.isNf ["UE", "UPF"] && x.isDue transportWishes
   demands x := x.done
-  respected := { nfType := "SMF", deed := "has the MPQUIC functionality apply the transport mode to the matching traffic", told := [("the PCC rule has a transport mode", true)], done := true }
-  broken := { nfType := "SMF", deed := "has the MPQUIC functionality apply the transport mode to the matching traffic", told := [("the PCC rule has a transport mode", true)], done := false }
+  respected := { nfType := "UPF", deed := "applies with its MPQUIC functionality the transport mode to the matching traffic", told := [("the PCC rule has a transport mode", true)], done := true }
+  broken := { nfType := "UPF", deed := "applies with its MPQUIC functionality the transport mode to the matching traffic", told := [("the PCC rule has a transport mode", true)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def transportModeIsApplied.watch : Watch transportModeIsApplied where read := policyDeeds "transport mode is applied"

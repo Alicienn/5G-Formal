@@ -35,12 +35,12 @@ abbrev mmFourthLengthsAreInRange : Rule (MmWritten mmFourthTable) where
   broken_ok := by decide +kernel
 def mmFourthLengthsAreInRange.watch : Watch mmFourthLengthsAreInRange where read := mmWrittenOf mmFourthTable
 
-/-- Every spare bit and every spare octet of an element of 24.501 9.11.3.54 to 9.11.3.86 that follows its figure is 0, in the element and in each entry inside it. -/
+/-- Every spare bit and every spare octet of an element of 24.501 9.11.3.55 to 9.11.3.86 that follows its figure is 0, in the element and in each entry inside it. -/
 abbrev mmFourthSpareBitsAreZero : Rule (MmWritten mmFourthTable) where
-  sources := [⟨"24.501", "9.11.3.54"⟩, ⟨"24.501", "9.11.3.55"⟩, ⟨"24.501", "9.11.3.56"⟩, ⟨"24.501", "9.11.3.57"⟩, ⟨"24.501", "9.11.3.69"⟩, ⟨"24.501", "9.11.3.72"⟩, ⟨"24.501", "9.11.3.73"⟩, ⟨"24.501", "9.11.3.74"⟩, ⟨"24.501", "9.11.3.75"⟩, ⟨"24.501", "9.11.3.77"⟩, ⟨"24.501", "9.11.3.81"⟩, ⟨"24.501", "9.11.3.86"⟩]
+  sources := [⟨"24.501", "9.11.3.55"⟩, ⟨"24.501", "9.11.3.56"⟩, ⟨"24.501", "9.11.3.57"⟩, ⟨"24.501", "9.11.3.69"⟩, ⟨"24.501", "9.11.3.72"⟩, ⟨"24.501", "9.11.3.73"⟩, ⟨"24.501", "9.11.3.74"⟩, ⟨"24.501", "9.11.3.75"⟩, ⟨"24.501", "9.11.3.77"⟩, ⟨"24.501", "9.11.3.81"⟩, ⟨"24.501", "9.11.3.86"⟩]
   strength := .must
   actors := ["UE", "network"]
-  applies x := x.follows = true
+  applies x := x.seen.clause ≠ "9.11.3.54" ∧ x.follows = true
   demands x := ∀ g ∈ x.got, g.name = "spare" → g.value = 0
   respected := ⟨{ byUe := false, clause := "9.11.3.55", content := [1] }⟩
   broken := ⟨{ byUe := false, clause := "9.11.3.55", content := [3] }⟩

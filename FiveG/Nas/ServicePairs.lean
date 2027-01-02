@@ -172,7 +172,7 @@ theorem allowsNoOther_or_allowsOver3gpp : Apart allowsNoOther allowsOver3gpp := 
 theorem answerFreesUserPlane_or_answerKeepsSessions : Apart answerFreesUserPlane answerKeepsSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2⟩
 theorem answerFreesUserPlane_or_answerLeavesMulticast : Apart answerFreesUserPlane answerLeavesMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2.2.2⟩
 theorem answerFreesUserPlane_or_answerReleasesSessions : Apart answerFreesUserPlane answerReleasesSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem answerGivesStatus_or_assignsT3346 : Apart answerGivesStatus assignsT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
+theorem answerGivesStatus_or_assignsT3346 : Apart answerGivesStatus assignsT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
 theorem answerGivesStatus_or_assignsT3448 : Apart answerGivesStatus assignsT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem answerGivesStatus_or_conveysEap : Apart answerGivesStatus conveysEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem answerGivesStatus_or_decidesAccepted : Apart answerGivesStatus decidesAccepted := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2⟩
@@ -188,13 +188,13 @@ def answerGivesStatus_with_inactiveSessionStatus : Agree answerGivesStatus inact
 def answerGivesStatus_with_informsOfDropped : Agree answerGivesStatus informsOfDropped := ⟨{ facts := [(serviceCarries 0x50, true), (serviceRefused, false), (asksControlPlane, false), (hasEmergency, true), (taNotAllowed, true)], deed := includes 0x50, done := true }, by decide +kernel⟩
 theorem answerGivesStatus_or_localizedNoT3346 : Apart answerGivesStatus localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2⟩
 theorem answerGivesStatus_or_localizedOtherCause : Apart answerGivesStatus localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2⟩
-theorem answerGivesStatus_or_malformedCause : Apart answerGivesStatus malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2⟩
+theorem answerGivesStatus_or_malformedCause : Apart answerGivesStatus malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem answerGivesStatus_or_mayAssignT3346 : Apart answerGivesStatus mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem answerGivesStatus_or_mayGiveCagListToo : Apart answerGivesStatus mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
 theorem answerGivesStatus_or_mayGiveLowerBoundToo : Apart answerGivesStatus mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem answerGivesStatus_or_mayGiveT3448 : Apart answerGivesStatus mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem answerGivesStatus_or_mayGiveWaitRangeToo : Apart answerGivesStatus mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
-theorem answerGivesStatus_or_mayTellCause : Apart answerGivesStatus mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
+theorem answerGivesStatus_or_mayTellCause : Apart answerGivesStatus mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
 theorem answerGivesStatus_or_no76ToOthers : Apart answerGivesStatus no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
 theorem answerGivesStatus_or_noCauseWithoutResult : Apart answerGivesStatus noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem answerGivesStatus_or_noExtendedCagList : Apart answerGivesStatus noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
@@ -250,40 +250,40 @@ theorem answersThePaging_or_serviceElsewhere : Apart answersThePaging serviceEls
 theorem answersThePaging_or_storesPagingRestriction : Apart answersThePaging storesPagingRestriction := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem answersThePaging_or_treatsAsEmergency : Apart answersThePaging treatsAsEmergency := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
 theorem answersThePaging_or_triggersFallback : Apart answersThePaging triggersFallback := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
-theorem assignsT3346_or_assignsT3448 : Apart assignsT3346 assignsT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_conveysEap : Apart assignsT3346 conveysEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_decidesAccepted : Apart assignsT3346 decidesAccepted := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem assignsT3346_or_decidesRejected : Apart assignsT3346 decidesRejected := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem assignsT3346_or_disasterCause : Apart assignsT3346 disasterCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2.2⟩
-theorem assignsT3346_or_forbiddenTaisViaSatellite : Apart assignsT3346 forbiddenTaisViaSatellite := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
-theorem assignsT3346_or_givesForbiddenTais : Apart assignsT3346 givesForbiddenTais := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 (givesForbiddenTais.deeds k)⟩
-theorem assignsT3346_or_givesReactivation : Apart assignsT3346 givesReactivation := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_givesT3448InAccept : Apart assignsT3346 givesT3448InAccept := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2.2.2⟩
-theorem assignsT3346_or_givesUtilization : Apart assignsT3346 givesUtilization := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2.2.2⟩
-theorem assignsT3346_or_inactiveSessionShown : Apart assignsT3346 inactiveSessionShown := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem assignsT3346_or_inactiveSessionStatus : Apart assignsT3346 inactiveSessionStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem assignsT3346_or_informsOfDropped : Apart assignsT3346 informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
+theorem assignsT3346_or_assignsT3448 : Apart assignsT3346 assignsT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem assignsT3346_or_conveysEap : Apart assignsT3346 conveysEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem assignsT3346_or_decidesAccepted : Apart assignsT3346 decidesAccepted := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
+theorem assignsT3346_or_decidesRejected : Apart assignsT3346 decidesRejected := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
+theorem assignsT3346_or_disasterCause : Apart assignsT3346 disasterCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
+theorem assignsT3346_or_forbiddenTaisViaSatellite : Apart assignsT3346 forbiddenTaisViaSatellite := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2⟩
+theorem assignsT3346_or_givesForbiddenTais : Apart assignsT3346 givesForbiddenTais := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 (givesForbiddenTais.deeds k)⟩
+theorem assignsT3346_or_givesReactivation : Apart assignsT3346 givesReactivation := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem assignsT3346_or_givesT3448InAccept : Apart assignsT3346 givesT3448InAccept := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2.2⟩
+theorem assignsT3346_or_givesUtilization : Apart assignsT3346 givesUtilization := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2.2⟩
+theorem assignsT3346_or_inactiveSessionShown : Apart assignsT3346 inactiveSessionShown := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
+theorem assignsT3346_or_inactiveSessionStatus : Apart assignsT3346 inactiveSessionStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
+theorem assignsT3346_or_informsOfDropped : Apart assignsT3346 informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
 theorem assignsT3346_or_localizedNoT3346 : Apart assignsT3346 localizedNoT3346 := ⟨fun x h k => by simp_all⟩
-theorem assignsT3346_or_localizedOtherCause : Apart assignsT3346 localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem assignsT3346_or_malformedCause : Apart assignsT3346 malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-def assignsT3346_with_mayAssignT3346 : Agree assignsT3346 mayAssignT3346 := ⟨{ facts := [(serviceRefused, true), (rejectedBecause generalCongestion, true), (rejectedBecause serviceGap, true)], deed := includes 0x5f, done := true }, by decide +kernel⟩
-theorem assignsT3346_or_mayGiveCagListToo : Apart assignsT3346 mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
-theorem assignsT3346_or_mayGiveLowerBoundToo : Apart assignsT3346 mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_mayGiveT3448 : Apart assignsT3346 mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_mayGiveWaitRangeToo : Apart assignsT3346 mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_mayTellCause : Apart assignsT3346 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_no76ToOthers : Apart assignsT3346 no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
-theorem assignsT3346_or_noCauseWithoutResult : Apart assignsT3346 noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_noExtendedCagList : Apart assignsT3346 noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_noOtherEap : Apart assignsT3346 noOtherEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
-theorem assignsT3346_or_noOtherLowerBound : Apart assignsT3346 noOtherLowerBound := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem assignsT3346_or_localizedOtherCause : Apart assignsT3346 localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
+theorem assignsT3346_or_malformedCause : Apart assignsT3346 malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+def assignsT3346_with_mayAssignT3346 : Agree assignsT3346 mayAssignT3346 := ⟨{ facts := [(serviceRefused, true), (forOriginated, true), (rejectedBecause generalCongestion, true), (rejectedBecause serviceGap, true)], deed := includes 0x5f, done := true }, by decide +kernel⟩
+theorem assignsT3346_or_mayGiveCagListToo : Apart assignsT3346 mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
+theorem assignsT3346_or_mayGiveLowerBoundToo : Apart assignsT3346 mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem assignsT3346_or_mayGiveT3448 : Apart assignsT3346 mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem assignsT3346_or_mayGiveWaitRangeToo : Apart assignsT3346 mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem assignsT3346_or_mayTellCause : Apart assignsT3346 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
+theorem assignsT3346_or_no76ToOthers : Apart assignsT3346 no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
+theorem assignsT3346_or_noCauseWithoutResult : Apart assignsT3346 noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem assignsT3346_or_noExtendedCagList : Apart assignsT3346 noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem assignsT3346_or_noOtherEap : Apart assignsT3346 noOtherEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2⟩
+theorem assignsT3346_or_noOtherLowerBound : Apart assignsT3346 noOtherLowerBound := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
 theorem assignsT3346_or_noOtherT3346 : Apart assignsT3346 noOtherT3346 := ⟨fun x h k => by simp_all⟩
-theorem assignsT3346_or_noT3448AfterCongestion : Apart assignsT3346 noT3448AfterCongestion := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem assignsT3346_or_onlyGiveT3448 : Apart assignsT3346 onlyGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3346_or_rejectionCause : Apart assignsT3346 rejectionCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 (rejectionCause.deeds k)⟩
-theorem assignsT3346_or_releasesAfterService : Apart assignsT3346 releasesAfterService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem assignsT3346_or_shouldGiveCagList : Apart assignsT3346 shouldGiveCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 (shouldGiveCagList.deeds k)⟩
-theorem assignsT3346_or_waitsForConfiguration : Apart assignsT3346 waitsForConfiguration := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
+theorem assignsT3346_or_noT3448AfterCongestion : Apart assignsT3346 noT3448AfterCongestion := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
+theorem assignsT3346_or_onlyGiveT3448 : Apart assignsT3346 onlyGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem assignsT3346_or_rejectionCause : Apart assignsT3346 rejectionCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 (rejectionCause.deeds k)⟩
+theorem assignsT3346_or_releasesAfterService : Apart assignsT3346 releasesAfterService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
+theorem assignsT3346_or_shouldGiveCagList : Apart assignsT3346 shouldGiveCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 (shouldGiveCagList.deeds k)⟩
+theorem assignsT3346_or_waitsForConfiguration : Apart assignsT3346 waitsForConfiguration := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem assignsT3448_or_conveysEap : Apart assignsT3448 conveysEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem assignsT3448_or_decidesAccepted : Apart assignsT3448 decidesAccepted := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
 theorem assignsT3448_or_decidesRejected : Apart assignsT3448 decidesRejected := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
@@ -298,13 +298,13 @@ theorem assignsT3448_or_inactiveSessionStatus : Apart assignsT3448 inactiveSessi
 theorem assignsT3448_or_informsOfDropped : Apart assignsT3448 informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
 theorem assignsT3448_or_localizedNoT3346 : Apart assignsT3448 localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
 theorem assignsT3448_or_localizedOtherCause : Apart assignsT3448 localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem assignsT3448_or_malformedCause : Apart assignsT3448 malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
+theorem assignsT3448_or_malformedCause : Apart assignsT3448 malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem assignsT3448_or_mayAssignT3346 : Apart assignsT3448 mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem assignsT3448_or_mayGiveCagListToo : Apart assignsT3448 mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem assignsT3448_or_mayGiveLowerBoundToo : Apart assignsT3448 mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 def assignsT3448_with_mayGiveT3448 : Agree assignsT3448 mayGiveT3448 := ⟨{ facts := [(serviceRefused, true), (rejectedBecause controlPlaneCongestion, true), (dataCongestion, true), (supportsControlPlane, true)], deed := includes 0x6b, done := true }, by decide +kernel⟩
 theorem assignsT3448_or_mayGiveWaitRangeToo : Apart assignsT3448 mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem assignsT3448_or_mayTellCause : Apart assignsT3448 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem assignsT3448_or_mayTellCause : Apart assignsT3448 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem assignsT3448_or_no76ToOthers : Apart assignsT3448 no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem assignsT3448_or_noCauseWithoutResult : Apart assignsT3448 noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem assignsT3448_or_noExtendedCagList : Apart assignsT3448 noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
@@ -408,7 +408,7 @@ theorem controlPlaneMessage_or_heldByT3525 : Apart controlPlaneMessage heldByT35
 theorem controlPlaneMessage_or_heldInNonAllowedArea : Apart controlPlaneMessage heldInNonAllowedArea := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2⟩
 theorem controlPlaneMessage_or_heldNotice : Apart controlPlaneMessage heldNotice := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem controlPlaneMessage_or_heldStaysInCell : Apart controlPlaneMessage heldStaysInCell := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2⟩
-theorem controlPlaneMessage_or_invokesOnce : Apart controlPlaneMessage invokesOnce := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
+theorem controlPlaneMessage_or_invokesOnce : Apart controlPlaneMessage invokesOnce := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem controlPlaneMessage_or_invokesOnlyIfUpdated : Apart controlPlaneMessage invokesOnlyIfUpdated := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2⟩
 theorem controlPlaneMessage_or_invokesService : Apart controlPlaneMessage invokesService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2.2.2.2.2.2.2⟩
 theorem controlPlaneMessage_or_noServiceForDistantLadn : Apart controlPlaneMessage noServiceForDistantLadn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2⟩
@@ -426,13 +426,13 @@ theorem conveysEap_or_inactiveSessionStatus : Apart conveysEap inactiveSessionSt
 theorem conveysEap_or_informsOfDropped : Apart conveysEap informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
 theorem conveysEap_or_localizedNoT3346 : Apart conveysEap localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
 theorem conveysEap_or_localizedOtherCause : Apart conveysEap localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem conveysEap_or_malformedCause : Apart conveysEap malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
+theorem conveysEap_or_malformedCause : Apart conveysEap malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem conveysEap_or_mayAssignT3346 : Apart conveysEap mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem conveysEap_or_mayGiveCagListToo : Apart conveysEap mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem conveysEap_or_mayGiveLowerBoundToo : Apart conveysEap mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem conveysEap_or_mayGiveT3448 : Apart conveysEap mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem conveysEap_or_mayGiveWaitRangeToo : Apart conveysEap mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem conveysEap_or_mayTellCause : Apart conveysEap mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem conveysEap_or_mayTellCause : Apart conveysEap mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem conveysEap_or_no76ToOthers : Apart conveysEap no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem conveysEap_or_noCauseWithoutResult : Apart conveysEap noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem conveysEap_or_noExtendedCagList : Apart conveysEap noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
@@ -458,13 +458,13 @@ theorem decidesAccepted_or_inactiveSessionStatus : Apart decidesAccepted inactiv
 theorem decidesAccepted_or_informsOfDropped : Apart decidesAccepted informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem decidesAccepted_or_localizedNoT3346 : Apart decidesAccepted localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem decidesAccepted_or_localizedOtherCause : Apart decidesAccepted localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem decidesAccepted_or_malformedCause : Apart decidesAccepted malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
+theorem decidesAccepted_or_malformedCause : Apart decidesAccepted malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesAccepted_or_mayAssignT3346 : Apart decidesAccepted mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesAccepted_or_mayGiveCagListToo : Apart decidesAccepted mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem decidesAccepted_or_mayGiveLowerBoundToo : Apart decidesAccepted mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesAccepted_or_mayGiveT3448 : Apart decidesAccepted mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesAccepted_or_mayGiveWaitRangeToo : Apart decidesAccepted mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem decidesAccepted_or_mayTellCause : Apart decidesAccepted mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
+theorem decidesAccepted_or_mayTellCause : Apart decidesAccepted mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem decidesAccepted_or_no76ToOthers : Apart decidesAccepted no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem decidesAccepted_or_noCauseWithoutResult : Apart decidesAccepted noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesAccepted_or_noExtendedCagList : Apart decidesAccepted noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
@@ -488,13 +488,13 @@ theorem decidesRejected_or_inactiveSessionStatus : Apart decidesRejected inactiv
 theorem decidesRejected_or_informsOfDropped : Apart decidesRejected informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem decidesRejected_or_localizedNoT3346 : Apart decidesRejected localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem decidesRejected_or_localizedOtherCause : Apart decidesRejected localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem decidesRejected_or_malformedCause : Apart decidesRejected malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
+theorem decidesRejected_or_malformedCause : Apart decidesRejected malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesRejected_or_mayAssignT3346 : Apart decidesRejected mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesRejected_or_mayGiveCagListToo : Apart decidesRejected mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem decidesRejected_or_mayGiveLowerBoundToo : Apart decidesRejected mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesRejected_or_mayGiveT3448 : Apart decidesRejected mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesRejected_or_mayGiveWaitRangeToo : Apart decidesRejected mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem decidesRejected_or_mayTellCause : Apart decidesRejected mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
+theorem decidesRejected_or_mayTellCause : Apart decidesRejected mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem decidesRejected_or_no76ToOthers : Apart decidesRejected no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem decidesRejected_or_noCauseWithoutResult : Apart decidesRejected noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem decidesRejected_or_noExtendedCagList : Apart decidesRejected noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
@@ -587,13 +587,13 @@ theorem disasterCause_or_inactiveSessionStatus : Apart disasterCause inactiveSes
 theorem disasterCause_or_informsOfDropped : Apart disasterCause informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
 theorem disasterCause_or_localizedNoT3346 : Apart disasterCause localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
 theorem disasterCause_or_localizedOtherCause : Apart disasterCause localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem disasterCause_or_malformedCause : Apart disasterCause malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
+theorem disasterCause_or_malformedCause : Apart disasterCause malformedCause := ⟨fun _ h k => h.2.1 k.1⟩
 theorem disasterCause_or_mayAssignT3346 : Apart disasterCause mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2⟩
 theorem disasterCause_or_mayGiveCagListToo : Apart disasterCause mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem disasterCause_or_mayGiveLowerBoundToo : Apart disasterCause mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2⟩
 theorem disasterCause_or_mayGiveT3448 : Apart disasterCause mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2⟩
 theorem disasterCause_or_mayGiveWaitRangeToo : Apart disasterCause mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2⟩
-theorem disasterCause_or_mayTellCause : Apart disasterCause mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2⟩
+theorem disasterCause_or_mayTellCause : Apart disasterCause mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem disasterCause_or_no76ToOthers : Apart disasterCause no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem disasterCause_or_noCauseWithoutResult : Apart disasterCause noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2⟩
 theorem disasterCause_or_noExtendedCagList : Apart disasterCause noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2⟩
@@ -731,13 +731,13 @@ theorem forbiddenTaisViaSatellite_or_inactiveSessionStatus : Apart forbiddenTais
 theorem forbiddenTaisViaSatellite_or_informsOfDropped : Apart forbiddenTaisViaSatellite informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2⟩
 theorem forbiddenTaisViaSatellite_or_localizedNoT3346 : Apart forbiddenTaisViaSatellite localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2⟩
 theorem forbiddenTaisViaSatellite_or_localizedOtherCause : Apart forbiddenTaisViaSatellite localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2⟩
-theorem forbiddenTaisViaSatellite_or_malformedCause : Apart forbiddenTaisViaSatellite malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2⟩
+theorem forbiddenTaisViaSatellite_or_malformedCause : Apart forbiddenTaisViaSatellite malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem forbiddenTaisViaSatellite_or_mayAssignT3346 : Apart forbiddenTaisViaSatellite mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem forbiddenTaisViaSatellite_or_mayGiveCagListToo : Apart forbiddenTaisViaSatellite mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
 theorem forbiddenTaisViaSatellite_or_mayGiveLowerBoundToo : Apart forbiddenTaisViaSatellite mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem forbiddenTaisViaSatellite_or_mayGiveT3448 : Apart forbiddenTaisViaSatellite mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem forbiddenTaisViaSatellite_or_mayGiveWaitRangeToo : Apart forbiddenTaisViaSatellite mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
-theorem forbiddenTaisViaSatellite_or_mayTellCause : Apart forbiddenTaisViaSatellite mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
+theorem forbiddenTaisViaSatellite_or_mayTellCause : Apart forbiddenTaisViaSatellite mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
 theorem forbiddenTaisViaSatellite_or_no76ToOthers : Apart forbiddenTaisViaSatellite no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
 theorem forbiddenTaisViaSatellite_or_noCauseWithoutResult : Apart forbiddenTaisViaSatellite noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem forbiddenTaisViaSatellite_or_noExtendedCagList : Apart forbiddenTaisViaSatellite noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
@@ -816,13 +816,13 @@ theorem givesForbiddenTais_or_inactiveSessionStatus : Apart givesForbiddenTais i
 theorem givesForbiddenTais_or_informsOfDropped : Apart givesForbiddenTais informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2.2.2⟩
 theorem givesForbiddenTais_or_localizedNoT3346 : Apart givesForbiddenTais localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2.2.2⟩
 theorem givesForbiddenTais_or_localizedOtherCause : Apart givesForbiddenTais localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2.2.2⟩
-theorem givesForbiddenTais_or_malformedCause : Apart givesForbiddenTais malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2.2.2⟩
+theorem givesForbiddenTais_or_malformedCause : Apart givesForbiddenTais malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2⟩
 theorem givesForbiddenTais_or_mayAssignT3346 : Apart givesForbiddenTais mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2⟩
 theorem givesForbiddenTais_or_mayGiveCagListToo : Apart givesForbiddenTais mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2.2⟩
 theorem givesForbiddenTais_or_mayGiveLowerBoundToo : Apart givesForbiddenTais mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2⟩
 theorem givesForbiddenTais_or_mayGiveT3448 : Apart givesForbiddenTais mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2⟩
 theorem givesForbiddenTais_or_mayGiveWaitRangeToo : Apart givesForbiddenTais mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2⟩
-theorem givesForbiddenTais_or_mayTellCause : Apart givesForbiddenTais mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2⟩
+theorem givesForbiddenTais_or_mayTellCause : Apart givesForbiddenTais mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2.2⟩
 theorem givesForbiddenTais_or_no76ToOthers : Apart givesForbiddenTais no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2.2⟩
 theorem givesForbiddenTais_or_noCauseWithoutResult : Apart givesForbiddenTais noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2⟩
 theorem givesForbiddenTais_or_noExtendedCagList : Apart givesForbiddenTais noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (givesForbiddenTais.deeds h) k.2.2⟩
@@ -842,13 +842,13 @@ theorem givesReactivation_or_inactiveSessionStatus : Apart givesReactivation ina
 theorem givesReactivation_or_informsOfDropped : Apart givesReactivation informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
 theorem givesReactivation_or_localizedNoT3346 : Apart givesReactivation localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
 theorem givesReactivation_or_localizedOtherCause : Apart givesReactivation localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem givesReactivation_or_malformedCause : Apart givesReactivation malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
+theorem givesReactivation_or_malformedCause : Apart givesReactivation malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem givesReactivation_or_mayAssignT3346 : Apart givesReactivation mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem givesReactivation_or_mayGiveCagListToo : Apart givesReactivation mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem givesReactivation_or_mayGiveLowerBoundToo : Apart givesReactivation mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem givesReactivation_or_mayGiveT3448 : Apart givesReactivation mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem givesReactivation_or_mayGiveWaitRangeToo : Apart givesReactivation mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem givesReactivation_or_mayTellCause : Apart givesReactivation mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem givesReactivation_or_mayTellCause : Apart givesReactivation mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem givesReactivation_or_no76ToOthers : Apart givesReactivation no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem givesReactivation_or_noCauseWithoutResult : Apart givesReactivation noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem givesReactivation_or_noExtendedCagList : Apart givesReactivation noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
@@ -867,13 +867,13 @@ theorem givesT3448InAccept_or_inactiveSessionStatus : Apart givesT3448InAccept i
 theorem givesT3448InAccept_or_informsOfDropped : Apart givesT3448InAccept informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem givesT3448InAccept_or_localizedNoT3346 : Apart givesT3448InAccept localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem givesT3448InAccept_or_localizedOtherCause : Apart givesT3448InAccept localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
-theorem givesT3448InAccept_or_malformedCause : Apart givesT3448InAccept malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
+theorem givesT3448InAccept_or_malformedCause : Apart givesT3448InAccept malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
 theorem givesT3448InAccept_or_mayAssignT3346 : Apart givesT3448InAccept mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
 theorem givesT3448InAccept_or_mayGiveCagListToo : Apart givesT3448InAccept mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem givesT3448InAccept_or_mayGiveLowerBoundToo : Apart givesT3448InAccept mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
 def givesT3448InAccept_with_mayGiveT3448 : Agree givesT3448InAccept mayGiveT3448 := ⟨{ facts := [(serviceRefused, false), (asksControlPlane, true), (dataTypeIs 0, true), (ddxIs 1, true), (forwardsData, true), (dataCongestion, true), (supportsControlPlane, true)], deed := includes 0x6b, done := true }, by decide +kernel⟩
 theorem givesT3448InAccept_or_mayGiveWaitRangeToo : Apart givesT3448InAccept mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
-theorem givesT3448InAccept_or_mayTellCause : Apart givesT3448InAccept mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
+theorem givesT3448InAccept_or_mayTellCause : Apart givesT3448InAccept mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem givesT3448InAccept_or_no76ToOthers : Apart givesT3448InAccept no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem givesT3448InAccept_or_noCauseWithoutResult : Apart givesT3448InAccept noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
 theorem givesT3448InAccept_or_noExtendedCagList : Apart givesT3448InAccept noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
@@ -892,13 +892,13 @@ theorem givesUtilization_or_inactiveSessionStatus : Apart givesUtilization inact
 theorem givesUtilization_or_informsOfDropped : Apart givesUtilization informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem givesUtilization_or_localizedNoT3346 : Apart givesUtilization localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem givesUtilization_or_localizedOtherCause : Apart givesUtilization localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
-theorem givesUtilization_or_malformedCause : Apart givesUtilization malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
+theorem givesUtilization_or_malformedCause : Apart givesUtilization malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
 theorem givesUtilization_or_mayAssignT3346 : Apart givesUtilization mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
 theorem givesUtilization_or_mayGiveCagListToo : Apart givesUtilization mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem givesUtilization_or_mayGiveLowerBoundToo : Apart givesUtilization mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
 theorem givesUtilization_or_mayGiveT3448 : Apart givesUtilization mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
 theorem givesUtilization_or_mayGiveWaitRangeToo : Apart givesUtilization mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
-theorem givesUtilization_or_mayTellCause : Apart givesUtilization mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
+theorem givesUtilization_or_mayTellCause : Apart givesUtilization mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem givesUtilization_or_no76ToOthers : Apart givesUtilization no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem givesUtilization_or_noCauseWithoutResult : Apart givesUtilization noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
 theorem givesUtilization_or_noExtendedCagList : Apart givesUtilization noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2⟩
@@ -1004,12 +1004,12 @@ theorem heldInNonAllowedArea_or_invokesService : Apart heldInNonAllowedArea invo
 def heldInNonAllowedArea_with_noServiceForDistantLadn : Agree heldInNonAllowedArea noServiceForDistantLadn := ⟨{ facts := [(nonAllowedArea, true), (highPriority, false), (forEmergency, false), (serviceFor caseA, false), (serviceFor caseB, false), (serviceFor caseG, false), (serviceFor caseP, false), (serviceFor caseH, false), (serviceFor caseC, false), (dataForDistantLadn, true)], deed := comesToSend anyServiceRequest, done := false }, by decide +kernel⟩
 theorem heldInNonAllowedArea_or_restartsForEmergency : Apart heldInNonAllowedArea restartsForEmergency := ⟨fun x h k => by simp_all <;> grind⟩
 theorem heldNotice_or_heldStaysInCell : Apart heldNotice heldStaysInCell := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
-theorem heldNotice_or_invokesOnce : Apart heldNotice invokesOnce := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
+theorem heldNotice_or_invokesOnce : Apart heldNotice invokesOnce := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem heldNotice_or_invokesOnlyIfUpdated : Apart heldNotice invokesOnlyIfUpdated := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
 theorem heldNotice_or_invokesService : Apart heldNotice invokesService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2.2.2.2.2.2.2⟩
 theorem heldNotice_or_noServiceForDistantLadn : Apart heldNotice noServiceForDistantLadn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
 theorem heldNotice_or_restartsForEmergency : Apart heldNotice restartsForEmergency := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2.2.2.2⟩
-theorem heldStaysInCell_or_invokesOnce : Apart heldStaysInCell invokesOnce := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
+theorem heldStaysInCell_or_invokesOnce : Apart heldStaysInCell invokesOnce := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
 theorem heldStaysInCell_or_invokesOnlyIfUpdated : Apart heldStaysInCell invokesOnlyIfUpdated := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2⟩
 theorem heldStaysInCell_or_invokesService : Apart heldStaysInCell invokesService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2.2.2.2.2.2.2.2⟩
 theorem heldStaysInCell_or_noServiceForDistantLadn : Apart heldStaysInCell noServiceForDistantLadn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2⟩
@@ -1043,13 +1043,13 @@ theorem inactiveSessionShown_or_inactiveSessionStatus : Apart inactiveSessionSho
 theorem inactiveSessionShown_or_informsOfDropped : Apart inactiveSessionShown informsOfDropped := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem inactiveSessionShown_or_localizedNoT3346 : Apart inactiveSessionShown localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem inactiveSessionShown_or_localizedOtherCause : Apart inactiveSessionShown localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem inactiveSessionShown_or_malformedCause : Apart inactiveSessionShown malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
+theorem inactiveSessionShown_or_malformedCause : Apart inactiveSessionShown malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionShown_or_mayAssignT3346 : Apart inactiveSessionShown mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionShown_or_mayGiveCagListToo : Apart inactiveSessionShown mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem inactiveSessionShown_or_mayGiveLowerBoundToo : Apart inactiveSessionShown mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionShown_or_mayGiveT3448 : Apart inactiveSessionShown mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionShown_or_mayGiveWaitRangeToo : Apart inactiveSessionShown mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem inactiveSessionShown_or_mayTellCause : Apart inactiveSessionShown mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
+theorem inactiveSessionShown_or_mayTellCause : Apart inactiveSessionShown mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem inactiveSessionShown_or_no76ToOthers : Apart inactiveSessionShown no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem inactiveSessionShown_or_noCauseWithoutResult : Apart inactiveSessionShown noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionShown_or_noExtendedCagList : Apart inactiveSessionShown noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
@@ -1065,13 +1065,13 @@ theorem inactiveSessionShown_or_waitsForConfiguration : Apart inactiveSessionSho
 theorem inactiveSessionStatus_or_informsOfDropped : Apart inactiveSessionStatus informsOfDropped := ⟨fun x h k => by simp_all <;> grind⟩
 theorem inactiveSessionStatus_or_localizedNoT3346 : Apart inactiveSessionStatus localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem inactiveSessionStatus_or_localizedOtherCause : Apart inactiveSessionStatus localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem inactiveSessionStatus_or_malformedCause : Apart inactiveSessionStatus malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
+theorem inactiveSessionStatus_or_malformedCause : Apart inactiveSessionStatus malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionStatus_or_mayAssignT3346 : Apart inactiveSessionStatus mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionStatus_or_mayGiveCagListToo : Apart inactiveSessionStatus mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem inactiveSessionStatus_or_mayGiveLowerBoundToo : Apart inactiveSessionStatus mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionStatus_or_mayGiveT3448 : Apart inactiveSessionStatus mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionStatus_or_mayGiveWaitRangeToo : Apart inactiveSessionStatus mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem inactiveSessionStatus_or_mayTellCause : Apart inactiveSessionStatus mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
+theorem inactiveSessionStatus_or_mayTellCause : Apart inactiveSessionStatus mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem inactiveSessionStatus_or_no76ToOthers : Apart inactiveSessionStatus no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem inactiveSessionStatus_or_noCauseWithoutResult : Apart inactiveSessionStatus noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem inactiveSessionStatus_or_noExtendedCagList : Apart inactiveSessionStatus noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
@@ -1089,13 +1089,13 @@ theorem includesSessionStatus_or_restrictsInNonAllowedArea : Apart includesSessi
 theorem includesSessionStatus_or_startsProcedure : Apart includesSessionStatus startsProcedure := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k⟩
 theorem informsOfDropped_or_localizedNoT3346 : Apart informsOfDropped localizedNoT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem informsOfDropped_or_localizedOtherCause : Apart informsOfDropped localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem informsOfDropped_or_malformedCause : Apart informsOfDropped malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
+theorem informsOfDropped_or_malformedCause : Apart informsOfDropped malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem informsOfDropped_or_mayAssignT3346 : Apart informsOfDropped mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem informsOfDropped_or_mayGiveCagListToo : Apart informsOfDropped mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem informsOfDropped_or_mayGiveLowerBoundToo : Apart informsOfDropped mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem informsOfDropped_or_mayGiveT3448 : Apart informsOfDropped mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem informsOfDropped_or_mayGiveWaitRangeToo : Apart informsOfDropped mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem informsOfDropped_or_mayTellCause : Apart informsOfDropped mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
+theorem informsOfDropped_or_mayTellCause : Apart informsOfDropped mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem informsOfDropped_or_no76ToOthers : Apart informsOfDropped no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem informsOfDropped_or_noCauseWithoutResult : Apart informsOfDropped noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem informsOfDropped_or_noExtendedCagList : Apart informsOfDropped noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
@@ -1139,13 +1139,13 @@ theorem leavesForSteering_or_switchOffDuringService : Apart leavesForSteering sw
 theorem leavesOnboarding_or_switchOffDuringService : Apart leavesOnboarding switchOffDuringService := ⟨fun x h k => by have r := h.1.symm.trans k.1; revert r; decide⟩
 theorem leavesWhenDisasterRoamingDisabled_or_switchOffDuringService : Apart leavesWhenDisasterRoamingDisabled switchOffDuringService := ⟨fun x h k => by have r := h.1.symm.trans k.1; revert r; decide⟩
 theorem localizedNoT3346_or_localizedOtherCause : Apart localizedNoT3346 localizedOtherCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem localizedNoT3346_or_malformedCause : Apart localizedNoT3346 malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
+theorem localizedNoT3346_or_malformedCause : Apart localizedNoT3346 malformedCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem localizedNoT3346_or_mayAssignT3346 : Apart localizedNoT3346 mayAssignT3346 := ⟨fun x h k => by simp_all⟩
 theorem localizedNoT3346_or_mayGiveCagListToo : Apart localizedNoT3346 mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem localizedNoT3346_or_mayGiveLowerBoundToo : Apart localizedNoT3346 mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem localizedNoT3346_or_mayGiveT3448 : Apart localizedNoT3346 mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem localizedNoT3346_or_mayGiveWaitRangeToo : Apart localizedNoT3346 mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem localizedNoT3346_or_mayTellCause : Apart localizedNoT3346 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
+theorem localizedNoT3346_or_mayTellCause : Apart localizedNoT3346 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem localizedNoT3346_or_no76ToOthers : Apart localizedNoT3346 no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem localizedNoT3346_or_noCauseWithoutResult : Apart localizedNoT3346 noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem localizedNoT3346_or_noExtendedCagList : Apart localizedNoT3346 noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
@@ -1164,7 +1164,7 @@ theorem localizedOtherCause_or_mayGiveCagListToo : Apart localizedOtherCause may
 theorem localizedOtherCause_or_mayGiveLowerBoundToo : Apart localizedOtherCause mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem localizedOtherCause_or_mayGiveT3448 : Apart localizedOtherCause mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem localizedOtherCause_or_mayGiveWaitRangeToo : Apart localizedOtherCause mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem localizedOtherCause_or_mayTellCause : Apart localizedOtherCause mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
+theorem localizedOtherCause_or_mayTellCause : Apart localizedOtherCause mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem localizedOtherCause_or_no76ToOthers : Apart localizedOtherCause no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem localizedOtherCause_or_noCauseWithoutResult : Apart localizedOtherCause noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem localizedOtherCause_or_noExtendedCagList : Apart localizedOtherCause noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
@@ -1181,24 +1181,24 @@ theorem localizedServicesEnd_or_localizedServicesState : Apart localizedServices
 theorem lossAborts_or_lossMayRetry : Apart lossAborts lossMayRetry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h k.2.2⟩
 theorem lossAborts_or_lossRetriesFive : Apart lossAborts lossRetriesFive := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h k.2.2⟩
 theorem lossMayRetry_or_lossRetriesFive : Apart lossMayRetry lossRetriesFive := ⟨fun x h k => by simp_all <;> grind⟩
-theorem malformedCause_or_mayAssignT3346 : Apart malformedCause mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem malformedCause_or_mayGiveCagListToo : Apart malformedCause mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
-theorem malformedCause_or_mayGiveLowerBoundToo : Apart malformedCause mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem malformedCause_or_mayGiveT3448 : Apart malformedCause mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem malformedCause_or_mayGiveWaitRangeToo : Apart malformedCause mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem malformedCause_or_mayTellCause : Apart malformedCause mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem malformedCause_or_no76ToOthers : Apart malformedCause no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
-theorem malformedCause_or_noCauseWithoutResult : Apart malformedCause noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem malformedCause_or_noExtendedCagList : Apart malformedCause noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem malformedCause_or_noOtherEap : Apart malformedCause noOtherEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2⟩
-theorem malformedCause_or_noOtherLowerBound : Apart malformedCause noOtherLowerBound := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem malformedCause_or_noOtherT3346 : Apart malformedCause noOtherT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
-theorem malformedCause_or_noT3448AfterCongestion : Apart malformedCause noT3448AfterCongestion := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem malformedCause_or_onlyGiveT3448 : Apart malformedCause onlyGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
+theorem malformedCause_or_mayAssignT3346 : Apart malformedCause mayAssignT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem malformedCause_or_mayGiveCagListToo : Apart malformedCause mayGiveCagListToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
+theorem malformedCause_or_mayGiveLowerBoundToo : Apart malformedCause mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem malformedCause_or_mayGiveT3448 : Apart malformedCause mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem malformedCause_or_mayGiveWaitRangeToo : Apart malformedCause mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem malformedCause_or_mayTellCause : Apart malformedCause mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
+def malformedCause_with_no76ToOthers : Agree malformedCause no76ToOthers := ⟨{ facts := [(malformed, true), (serviceRefused, true), (rejectedBecause cagRestrictions, true), (supportsCag, false)], deed := givesCause 76, done := false }, by decide +kernel⟩
+theorem malformedCause_or_noCauseWithoutResult : Apart malformedCause noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem malformedCause_or_noExtendedCagList : Apart malformedCause noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem malformedCause_or_noOtherEap : Apart malformedCause noOtherEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
+theorem malformedCause_or_noOtherLowerBound : Apart malformedCause noOtherLowerBound := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem malformedCause_or_noOtherT3346 : Apart malformedCause noOtherT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
+theorem malformedCause_or_noT3448AfterCongestion : Apart malformedCause noT3448AfterCongestion := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
+theorem malformedCause_or_onlyGiveT3448 : Apart malformedCause onlyGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem malformedCause_or_rejectionCause : Apart malformedCause rejectionCause := ⟨fun x h k => by simp_all⟩
-theorem malformedCause_or_releasesAfterService : Apart malformedCause releasesAfterService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem malformedCause_or_shouldGiveCagList : Apart malformedCause shouldGiveCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 (shouldGiveCagList.deeds k)⟩
-theorem malformedCause_or_waitsForConfiguration : Apart malformedCause waitsForConfiguration := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
+theorem malformedCause_or_releasesAfterService : Apart malformedCause releasesAfterService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
+theorem malformedCause_or_shouldGiveCagList : Apart malformedCause shouldGiveCagList := ⟨fun _ h k => k.2.1 h.1⟩
+theorem malformedCause_or_waitsForConfiguration : Apart malformedCause waitsForConfiguration := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem malformedStays_or_mayAcceptInEmergency : Apart malformedStays mayAcceptInEmergency := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
 theorem malformedStays_or_mayDiscardData : Apart malformedStays mayDiscardData := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
 theorem malformedStays_or_mayReturnData : Apart malformedStays mayReturnData := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2.2⟩
@@ -1249,7 +1249,7 @@ theorem mayAssignT3346_or_mayGiveCagListToo : Apart mayAssignT3346 mayGiveCagLis
 theorem mayAssignT3346_or_mayGiveLowerBoundToo : Apart mayAssignT3346 mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem mayAssignT3346_or_mayGiveT3448 : Apart mayAssignT3346 mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem mayAssignT3346_or_mayGiveWaitRangeToo : Apart mayAssignT3346 mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem mayAssignT3346_or_mayTellCause : Apart mayAssignT3346 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem mayAssignT3346_or_mayTellCause : Apart mayAssignT3346 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem mayAssignT3346_or_no76ToOthers : Apart mayAssignT3346 no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem mayAssignT3346_or_noCauseWithoutResult : Apart mayAssignT3346 noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem mayAssignT3346_or_noExtendedCagList : Apart mayAssignT3346 noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
@@ -1285,7 +1285,7 @@ theorem mayDiscardData_or_triggersFallback : Apart mayDiscardData triggersFallba
 theorem mayGiveCagListToo_or_mayGiveLowerBoundToo : Apart mayGiveCagListToo mayGiveLowerBoundToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
 theorem mayGiveCagListToo_or_mayGiveT3448 : Apart mayGiveCagListToo mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
 theorem mayGiveCagListToo_or_mayGiveWaitRangeToo : Apart mayGiveCagListToo mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
-theorem mayGiveCagListToo_or_mayTellCause : Apart mayGiveCagListToo mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem mayGiveCagListToo_or_mayTellCause : Apart mayGiveCagListToo mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem mayGiveCagListToo_or_no76ToOthers : Apart mayGiveCagListToo no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem mayGiveCagListToo_or_noCauseWithoutResult : Apart mayGiveCagListToo noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
 theorem mayGiveCagListToo_or_noExtendedCagList : Apart mayGiveCagListToo noExtendedCagList := ⟨fun x h k => by have d := Step.sole (d := includes 0x71) (by decide +kernel) h.2.2.2 k.2.2; rcases h.2.2.1 with e | e <;> first | (exact e d) | (simp_all; done) | grind⟩
@@ -1300,7 +1300,7 @@ theorem mayGiveCagListToo_or_shouldGiveCagList : Apart mayGiveCagListToo shouldG
 theorem mayGiveCagListToo_or_waitsForConfiguration : Apart mayGiveCagListToo waitsForConfiguration := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem mayGiveLowerBoundToo_or_mayGiveT3448 : Apart mayGiveLowerBoundToo mayGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem mayGiveLowerBoundToo_or_mayGiveWaitRangeToo : Apart mayGiveLowerBoundToo mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem mayGiveLowerBoundToo_or_mayTellCause : Apart mayGiveLowerBoundToo mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem mayGiveLowerBoundToo_or_mayTellCause : Apart mayGiveLowerBoundToo mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem mayGiveLowerBoundToo_or_no76ToOthers : Apart mayGiveLowerBoundToo no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem mayGiveLowerBoundToo_or_noCauseWithoutResult : Apart mayGiveLowerBoundToo noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem mayGiveLowerBoundToo_or_noExtendedCagList : Apart mayGiveLowerBoundToo noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
@@ -1314,7 +1314,7 @@ theorem mayGiveLowerBoundToo_or_releasesAfterService : Apart mayGiveLowerBoundTo
 theorem mayGiveLowerBoundToo_or_shouldGiveCagList : Apart mayGiveLowerBoundToo shouldGiveCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 (shouldGiveCagList.deeds k)⟩
 theorem mayGiveLowerBoundToo_or_waitsForConfiguration : Apart mayGiveLowerBoundToo waitsForConfiguration := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem mayGiveT3448_or_mayGiveWaitRangeToo : Apart mayGiveT3448 mayGiveWaitRangeToo := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem mayGiveT3448_or_mayTellCause : Apart mayGiveT3448 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem mayGiveT3448_or_mayTellCause : Apart mayGiveT3448 mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem mayGiveT3448_or_no76ToOthers : Apart mayGiveT3448 no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem mayGiveT3448_or_noCauseWithoutResult : Apart mayGiveT3448 noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem mayGiveT3448_or_noExtendedCagList : Apart mayGiveT3448 noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
@@ -1327,7 +1327,7 @@ theorem mayGiveT3448_or_rejectionCause : Apart mayGiveT3448 rejectionCause := �
 theorem mayGiveT3448_or_releasesAfterService : Apart mayGiveT3448 releasesAfterService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
 theorem mayGiveT3448_or_shouldGiveCagList : Apart mayGiveT3448 shouldGiveCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 (shouldGiveCagList.deeds k)⟩
 theorem mayGiveT3448_or_waitsForConfiguration : Apart mayGiveT3448 waitsForConfiguration := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
-theorem mayGiveWaitRangeToo_or_mayTellCause : Apart mayGiveWaitRangeToo mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
+theorem mayGiveWaitRangeToo_or_mayTellCause : Apart mayGiveWaitRangeToo mayTellCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem mayGiveWaitRangeToo_or_no76ToOthers : Apart mayGiveWaitRangeToo no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
 theorem mayGiveWaitRangeToo_or_noCauseWithoutResult : Apart mayGiveWaitRangeToo noCauseWithoutResult := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem mayGiveWaitRangeToo_or_noExtendedCagList : Apart mayGiveWaitRangeToo noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
@@ -1379,18 +1379,18 @@ theorem mayStartCommon_or_serviceElsewhere : Apart mayStartCommon serviceElsewhe
 theorem mayStartCommon_or_storesPagingRestriction : Apart mayStartCommon storesPagingRestriction := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h k.2.2.2⟩
 theorem mayStartCommon_or_treatsAsEmergency : Apart mayStartCommon treatsAsEmergency := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h k.2.2.2.2⟩
 theorem mayStartCommon_or_triggersFallback : Apart mayStartCommon triggersFallback := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h k.2.2⟩
-theorem mayTellCause_or_no76ToOthers : Apart mayTellCause no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
+theorem mayTellCause_or_no76ToOthers : Apart mayTellCause no76ToOthers := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem mayTellCause_or_noCauseWithoutResult : Apart mayTellCause noCauseWithoutResult := ⟨fun x h k => by simp_all <;> grind⟩
-theorem mayTellCause_or_noExtendedCagList : Apart mayTellCause noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem mayTellCause_or_noOtherEap : Apart mayTellCause noOtherEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
-theorem mayTellCause_or_noOtherLowerBound : Apart mayTellCause noOtherLowerBound := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem mayTellCause_or_noOtherT3346 : Apart mayTellCause noOtherT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
-theorem mayTellCause_or_noT3448AfterCongestion : Apart mayTellCause noT3448AfterCongestion := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem mayTellCause_or_onlyGiveT3448 : Apart mayTellCause onlyGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem mayTellCause_or_rejectionCause : Apart mayTellCause rejectionCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 (rejectionCause.deeds k)⟩
-theorem mayTellCause_or_releasesAfterService : Apart mayTellCause releasesAfterService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
-theorem mayTellCause_or_shouldGiveCagList : Apart mayTellCause shouldGiveCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 (shouldGiveCagList.deeds k)⟩
-theorem mayTellCause_or_waitsForConfiguration : Apart mayTellCause waitsForConfiguration := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
+theorem mayTellCause_or_noExtendedCagList : Apart mayTellCause noExtendedCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem mayTellCause_or_noOtherEap : Apart mayTellCause noOtherEap := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2⟩
+theorem mayTellCause_or_noOtherLowerBound : Apart mayTellCause noOtherLowerBound := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem mayTellCause_or_noOtherT3346 : Apart mayTellCause noOtherT3346 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
+theorem mayTellCause_or_noT3448AfterCongestion : Apart mayTellCause noT3448AfterCongestion := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
+theorem mayTellCause_or_onlyGiveT3448 : Apart mayTellCause onlyGiveT3448 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem mayTellCause_or_rejectionCause : Apart mayTellCause rejectionCause := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 (rejectionCause.deeds k)⟩
+theorem mayTellCause_or_releasesAfterService : Apart mayTellCause releasesAfterService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
+theorem mayTellCause_or_shouldGiveCagList : Apart mayTellCause shouldGiveCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 (shouldGiveCagList.deeds k)⟩
+theorem mayTellCause_or_waitsForConfiguration : Apart mayTellCause waitsForConfiguration := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem mayTellOutsideArea_or_tellsFailure : Apart mayTellOutsideArea tellsFailure := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem mayTellOutsideArea_or_tellsSuccess : Apart mayTellOutsideArea tellsSuccess := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
 def mayTellOutsideArea_with_tellsWhyFailed : Agree mayTellOutsideArea tellsWhyFailed := ⟨{ facts := [(serviceRefused, false), (userPlaneFailed, true), (failsBecause outsideAos, true), (failsBecause nsacUnavailable, true), (asksControlPlane, false)], deed := setsErrorCause 69, done := true }, by decide +kernel⟩

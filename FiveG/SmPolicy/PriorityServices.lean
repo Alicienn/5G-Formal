@@ -53,9 +53,9 @@ def prioritizedRulesMayUseAny5qi.watch : Watch prioritizedRulesMayUseAny5qi wher
 /-- What the PCF does, and when. -/
 def prioritySubscriptionIsFollowedTable : List CommonDuty := [
   ⟨"checks the UDR for priority PDU connectivity, the MPS priority level and IMS priority support", [["the PCF received the request to create the policy association"]]⟩,
-  ⟨"assigns an ARP of MPS to the default QoS flow and to the PCC rules of the IMS signalling flow", [["the PCF received the request to create the policy association", "the indication of IMS priority service support is set in the UDR", "the DNN is dedicated to IMS", "the subscriber has MPS"]]⟩,
+  ⟨"assigns an ARP of MPS to the default QoS flow and to the PCC rules of the IMS signalling flow", [["the PCF received the request to create the policy association", "the indication of IMS priority service support for MPS is set in the UDR", "the DNN is dedicated to IMS"]]⟩,
   ⟨"checks the UDR for priority PDU connectivity, the MCS priority level and IMS priority support", [["the PCF received the request to create the policy association"]]⟩,
-  ⟨"assigns an ARP of MCS to the default QoS flow and to the PCC rules of the IMS signalling flow", [["the PCF received the request to create the policy association", "the indication of IMS priority service support is set in the UDR", "the DNN is dedicated to IMS", "the subscriber has MCS"]]⟩,
+  ⟨"assigns an ARP of MCS to the default QoS flow and to the PCC rules of the IMS signalling flow", [["the PCF received the request to create the policy association", "the indication of IMS priority service support for MCS is set in the UDR", "the DNN is dedicated to IMS"]]⟩,
   ⟨"derives the PCC rules and the QoS of the default QoS flow from the priority data of the UDR", [["the PCF received the request to create the policy association"]]⟩,
   ⟨"decides again on ARP, 5QI and QoS characteristics for the priority services", [["the UDR notified a change of the priority services of the subscriber"]]⟩,
   ⟨"provisions the modified QoS with the notification of 29.512 4.2.3.2", [["the UDR notified a change of the priority services of the subscriber", "the decisions change what the SMF has"]]⟩]

@@ -85,7 +85,6 @@ def genSliceStorage2Scenario : List Event :=
   ++ story 2600 "Sli2r5c5" (know [isUe, registeredNewArea] ++ on ueSliceScopeEnds [deletesRejectedRaAndPartial] ++ ends)
   ++ story 2700 "Sli2r5c6" (know [isUe, failedInNewArea] ++ on ueSliceScopeEnds [deletesRejectedRaAndPartial] ++ ends)
   ++ story 2800 "Sli2r5c7" (know [isUe, tauAfterN1ToS1] ++ on ueSliceScopeEnds [deletesRejectedRaAndPartial] ++ ends)
-  ++ story 2900 "Sli2r5c8" (know [isUe, partRejectedEmpty] ++ on ueSliceScopeEnds [deletesRejectedRaAndPartial] ++ ends)
   ++ story 3000 "Sli2r5c9" (know [isUe, leftCurrentNetwork] ++ lack [stillRegisteredWithProvider] ++ on ueSliceScopeEnds [deletesPending] ++ ends)
   ++ story 3100 "Sli2r5c10" (know [isUe, registeredNewNonEquivalent] ++ lack [stillRegisteredWithProvider] ++ on ueSliceScopeEnds [deletesPending] ++ ends)
   ++ story 3200 "Sli2r5c11" (know [isUe, failedInNewNetwork] ++ lack [stillRegisteredWithProvider] ++ on ueSliceScopeEnds [deletesPending] ++ ends)

@@ -119,18 +119,15 @@ def takesAreaGiven.watch : Watch takesAreaGiven where read := fun es => onlyAbou
 def takesEquivalentNetworksCases : List StepCase :=
   [([acceptHas "a list of equivalent PLMNs"], [acceptFromSnpn], [takesEquivalentPlmns]),
    ([acceptHas "a list of equivalent PLMNs"], [acceptFromSnpn, registersForEmergency, registeredForDisasterNow, forUpdate], [leavesOutForbiddenPlmns]),
-   ([forUpdate, acceptHas "a list of equivalent PLMNs"], [acceptFromSnpn, hasEmergencySession, disasterUpdate], [leavesOutForbiddenPlmns]),
    ([], [acceptFromSnpn, acceptHas "a list of equivalent PLMNs"], [deletesEquivalentPlmns]),
    ([acceptFromSnpn, acceptHas "a list of equivalent SNPNs"], [], [takesEquivalentSnpns]),
    ([acceptFromSnpn, acceptHas "a list of equivalent SNPNs"], [registersForEmergency, registeringForOnboarding, localizedSnpn, forUpdate], [leavesOutForbiddenSnpns]),
-   ([forUpdate, acceptFromSnpn, acceptHas "a list of equivalent SNPNs"], [hasEmergencySession, registeredForOnboarding, localizedSnpn], [leavesOutForbiddenSnpns]),
    ([acceptFromSnpn, acceptHas "a list of equivalent SNPNs", localizedSnpn], [registersForEmergency, registeringForOnboarding, forUpdate], [leavesOutForbiddenLocalized]),
-   ([forUpdate, acceptFromSnpn, acceptHas "a list of equivalent SNPNs", localizedSnpn], [hasEmergencySession, registeredForOnboarding], [leavesOutForbiddenLocalized]),
    ([acceptFromSnpn], [acceptHas "a list of equivalent SNPNs"], [deletesEquivalentSnpns])]
 
-/-- At each REGISTRATION ACCEPT, the UE replaces its list of equivalent PLMNs, or SNPNs, with the one received and the registered network added, or deletes it if none came. It removes forbidden PLMNs, unless the registration is for emergency or disaster roaming services; and forbidden SNPNs, of the lists for localized services in an SNPN selected for them, unless it is for emergency services or onboarding services in SNPN. -/
+/-- At each REGISTRATION ACCEPT, which the rows about forbidden networks ask to be that of an initial registration, the UE replaces its list of equivalent PLMNs, or SNPNs, with the one received and the registered network added, or deletes it if none came. It removes forbidden PLMNs, unless the registration is for emergency or disaster roaming services; and forbidden SNPNs, of the lists for localized services in an SNPN selected for them, unless it is for emergency services or onboarding services in SNPN. -/
 abbrev takesEquivalentNetworks : Rule (Step takesAcceptLists) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesEquivalentNetworksCases

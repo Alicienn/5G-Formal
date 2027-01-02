@@ -799,6 +799,8 @@ def emergencyOnOther := fact "in an emergency PDU session over the non-current a
 def emergencyHandover := fact "to hand the emergency PDU session over to the current access"
 /-- The uplink signalling pending indicates a change of 3GPP PS data off UE status; it is a PDU session management procedure for a PDU session for LADN out of its service area, other than its release or the modification that indicates this change. -/
 def dataOffChange := fact "to indicate a change of 3GPP PS data off UE status"
+/-- Of this signalling, what may still be sent from outside the area. -/
+def ladnReleaseOrDataOff := fact "to release the PDU session for LADN, or to modify it only to indicate a change of 3GPP PS data off UE status"
 def signallingForDistantLadn := fact "to signal for a PDU session for LADN outside the LADN service area"
 /-- The user data to be sent, CIoT user data via the control plane included, is for a PDU session for LADN while the UE is outside the LADN service area. -/
 def dataForDistantLadn := fact "to send user data for a PDU session for LADN outside the LADN service area"
@@ -908,6 +910,10 @@ def otherFailure := "another cause"
 
 /-- The service request cannot be accepted. -/
 def cannotAccept := fact "refused the service request"
+/-- The user-plane resources of some PDU session that the UE asked for, or allowed, cannot be re-established. -/
+def someResourcesNotBack := fact "unable to re-establish the user-plane resources of some PDU session of the request"
+/-- The service request rejected is one for mobile originated services. -/
+def forOriginated := fact "rejecting a service request for mobile originated services"
 /-- Why the AMF rejects the service request. The names of the reasons of the network for a de-registration serve here too: `cagRestrictions`, `locationNotAllowed`, `utilizationUpdate`, `disasterOver`, `satelliteTaisForbidden`. The first ones are about a request for mobile originated services. -/
 def rejectedBecause (why : String) : Act := { verb := "is", name := "refused the service because", value := why }
 def generalCongestion := "general NAS level mobility management congestion control"
