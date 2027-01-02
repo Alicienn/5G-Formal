@@ -6701,13 +6701,43 @@
     "digest": "41a2440ce5ae7f9a4543",
     "match": true,
     "observable": true,
-    "why": "DIRECTION is 0 for uplink (UE sending or network receiving) and 1 for downlink."
+    "why": "D.2.1.1: DIRECTION is 0 for uplink (sent by the UE) and 1 for downlink."
+   },
+   "FiveG.Security.directionTellsTheWay": {
+    "digest": "007143832c223cd3c5a4",
+    "match": true,
+    "observable": true,
+    "why": "D.2.1.1: DIRECTION 0 for uplink and 1 for downlink."
+   },
+   "FiveG.Security.inputsHaveTheirSize": {
+    "digest": "5b02acfd10308ab6330a",
+    "match": true,
+    "observable": true,
+    "why": "D.2.1.1: 128-bit KEY, 32-bit COUNT, 5-bit BEARER, 1-bit DIRECTION."
+   },
+   "FiveG.Security.keystreamIsAdded": {
+    "digest": "8cee0d6951884dca081e",
+    "match": true,
+    "observable": true,
+    "why": "D.2.1.1: the ciphertext is the bit per bit binary addition of plaintext and keystream."
+   },
+   "FiveG.Security.lengthChangesNoBit": {
+    "digest": "ee0385f3e876806006d6",
+    "match": true,
+    "observable": true,
+    "why": "D.2.1.1: a shorter keystream is a prefix of a longer one with the same other inputs."
    },
    "FiveG.Security.lengthOnlyCutsTheKeystream": {
     "digest": "815b3a928fa6451cd2e2",
     "match": true,
-    "observable": false,
-    "why": "The clause says LENGTH shall affect only the length of the keystream, not its bits."
+    "observable": true,
+    "why": "D.2.1.1: LENGTH affects only the length of the keystream, not its bits."
+   },
+   "FiveG.Security.plaintextIsRecovered": {
+    "digest": "677df59863166c28c3a9",
+    "match": true,
+    "observable": true,
+    "why": "D.2.1.1: the plaintext may be recovered with the same keystream added to the ciphertext."
    }
   },
   "missing": [],
@@ -6717,13 +6747,43 @@
  "D.3.1.1": {
   "text": "7be1b1604f572efa",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.NrPdcp.uuDirection": {
     "digest": "41a2440ce5ae7f9a4543",
     "match": true,
     "observable": true,
-    "why": "DIRECTION is 0 for uplink and 1 for downlink in integrity protection."
+    "why": "D.3.1.1: DIRECTION is 0 for uplink and 1 for downlink."
+   },
+   "FiveG.Security.directionTellsTheWay": {
+    "digest": "007143832c223cd3c5a4",
+    "match": true,
+    "observable": true,
+    "why": "D.3.1.1: DIRECTION 0 for uplink and 1 for downlink."
+   },
+   "FiveG.Security.inputsHaveTheirSize": {
+    "digest": "5b02acfd10308ab6330a",
+    "match": true,
+    "observable": true,
+    "why": "D.3.1.1: 128-bit KEY, 32-bit COUNT, 5-bit BEARER, 1-bit DIRECTION."
+   },
+   "FiveG.Security.integrityCodeHasItsSize": {
+    "digest": "37a420a48e75ddf40ad6",
+    "match": true,
+    "observable": true,
+    "why": "D.3.1.1: the MAC is 32 bits (all zeroes for NIA0 by D.1)."
+   },
+   "FiveG.Security.macIsAppended": {
+    "digest": "86f65b700536c6160f4e",
+    "match": true,
+    "observable": true,
+    "why": "D.3.1.1: the sender computes a 32-bit MAC with the NIA and appends it to the message."
+   },
+   "FiveG.Security.macIsCompared": {
+    "digest": "33caf39f383cfcce7fa0",
+    "match": true,
+    "observable": true,
+    "why": "D.3.1.1: the receiver computes XMAC the same way and verifies integrity by comparing it with the received MAC."
    }
   },
   "missing": [],
@@ -12405,6 +12465,3818 @@
     "match": true,
     "observable": true,
     "why": "7B.2 step 4: the W-AGF shall select an AMF as in 23.316 and forward the request in an N2 initial UE message."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7B.3": {
+  "text": "3e577f1a1fb54049",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.amfAcceptsTheFnRg": {
+    "digest": "1639ab8b870af99b530d",
+    "match": true,
+    "observable": true,
+    "why": "Step 12 obliges the AMF to send the Registration Accept with the 5G-GUTI to the W-AGF."
+   },
+   "FiveG.Security.amfPassesTheFnRgOn": {
+    "digest": "0e46979bdd464785a8b2",
+    "match": true,
+    "observable": true,
+    "why": "Step 5 has the AMF select the AUSF by the SUCI and send the request with the SUCI and the authenticated indication."
+   },
+   "FiveG.Security.amfTrustRestsOnN2": {
+    "digest": "0eb9a9a9099631ee47f7",
+    "match": true,
+    "observable": false,
+    "why": "The clause bases the trust of the AMF in the W-5GAN on the mutual authentication by NDS/IP or DTLS; trust itself never shows in traffic."
+   },
+   "FiveG.Security.amfUsesNullSecurityForTheFnRg": {
+    "digest": "2e1396374a63c0cde774",
+    "match": true,
+    "observable": true,
+    "why": "Step 11 has the AMF check the indication and then establish NAS security with the W-AGF with NULL encryption and integrity."
+   },
+   "FiveG.Security.ausfChecksTheWaiver": {
+    "digest": "cbfeab35e158c5040182",
+    "match": true,
+    "observable": true,
+    "why": "Step 10 has the AUSF check the UDM indication and, when authentication is not required, answer the AMF with the SUPI and that indication."
+   },
+   "FiveG.Security.ausfDoesNotAuthenticateTheFnRg": {
+    "digest": "e3a5deaae4beca9de2f2",
+    "match": true,
+    "observable": true,
+    "why": "Step 10 says the AUSF shall not perform authentication and no KSEAF is included."
+   },
+   "FiveG.Security.ausfPassesTheFnRgOn": {
+    "digest": "4a835f4f01203c18974a",
+    "match": true,
+    "observable": true,
+    "why": "Step 6 has the AUSF send the Nudm_UEAuthentication_Get Request with the SUCI and the authenticated indication."
+   },
+   "FiveG.Security.fnRgConnectsToTheWagf": {
+    "digest": "0590e5a526d385185fab",
+    "match": true,
+    "observable": true,
+    "why": "Step 1 sets up the layer-2 connection between the FN-RG and the FAGF function as the start of the procedure."
+   },
+   "FiveG.Security.noTrustWithoutIt": {
+    "digest": "4e769dc3cf789a08eab6",
+    "match": true,
+    "observable": false,
+    "why": "As the trust rests on the mutual authentication, the AMF has no ground to trust the W-5GAN without it; trust is not visible in traffic."
+   },
+   "FiveG.Security.udmResolvesTheFnRg": {
+    "digest": "4f3ddf07008d903a345e",
+    "match": true,
+    "observable": true,
+    "why": "Steps 7 and 9 have the UDM invoke the SIDF and answer with the SUPI of the FN-RG."
+   },
+   "FiveG.Security.udmWaivesNothingWithoutReason": {
+    "digest": "052d0e885b01c46d205f",
+    "match": true,
+    "observable": true,
+    "why": "The UDM decision is based on both the subscription profile and the indication, so it is excluded when either is missing."
+   },
+   "FiveG.Security.udmWaivesTheAuthentication": {
+    "digest": "1f8609bb0a40182a80ba",
+    "match": true,
+    "observable": true,
+    "why": "Steps 8-9 have the UDM waive home authentication on the subscription profile and the authenticated indication and send that indication."
+   },
+   "FiveG.Security.wagfKeepsTheGuti": {
+    "digest": "a96991957b3f22b30ee5",
+    "match": true,
+    "observable": true,
+    "why": "Step 13 obliges the W-AGF to send Registration Complete and store the 5G-GUTI."
+   },
+   "FiveG.Security.wagfMayAuthenticateTheFnRg": {
+    "digest": "d7266adf60c31b04bec2",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the W-AGF to authenticate the FN-RG under local policies, which the may rule states."
+   },
+   "FiveG.Security.wagfRegistersTheFnRg": {
+    "digest": "ca6c90ea1d0d949625fa",
+    "match": true,
+    "observable": true,
+    "why": "Steps 3-4 oblige the W-AGF to generate a Registration Request with the SUCI of the FN-RG and send it to the AMF over N2."
+   },
+   "FiveG.Security.wagfSpeaksNasForTheFnRg": {
+    "digest": "b886b7ab71e7ab261cc7",
+    "match": true,
+    "observable": true,
+    "why": "The W-AGF provides N1 connectivity and performs the registration on behalf of the FN-RG."
+   },
+   "FiveG.Security.wagfTellsNoFalseAuthentication": {
+    "digest": "fe1bcd0bc6458ba81fc8",
+    "match": true,
+    "observable": true,
+    "why": "The indication states that the W-AGF authenticated the FN-RG, so giving it without an authentication is excluded."
+   },
+   "FiveG.Security.wagfTellsThatItAuthenticated": {
+    "digest": "983ebdf19960ec5c347f",
+    "match": true,
+    "observable": true,
+    "why": "Steps 3-4 put in the N2 message the indication that the W-AGF authenticated the FN-RG."
+   }
+  },
+  "missing": [
+   "The AMF does not establish NAS security with NULL encryption and NULL integrity protection for the FN-RG unless the AUSF answer indicates that authentication by the home network is not required."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7B.4": {
+  "text": "eb5bdf35999fef59",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authenticationIsThatOfTheAccess": {
+    "digest": "ec2c76de9093995794d3",
+    "match": true,
+    "observable": true,
+    "why": "The clause sends authentication to 7.2.1 for untrusted and 7A.2.1 for trusted non-3GPP access."
+   },
+   "FiveG.Security.nswoMayBeUsedBehindAGateway": {
+    "digest": "5fb0f663d2296210dfda",
+    "match": true,
+    "observable": true,
+    "why": "A UE on WLAN with IEEE 802.1X behind the gateway can use the NSWO procedure of annex S."
+   },
+   "FiveG.Security.ueBehindAGatewayMayUseIt": {
+    "digest": "aa21f1f70befc37f8184",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows untrusted access behind an FN-RG and untrusted or trusted access behind a 5G-RG."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7B.5": {
+  "text": "28a80da48ed8edfa",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.fnRgSuciUsesTheNullScheme": {
+    "digest": "acae84558595784b2537",
+    "match": true,
+    "observable": true,
+    "why": "A W-AGF representing an FN-RG shall construct the SUCI with the null scheme."
+   },
+   "FiveG.Security.privacyOfAUeApplies": {
+    "digest": "ed894fff01f7b7a94122",
+    "match": true,
+    "observable": true,
+    "why": "The privacy requirements on the UE of 5.2.5, 6.12 and annex C apply to the 5G-RG, and by 7B.6 to the N5CW device."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7B.6": {
+  "text": "8a1b490fe6f8a111",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.privacyOfAUeApplies": {
+    "digest": "ed894fff01f7b7a94122",
+    "match": true,
+    "observable": true,
+    "why": "The privacy requirements of 5.2.5, 6.12 and annex C apply to the N5CW device."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7B.7.1": {
+  "text": "f3d42056fcacc75d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.deviceIsAuthenticatedByEapAkaPrime": {
+    "digest": "7c695a30ef4989a45300",
+    "match": true,
+    "observable": true,
+    "why": "The AUN3 device shall be authenticated by the 5GC using EAP-AKA' of RFC 5448."
+   },
+   "FiveG.Security.deviceIsRegisteredByTheRg": {
+    "digest": "f364d380bebbd614302b",
+    "match": true,
+    "observable": true,
+    "why": "The AUN3 device shall be registered to the 5GC by the 5G-RG."
+   },
+   "FiveG.Security.noOtherMethodForTheDevice": {
+    "digest": "e0e57dd6396188035c83",
+    "match": true,
+    "observable": true,
+    "why": "The AUN3 device shall be authenticated using EAP-AKA', which excludes another method."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7B.7.2": {
+  "text": "1dcd9647ce0d06b8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.amfAsksForTheDevice": {
+    "digest": "d9ca3c5f102f7544bcf1",
+    "match": true,
+    "observable": true,
+    "why": "Step 5 has the AMF select the AUSF by the SUCI and send the request with the SUCI and the indicator."
+   },
+   "FiveG.Security.amfGivesTheRgItsKey": {
+    "digest": "b805e8b5005d9e412d33",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends the EAP-Success with the MSK (7B.7.2) or with KWAGF (7B.7.3) to the 5G-RG in an N1 message."
+   },
+   "FiveG.Security.auDeviceGivesItsNai": {
+    "digest": "beef49c09a358ffc6bcc",
+    "match": true,
+    "observable": true,
+    "why": "Step 3 has the AUN3 device send an EAP response/Identity with its NAI as username@realm."
+   },
+   "FiveG.Security.auDeviceGivesItsSuci": {
+    "digest": "860c707d2000494e2491",
+    "match": true,
+    "observable": true,
+    "why": "Step 3 has an AUN3 device supporting SUPI privacy send the SUCI."
+   },
+   "FiveG.Security.ausfAsksForTheDevice": {
+    "digest": "4e92af412df06d54bb48",
+    "match": true,
+    "observable": true,
+    "why": "Step 6 has the AUSF send the Get Request with the SUCI and the AUN3 device indicator."
+   },
+   "FiveG.Security.ausfEndsTheAuthentication": {
+    "digest": "7b99b872169a1a61b487",
+    "match": true,
+    "observable": true,
+    "why": "Step 17 has the AUSF send the response with the EAP-Success and the SUPI."
+   },
+   "FiveG.Security.ausfMakesAnMsk": {
+    "digest": "0bc9c6df612924235365",
+    "match": true,
+    "observable": true,
+    "why": "Steps 16-17 have the AUSF, on the MSK indicator, generate the MSK and send it to the AMF."
+   },
+   "FiveG.Security.ausfSendsTheDeviceChallenge": {
+    "digest": "1b426ccbc368bf075b9a",
+    "match": true,
+    "observable": true,
+    "why": "Step 9 has the AUSF store XRES and send the EAP-Request/AKA'-Challenge to the AMF."
+   },
+   "FiveG.Security.ausfVerifiesTheDevice": {
+    "digest": "906304ba99b5b42fa167",
+    "match": true,
+    "observable": true,
+    "why": "Step 16 has the AUSF verify the AKA'-Challenge message as in RFC 5448."
+   },
+   "FiveG.Security.challengeIsPassedOn": {
+    "digest": "bd0ae116e02c9bc35f23",
+    "match": true,
+    "observable": true,
+    "why": "Steps 10-11 pass the challenge in a NAS Authentication Request and then a layer-2 message."
+   },
+   "FiveG.Security.commandForTheDeviceIsNull": {
+    "digest": "0e22df8e135a1e331e0e",
+    "match": true,
+    "observable": true,
+    "why": "If step 18 is a Security Mode Command, it uses NULL encryption and NULL integrity protection."
+   },
+   "FiveG.Security.deviceAnswersTheChallenge": {
+    "digest": "6ddcf293e84e91af92ec",
+    "match": true,
+    "observable": true,
+    "why": "Steps 12-13 have the device verify, respond, derive keys and send the response in a layer-2 message."
+   },
+   "FiveG.Security.deviceConnectsAtLayerTwo": {
+    "digest": "a76d4bc2045d98788b36",
+    "match": true,
+    "observable": true,
+    "why": "Step 1 has the AUN3 device initiate a layer-2 connection via Ethernet or WLAN."
+   },
+   "FiveG.Security.ethernetHasNoHandshake": {
+    "digest": "71185a1a79112d8ee536",
+    "match": true,
+    "observable": true,
+    "why": "Over Ethernet steps 20-21 are skipped, so no PMK from the MSK and no four-way handshake."
+   },
+   "FiveG.Security.mskBringsNoKamf": {
+    "digest": "a7284cafa982225f2370",
+    "match": true,
+    "observable": false,
+    "why": "Step 18 says the AMF shall not generate KAMF based on the received MSK; key generation is internal."
+   },
+   "FiveG.Security.mskReplacesKausf": {
+    "digest": "ee4a5db506b338362d7b",
+    "match": true,
+    "observable": false,
+    "why": "Step 16 says the AUSF shall not generate KAUSF on the MSK indicator; this stays inside the AUSF."
+   },
+   "FiveG.Security.noOtherMethodForTheDevice": {
+    "digest": "e0e57dd6396188035c83",
+    "match": true,
+    "observable": true,
+    "why": "Step 7 selects EAP-AKA' for the AUN3 device, excluding another method."
+   },
+   "FiveG.Security.responseIsPassedOn": {
+    "digest": "fa0ed888c5b434de0073",
+    "match": true,
+    "observable": true,
+    "why": "Steps 14-15 pass the EAP-Response/AKA'-Challenge from the 5G-RG to the AMF and on to the AUSF."
+   },
+   "FiveG.Security.resultMayComeInTwoMessages": {
+    "digest": "5b47693a378cdf3e42dc",
+    "match": true,
+    "observable": true,
+    "why": "Step 18 could be a Security Mode Command or an Authentication Result."
+   },
+   "FiveG.Security.rgAsksForTheIdentity": {
+    "digest": "27dcd17921c17d63e2d0",
+    "match": true,
+    "observable": true,
+    "why": "Step 2 has the 5G-RG send an EAP request/Identity in a layer-2 frame."
+   },
+   "FiveG.Security.rgHidesTheSupiForm": {
+    "digest": "9055637c366ab583080c",
+    "match": true,
+    "observable": true,
+    "why": "Step 4 has the 5G-RG construct a null-scheme SUCI from a received NAI-based SUPI."
+   },
+   "FiveG.Security.rgPassesTheEapSuccess": {
+    "digest": "25399f286d82b03df8d9",
+    "match": true,
+    "observable": true,
+    "why": "Step 19 has the 5G-RG send the EAP-Success to the AUN3 device in a layer-2 frame."
+   },
+   "FiveG.Security.rgRegistersTheDevice": {
+    "digest": "8f89e3da3dec0d2be71c",
+    "match": true,
+    "observable": true,
+    "why": "Step 4 has the 5G-RG send a Registration Request with the SUCI and the AUN3 device indicator."
+   },
+   "FiveG.Security.udmAsksForAnMsk": {
+    "digest": "cecf852c5876e9f79d8d",
+    "match": true,
+    "observable": true,
+    "why": "Step 8 has the UDM send the MSK indicator for a device that does not support the 5G key hierarchy."
+   },
+   "FiveG.Security.udmAsksForNoMskOtherwise": {
+    "digest": "bdcc5ca39270fa9f6237",
+    "match": true,
+    "observable": true,
+    "why": "The MSK indicator signals a device without the 5G key hierarchy, and 7B.7.3 step 8 omits it for one that supports it."
+   },
+   "FiveG.Security.udmGivesTheVectorOfTheDevice": {
+    "digest": "1fde7f15e1958f55c02b",
+    "match": true,
+    "observable": true,
+    "why": "Step 8 has the UDM answer with RAND, AUTN, XRES, CK', IK' and the SUPI."
+   },
+   "FiveG.Security.udmMakesTheVectorOfTheDevice": {
+    "digest": "7002e265034a2c99f592",
+    "match": true,
+    "observable": true,
+    "why": "Step 7 has the UDM invoke the SIDF, select EAP-AKA' and generate the vector with the Access Network Identity as KDF input."
+   },
+   "FiveG.Security.wlanKeysComeFromThePmk": {
+    "digest": "b4663024dfa7eeec1a75",
+    "match": true,
+    "observable": true,
+    "why": "Over WLAN the PMK is the first 256 bits of the MSK or KWAGF depending on the key hierarchy, followed by the four-way handshake."
+   }
+  },
+  "missing": [
+   "The AUSF does not generate the MSK or send the EAP-Success when the verification of the AKA'-Challenge fails.",
+   "The 5G-RG does not construct a null-scheme SUCI when it received a SUCI rather than a NAI-based SUPI from the AUN3 device."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7B.7.3": {
+  "text": "957bf872ff4f752d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.amfAsksForTheDevice": {
+    "digest": "d9ca3c5f102f7544bcf1",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-7 reuse 7B.7.2 step 5."
+   },
+   "FiveG.Security.amfGivesTheRgItsKey": {
+    "digest": "b805e8b5005d9e412d33",
+    "match": true,
+    "observable": true,
+    "why": "Step 19 has the AMF send EAP-Success and KWAGF to the 5G-RG in an N1 message."
+   },
+   "FiveG.Security.anchorKeyGivesKamf": {
+    "digest": "a4da9e16f62d5d9d24e8",
+    "match": true,
+    "observable": false,
+    "why": "With KSEAF the SEAF derives KAMF and the AMF derives KWAGF; both derivations are internal."
+   },
+   "FiveG.Security.auDeviceGivesItsNai": {
+    "digest": "beef49c09a358ffc6bcc",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-7 reuse 7B.7.2 step 3 on the NAI."
+   },
+   "FiveG.Security.auDeviceGivesItsSuci": {
+    "digest": "860c707d2000494e2491",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-7 reuse 7B.7.2 step 3 on sending the SUCI when SUPI privacy is supported."
+   },
+   "FiveG.Security.ausfAsksForTheDevice": {
+    "digest": "4e92af412df06d54bb48",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-7 reuse 7B.7.2, including the AUSF request to the UDM."
+   },
+   "FiveG.Security.ausfEndsTheAuthentication": {
+    "digest": "7b99b872169a1a61b487",
+    "match": true,
+    "observable": true,
+    "why": "Step 17 has the AUSF send the EAP-Success and the SUPI to the AMF."
+   },
+   "FiveG.Security.ausfMakesKausfForTheDevice": {
+    "digest": "765d23b7af06090736c5",
+    "match": true,
+    "observable": true,
+    "why": "Steps 16-17 have the AUSF generate KAUSF as in 6.1.3.1 and send the anchor key to the AMF."
+   },
+   "FiveG.Security.ausfSendsTheDeviceChallenge": {
+    "digest": "1b426ccbc368bf075b9a",
+    "match": true,
+    "observable": true,
+    "why": "Steps 9-15 reuse 7B.7.2 step 9 on the AUSF sending the challenge."
+   },
+   "FiveG.Security.ausfVerifiesTheDevice": {
+    "digest": "906304ba99b5b42fa167",
+    "match": true,
+    "observable": true,
+    "why": "Step 16 has the AUSF verify the AKA'-Challenge message as in RFC 5448."
+   },
+   "FiveG.Security.challengeIsPassedOn": {
+    "digest": "bd0ae116e02c9bc35f23",
+    "match": true,
+    "observable": true,
+    "why": "Steps 9-15 reuse 7B.7.2, including passing the challenge on."
+   },
+   "FiveG.Security.commandForTheDeviceIsNull": {
+    "digest": "0e22df8e135a1e331e0e",
+    "match": true,
+    "observable": true,
+    "why": "If step 19 is a Security Mode Command it uses NULL encryption and integrity."
+   },
+   "FiveG.Security.deviceAnswersTheChallenge": {
+    "digest": "6ddcf293e84e91af92ec",
+    "match": true,
+    "observable": true,
+    "why": "Steps 9-15 reuse 7B.7.2 steps 12-13."
+   },
+   "FiveG.Security.deviceConnectsAtLayerTwo": {
+    "digest": "a76d4bc2045d98788b36",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-7 reuse 7B.7.2 step 1."
+   },
+   "FiveG.Security.deviceIsAuthenticatedByEapAkaPrime": {
+    "digest": "7c695a30ef4989a45300",
+    "match": true,
+    "observable": true,
+    "why": "The device supporting the 5G key hierarchy shall be authenticated using EAP-AKA'."
+   },
+   "FiveG.Security.deviceIsRegisteredByTheRg": {
+    "digest": "f364d380bebbd614302b",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the device shall be registered to the 5GC by the 5G-RG."
+   },
+   "FiveG.Security.ethernetHasNoHandshake": {
+    "digest": "71185a1a79112d8ee536",
+    "match": true,
+    "observable": true,
+    "why": "Over Ethernet the WLAN key steps are skipped, as step 1 of 7B.7.2 says."
+   },
+   "FiveG.Security.noOtherMethodForTheDevice": {
+    "digest": "e0e57dd6396188035c83",
+    "match": true,
+    "observable": true,
+    "why": "The device shall be authenticated using EAP-AKA', excluding another method."
+   },
+   "FiveG.Security.responseIsPassedOn": {
+    "digest": "fa0ed888c5b434de0073",
+    "match": true,
+    "observable": true,
+    "why": "Steps 9-15 reuse 7B.7.2 steps 14-15."
+   },
+   "FiveG.Security.resultMayComeInTwoMessages": {
+    "digest": "5b47693a378cdf3e42dc",
+    "match": true,
+    "observable": true,
+    "why": "Step 19 could be a Security Mode Command or an Authentication Result."
+   },
+   "FiveG.Security.rgAsksForTheIdentity": {
+    "digest": "27dcd17921c17d63e2d0",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-7 reuse 7B.7.2 step 2."
+   },
+   "FiveG.Security.rgHidesTheSupiForm": {
+    "digest": "9055637c366ab583080c",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-7 reuse 7B.7.2 step 4 on the null-scheme SUCI."
+   },
+   "FiveG.Security.rgPassesTheEapSuccess": {
+    "digest": "25399f286d82b03df8d9",
+    "match": true,
+    "observable": true,
+    "why": "Step 20 reuses 7B.7.2 step 19."
+   },
+   "FiveG.Security.rgRegistersTheDevice": {
+    "digest": "8f89e3da3dec0d2be71c",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-7 reuse 7B.7.2 step 4 on the Registration Request."
+   },
+   "FiveG.Security.udmAsksForNoMskOtherwise": {
+    "digest": "bdcc5ca39270fa9f6237",
+    "match": true,
+    "observable": true,
+    "why": "Step 8 of 7B.7.3 gives the vector and SUPI without the MSK indicator."
+   },
+   "FiveG.Security.udmGivesTheVectorOfTheDevice": {
+    "digest": "1fde7f15e1958f55c02b",
+    "match": true,
+    "observable": true,
+    "why": "Step 8 has the UDM answer with the vector and the SUPI."
+   },
+   "FiveG.Security.udmMakesTheVectorOfTheDevice": {
+    "digest": "7002e265034a2c99f592",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-7 reuse 7B.7.2 step 7."
+   },
+   "FiveG.Security.wlanKeysComeFromThePmk": {
+    "digest": "b4663024dfa7eeec1a75",
+    "match": true,
+    "observable": true,
+    "why": "Step 21 uses KWAGF as PMK over WLAN and step 22 the four-way handshake."
+   }
+  },
+  "missing": [
+   "The AUSF does not generate KAUSF or send the EAP-Success and anchor key when the verification of the AKA'-Challenge fails."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "10.2.1.1": {
+  "text": "644ba4d91e6ab579",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.asContextIsSetUpByTheAmf": {
+    "digest": "f274edc79b0eea3ac1e6",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall send the NGAP Initial Context Setup message to enable the AS security context."
+   },
+   "FiveG.Security.authenticatedUeMayBeChecked": {
+    "digest": "aceb64d2ed1c1244b33d",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may decide to re-authenticate a registered UE asking for an emergency session."
+   },
+   "FiveG.Security.redirectionIsProtected": {
+    "digest": "89ecfc49ff616ba41d31",
+    "match": true,
+    "observable": true,
+    "why": "The redirect command from the gNB shall be protected by the AS security context of the UE."
+   },
+   "FiveG.Security.registeredUeKeepsItsContext": {
+    "digest": "f3232f340d3031654e90",
+    "match": true,
+    "observable": true,
+    "why": "The registered UE sends the emergency request protected by its current 5G security context for NAS, RRC and UP."
+   },
+   "FiveG.Security.registrationAuthenticatesTheUe": {
+    "digest": "0a0196481ae87f8d1652",
+    "match": true,
+    "observable": true,
+    "why": "The UE is authenticated at registration and the security mode control sets up NAS and AS security."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "10.2.1.2": {
+  "text": "b87a95cec3552182",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.brokenProtectionIsTreatedAsUsual": {
+    "digest": "087c4e141e02698c92b0",
+    "match": true,
+    "observable": true,
+    "why": "Integrity or ciphering failures shall be treated as for a normal bearer."
+   },
+   "FiveG.Security.deregisteredUeRegistersNormally": {
+    "digest": "64624e24c00db0b5a07d",
+    "match": true,
+    "observable": true,
+    "why": "The UE first registers normally and, upon success, initiates the PDU session establishment."
+   },
+   "FiveG.Security.emergencyBearersHaveIntegrity": {
+    "digest": "c87566549f5a5f331ce6",
+    "match": true,
+    "observable": true,
+    "why": "Integrity protection shall be applied to the emergency bearers as for normal bearers."
+   },
+   "FiveG.Security.emergencyBearersMayBeCiphered": {
+    "digest": "3125c8c2de05c4d370e7",
+    "match": true,
+    "observable": true,
+    "why": "Ciphering of the emergency bearers is optional, as for normal bearers."
+   },
+   "FiveG.Security.failedAuthenticationIsAnyFailure": {
+    "digest": "e63b869bfdd8797f8cb2",
+    "match": true,
+    "observable": true,
+    "why": "A failed authentication shall be treated as in any registration."
+   },
+   "FiveG.Security.noEmergencySessionBeforeTheRegistration": {
+    "digest": "4f29bab50f9d7d9ea02b",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall first register, so the emergency PDU session is not requested before the registration succeeds."
+   },
+   "FiveG.Security.registrationAuthenticatesTheUe": {
+    "digest": "0a0196481ae87f8d1652",
+    "match": true,
+    "observable": true,
+    "why": "The security mode control procedure shall be applied at registration to authenticate and set up NAS and AS security."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "10.2.1.3": {
+  "text": "f3b5b471b39a27f9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.contextStaysAfterTheFailure": {
+    "digest": "b8de8c1aa26883f28124",
+    "match": true,
+    "observable": true,
+    "why": "Under a permissive policy the AMF should continue using the current security context."
+   },
+   "FiveG.Security.currentContextMayStay": {
+    "digest": "7aabb3b497d1db98cc59",
+    "match": true,
+    "observable": true,
+    "why": "Option b lets UE and AMF continue with the current context when the policy allows unauthenticated sessions."
+   },
+   "FiveG.Security.emergencyBearerUsesTheContext": {
+    "digest": "7d93abf16a8d536f1875",
+    "match": true,
+    "observable": true,
+    "why": "After the EC Indication and the failure message the AMF shall continue with the current context for the emergency bearer."
+   },
+   "FiveG.Security.failedCheckWithPermission": {
+    "digest": "0cd5f380cc6f3b6ec9f2",
+    "match": true,
+    "observable": true,
+    "why": "Under a permissive policy the emergency bearers shall be set up in one of the two ways."
+   },
+   "FiveG.Security.failedCheckWithoutPermission": {
+    "digest": "2ca8fe8f23afe347a2c2",
+    "match": true,
+    "observable": true,
+    "why": "Without a permissive policy UE and AMF shall proceed as for the initial registration error of 6.1.3."
+   },
+   "FiveG.Security.invalidRequestIsNotAccepted": {
+    "digest": "d1bcca3fcebe298eaf20",
+    "match": true,
+    "observable": true,
+    "why": "Acceptance is allowed only when the request is validated with the current context."
+   },
+   "FiveG.Security.noRejectDuringTheEmergency": {
+    "digest": "45ba0fa9f51d9816fcd5",
+    "match": true,
+    "observable": true,
+    "why": "Under a permissive policy the AMF should not send an Authentication Reject."
+   },
+   "FiveG.Security.nullAlgorithmsMayFollow": {
+    "digest": "1746bf7187ff7b4017f8",
+    "match": true,
+    "observable": true,
+    "why": "Option a has the AMF request the NULL algorithms as in 10.2.2.2."
+   },
+   "FiveG.Security.nullCommandIsAccepted": {
+    "digest": "aa81d096caec2bcf6d42",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall accept a NULL Security Mode Command as long as the IMS emergency session progresses."
+   },
+   "FiveG.Security.refusalIsToldToTheAmf": {
+    "digest": "8d4b7fb15f5c87b9bca0",
+    "match": true,
+    "observable": true,
+    "why": "On verification failure the UE shall send a failure message to the AMF."
+   },
+   "FiveG.Security.registeredUeKeepsItsContext": {
+    "digest": "f3232f340d3031654e90",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall use its current 5G security context for NAS, RRC and UP traffic."
+   },
+   "FiveG.Security.successIsNoFailureMessage": {
+    "digest": "06d7d270637c3c69a95b",
+    "match": true,
+    "observable": true,
+    "why": "The failure message is tied to a verification failure, so none is sent on success."
+   },
+   "FiveG.Security.validRequestMayBeAccepted": {
+    "digest": "cdcb36c4fbb861edad61",
+    "match": true,
+    "observable": true,
+    "why": "After a successful validation the AMF may accept and set up the PDU session."
+   },
+   "FiveG.Security.verifiedUeKeepsTheContext": {
+    "digest": "e38f32ef4c1f55260472",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall continue using the current security context after the verification, successful or not."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "10.2.2.1": {
+  "text": "90a5cf4631839d11",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.handoverWithoutSubscription": {
+    "digest": "5ca89f912007300ad180",
+    "match": true,
+    "observable": false,
+    "why": "The AMF shall consider such a UE unauthenticated; this judgement is internal."
+   },
+   "FiveG.Security.nullContextIsNotStored": {
+    "digest": "9f5e8d0cc45c00302a60",
+    "match": true,
+    "observable": false,
+    "why": "The ME shall not update the USIM or memory with the current context; storage does not show in traffic."
+   },
+   "FiveG.Security.nullIntegrityAfterTheHandover": {
+    "digest": "564d432110cb7a499599",
+    "match": true,
+    "observable": true,
+    "why": "NIA0 shall be used after the handover if the target policy allows unauthenticated sessions."
+   },
+   "FiveG.Security.nullMarksTheStoredContext": {
+    "digest": "9cefef2a1fe4fc34cdd2",
+    "match": true,
+    "observable": false,
+    "why": "The ME shall mark stored native contexts invalid; this happens on the USIM or ME memory."
+   },
+   "FiveG.Security.peiIdentifiesTheUe": {
+    "digest": "8222df56a96ab6a3df34",
+    "match": true,
+    "observable": false,
+    "why": "The PEI is used in the network as the UE identifier; which identifier is used internally does not show in traffic."
+   },
+   "FiveG.Security.sessionStaysUnauthenticatedElsewhere": {
+    "digest": "fa682e07347ad6186243",
+    "match": true,
+    "observable": true,
+    "why": "A handover to another RAT shall result in an unauthenticated emergency session there."
+   },
+   "FiveG.Security.ueWithASupiIsLetIn": {
+    "digest": "2af9d2550000db805f39",
+    "match": true,
+    "observable": true,
+    "why": "Under both policies a UE with an unauthenticated SUPI is granted access and the SUPI retained."
+   },
+   "FiveG.Security.ueWithoutASupiIsRejected": {
+    "digest": "f9370aaacae5d905391f",
+    "match": true,
+    "observable": true,
+    "why": "Outside the all-UEs policy, PEI-only UEs are rejected."
+   },
+   "FiveG.Security.ueWithoutASupiNeedsThePolicy": {
+    "digest": "da0d8bb6f14ab95b6119",
+    "match": true,
+    "observable": true,
+    "why": "When all UEs are allowed, UEs with only a PEI are included."
+   },
+   "FiveG.Security.wrappedCountKeepsTheConnection": {
+    "digest": "d32e9eb8cc2dbf97f71e",
+    "match": true,
+    "observable": true,
+    "why": "With NIA0 and no new KAMF before the wrap-around, the NAS connection shall be kept."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "10.2.2.2": {
+  "text": "74bfb282b61a6a9d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.acceptedNullVoidsTheAuthentication": {
+    "digest": "fbd6af6dbf6b0fd1d57b",
+    "match": true,
+    "observable": false,
+    "why": "After accepting the NULL command any primary authentication shall be considered unsuccessful; this is internal."
+   },
+   "FiveG.Security.bearersAreRefusedWithoutPermission": {
+    "digest": "6726dc8d1ebae91e4cd9",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall reject the unauthenticated emergency bearer setup without a permissive policy."
+   },
+   "FiveG.Security.bearersAreSupportedWithPermission": {
+    "digest": "acadf1428896d27405a1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall support unauthenticated emergency bearer setup under a permissive policy."
+   },
+   "FiveG.Security.emergencyServiceIsConfigurable": {
+    "digest": "80b87198373e78a7a780",
+    "match": true,
+    "observable": false,
+    "why": "It shall be possible to configure acceptance of emergency registrations and of unauthenticated bearers; configurability is not seen in traffic."
+   },
+   "FiveG.Security.emergencyUeAcceptsNull": {
+    "digest": "b80039a52dbf0dcb6140",
+    "match": true,
+    "observable": true,
+    "why": "The UE that sent an Emergency Registration Request shall accept an SMC with NEA0 and NIA0."
+   },
+   "FiveG.Security.emergencyUeMayBeAuthenticated": {
+    "digest": "f305e37072fc4e0d7e0b",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may attempt to authenticate the UE after the emergency registration request."
+   },
+   "FiveG.Security.emergencyUserPlaneIsNotProtected": {
+    "digest": "b68db2e071d5e6f50cba",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall indicate Not Needed for UP confidentiality and integrity."
+   },
+   "FiveG.Security.failureEndsWithoutPermission": {
+    "digest": "87b147b9a28283226306",
+    "match": true,
+    "observable": true,
+    "why": "Without a permissive policy UE and AMF proceed as with a normal initial registration."
+   },
+   "FiveG.Security.limitedUeAsksByEmergencyRegistration": {
+    "digest": "658592ea2abbd16fb253",
+    "match": true,
+    "observable": true,
+    "why": "UEs in limited service state, and UEs that cannot be authenticated after a normal registration, use Emergency Registration."
+   },
+   "FiveG.Security.nullCommandComesRegardless": {
+    "digest": "a5b2f08b2a58235c5765",
+    "match": true,
+    "observable": true,
+    "why": "The three AMF bullets oblige a NULL SMC in the four listed situations regardless of the announced algorithms."
+   },
+   "FiveG.Security.otherUeRefusesNull": {
+    "digest": "c53eefa53bf29db528df",
+    "match": true,
+    "observable": true,
+    "why": "Only the emergency case makes an exception to the non-emergency refusal of NEA0 and NIA0."
+   },
+   "FiveG.Security.ueWaitsForTheCommand": {
+    "digest": "ece2f4e7c515ef66b206",
+    "match": true,
+    "observable": true,
+    "why": "After a failed authentication in the UE, the UE shall wait for a NAS SMC."
+   },
+   "FiveG.Security.voidKausfIsNotStored": {
+    "digest": "1846ddc9b11e775cdb68",
+    "match": true,
+    "observable": false,
+    "why": "After accepting the NULL command, the newly generated KAUSF is not stored; storage is internal."
+   }
+  },
+  "missing": [
+   "After sending the Emergency Registration Request the UE knows of its own intent to establish an unauthenticated IMS emergency session.",
+   "The AMF does not send a NAS SMC with NULL algorithms to a UE outside the listed situations, for instance one it authenticated successfully."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "10.2.2.3.1": {
+  "text": "61fb7ee55475baeb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.kamfIsMadeByEachSide": {
+    "digest": "31fdfabd3eaca600cd96",
+    "match": true,
+    "observable": false,
+    "why": "UE and AMF generate KAMF in an implementation defined way and treat the context as normal; this is internal."
+   },
+   "FiveG.Security.noOtherAlgorithmWithoutAContext": {
+    "digest": "a9958a7bc266b7e449f5",
+    "match": true,
+    "observable": true,
+    "why": "NIA0 and NEA0 being the only possibility excludes other algorithms."
+   },
+   "FiveG.Security.onlyNullWithoutAContext": {
+    "digest": "c96d7b5f392383ded3c8",
+    "match": true,
+    "observable": true,
+    "why": "Without a shared context the only possibility is NIA0 and NEA0."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "10.2.2.3.2": {
+  "text": "2066f98de2d4c1f8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.algorithmsStayWithoutASelection": {
+    "digest": "8a5b96e3206fecafb34e",
+    "match": true,
+    "observable": true,
+    "why": "Without a new selection in an intra-gNB-CU handover, the UE keeps the algorithms of before."
+   },
+   "FiveG.Security.handoverKeysAreAsUsual": {
+    "digest": "465925fbc74929a32c0c",
+    "match": true,
+    "observable": true,
+    "why": "UE and gNB derive and transfer the keys as in a normal handover."
+   },
+   "FiveG.Security.sourceForwardsNullCapabilities": {
+    "digest": "95faefe0bc64074d881c",
+    "match": true,
+    "observable": true,
+    "why": "The source gNB forwards the UE security capability containing NIA0 and NEA0 to the target gNB."
+   },
+   "FiveG.Security.targetSelectsNothingElse": {
+    "digest": "af302763b64622335b8b",
+    "match": true,
+    "observable": true,
+    "why": "The target gNB can only select NIA0 and NEA0, so no other algorithm."
+   },
+   "FiveG.Security.targetSelectsNull": {
+    "digest": "3d9733db87e6011e2806",
+    "match": true,
+    "observable": true,
+    "why": "The target gNB selects NIA0 and NEA0."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "11.1.1": {
+  "text": "f35a1440ff500996",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.amfDeliversTheEapOfTheUe": {
+    "digest": "d77a58ce8896c91eab82",
+    "match": true,
+    "observable": true,
+    "why": "The AMF delivers the SM NAS message with Nsmf_PDUSession_CreateSMContext or UpdateSMContext."
+   },
+   "FiveG.Security.dataNetworkDecides": {
+    "digest": "5bac45aab3643a1549a7",
+    "match": true,
+    "observable": true,
+    "why": "The authenticator SMF shall rely on the DN-AAA server to authenticate and authorize the request."
+   },
+   "FiveG.Security.dataNetworkIsReachedByTheUpf": {
+    "digest": "2903bde1408c5bf3439b",
+    "match": true,
+    "observable": true,
+    "why": "The authenticator SMF communicates with the DN-AAA over N4 and N6 via the UPF."
+   },
+   "FiveG.Security.eapServesTheDataNetwork": {
+    "digest": "950c28bb3c885e415589",
+    "match": true,
+    "observable": true,
+    "why": "The EAP framework of RFC 3748 shall be used between the UE and the DN-AAA server."
+   },
+   "FiveG.Security.secondaryEapGoesInSmNas": {
+    "digest": "75f988f6a7a208636d24",
+    "match": true,
+    "observable": true,
+    "why": "EAP messages between the UE and the SMF shall be sent in SM NAS messages."
+   },
+   "FiveG.Security.smfIsTheAuthenticator": {
+    "digest": "37544d5b4453d5173cfe",
+    "match": true,
+    "observable": true,
+    "why": "The SMF, V-SMF in local breakout and H-SMF in home routed roaming act as EAP authenticator."
+   },
+   "FiveG.Security.smfReachesTheUeByTheAmf": {
+    "digest": "5b2de1035b72791aefba",
+    "match": true,
+    "observable": true,
+    "why": "The SMF invokes Namf_Communication_N1N2MessageTransfer towards the UE."
+   },
+   "FiveG.Security.vsmfCarriesTheMessages": {
+    "digest": "01c187580d7ec561f1bf",
+    "match": true,
+    "observable": true,
+    "why": "In home routed roaming the V-SMF transports the EAP messages and proxies the signalling."
+   },
+   "FiveG.Security.vsmfIsNoAuthenticatorWhenHomeRouted": {
+    "digest": "40be94dda44df3cde294",
+    "match": true,
+    "observable": true,
+    "why": "In home routed roaming the H-SMF is the authenticator and the V-SMF only transports."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "11.1.2": {
+  "text": "13e5ec32c960d396",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.amfGivesTheSuccess": {
+    "digest": "7797dc76ddee68487195",
+    "match": true,
+    "observable": true,
+    "why": "Step 19 has the AMF forward the Accept with the EAP Success to the UE."
+   },
+   "FiveG.Security.dataNetworkIsToldTheUe": {
+    "digest": "8b209a997c25b29a4d13",
+    "match": true,
+    "observable": true,
+    "why": "Step 8 has the H-SMF notify the DN-AAA server of the GPSI, IP addresses or MAC address as applicable."
+   },
+   "FiveG.Security.dnIdentityIsANai": {
+    "digest": "a75a785bc72e96175050",
+    "match": true,
+    "observable": true,
+    "why": "The DN-specific identity shall comply with the NAI format."
+   },
+   "FiveG.Security.earlierSuccessMayBeEnough": {
+    "digest": "eb486b7a4633c9a41f16",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may skip steps 8 to 15 when an earlier authentication by the same DN or AAA server exists."
+   },
+   "FiveG.Security.earlierSuccessMayBeLookedUp": {
+    "digest": "5ce0ead635ddbf1c6a30",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may check for an earlier authentication by the same DN or AAA server."
+   },
+   "FiveG.Security.hsmfGivesTheSuccess": {
+    "digest": "f3653d6f68f775658320",
+    "match": true,
+    "observable": true,
+    "why": "Step 17 has the H-SMF send the Create Response with the EAP Success."
+   },
+   "FiveG.Security.identityGoesToTheUpf": {
+    "digest": "7af295225b33a20d7211",
+    "match": true,
+    "observable": true,
+    "why": "Step 12 forwards the identity to the UPF and identifies the DN-AAA server by it and local configuration."
+   },
+   "FiveG.Security.requiredAuthenticationIsNotSkipped": {
+    "digest": "299e932e2a788674d743",
+    "match": true,
+    "observable": true,
+    "why": "Skipping is allowed only after a positive check, so it is excluded otherwise."
+   },
+   "FiveG.Security.serverMayAuthorizeMore": {
+    "digest": "992a8d5df6fa809e0381",
+    "match": true,
+    "observable": true,
+    "why": "The DN-AAA server may send additional authorization information."
+   },
+   "FiveG.Security.serverTellsNoFalseSuccess": {
+    "digest": "32b7c89b2655eb1d9eba",
+    "match": true,
+    "observable": true,
+    "why": "EAP Success is sent after a successful completion, so not otherwise."
+   },
+   "FiveG.Security.serverTellsTheSuccess": {
+    "digest": "f07ffd7870a3df38896f",
+    "match": true,
+    "observable": true,
+    "why": "After a successful authentication the DN-AAA server shall send EAP Success to the H-SMF."
+   },
+   "FiveG.Security.sessionGoesOnAfterTheSuccess": {
+    "digest": "0656c4ae121c72a3e9f5",
+    "match": true,
+    "observable": true,
+    "why": "On successful authorization the establishment proceeds and the SMF initiates N4 Session Modification."
+   },
+   "FiveG.Security.sessionStopsWithoutTheSuccess": {
+    "digest": "5b7dba830798cd28d81f",
+    "match": true,
+    "observable": true,
+    "why": "The establishment proceeds only if the authorization is successful."
+   },
+   "FiveG.Security.smfChecksTheSubscription": {
+    "digest": "dbd02cf743af7c8ca0d0",
+    "match": true,
+    "observable": true,
+    "why": "Step 7 has the H-SMF get subscription data and check whether secondary authentication is required and allowed."
+   },
+   "FiveG.Security.smfFormsTheResponse": {
+    "digest": "e7324ab8f95b19d2c0cf",
+    "match": true,
+    "observable": true,
+    "why": "When the identity comes in step 4, the H-SMF forms an EAP Response/Identity with it."
+   },
+   "FiveG.Security.smfMayAskForTheIdentity": {
+    "digest": "0d4bd9bfd17fef2fa94a",
+    "match": true,
+    "observable": true,
+    "why": "The H-SMF may send an EAP Request/Identity to the UE."
+   },
+   "FiveG.Security.smfMayRememberTheSuccess": {
+    "digest": "a0d7cfe130f03f2dc9a6",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may save the success in its list or update the list in the UDM."
+   },
+   "FiveG.Security.smfTriggersTheAuthentication": {
+    "digest": "5f2027427cc8e8643311",
+    "match": true,
+    "observable": true,
+    "why": "Step 8 obliges the H-SMF to trigger EAP authentication when the request is allowed and required and not skipped."
+   },
+   "FiveG.Security.ueAndServerExchangeEap": {
+    "digest": "c673c4bf252c72f6de10",
+    "match": true,
+    "observable": true,
+    "why": "The DN-AAA server and the UE shall exchange the EAP messages required by the method."
+   },
+   "FiveG.Security.ueMayGiveItEarly": {
+    "digest": "e15b1244cd5a1469e644",
+    "match": true,
+    "observable": true,
+    "why": "The DN-specific identity may be sent by the UE in step 4."
+   },
+   "FiveG.Security.ueMayGiveItsDnIdentity": {
+    "digest": "5984accdd1a4053bdf1e",
+    "match": true,
+    "observable": true,
+    "why": "The UE may send an EAP Response/Identity in a NAS message."
+   },
+   "FiveG.Security.unallowedSessionIsNotAuthenticated": {
+    "digest": "52a2e8c7b95af9bd3c30",
+    "match": true,
+    "observable": true,
+    "why": "If the request is not allowed the H-SMF skips the rest of the procedure, including EAP authentication."
+   },
+   "FiveG.Security.unallowedSessionIsRejected": {
+    "digest": "942962d692e47c9c178d",
+    "match": true,
+    "observable": true,
+    "why": "If not allowed, the H-SMF rejects the request via SM NAS signalling."
+   },
+   "FiveG.Security.upfIsSelectedForIt": {
+    "digest": "8f3738eb620a643665d9",
+    "match": true,
+    "observable": true,
+    "why": "Without an existing N4 session the H-SMF selects a UPF and establishes one."
+   },
+   "FiveG.Security.upfPassesTheIdentity": {
+    "digest": "0aaa64e6302f10e73e25",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall forward the DN-specific identity in an EAP Response/Identity to the DN-AAA server."
+   },
+   "FiveG.Security.vsmfCarriesTheMessages": {
+    "digest": "01c187580d7ec561f1bf",
+    "match": true,
+    "observable": true,
+    "why": "In home routed roaming the V-SMF shall proxy the signalling between the AMF and the H-SMF."
+   },
+   "FiveG.Security.vsmfGivesTheSuccess": {
+    "digest": "b4bc6573ba2050134e60",
+    "match": true,
+    "observable": true,
+    "why": "Step 18 has the V-SMF send N1N2MessageTransfer with the EAP Success in the Accept."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "11.1.3": {
+  "text": "ffee2705214d0aaf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.bothMayStartAgain": {
+    "digest": "43e3f1d27f7dc03c29c9",
+    "match": true,
+    "observable": true,
+    "why": "Re-authentication may be initiated by the SMF or by the DN-AAA server."
+   },
+   "FiveG.Security.sameUpfCarriesTheIdentity": {
+    "digest": "328f1fd7329e7925ec60",
+    "match": true,
+    "observable": true,
+    "why": "Step 7: the SMF forwards the EAP Response/Identity over N4 to the UPF selected during initial authentication."
+   },
+   "FiveG.Security.serverAsksByTheUpf": {
+    "digest": "ea4de0b0c65c66a25481",
+    "match": true,
+    "observable": true,
+    "why": "Step 4b: the DN AAA shall send the request to the UPF with the UE IP/MAC address, the GPSI if available and the MAC address for Ethernet sessions."
+   },
+   "FiveG.Security.serverTellsNoWrongResult": {
+    "digest": "411150ea460678f2ff76",
+    "match": true,
+    "observable": true,
+    "why": "Complement of step 10: the server must not report success for a failed authentication or failure for a successful one."
+   },
+   "FiveG.Security.serverTellsTheResult": {
+    "digest": "ce0bc1125e67eb916916",
+    "match": true,
+    "observable": true,
+    "why": "Step 10: the DN-AAA server sends EAP Success or EAP Failure to the SMF according to the outcome; a procedural step read as required."
+   },
+   "FiveG.Security.smfAsksForTheIdentityAgain": {
+    "digest": "4ab30291cf09d26f1c1d",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: the SMF shall send an EAP Request/Identity to the UE when it starts re-authentication."
+   },
+   "FiveG.Security.ueAndServerExchangeEap": {
+    "digest": "c673c4bf252c72f6de10",
+    "match": true,
+    "observable": true,
+    "why": "Step 9: the DN AAA server and the UE shall exchange the EAP messages the method requires."
+   },
+   "FiveG.Security.ueGivesItsFastIdentity": {
+    "digest": "3d204773ed1f3b6b785f",
+    "match": true,
+    "observable": true,
+    "why": "Step 6: the UE shall respond with an EAP Response/Identity carrying the Fast-Reauth Identity."
+   },
+   "FiveG.Security.ueIsToldTheFailure": {
+    "digest": "38387a37996b049efe49",
+    "match": true,
+    "observable": true,
+    "why": "Steps 12-14: after completing the N4 Session Modification following a failure, the SMF sends EAP-Failure to the UE via the AMF."
+   },
+   "FiveG.Security.ueIsToldTheNewSuccess": {
+    "digest": "27b9623d88a1e69d833d",
+    "match": true,
+    "observable": true,
+    "why": "Steps 12-13: if authentication is successful, EAP-Success shall be sent to the UE."
+   },
+   "FiveG.Security.upfIsToldTheFailure": {
+    "digest": "29703eb80ef1b29f7fa3",
+    "match": true,
+    "observable": true,
+    "why": "Steps 12-14: on failure the SMF notifies the failure to the UPF, in the N4 Session Modification procedure."
+   },
+   "FiveG.Security.upfPassesTheIdentity": {
+    "digest": "0aaa64e6302f10e73e25",
+    "match": true,
+    "observable": true,
+    "why": "Step 8: the UPF shall forward the EAP Response/Identity to the DN AAA server."
+   },
+   "FiveG.Security.upfPassesTheRequest": {
+    "digest": "67b205c75efbea6a5e46",
+    "match": true,
+    "observable": true,
+    "why": "Step 4b: the UPF forwards the DN-AAA request to the SMF."
+   },
+   "FiveG.Security.vsmfCarriesTheMessages": {
+    "digest": "01c187580d7ec561f1bf",
+    "match": true,
+    "observable": true,
+    "why": "In HR roaming the V-SMF shall proxy the signalling between the AMF and the H-SMF, which carries the EAP messages."
+   }
+  },
+  "missing": [
+   "The SMF must not send EAP-Success to the UE when the re-authentication failed (EAP-Success is tied to a successful authentication).",
+   "The SMF must not send EAP-Failure to the UE before the N4 Session Modification with the selected UPF has completed."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "11.1.4": {
+  "text": "1594cdc344865a3d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.serverMayRevoke": {
+    "digest": "82ff59da67bbbc40e58f",
+    "match": true,
+    "observable": true,
+    "why": "At any time a DN-AAA server may revoke the authentication and authorization of a PDU Session."
+   },
+   "FiveG.Security.sessionMayBeReleased": {
+    "digest": "073fde3b40b8786204a1",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may release the PDU Session as in TS 23.502 4.3.4 according to the DN-AAA request."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "12.1": {
+  "text": "04704b259b3024f9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nfsAreExposedByTheNef": {
+    "digest": "41f957bcf1d59e0e4864",
+    "match": true,
+    "observable": true,
+    "why": "Network Functions expose capabilities and events to third-party AFs via the NEF."
+   },
+   "FiveG.Security.onlyKnownAfsProvideInformation": {
+    "digest": "9626808f42d50481b3e6",
+    "match": true,
+    "observable": true,
+    "why": "The NEF enables provision of information only by authenticated and authorized AFs, so it must not accept it from others."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "12.2": {
+  "text": "b0ac91c77d497ec1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.certificatesAuthenticateTheAf": {
+    "digest": "94848c85cf7e296ad733",
+    "match": true,
+    "observable": true,
+    "why": "Mutual authentication based on client and server certificates shall be performed between the NEF and an AF outside the operator domain."
+   },
+   "FiveG.Security.exposedCertificatesFollowTheProfile": {
+    "digest": "4f45087ee11189c8c338",
+    "match": false,
+    "observable": true,
+    "why": "For the management service producer and consumer it applies the certificate profile without the condition that the consumer is outside the operator trust domain (15.2, 15.3), so it is stronger than the text."
+   },
+   "FiveG.Security.exposedInterfacesUseTls": {
+    "digest": "17981aa7501bcb18b6c2",
+    "match": false,
+    "observable": true,
+    "why": "It requires TLS mutual authentication between NEF and every AF, but clause 12.2 requires it only for an AF outside the 3GPP operator domain."
+   }
+  },
+  "missing": [
+   "Mutual authentication between the NEF and an AF outside the operator domain shall be performed using TLS.",
+   "Certificate based authentication between NEF and AF shall follow the profiles of TS 33.310 clause 6.1.3a.",
+   "The identities in the end entity certificates shall be used for authentication and policy checks between NEF and AF."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "12.3": {
+  "text": "c4c3a0cc65c2ca14",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.exposedInterfacesFollowTheProfiles": {
+    "digest": "af2984908470801c17a4",
+    "match": true,
+    "observable": true,
+    "why": "TLS profiles shall follow TS 33.210 clause 6.2."
+   },
+   "FiveG.Security.exposedInterfacesSupportTls": {
+    "digest": "bf90feeeea8116f1c3fa",
+    "match": true,
+    "observable": true,
+    "why": "The support of TLS is mandatory on the NEF-AF interface."
+   },
+   "FiveG.Security.exposedInterfacesUseTls": {
+    "digest": "17981aa7501bcb18b6c2",
+    "match": false,
+    "observable": true,
+    "why": "Same rule as item 24: TLS mutual authentication is demanded between NEF and any AF, while 12.2 limits it to AFs outside the operator domain."
+   }
+  },
+  "missing": [
+   "TLS shall be used to provide integrity, replay and confidentiality protection on the NEF-AF interface."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "12.4": {
+  "text": "1e72eae513b951f0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nefAuthorizesTheAf": {
+    "digest": "ed93fc98b8f7bc98985e",
+    "match": true,
+    "observable": true,
+    "why": "The NEF determines whether the AF is authorized and shall authorize its requests with OAuth as in RFC 6749."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "12.5": {
+  "text": "b3cf6881189d36e2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.capifChoosesTheMethod": {
+    "digest": "8bf432291ccc0a74d736",
+    "match": true,
+    "observable": true,
+    "why": "When the NEF supports CAPIF, the CAPIF core function shall choose the CAPIF-2e security method of TS 33.122 6.5.2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.1.1": {
+  "text": "665bcef574385d12",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.akaServicesResynchronize": {
+    "digest": "1eeec6910cbf4d6ef2f8",
+    "match": true,
+    "observable": true,
+    "why": "For AKA the operation can also be used to recover from synchronization failure: a permission."
+   },
+   "FiveG.Security.securityServicesAreOffered": {
+    "digest": "ce0020d21cd2f0e3e7c4",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF (and, by the other sources, UDM, NRF, NSSAAF) provides the listed security services."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.1.2.1": {
+  "text": "dad3ee253536da30",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.answerMayHaveAnMsk": {
+    "digest": "472a18fb64175c3bba86",
+    "match": true,
+    "observable": true,
+    "why": "MSK is an optional output when the NSWO indicator or the MSK indicator was received."
+   },
+   "FiveG.Security.firstAnswerHasItsData": {
+    "digest": "cdbe84e90ebaf06ffc0b",
+    "match": true,
+    "observable": true,
+    "why": "For 5G AKA the output is the authentication vector (RAND, AUTN, HXRES*); for EAP-AKA' the EAP packet."
+   },
+   "FiveG.Security.firstRequestHasItsInputs": {
+    "digest": "8aaaf41259dc400d4feb",
+    "match": true,
+    "observable": true,
+    "why": "The initial request requires SUPI or SUCI and the serving network name."
+   },
+   "FiveG.Security.firstRequestHasOptions": {
+    "digest": "2b5f999c260c610f60a1",
+    "match": true,
+    "observable": true,
+    "why": "Disaster Roaming service indication and NSWO indicator are optional inputs."
+   },
+   "FiveG.Security.lastAnswerHasItsResult": {
+    "digest": "abb3982b7d291ce160ee",
+    "match": true,
+    "observable": true,
+    "why": "The final output carries the authentication result and, on success, the master key."
+   },
+   "FiveG.Security.lastAnswerMayHaveTheSupi": {
+    "digest": "fdf5abb2e6df58de5c73",
+    "match": true,
+    "observable": true,
+    "why": "SUPI is an optional output when the authentication was initiated with SUCI."
+   },
+   "FiveG.Security.laterRequestHasItsInput": {
+    "digest": "3bec3aafa2404deff409",
+    "match": true,
+    "observable": true,
+    "why": "Subsequent requests carry RES* for 5G AKA confirmation or the EAP packet for EAP-AKA'."
+   },
+   "FiveG.Security.mskNeedsAnIndicator": {
+    "digest": "7da3bedefdefb4bedccf",
+    "match": true,
+    "observable": true,
+    "why": "MSK is an optional output only if the NSWO indicator or the MSK indicator from the UDM was received, so it is excluded otherwise."
+   },
+   "FiveG.Security.supiNeedsASuci": {
+    "digest": "894d07d557b457d7b5f4",
+    "match": true,
+    "observable": true,
+    "why": "SUPI is an output only if authentication was initiated with SUCI, so it is excluded otherwise."
+   },
+   "FiveG.Security.synchronizationFailureHasItsData": {
+    "digest": "31cb117f750ea25b4ab1",
+    "match": true,
+    "observable": true,
+    "why": "The synchronization failure indication carries RAND and AUTS."
+   }
+  },
+  "missing": [
+   "For EAP-AKA', the AUSF's answers to subsequent requests must carry the EAP packet."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "14.1.2.2": {
+  "text": "e2c84a4c549fb65f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.deregistrationNamesTheSupi": {
+    "digest": "32ddb71c3d3da1c97d80",
+    "match": true,
+    "observable": true,
+    "why": "Input required: SUPI."
+   },
+   "FiveG.Security.deregistrationReturnsNothing": {
+    "digest": "e8133a1490e74f92edb2",
+    "match": true,
+    "observable": true,
+    "why": "Output required and optional: none, so the successful answer has no body."
+   },
+   "FiveG.Security.staleParametersAreDeleted": {
+    "digest": "836422cb1249d4208a6c",
+    "match": true,
+    "observable": true,
+    "why": "The operation deletes KAUSF, the SoR counter and the UPU counter in the AUSF."
+   },
+   "FiveG.Security.udmAsksForTheDeletion": {
+    "digest": "e35eeb102d4d82854f87",
+    "match": true,
+    "observable": true,
+    "why": "The UDM uses this operation to have the old AUSF clear stale parameters after a successful (re)authentication in another AUSF instance."
+   }
+  },
+  "missing": [
+   "The UDM requests the deregistration only after the UE was successfully (re)authenticated in a different AUSF instance."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "14.1.3": {
+  "text": "ddc05c894afa8dcf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.protectionGivesCodeAndCounter": {
+    "digest": "77caf55899d3b4ef39fb",
+    "match": true,
+    "observable": true,
+    "why": "Output required: SoR-MAC-IAUSF and CounterSoR (UPU-MAC-IAUSF and CounterUPU for UPU)."
+   },
+   "FiveG.Security.protectionGivesTheExpectedCode": {
+    "digest": "5ac5cc70b4325134efcd",
+    "match": true,
+    "observable": true,
+    "why": "If the acknowledgement is requested, the XMAC-IUE shall be computed and returned."
+   },
+   "FiveG.Security.protectionRequestHasItsInputs": {
+    "digest": "e040c5d74f4a9d6da117",
+    "match": true,
+    "observable": true,
+    "why": "Inputs required include SUPI and the ACK Indication for SoR, the UE Parameters Update Data for UPU."
+   },
+   "FiveG.Security.securityServicesAreOffered": {
+    "digest": "ce0020d21cd2f0e3e7c4",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 34; the AUSF provides Nausf_SoRProtection."
+   },
+   "FiveG.Security.steeringRequestMayHaveData": {
+    "digest": "c4b7b5d99d9defa98ea7",
+    "match": true,
+    "observable": true,
+    "why": "Optional inputs: list of preferred PLMN/access technology combinations, secured packet or SoR transparent container."
+   },
+   "FiveG.Security.wrappedCounterIsAnError": {
+    "digest": "8927c67017af1ff066ab",
+    "match": true,
+    "observable": true,
+    "why": "The output is the error counter_wrap when the counter would wrap."
+   }
+  },
+  "missing": [
+   "The AUSF computes SoR-MAC-IAUSF as in Annex A.17 from KAUSF, the Steering Information List and the ACK Indication, and SoR-XMAC-IUE as in Annex A.18."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "14.1.4": {
+  "text": "bfb152bd3879471a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.protectionGivesCodeAndCounter": {
+    "digest": "77caf55899d3b4ef39fb",
+    "match": true,
+    "observable": true,
+    "why": "Output required: UPU-MAC-IAUSF and CounterUPU."
+   },
+   "FiveG.Security.protectionGivesTheExpectedCode": {
+    "digest": "5ac5cc70b4325134efcd",
+    "match": true,
+    "observable": true,
+    "why": "If the ACK Indication is present, the UPU-XMAC-IUE shall be computed and returned."
+   },
+   "FiveG.Security.protectionRequestHasItsInputs": {
+    "digest": "e040c5d74f4a9d6da117",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 54."
+   },
+   "FiveG.Security.securityServicesAreOffered": {
+    "digest": "ce0020d21cd2f0e3e7c4",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 34; the AUSF provides Nausf_UPUProtection."
+   },
+   "FiveG.Security.updateRequestMayAskForAck": {
+    "digest": "db2e6864bdadf8575d07",
+    "match": true,
+    "observable": true,
+    "why": "ACK Indication is an optional input of the UPU protection."
+   },
+   "FiveG.Security.wrappedCounterIsAnError": {
+    "digest": "8927c67017af1ff066ab",
+    "match": true,
+    "observable": true,
+    "why": "The output is the error counter_wrap when the counter would wrap."
+   }
+  },
+  "missing": [
+   "The AUSF computes UPU-MAC-IAUSF as in Annex A.19 from KAUSF and the UE Parameters Update Data, and UPU-XMAC-IUE as in Annex A.20."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "14.2.1": {
+  "text": "8bab8f69f0d8eaa7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.securityServicesAreOffered": {
+    "digest": "ce0020d21cd2f0e3e7c4",
+    "match": true,
+    "observable": true,
+    "why": "The UDM provides the listed authentication-related service operations."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.2.2": {
+  "text": "29c11a17fb46f0e3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.akaServicesResynchronize": {
+    "digest": "1eeec6910cbf4d6ef2f8",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 35: the operation can also be used to recover from synchronization failure."
+   },
+   "FiveG.Security.akmaDataMayBeGiven": {
+    "digest": "15e738028d280e92732d",
+    "match": true,
+    "observable": true,
+    "why": "AKMA Indication and Routing indicator are optional outputs for a subscriber with an AKMA subscription."
+   },
+   "FiveG.Security.akmaDataNeedTheSubscription": {
+    "digest": "83a125736a51b5ad12ef",
+    "match": true,
+    "observable": true,
+    "why": "AKMA Indication and Routing indicator are given only if the subscriber has an AKMA subscription."
+   },
+   "FiveG.Security.failureToldToTheUdmHasItsData": {
+    "digest": "e0b78ee1be1aed854212",
+    "match": true,
+    "observable": true,
+    "why": "The synchronization failure information is RAND and AUTS."
+   },
+   "FiveG.Security.udmMayGiveData": {
+    "digest": "f0c9f98f871ec766bea3",
+    "match": true,
+    "observable": true,
+    "why": "Authentication data and the MSK indicator are optional outputs."
+   },
+   "FiveG.Security.udmNamesTheMethod": {
+    "digest": "ea224fda7ef93cd61af0",
+    "match": true,
+    "observable": true,
+    "why": "Output required: authentication method."
+   },
+   "FiveG.Security.udmRequestHasItsInputs": {
+    "digest": "5349386afd1e2ecac033",
+    "match": true,
+    "observable": true,
+    "why": "Inputs required: SUPI or SUCI and the serving network name."
+   },
+   "FiveG.Security.udmRequestHasOptions": {
+    "digest": "13374713d67009036021",
+    "match": true,
+    "observable": true,
+    "why": "Synchronization failure information, Disaster Roaming indication and NSWO indicator are optional inputs."
+   },
+   "FiveG.Security.udmReturnsTheSupi": {
+    "digest": "590220f86fc6fef7852c",
+    "match": true,
+    "observable": true,
+    "why": "If SUCI is included, this operation returns the SUPI."
+   }
+  },
+  "missing": [
+   "The UDM returns the SUPI only when the SUCI was used as input."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "14.2.3": {
+  "text": "29503f8121c37d59",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.confirmationHasItsInputs": {
+    "digest": "af631d54de836b794a15",
+    "match": true,
+    "observable": true,
+    "why": "Inputs required: SUPI, timestamp, authentication type and serving network name."
+   },
+   "FiveG.Security.confirmationMayTellNswo": {
+    "digest": "b909784f45d75c68e12e",
+    "match": true,
+    "observable": true,
+    "why": "NSWO indicator is an optional input."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.2.6": {
+  "text": "23e60e0c172d8c68",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nfNamesTheUeToTheUdm": {
+    "digest": "c3ec8b1daa8cec7d6c00",
+    "match": true,
+    "observable": true,
+    "why": "Input required: SUPI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.2.7": {
+  "text": "731ffca9bf911b37",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.amfTellsTheOutcome": {
+    "digest": "629b242a6e7cc7b67c3b",
+    "match": true,
+    "observable": true,
+    "why": "Output required: Success/Failure cause."
+   },
+   "FiveG.Security.udmNamesTheUeToTheAmf": {
+    "digest": "1b87acea954d9116c900",
+    "match": true,
+    "observable": true,
+    "why": "Input required: SUPI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.3.1": {
+  "text": "9121d6d64db0de40",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.securityServicesAreOffered": {
+    "digest": "ce0020d21cd2f0e3e7c4",
+    "match": true,
+    "observable": true,
+    "why": "The NRF provides Nnrf_AccessToken Get and RetrieveKey."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.3.2": {
+  "text": "7b3e1ac831ed15f9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.tokenHasItsClaims": {
+    "digest": "89ab3749eb34c92acfc8",
+    "match": true,
+    "observable": true,
+    "why": "The claims shall include issuer, subject, audience, scope and expiration."
+   },
+   "FiveG.Security.tokenHasItsNetworks": {
+    "digest": "32e510ba9da3a17a9179",
+    "match": true,
+    "observable": true,
+    "why": "If the NRF supports PLMN IDs in the token, consumerPlmnId and producerPlmnId shall be included."
+   },
+   "FiveG.Security.tokenMayHaveMoreClaims": {
+    "digest": "1b5044d7c7d795de11f5",
+    "match": true,
+    "observable": true,
+    "why": "iat, S-NSSAI or NSI lists and the NF Set ID are optional claims."
+   },
+   "FiveG.Security.tokenRequestHasItsInputs": {
+    "digest": "4908498f066bd419521a",
+    "match": true,
+    "observable": true,
+    "why": "Inputs required: the consumer NF Instance Id and the requested scope."
+   },
+   "FiveG.Security.tokenRequestHasOptions": {
+    "digest": "b63998a4d804aa429683",
+    "match": true,
+    "observable": true,
+    "why": "The listed parameters are optional inputs of the token request."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.3.3": {
+  "text": "b4d230ff65b9f866",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.keyAnswerHasTheKey": {
+    "digest": "5a63d379b1d0f632be41",
+    "match": true,
+    "observable": true,
+    "why": "Output required: a raw public key, an X.509 certificate or a certificate chain."
+   },
+   "FiveG.Security.keyRequestHasItsInputs": {
+    "digest": "5373fc7800c2fb8d01d3",
+    "match": true,
+    "observable": true,
+    "why": "Inputs required: the issuer NRF Instance Id and the header parameter identifying the key."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.4.1.1": {
+  "text": "c43d14e87fdc620a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.securityServicesAreOffered": {
+    "digest": "ce0020d21cd2f0e3e7c4",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAAF provides the Nnssaaf_NSSAA operations of the table."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.4.1.2": {
+  "text": "f22e22e859974006",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nssaafAnswerHasItsOutputs": {
+    "digest": "524edf74a3813f274207",
+    "match": true,
+    "observable": true,
+    "why": "Output required: EAP message, GPSI, S-NSSAI."
+   },
+   "FiveG.Security.nssaafRelaysToTheServer": {
+    "digest": "edc9ac1285a69b19b4f8",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAAF relays the messages towards the AAA-S of the requested S-NSSAI."
+   },
+   "FiveG.Security.nssaafRequestHasItsInputs": {
+    "digest": "9ef0711d89573ca6c7b8",
+    "match": true,
+    "observable": true,
+    "why": "Inputs: EAP ID Response (initial) or EAP message (subsequent), with GPSI and S-NSSAI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.4.1.3": {
+  "text": "39b8c498732a02fa",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nssaafNotificationHasItsInputs": {
+    "digest": "2a16c77df5e10b9fc443",
+    "match": true,
+    "observable": true,
+    "why": "Input required: GPSI, S-NSSAI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.4.1.4": {
+  "text": "7458cd238311f13f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nssaafNotificationHasItsInputs": {
+    "digest": "2a16c77df5e10b9fc443",
+    "match": true,
+    "observable": true,
+    "why": "Input required: GPSI, S-NSSAI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.4.2.1": {
+  "text": "b586c4f6a3935e18",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.securityServicesAreOffered": {
+    "digest": "ce0020d21cd2f0e3e7c4",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAAF provides Nnssaaf_AIW_Authenticate."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "14.4.2.2": {
+  "text": "e1bd9da2787cf898",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.aiwAnswerHasItsOutputs": {
+    "digest": "5433a1128ac580f4bd41",
+    "match": true,
+    "observable": true,
+    "why": "Outputs: EAP message and result, MSK and SUPI on success, inner method container for EAP-TTLS."
+   },
+   "FiveG.Security.aiwRequestHasItsInputs": {
+    "digest": "0a9b0c39eacbb9ab9699",
+    "match": true,
+    "observable": true,
+    "why": "Inputs: SUPI initially, EAP message afterwards, inner method container for EAP-TTLS."
+   },
+   "FiveG.Security.nssaafRelaysForTheHolder": {
+    "digest": "2c501560747220c3d113",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAAF relays EAP or inner method messages to the AAA server and converts protocols as needed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "15.2": {
+  "text": "0543b860dd5a25cc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.exposedCertificatesFollowTheProfile": {
+    "digest": "4f45087ee11189c8c338",
+    "match": false,
+    "observable": true,
+    "why": "Same rule as item 25: for management it drops the condition that the consumer is outside the operator trust domain."
+   },
+   "FiveG.Security.exposedInterfacesFollowTheProfiles": {
+    "digest": "af2984908470801c17a4",
+    "match": true,
+    "observable": true,
+    "why": "TLS follows TS 33.210 6.2, for management when the consumer is outside the trust domain."
+   },
+   "FiveG.Security.exposedInterfacesUseTls": {
+    "digest": "17981aa7501bcb18b6c2",
+    "match": false,
+    "observable": true,
+    "why": "Same rule as item 24: it also demands TLS mutual authentication between NEF and any AF, beyond what the text requires."
+   },
+   "FiveG.Security.managementHasTwoKindsOfCredentials": {
+    "digest": "d4d83c134e874c41f0ad",
+    "match": true,
+    "observable": true,
+    "why": "Outside the trust domain, authentication uses client and server certificates or pre-shared keys."
+   },
+   "FiveG.Security.sharedKeysFollowTheirRfc": {
+    "digest": "3a96593396c0c3afe963",
+    "match": true,
+    "observable": true,
+    "why": "Pre-shared keys follow RFC 5489 for TLS 1.2 and RFC 8446 for TLS 1.3."
+   }
+  },
+  "missing": [
+   "Mutual authentication between a management service consumer outside the operator trust domain and the producer shall be performed using TLS.",
+   "When certificates are used there, client and server certificates shall follow the profiles of TS 33.310 clause 6.1.3a.",
+   "The identities in the end entity certificates shall be used for authentication and policy checks on the management interface."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "15.3": {
+  "text": "249e7720665a74b6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.exposedCertificatesFollowTheProfile": {
+    "digest": "4f45087ee11189c8c338",
+    "match": false,
+    "observable": true,
+    "why": "Same rule as item 25: the certificate profile is demanded for management even inside the operator trust domain."
+   },
+   "FiveG.Security.exposedInterfacesFollowTheProfiles": {
+    "digest": "af2984908470801c17a4",
+    "match": true,
+    "observable": true,
+    "why": "TLS profile of TS 33.210 6.2 for the management interface with a consumer outside the trust domain."
+   },
+   "FiveG.Security.exposedInterfacesUseTls": {
+    "digest": "17981aa7501bcb18b6c2",
+    "match": false,
+    "observable": true,
+    "why": "Same rule as item 24, too strong for NEF and AF inside the operator domain."
+   }
+  },
+  "missing": [
+   "TLS shall provide mutual authentication, integrity, replay and confidentiality protection between the producer and a consumer outside the operator trust domain.",
+   "On that interface the certificate profile of TS 33.310 clause 6.1.3a shall be followed and the end entity certificate identities used for authentication and policy checks."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "15.4": {
+  "text": "df2f4dd4f85b9a7e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.producerAuthorizesTheConsumer": {
+    "digest": "60068b4183d34029add6",
+    "match": true,
+    "observable": true,
+    "why": "The producer determines authorization and shall authorize by OAuth (RFC 6749) or by its local policy."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "16.2": {
+  "text": "6405113b74a34931",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.allowedSlicesMayComeAtTheEnd": {
+    "digest": "e6e3cb0662eed307f339",
+    "match": true,
+    "observable": true,
+    "why": "At the end of primary authentication the AMF and UE may receive the allowed S-NSSAIs."
+   },
+   "FiveG.Security.amfAcceptsTheRegistration": {
+    "digest": "c5f86d7713356b96657b",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the AMF sends the Registration Accept after step 3."
+   },
+   "FiveG.Security.amfLooksWhichSlicesNeedMore": {
+    "digest": "554e364d9ca3c3ac09e2",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: the AMF shall determine for each S-NSSAI whether NSSAA is required, from local or UDM information."
+   },
+   "FiveG.Security.initialRequestIsAuthenticated": {
+    "digest": "161ff0e5c867d6a0774a",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: for an initial Registration Request the AMF/SEAF shall invoke primary authentication."
+   },
+   "FiveG.Security.laterRequestMaySkipIt": {
+    "digest": "ee61bbc6390896051ee0",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: for a subsequent request primary authentication may be skipped under the stated conditions."
+   },
+   "FiveG.Security.ongoingSliceIsNotAskedFor": {
+    "digest": "d8a2ae07ca34cbaece7a",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the UE shall not include S-NSSAIs whose NSSAA is ongoing, on any access."
+   },
+   "FiveG.Security.requiredSliceAuthenticationRuns": {
+    "digest": "b95b0f17e0f8ed481d9b",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: NSSAA is executed for each S-NSSAI that requires it."
+   },
+   "FiveG.Security.skippingHasItsConditions": {
+    "digest": "91d2f368449e5a22b54d",
+    "match": true,
+    "observable": true,
+    "why": "Skipping is excluded for an initial request and allowed only if the UE is authenticated and the AMF has a valid context."
+   },
+   "FiveG.Security.sliceAuthenticationMayBeOmitted": {
+    "digest": "8d70e220c43237cba7dd",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: NSSAA may be omitted in the three listed cases."
+   },
+   "FiveG.Security.sliceNeedsAnAuthorization": {
+    "digest": "ccff95d5e4f292df9466",
+    "match": true,
+    "observable": true,
+    "why": "Authorization from the home or serving PLMN is required to access a slice."
+   },
+   "FiveG.Security.sliceWaitsForTheAuthentication": {
+    "digest": "772df41db1c2f1494bfd",
+    "match": true,
+    "observable": true,
+    "why": "An allowed S-NSSAI shall be granted only after successful primary authentication."
+   },
+   "FiveG.Security.ueAsksForSlices": {
+    "digest": "24000479cfd93e4ddca8",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the UE sends a Registration Request with a list of S-NSSAIs."
+   },
+   "FiveG.Security.ueIsToldTheSliceResults": {
+    "digest": "8527dbbccb65411e1126",
+    "match": true,
+    "observable": true,
+    "why": "Step 6: the AMF sends UE Configuration Update based on the NSSAA results."
+   },
+   "FiveG.Security.ueMayCompleteTheRegistration": {
+    "digest": "7aeddefe3de2398349fc",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: optionally the UE sends a Registration Complete."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "16.3": {
+  "text": "222e5207dc0b42fe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.accessIsChosenByPolicy": {
+    "digest": "331ab50682d483439829",
+    "match": true,
+    "observable": true,
+    "why": "In the re-authentication cases the AMF selects the Access Type by network policies."
+   },
+   "FiveG.Security.amfIsTheSliceAuthenticator": {
+    "digest": "d95bf79df78a1b68d4a2",
+    "match": true,
+    "observable": true,
+    "why": "The SEAF/AMF shall be the EAP Authenticator and communicates with the AAA-S via the NSSAAF."
+   },
+   "FiveG.Security.amfMayAskForTheEapId": {
+    "digest": "d662dbc44a91fae84eed",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the AMF may request the EAP ID."
+   },
+   "FiveG.Security.amfMayStartNssaa": {
+    "digest": "1118f404d4c4e07a4c8f",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the AMF may trigger NSSAA for S-NSSAIs that require it."
+   },
+   "FiveG.Security.amfPassesTheEapId": {
+    "digest": "0dc455f60a7b3b5664a3",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the AMF sends Nnssaaf_NSSAA_Authenticate with EAP ID Response, GPSI and S-NSSAI."
+   },
+   "FiveG.Security.amfTellsTheUeTheSliceResult": {
+    "digest": "98d8e6c2a20705387bd5",
+    "match": true,
+    "observable": true,
+    "why": "Step 14: the AMF transmits EAP-Success/Failure to the UE in NAS MM Transport."
+   },
+   "FiveG.Security.earlierSliceResultMayBeFound": {
+    "digest": "c6415274a31d072d5b5e",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may determine from the UE context that the UE was already authenticated on a first access."
+   },
+   "FiveG.Security.nssaafRoutesTheEapId": {
+    "digest": "7fcd362dae1bbd2d23c9",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: routing by S-NSSAI, to the AAA-P if present, otherwise directly to the AAA-S."
+   },
+   "FiveG.Security.nssaafSpeaksAaa": {
+    "digest": "be5499091c059c7f3494",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAAF does the AAA interworking and uses a AAA-P for a third-party AAA-S."
+   },
+   "FiveG.Security.nssaafTellsTheSliceResult": {
+    "digest": "079c0a45c7fa23f03158",
+    "match": true,
+    "observable": true,
+    "why": "Step 13: the response carries EAP-Success/Failure, S-NSSAI and GPSI."
+   },
+   "FiveG.Security.secondAccessMaySkipNssaa": {
+    "digest": "057f8dc3fdeaf899a009",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may skip NSSAA on a second access based on network policies."
+   },
+   "FiveG.Security.serverIsToldTheSlice": {
+    "digest": "8127288ecaf3e6030583",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: the NSSAAF/AAA-P forwards the EAP Identity with S-NSSAI and GPSI."
+   },
+   "FiveG.Security.serverKeepsTheGpsi": {
+    "digest": "8c729b6f38a860573427",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: the AAA-S stores the GPSI with the EAP ID and uses EAP ID and S-NSSAI to identify UE and slice."
+   },
+   "FiveG.Security.serverTellsTheSliceResult": {
+    "digest": "7eecf79f03e6791d502b",
+    "match": true,
+    "observable": true,
+    "why": "Step 12: EAP-Success/Failure goes to the NSSAAF/AAA-P with GPSI and S-NSSAI/ENSI."
+   },
+   "FiveG.Security.sliceAuthenticationComesSecond": {
+    "digest": "b6bd1ef9aacc9e77575e",
+    "match": true,
+    "observable": true,
+    "why": "NSSAA takes place after the primary authentication."
+   },
+   "FiveG.Security.sliceAuthenticationUsesEap": {
+    "digest": "dc9d79e7bb91b7b28307",
+    "match": true,
+    "observable": true,
+    "why": "The EAP framework of RFC 3748 shall be used for NSSAA."
+   },
+   "FiveG.Security.sliceCredentialsAreOther": {
+    "digest": "e1536c3999e49c39c60e",
+    "match": true,
+    "observable": true,
+    "why": "NSSAA uses credentials different from the 3GPP subscription credentials."
+   },
+   "FiveG.Security.sliceEapIsExchanged": {
+    "digest": "45f8ef5bd5929433181a",
+    "match": true,
+    "observable": true,
+    "why": "Steps 6-11: EAP messages are exchanged with the UE."
+   },
+   "FiveG.Security.sliceResultChangesTheConfiguration": {
+    "digest": "7de15aac89e05603fa3b",
+    "match": true,
+    "observable": true,
+    "why": "Step 15: UE Configuration Update for each Access Type when new NSSAIs or AMF re-allocation are needed."
+   },
+   "FiveG.Security.ueGivesItsEapId": {
+    "digest": "b8167e7340eb31a586e1",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: the UE provides the EAP ID with the S-NSSAI in a NAS MM Transport message."
+   },
+   "FiveG.Security.uncompletedNssaaIsMarked": {
+    "digest": "a0efa79c0c877ba5d076",
+    "match": true,
+    "observable": true,
+    "why": "If NSSAA cannot complete, the AMF sets the S-NSSAI status as in TS 29.526."
+   }
+  },
+  "missing": [
+   "A privacy-protection capable EAP method is recommended for NSSAA when privacy protection of the EAP ID is required.",
+   "The NSSAAF and the AAA-P may be co-located."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "16.4": {
+  "text": "2550a5a2fbf851b7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.amfAcknowledgesTheServer": {
+    "digest": "264bda9b5114acd8e696",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the AMF acknowledges the notification."
+   },
+   "FiveG.Security.callbackMayComeFromTheNrf": {
+    "digest": "87a2ef4464463ea2f28b",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the NSSAAF may discover the Callback URI via the NRF."
+   },
+   "FiveG.Security.foreignServerIsNotFollowed": {
+    "digest": "e675561999ed7e8a7fd3",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the UDM is asked only if the check of the AAA-S succeeds."
+   },
+   "FiveG.Security.nssaafChecksTheServer": {
+    "digest": "bdc6fedaa6b9f7e4e414",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the NSSAAF checks the AAA-S against the local configuration of AAA-S address per S-NSSAI."
+   },
+   "FiveG.Security.nssaafLooksForTheAmf": {
+    "digest": "5738cad2dc5b6f123b3b",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: on success the NSSAAF asks the UDM for the serving AMF with Nudm_UECM_Get."
+   },
+   "FiveG.Security.procedureStopsWithoutAnAmf": {
+    "digest": "be7e10520ddd1e8088fb",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: without a registered AMF the procedure stops there."
+   },
+   "FiveG.Security.proxyRelaysTheServer": {
+    "digest": "cbde8a13a54557133a1d",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the AAA-P relays the request to the NSSAAF."
+   },
+   "FiveG.Security.registeredAmfIsNotified": {
+    "digest": "5dada23db4f59d251e97",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: if an AMF is registered, the NSSAAF notifies it."
+   },
+   "FiveG.Security.serverAsksForTheSliceAgain": {
+    "digest": "5a04b0208e59603056b6",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: Re-Auth Request naming the slice by S-NSSAI/ENSI and the UE by GPSI, sent to the AAA-P if used."
+   },
+   "FiveG.Security.serverIsAnswered": {
+    "digest": "c067cdbdbcfca4ca8d76",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: the NSSAAF acknowledges the Re-Auth Request."
+   },
+   "FiveG.Security.serverMayAskDirectly": {
+    "digest": "d564c57064a44f68df32",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: without a AAA-P the request may be sent directly to the NSSAAF."
+   },
+   "FiveG.Security.udmNamesTheAmf": {
+    "digest": "8fa65892e39cfb19d6e9",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the UDM provides the AMF ID."
+   },
+   "FiveG.Security.unusedSliceIsForgotten": {
+    "digest": "1b8d1d6d87f09080f605",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: if the S-NSSAI is not in the Mapping Of Allowed NSSAI, the AMF removes any status it kept."
+   },
+   "FiveG.Security.usedSliceIsAuthenticatedAgain": {
+    "digest": "5eadae2ebba0250c4179",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: if the S-NSSAI is in the Mapping Of Allowed NSSAI, the AMF triggers NSSAA of 16.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "16.5": {
+  "text": "947080816f878910",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.amfAcknowledgesTheServer": {
+    "digest": "264bda9b5114acd8e696",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the AMF acknowledges the notification."
+   },
+   "FiveG.Security.callbackMayComeFromTheNrf": {
+    "digest": "87a2ef4464463ea2f28b",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the NSSAAF may discover the Callback URI via the NRF."
+   },
+   "FiveG.Security.defaultSliceMayReplaceIt": {
+    "digest": "1077edc15d7f57009b5e",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: the AMF may provide a new Allowed NSSAI with the Default NSSAI."
+   },
+   "FiveG.Security.foreignServerIsNotFollowed": {
+    "digest": "e675561999ed7e8a7fd3",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the UDM is asked only if the check of the AAA-S succeeds."
+   },
+   "FiveG.Security.noSliceBringsADeregistration": {
+    "digest": "2fc4a9de56eeb3c671b8",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: without a usable Default NSSAI the AMF shall deregister the UE on that access with the rejected S-NSSAIs and causes."
+   },
+   "FiveG.Security.nssaafChecksTheServer": {
+    "digest": "bdc6fedaa6b9f7e4e414",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the NSSAAF checks the AAA-S against its local configuration."
+   },
+   "FiveG.Security.nssaafLooksForTheAmf": {
+    "digest": "5738cad2dc5b6f123b3b",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: on success the NSSAAF asks the UDM for the serving AMF."
+   },
+   "FiveG.Security.procedureStopsWithoutAnAmf": {
+    "digest": "be7e10520ddd1e8088fb",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: without a registered AMF the procedure stops there."
+   },
+   "FiveG.Security.proxyRelaysTheServer": {
+    "digest": "cbde8a13a54557133a1d",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the AAA-P relays the request to the NSSAAF."
+   },
+   "FiveG.Security.registeredAmfIsNotified": {
+    "digest": "5dada23db4f59d251e97",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: if an AMF is registered, the NSSAAF sends the revocation notification."
+   },
+   "FiveG.Security.revokedSliceIsTakenAway": {
+    "digest": "8661ca3b814b57d8b786",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: the AMF removes the status and revokes the S-NSSAI by UE Configuration Update with new Allowed and Rejected NSSAIs."
+   },
+   "FiveG.Security.serverIsAnswered": {
+    "digest": "c067cdbdbcfca4ca8d76",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: the NSSAAF acknowledges with a Revoke Authorization Response."
+   },
+   "FiveG.Security.serverRevokesTheSlice": {
+    "digest": "dc193e9757c6268d5e70",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the AAA-S sends the Revoke Authorization Request with the GPSI, to the AAA-P if used, otherwise to the NSSAAF."
+   },
+   "FiveG.Security.udmNamesTheAmf": {
+    "digest": "8fa65892e39cfb19d6e9",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the UDM provides the AMF ID."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "16.6.2": {
+  "text": "4e65508dc6226abe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.insideAfMayGetTheSlice": {
+    "digest": "34681283dfc4cc7e59e4",
+    "match": true,
+    "observable": true,
+    "why": "An AF inside the 3GPP operator domain is allowed to receive the S-NSSAI, a permission stated as may."
+   },
+   "FiveG.Security.outsideAfGetsNoSlice": {
+    "digest": "ac571ed7b0599db1cae9",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI is not allowed to be sent to an AF outside the operator domain, a prohibition stated as must not."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "16.6.3": {
+  "text": "1e12984983fff1c4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.afSubscribesAtTheNef": {
+    "digest": "0203c29a1871399c861e",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the AF sends Nnef_EventExposure_Subscribe/Unsubscribe Request with Event ID, Event Filter and Event Reporting information to the NEF."
+   },
+   "FiveG.Security.nefAnswersTheAf": {
+    "digest": "2df91268903181f7a425",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the NEF confirms to the AF, with the mapped AF-Service-Identifier as Event Filter for an outside AF."
+   },
+   "FiveG.Security.nefChecksTheAfToken": {
+    "digest": "3670d36010fc125e52c9",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: the NEF checks the authorisation from the AF token, including that the token claims match the AF identity and the Event Filter."
+   },
+   "FiveG.Security.nefForwardsToTheNsacf": {
+    "digest": "27b6aa04017e5bcdfa52",
+    "match": true,
+    "observable": true,
+    "why": "Step 4 and step 3: an authorised request is forwarded to the NSACF, with the S-NSSAI mapped from the AF-Service-Identifier as Event Filter for an outside AF."
+   },
+   "FiveG.Security.nefMayLookForTheNsacf": {
+    "digest": "3b2e12c38c4dbeb143ca",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: if the AF is authorised, the NEF may query the NRF for the NSACF responsible for the S-NSSAI."
+   },
+   "FiveG.Security.nefNotifiesTheAf": {
+    "digest": "3e6ba568828e7d786842",
+    "match": true,
+    "observable": true,
+    "why": "Steps 7b-9: the NEF forwards for a single NSACF or aggregates for several, with the AF-Service-Identifier mapped from the S-NSSAI as Event Filter for an outside AF."
+   },
+   "FiveG.Security.nsacfConfirms": {
+    "digest": "328efcf313b059e02610",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: the NSACF confirms with a Subscribe/Unsubscribe Response to the NEF."
+   },
+   "FiveG.Security.nsacfNotifiesTheNef": {
+    "digest": "e98de07ce53cdae80ca5",
+    "match": true,
+    "observable": true,
+    "why": "Steps 6-7a: the NSACF sends Nnsacf_SliceEventExposure_Notify with Event ID, Event Filter and Event Reporting information to the NEF."
+   },
+   "FiveG.Security.outsideAfNamesItsService": {
+    "digest": "73c49c94b6ca80cef49f",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the Event Filter shall be the AF-Service-Identifier for an AF outside the operator domain."
+   },
+   "FiveG.Security.quotaAfGetsItsToken": {
+    "digest": "b5007bc3fdc80e5d71e6",
+    "match": true,
+    "observable": true,
+    "why": "Step 0: with token based authorization a token is generated for the AF after authentication and authorization; the passive text leaves the generator to the authorization server roles named."
+   },
+   "FiveG.Security.quotaAfIsAuthenticated": {
+    "digest": "d410de6ca611a2f1ae4a",
+    "match": true,
+    "observable": true,
+    "why": "Step 0: the AF is authenticated by clause 13 or 12 and authorized by clause 13 or 12 or local configuration at the NEF."
+   },
+   "FiveG.Security.unauthorizedAfGetsNoQuery": {
+    "digest": "63057f96da30bd88bb93",
+    "match": true,
+    "observable": true,
+    "why": "Step 3 ties the NRF query (and so the forwarding of step 4) to the AF being authorised, which excludes doing them for an unauthorised AF."
+   }
+  },
+  "missing": [
+   "Step 4: the NEF's Nnsacf_SliceEventExposure_Subscribe/Unsubscribe Request to the NSACF carries the Event ID, the Event Filter and the Event Reporting information; no item states these parameters of the forwarded request.",
+   "Step 0: the token is generated only after authentication and authorization; no item objects to a token generated for an AF that has not been authenticated and authorized."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "17.2": {
+  "text": "18a174c6829f2841",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.exposedCertificatesFollowTheProfile": {
+    "digest": "4f45087ee11189c8c338",
+    "match": true,
+    "observable": true,
+    "why": "17.2 requires the certificate profile of TS 33.310 6.1.3a and the end entity certificate identities for authentication and policy checks."
+   },
+   "FiveG.Security.exposedInterfacesFollowTheProfiles": {
+    "digest": "af2984908470801c17a4",
+    "match": true,
+    "observable": true,
+    "why": "17.2: TLS implementation and usage shall follow the TLS profile of TS 33.210 clause 6.2."
+   },
+   "FiveG.Security.exposedInterfacesSupportTls": {
+    "digest": "bf90feeeea8116f1c3fa",
+    "match": true,
+    "observable": true,
+    "why": "17.2: TLS shall be supported between the STM Management Producer and Consumer."
+   },
+   "FiveG.Security.exposedInterfacesUseTls": {
+    "digest": "17981aa7501bcb18b6c2",
+    "match": true,
+    "observable": true,
+    "why": "17.2: TLS shall be used for mutual authentication, integrity, replay and confidentiality protection between the STM Management Producer and Consumer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "17.3": {
+  "text": "9e68d63ed84e995c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.exposedCertificatesFollowTheProfile": {
+    "digest": "4f45087ee11189c8c338",
+    "match": true,
+    "observable": true,
+    "why": "17.3: the certificate profile of TS 33.310 6.1.3a and end entity certificate identities for authentication and policy checks."
+   },
+   "FiveG.Security.exposedInterfacesFollowTheProfiles": {
+    "digest": "af2984908470801c17a4",
+    "match": true,
+    "observable": true,
+    "why": "17.3: DTLS and TLS shall follow the TLS profile of TS 33.210 clause 6.2."
+   },
+   "FiveG.Security.exposedInterfacesSupportTls": {
+    "digest": "bf90feeeea8116f1c3fa",
+    "match": true,
+    "observable": true,
+    "why": "17.3: DTLS shall be supported over UDP and TLS over TCP for the monitoring data stream."
+   },
+   "FiveG.Security.exposedInterfacesUseTls": {
+    "digest": "17981aa7501bcb18b6c2",
+    "match": true,
+    "observable": true,
+    "why": "17.3: TLS over TCP and DTLS over UDP shall be used for mutual authentication and integrity, replay and confidentiality protection."
+   },
+   "FiveG.Security.monitoringDataIsProtectedAtTransport": {
+    "digest": "f31ae4cc04b86c4d85a9",
+    "match": true,
+    "observable": true,
+    "why": "17.3: the protection of the monitoring data stream is to be implemented at the transport layer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "18.1": {
+  "text": "19d1dece9a07752c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.mriIsProtected": {
+    "digest": "39aa14cf1f73cde6e524",
+    "match": true,
+    "observable": true,
+    "why": "18.1: the MRI is encrypted and integrity protected between the AS and the UPF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "18.2.1": {
+  "text": "a36949b6058ce84e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.tunnelCarriesTheMri": {
+    "digest": "565cf4e25ca055d66079",
+    "match": true,
+    "observable": true,
+    "why": "18.2.1: the MRI is sent in HTTP datagrams with the end-to-end UDP payload and secured by the QUIC connection between UPF and AS proxy."
+   },
+   "FiveG.Security.upfConnectsToTheProxy": {
+    "digest": "b87cc4294d731c693c73",
+    "match": true,
+    "observable": true,
+    "why": "18.2.1/18.2.2: the UPF, as HTTP/3 client, establishes a QUIC connection with the AS proxy using connect-UDP of RFC 9298."
+   },
+   "FiveG.Security.upfTakesTheMriOut": {
+    "digest": "98fccf8b17b68ba5db16",
+    "match": true,
+    "observable": true,
+    "why": "18.2.1: the UPF removes and processes the MRI before forwarding the end-to-end payload to the UE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "18.2.2": {
+  "text": "38e06b115ac230ff",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.proxyAddressIsGiven": {
+    "digest": "b730fda334051a8e4092",
+    "match": true,
+    "observable": true,
+    "why": "18.2.2: the AF shall send the necessary parameters such as the AS proxy connect address to the UPF."
+   },
+   "FiveG.Security.proxyCertificateFollowsTheProfile": {
+    "digest": "874675eb0e1b2720f380",
+    "match": true,
+    "observable": true,
+    "why": "18.2.2: the certificates shall adhere to the certificate profiles of TS 33.310 6.1.3a."
+   },
+   "FiveG.Security.proxyCertificateIsMatched": {
+    "digest": "212a3c33947ed50d1df0",
+    "match": true,
+    "observable": true,
+    "why": "18.2.2: the UPF shall match the host component of the URL against the server certificate identifier."
+   },
+   "FiveG.Security.quicFollowsTheTlsProfile": {
+    "digest": "a333e0f11da2e5540b71",
+    "match": true,
+    "observable": true,
+    "why": "18.2.2: the TLS 1.3 handshake and cipher suites shall adhere to the TLS 1.3 profile of TS 33.210 6.2.2."
+   },
+   "FiveG.Security.upfConnectsToTheProxy": {
+    "digest": "b87cc4294d731c693c73",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 32, restated in 18.2.2: the UPF acts as HTTP/3 client and establishes the QUIC connection."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "18.2.3": {
+  "text": "9d93e70e6214de1b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.connectionIdIsReplaced": {
+    "digest": "9f787319834336aa25a1",
+    "match": true,
+    "observable": true,
+    "why": "18.2.3: in the QUIC-aware Forwarded mode the AS proxy replaces the CID with the VCID and rewrites the IP/UDP header toward the UPF."
+   },
+   "FiveG.Security.forwardedModeMayBeUsed": {
+    "digest": "38814f38a22646839cb8",
+    "match": true,
+    "observable": true,
+    "why": "18.2.3: when the end-to-end traffic uses QUIC, the Forward Mode can be used as an optimisation."
+   },
+   "FiveG.Security.mriCounterGoesUp": {
+    "digest": "a8bd91a1a7202b1d3ae9",
+    "match": true,
+    "observable": true,
+    "why": "18.2.3: the 64-bit counter is incremented by one for each payload protected for the current VCID."
+   },
+   "FiveG.Security.mriCounterStartsAtZero": {
+    "digest": "bb5243a03917f04d4e23",
+    "match": true,
+    "observable": true,
+    "why": "18.2.3: the 64-bit counter is initialized to zero for each VCID."
+   },
+   "FiveG.Security.mriIsAppended": {
+    "digest": "5a279e26803ba4c8edab",
+    "match": true,
+    "observable": true,
+    "why": "18.2.3: the MRI is appended and encrypted per the negotiated transform, with the MRI Length, Nonce Counter (16 LSB) and Protected MRI fields."
+   },
+   "FiveG.Security.noMriHasLengthZero": {
+    "digest": "a256141a4cc012edfa69",
+    "match": true,
+    "observable": true,
+    "why": "18.2.3: without MRI the transform shall set the length field to zero."
+   },
+   "FiveG.Security.noMriHasNoOtherField": {
+    "digest": "ee14e35870f92fbdc329",
+    "match": true,
+    "observable": true,
+    "why": "Without MRI no Nonce Counter or Protected MRI field is inserted, so the item rightly demands that they are not added."
+   },
+   "FiveG.Security.transformIsNegotiated": {
+    "digest": "919eca9ca23ce10f9efc",
+    "match": true,
+    "observable": true,
+    "why": "18.2.3: the transform is negotiated in the CONNECT request and named 3GPP_MRI_AESCCM_8."
+   },
+   "FiveG.Security.upfDecryptsTheMri": {
+    "digest": "d12b8209c6a24128214e",
+    "match": true,
+    "observable": true,
+    "why": "18.2.3: the UPF shall decrypt the media related information."
+   },
+   "FiveG.Security.upfTakesTheMriOut": {
+    "digest": "98fccf8b17b68ba5db16",
+    "match": true,
+    "observable": true,
+    "why": "18.2.3: the UPF consumes the MRI and removes it before forwarding the end-to-end packet toward the UE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "18.2.4": {
+  "text": "265a20adb41668f5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.forwardedModeHasItsOwnContext": {
+    "digest": "9e22b88ade3cabc67efa",
+    "match": true,
+    "observable": true,
+    "why": "18.2.4: separate context from the QUIC tunnel, AES-128 in CCM mode, tag truncated to 64 bits, unique keys per direction."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "18.2.5": {
+  "text": "8110d761c47702e6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.mriKeyIsExported": {
+    "digest": "483fc057d589463778d3",
+    "match": true,
+    "observable": true,
+    "why": "18.2.5: TLS 1.3 exporter, label EXPORTER_3GPP_MRI_AESCCM_8, context VCID || 40 MSB of the counter, key length 16 bytes."
+   },
+   "FiveG.Security.mriKeyIsRenewed": {
+    "digest": "a4c668da21ee3a8eda5c",
+    "match": true,
+    "observable": true,
+    "why": "18.2.5: a new key shall be exported every 2^24 invocations."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "18.2.6": {
+  "text": "6928f71e0f89b41d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.mriCounterIsAcceptedOnce": {
+    "digest": "5b9e37794374c39845d9",
+    "match": true,
+    "observable": true,
+    "why": "18.2.6: on reuse of the counter the receiver (UPF) shall discard the end-to-end packet."
+   },
+   "FiveG.Security.mriNonceIsMade": {
+    "digest": "5984fb86490ffde3f15c",
+    "match": true,
+    "observable": true,
+    "why": "18.2.6: the 96-bit nonce is the 32 LSB of the VCID followed by the 64-bit counter."
+   },
+   "FiveG.Security.reusedCounterIsNotForwarded": {
+    "digest": "5f54c4d523a4ece31e1e",
+    "match": true,
+    "observable": true,
+    "why": "18.2.6: each counter is accepted only once and a packet with a reused counter is not forwarded."
+   },
+   "FiveG.Security.wrappedCounterIsSent": {
+    "digest": "b1e251de269e3001e4de",
+    "match": true,
+    "observable": true,
+    "why": "18.2.6: the full 64-bit counter is sent reliably on the HTTP/3 QUIC stream each time the 16-bit counter wraps."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "18.2.7": {
+  "text": "b5dc6351e66940eb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.vcidIsNotReused": {
+    "digest": "f3cacf2c58ac82f47147",
+    "match": true,
+    "observable": true,
+    "why": "18.2.7: a VCID value used before on the QUIC connection is not used again."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "18.3": {
+  "text": "c243c1275e19f0d9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.optionCarriesTheMri": {
+    "digest": "ddd7f01407a9d735c602",
+    "match": true,
+    "observable": true,
+    "why": "18.3: DL UDP media packets go in a Connect-UDP tunnel and the outer UDP datagram carries the encrypted MRI in a UDP option."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "B.1": {
+  "text": "cfc2f6a6d37683fe",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.privateNetworksUseNais": {
+    "digest": "4baa08e563f3765a796c",
+    "match": true,
+    "observable": true,
+    "why": "B.1: in private networks the SUPI and SUCI should be encoded using the NAI format."
+   },
+   "FiveG.Security.realmIsAlwaysThere": {
+    "digest": "7f4e53e2b445c625727a",
+    "match": true,
+    "observable": true,
+    "why": "B.1: the UE always includes the realm part in the NAI for routing to the UDM."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "B.2.1.1": {
+  "text": "197eb663cab66d29",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.ausfAnswersTheClientHello": {
+    "digest": "49b4f02628cf2e601a64",
+    "match": true,
+    "observable": true,
+    "why": "Step 10 and the negotiation principle: the AUSF answers with server_hello and the TLS version elements and indicates the chosen version in the ServerHello."
+   },
+   "FiveG.Security.ausfAsksTheUdmForEapTls": {
+    "digest": "1bf51c72461757d629c1",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: the AUSF sends Nudm_UEAuthentication_Get Request with the SUCI and the serving network name to the UDM."
+   },
+   "FiveG.Security.ausfAuthenticatesTheClient": {
+    "digest": "9b807a8a0a7110d0a4c7",
+    "match": true,
+    "observable": true,
+    "why": "Step 15: the AUSF authenticates the UE and verifies that the client certificate belongs to the subscriber identified by the SUPI."
+   },
+   "FiveG.Security.ausfEndsEapTls": {
+    "digest": "7777edd1eb3240f5d0ed",
+    "match": true,
+    "observable": true,
+    "why": "Step 20: the AUSF sends EAP-Success to the SEAF with the SUPI and the derived anchor key."
+   },
+   "FiveG.Security.ausfStartsEapTls": {
+    "digest": "917e2c438fce50cc0dbe",
+    "match": true,
+    "observable": true,
+    "why": "Step 6: with the SUPI and indicator the AUSF chooses EAP-TLS and sends the EAP-Request/EAP-TLS [TLS start] to the SEAF."
+   },
+   "FiveG.Security.emskGivesKausf": {
+    "digest": "d22dbd8d384f449e5950",
+    "match": true,
+    "observable": true,
+    "why": "Step 20 and the paragraph after step 21: AUSF and UE take the 256 MSB of EMSK as KAUSF and calculate KSEAF as in A.6."
+   },
+   "FiveG.Security.failedClientDoesNotGoOn": {
+    "digest": "1c65ac2493ddec4882ed",
+    "match": true,
+    "observable": true,
+    "why": "Step 15: after success the AUSF does not return EAP-Failure, and after failure it does not continue to step 16."
+   },
+   "FiveG.Security.falseServerGetsNoCertificate": {
+    "digest": "831564eedd68ea73a092",
+    "match": true,
+    "observable": true,
+    "why": "Step 13 sends the client certificate only if server authentication succeeded, which excludes sending it otherwise."
+   },
+   "FiveG.Security.foreignCertificateIsNotAccepted": {
+    "digest": "cfec6d6f931c9f1cb133",
+    "match": true,
+    "observable": true,
+    "why": "Step 15: on a mismatch in the subscriber identifiers the AUSF does not accept the client certificate."
+   },
+   "FiveG.Security.onlyTheUsernameIsEncrypted": {
+    "digest": "0c4122fc067f7492c71f",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: for a NAI, only the username part is encrypted with the selected scheme and the realm part is included."
+   },
+   "FiveG.Security.parametersStayTheSame": {
+    "digest": "cf4965439b5232a776fb",
+    "match": true,
+    "observable": true,
+    "why": "Step 7: during an EAP authentication the ngKSI and the ABBA parameter sent to the UE shall not be changed."
+   },
+   "FiveG.Security.realmIsNotEncrypted": {
+    "digest": "e86ade0e839a0605f2eb",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: for a SUPI in NAI format only the username part is encrypted, so the realm part is not."
+   },
+   "FiveG.Security.requestHasItsParameters": {
+    "digest": "ae203f8786c8e61185cf",
+    "match": true,
+    "observable": true,
+    "why": "Steps 7, 11, 17, 21: the SEAF shall always include the ngKSI and ABBA parameter and set ABBA as defined in A.7.1."
+   },
+   "FiveG.Security.seafEndsEapTls": {
+    "digest": "43e4e7b145e6b6257153",
+    "match": true,
+    "observable": true,
+    "why": "Step 21: the SEAF forwards the EAP-Success, derives KAMF as in A.7 and provides the ngKSI and KAMF to the AMF."
+   },
+   "FiveG.Security.seafPassesEapTlsToTheAusf": {
+    "digest": "312131efc171bcbbea92",
+    "match": true,
+    "observable": true,
+    "why": "Steps 9, 14 and 19: the SEAF forwards each EAP-Response/EAP-TLS to the AUSF in Nausf_UEAuthentication_Authenticate Request."
+   },
+   "FiveG.Security.seafPassesEapTlsToTheUe": {
+    "digest": "7870f5b353eae54dc1dd",
+    "match": true,
+    "observable": true,
+    "why": "Steps 7, 11 and 17: the SEAF forwards each EAP-Request/EAP-TLS to the UE in an Authentication Request."
+   },
+   "FiveG.Security.seafStartsEapTls": {
+    "digest": "6c68c6240d41fd7387c0",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the SEAF sends Nausf_UEAuthentication_Authenticate Request with the SUCI and the serving network name."
+   },
+   "FiveG.Security.udmIndicatesEapTls": {
+    "digest": "ebd82bb507600f59bb42",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: if the UDM chooses EAP-TLS it sends the SUPI and an EAP-TLS indicator in the Nudm_UEAuthentication_Get Response."
+   },
+   "FiveG.Security.udmSelectsAfterTheSupi": {
+    "digest": "f2a482673e66cf9d5480",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the SIDF de-conceals a received SUCI and the UDM then selects the primary authentication method."
+   },
+   "FiveG.Security.ueAnswersTheTlsStart": {
+    "digest": "e655f9f3fcd393661a1b",
+    "match": true,
+    "observable": true,
+    "why": "Step 8 and the negotiation principle: a UE choosing EAP-TLS answers with client_hello listing its supported TLS versions in an Authentication Response."
+   },
+   "FiveG.Security.ueAuthenticatesTheServer": {
+    "digest": "78371e84bd74e516fd65",
+    "match": true,
+    "observable": true,
+    "why": "Step 12: the UE authenticates the server with the message of step 11."
+   },
+   "FiveG.Security.ueEndsEapTls": {
+    "digest": "889a2ff6576a69a811be",
+    "match": true,
+    "observable": true,
+    "why": "Paragraph after step 21: on EAP-Success the UE derives EMSK and derives KAMF from KSEAF, ABBA and SUPI as in A.7."
+   },
+   "FiveG.Security.ueEndsWithAnEmptyMessage": {
+    "digest": "9801b4bd3e9035a9a16d",
+    "match": true,
+    "observable": true,
+    "why": "Step 18: the UE sends an empty EAP-TLS message in an Authentication Response."
+   },
+   "FiveG.Security.ueRegistersForEapTls": {
+    "digest": "7cde2b01fdaa0b09fc17",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the UE sends the Registration Request containing the SUCI."
+   },
+   "FiveG.Security.ueSendsItsCertificate": {
+    "digest": "2e86022686dcec2f773b",
+    "match": true,
+    "observable": true,
+    "why": "Step 13: after successful server authentication the UE replies with client_certificate and the TLS version elements."
+   },
+   "FiveG.Security.verifiedClientGoesOn": {
+    "digest": "246521694af3944d46c0",
+    "match": true,
+    "observable": true,
+    "why": "Step 15 and 16: after successful verification the AUSF sends the next EAP-Request, otherwise it returns an EAP-Failure."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "B.2.1.2.2": {
+  "text": "ee974adf5c5c0509",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.certificateIsNotInClear": {
+    "digest": "4b1bb9d541584a62d061",
+    "match": true,
+    "observable": true,
+    "why": "B.2.1.2.2: with TLS 1.2 the UE would need to avoid sending the client certificate in cleartext."
+   },
+   "FiveG.Security.certificateWaitsForTls": {
+    "digest": "c7491f035b77ce45c476",
+    "match": true,
+    "observable": true,
+    "why": "B.2.1.2.2: with TLS 1.2 the UE first sends TLS certificate (no cert) and only later its certificate after TLS is set up."
+   },
+   "FiveG.Security.nasDoesNotUndoTlsPrivacy": {
+    "digest": "cda79827f3b08572cbb1",
+    "match": true,
+    "observable": true,
+    "why": "B.2.1.2.2: it is important that the SUCI is not computed with the null-scheme, unless the username part is omitted."
+   },
+   "FiveG.Security.nullSchemeMayHaveAnEmptyName": {
+    "digest": "90b721a7d6de3d393f67",
+    "match": true,
+    "observable": true,
+    "why": "B.2.1.2.2: the null-scheme could be used while omitting the username part from the NAI."
+   },
+   "FiveG.Security.tlsPrivacyIsSupported": {
+    "digest": "4d3f6fc521c31496982b",
+    "match": true,
+    "observable": true,
+    "why": "B.2.1.2.2: if the operator provides identifier privacy in TLS, the EAP-TLS server needs to support privacy."
+   }
+  },
+  "missing": [
+   "If privacy is an option in the TLS layer, the operator needs to configure the UE with the information that privacy on the TLS layer is enabled; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "B.2.2": {
+  "text": "487f28755dde7457",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.revokedListsMayBeSent": {
+    "digest": "8ec94fc161bb4ad9ac69",
+    "match": true,
+    "observable": true,
+    "why": "B.2.2: when the UDM/ARPF maintains the CRLs, they may be periodically updated to the AUSFs."
+   },
+   "FiveG.Security.revokedListsMayBeStored": {
+    "digest": "6a1463bd0f721fc8f505",
+    "match": true,
+    "observable": true,
+    "why": "B.2.2: the CRLs may be stored locally in the AUSF."
+   },
+   "FiveG.Security.staplingMayBeSupported": {
+    "digest": "57318f0bfd9e6c0851d8",
+    "match": true,
+    "observable": true,
+    "why": "B.2.2: EAP-TLS peers and servers may support Certificate Status Requests (OCSP stapling) of RFC 6066."
+   },
+   "FiveG.Security.statusMayBeAskedOnline": {
+    "digest": "9ffd074b0827daf96907",
+    "match": true,
+    "observable": true,
+    "why": "B.2.2: when the UDM/ARPF supports OCSP, the AUSF may check the certificate status online."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "B.3": {
+  "text": "5d347419d9348e42",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.additionalMethodBindsTheNetwork": {
+    "digest": "7f62f28437ab01c6decc",
+    "match": true,
+    "observable": true,
+    "why": "B.3: the serving network name is always bound to the anchor key derivation."
+   },
+   "FiveG.Security.ausfChecksTheNetwork": {
+    "digest": "4d84875426d7611acc9a",
+    "match": true,
+    "observable": true,
+    "why": "B.3: the AUSF verifies that the SEAF is authorized to use the serving network name before calculating KSEAF."
+   },
+   "FiveG.Security.emskGivesKausf": {
+    "digest": "d22dbd8d384f449e5950",
+    "match": true,
+    "observable": true,
+    "why": "B.3: AUSF and UE use the 256 most significant bits of EMSK as KAUSF and derive KSEAF as in A.6."
+   },
+   "FiveG.Security.seafNamesTheNetwork": {
+    "digest": "9ab2382005d82370b308",
+    "match": true,
+    "observable": true,
+    "why": "B.3: the SEAF as pass-through authenticator always includes the serving network name built as in 6.1.1.4."
+   },
+   "FiveG.Security.unentitledNetworkGetsNoKey": {
+    "digest": "1eb63d89f18b0b642ee5",
+    "match": true,
+    "observable": true,
+    "why": "B.3: the AUSF verifies the SEAF is authorized before using the serving network name for KSEAF, which excludes using it otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "C.1": {
+  "text": "bb85424bb9518805",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.oversizedSuciIsNotSent": {
+    "digest": "83b1833a0279e290f52c",
+    "match": true,
+    "observable": true,
+    "why": "C.1: the UE shall not send SUCIs larger than the maximum size of scheme output."
+   },
+   "FiveG.Security.oversizedSuciMayBeRejected": {
+    "digest": "7bb52ab1e5593db266c6",
+    "match": true,
+    "observable": true,
+    "why": "C.1: the network may reject SUCIs larger than the maximum size of scheme output."
+   },
+   "FiveG.Security.proprietaryOutputIsLimited": {
+    "digest": "1d7fcf0243cdbe0dc21a",
+    "match": true,
+    "observable": true,
+    "why": "C.1: a proprietary scheme output is at most 3000 octets plus the size of input."
+   },
+   "FiveG.Security.schemeHasItsIdentifier": {
+    "digest": "159aba55e3c1e6d11aa6",
+    "match": true,
+    "observable": true,
+    "why": "C.1: identifiers 0x0 null-scheme, 0x1 Profile A, 0x2 Profile B, 0xC-0xF proprietary; 0x3-0xB are reserved."
+   },
+   "FiveG.Security.schemeOutputHasItsSize": {
+    "digest": "870429e56cf19c9ddedc",
+    "match": true,
+    "observable": true,
+    "why": "C.1: null-scheme output is the input size, Profile A adds 32+8 octets, Profile B adds 33+8 octets."
+   }
+  },
+  "missing": [
+   "Care should be taken when using unique schemes for small groups of users, since this may weaken their privacy; no item states this recommendation."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "C.2": {
+  "text": "1f5a7c2db7a76cff",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nullSchemeReturnsItsInput": {
+    "digest": "8fd5b8595b4546a87361",
+    "match": true,
+    "observable": true,
+    "why": "C.2: the null-scheme returns its input as output, for encryption and decryption."
+   },
+   "FiveG.Security.nullSuciNeedNotBeFresh": {
+    "digest": "25ff8fbe72c30b7f668c",
+    "match": true,
+    "observable": true,
+    "why": "C.2: with the null-scheme, newly generated SUCIs need not be fresh."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "C.3.1": {
+  "text": "f8dff56db1201ff8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.eciesFollowsItsStandards": {
+    "digest": "314a017f2ff87770c5c8",
+    "match": true,
+    "observable": true,
+    "why": "C.3.1 and C.3.4.0: ECIES adheres to the SECG specifications and uses named curves over prime fields."
+   },
+   "FiveG.Security.msinIsInPackedBcd": {
+    "digest": "c2cca0544201c997d990",
+    "match": true,
+    "observable": true,
+    "why": "C.3.1: MSIN digits in packed BCD, digit order as in 24.501, with 1111 in bits 5-8 of the last octet when odd."
+   },
+   "FiveG.Security.usernameIsInUtf8": {
+    "digest": "a960533adb17ef5485cc",
+    "match": true,
+    "observable": true,
+    "why": "C.3.1 refers to 33.220 B.2.1.2, which encodes strings in UTF-8 with NFKC."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "C.3.2": {
+  "text": "094594976399e272",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.ephemeralKeyBelongsToItsPair": {
+    "digest": "045008abbea456c72cfb",
+    "match": true,
+    "observable": true,
+    "why": "C.3.2/C.3.4: the ephemeral public key is derived from the ephemeral private key by the profile's key generation."
+   },
+   "FiveG.Security.ephemeralPairIsNotUsedTwice": {
+    "digest": "2104030797fb47a48d3c",
+    "match": true,
+    "observable": true,
+    "why": "C.3.2: a fresh SUCI uses a freshly generated ephemeral key pair, not one of an earlier SUCI."
+   },
+   "FiveG.Security.freshSuciHasItsKeys": {
+    "digest": "f8710fd0a928bcfc7162",
+    "match": true,
+    "observable": true,
+    "why": "C.3.2: the UE uses the provisioned home network public key, a fresh ephemeral pair and the SEC 1 encryption with the listed changes."
+   },
+   "FiveG.Security.keyingDataAreDerived": {
+    "digest": "5467580a39266ee82ff4",
+    "match": true,
+    "observable": true,
+    "why": "C.3.2/C.3.4: keying data of 16+16+32 octets by ANSI-X9.63-KDF with SHA-256, Z the shared secret and SharedInfo1 the ephemeral public key."
+   },
+   "FiveG.Security.keyingDataAreSplit": {
+    "digest": "4a2d2d5cab4e83fa746a",
+    "match": true,
+    "observable": true,
+    "why": "C.3.2/C.3.4: EK is the leftmost 16 octets, ICB the middle 16 and MK the rightmost 32."
+   },
+   "FiveG.Security.outputIsPutTogether": {
+    "digest": "c4c4e8bed076a8473573",
+    "match": true,
+    "observable": true,
+    "why": "C.3.2: the output concatenates the ephemeral public key, ciphertext and MAC tag; Profiles A and B carry no other parameter."
+   },
+   "FiveG.Security.sharedSecretIsComputed": {
+    "digest": "d985a573b303c5e74a32",
+    "match": true,
+    "observable": true,
+    "why": "C.3.2/C.3.4: the shared secret is X25519 for Profile A and the (cofactor) ECDH x-coordinate on secp256r1 for Profile B."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "C.3.3": {
+  "text": "512ed3cd458fbc19",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.keyingDataAreDerived": {
+    "digest": "5467580a39266ee82ff4",
+    "match": true,
+    "observable": true,
+    "why": "C.3.3 applies the same key derivation on the home network side."
+   },
+   "FiveG.Security.keyingDataAreSplit": {
+    "digest": "4a2d2d5cab4e83fa746a",
+    "match": true,
+    "observable": true,
+    "why": "C.3.3: the keying data is split into EK, ICB and MK as on the UE side."
+   },
+   "FiveG.Security.sharedSecretIsComputed": {
+    "digest": "d985a573b303c5e74a32",
+    "match": true,
+    "observable": true,
+    "why": "C.3.3: the home network computes the shared secret from its private key and the received ephemeral public key."
+   },
+   "FiveG.Security.suciIsOpenedWithItsKeys": {
+    "digest": "967d2e06526682898c40",
+    "match": true,
+    "observable": true,
+    "why": "C.3.3: the home network uses the received ephemeral public key and its private key and follows SEC 1 decryption with the changes."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "C.3.4.0": {
+  "text": "3a37490ba8efe6f5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.eciesFollowsItsStandards": {
+    "digest": "314a017f2ff87770c5c8",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.0: the profiles follow SECG and use named curves over prime fields."
+   },
+   "FiveG.Security.ephemeralKeyBelongsToItsPair": {
+    "digest": "045008abbea456c72cfb",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.0: Profile A key generation per RFC 7748 section 6, Profile B per SECG."
+   },
+   "FiveG.Security.ephemeralKeyHasItsForm": {
+    "digest": "891dd71c49760c6deba3",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.0: Profile A has no prefix (32 octets) and Profile B uses point compression (33 octets, prefix 02 or 03)."
+   },
+   "FiveG.Security.keyingDataAreDerived": {
+    "digest": "5467580a39266ee82ff4",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.0 and the profile tables: ANSI-X9.63-KDF with SHA-256 and SharedInfo1 the ephemeral public key."
+   },
+   "FiveG.Security.oldEciesIsNotUsed": {
+    "digest": "19817a6ea6e1c8d9adac",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.0: the profiles shall not use backwards compatibility mode."
+   },
+   "FiveG.Security.sharedSecretIsComputed": {
+    "digest": "d985a573b303c5e74a32",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.0: the X25519 output is used as Z; Profile B uses cofactor ECDH."
+   },
+   "FiveG.Security.tagIsTheMac": {
+    "digest": "35e3dd2daae98dabf033",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.0: the MAC tag is the maclen (8) most significant octets of HMAC-SHA-256 over the ciphertext."
+   },
+   "FiveG.Security.textIsCiphered": {
+    "digest": "66b9178f53e9a5e42022",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.0: AES-128 in CTR mode from the ICB with the standard incrementing function on m = 32 bits."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "C.3.4.1": {
+  "text": "58af58810eb5c080",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.ephemeralKeyBelongsToItsPair": {
+    "digest": "045008abbea456c72cfb",
+    "match": true,
+    "observable": true,
+    "why": "Profile A: Curve25519 key pair per RFC 7748."
+   },
+   "FiveG.Security.keyingDataAreDerived": {
+    "digest": "5467580a39266ee82ff4",
+    "match": true,
+    "observable": true,
+    "why": "Profile A: ANSI-X9.63-KDF, SHA-256, SharedInfo1 the ephemeral public key, 64 octets of keying data."
+   },
+   "FiveG.Security.keyingDataAreSplit": {
+    "digest": "4a2d2d5cab4e83fa746a",
+    "match": true,
+    "observable": true,
+    "why": "Profile A: enckeylen 16, icblen 16, mackeylen 32."
+   },
+   "FiveG.Security.oldEciesIsNotUsed": {
+    "digest": "19817a6ea6e1c8d9adac",
+    "match": true,
+    "observable": true,
+    "why": "Profile A: backwards compatibility mode false."
+   },
+   "FiveG.Security.profilesAreImplemented": {
+    "digest": "adcf76ebddf8e840bfb2",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.1 and C.3.4.2: the ME and SIDF shall implement Profile A and Profile B."
+   },
+   "FiveG.Security.sharedSecretIsComputed": {
+    "digest": "d985a573b303c5e74a32",
+    "match": true,
+    "observable": true,
+    "why": "Profile A: X25519 shared secret."
+   },
+   "FiveG.Security.tagIsTheMac": {
+    "digest": "35e3dd2daae98dabf033",
+    "match": true,
+    "observable": true,
+    "why": "Profile A: HMAC-SHA-256 with maclen 8 octets and empty SharedInfo2."
+   },
+   "FiveG.Security.textIsCiphered": {
+    "digest": "66b9178f53e9a5e42022",
+    "match": true,
+    "observable": true,
+    "why": "Profile A: ENC is AES-128 in CTR mode."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "C.3.4.2": {
+  "text": "d3a4c6573d84becf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.ephemeralKeyBelongsToItsPair": {
+    "digest": "045008abbea456c72cfb",
+    "match": true,
+    "observable": true,
+    "why": "Profile B: secp256r1 key pair with compressed public key."
+   },
+   "FiveG.Security.ephemeralKeyHasItsForm": {
+    "digest": "891dd71c49760c6deba3",
+    "match": true,
+    "observable": true,
+    "why": "Profile B: point compression true, so a 33-octet key with prefix 02 or 03."
+   },
+   "FiveG.Security.keyingDataAreDerived": {
+    "digest": "5467580a39266ee82ff4",
+    "match": true,
+    "observable": true,
+    "why": "Profile B: ANSI-X9.63-KDF, SHA-256, SharedInfo1 the ephemeral public key."
+   },
+   "FiveG.Security.keyingDataAreSplit": {
+    "digest": "4a2d2d5cab4e83fa746a",
+    "match": true,
+    "observable": true,
+    "why": "Profile B: EK 16, ICB 16, MK 32 octets from the keying data."
+   },
+   "FiveG.Security.oldEciesIsNotUsed": {
+    "digest": "19817a6ea6e1c8d9adac",
+    "match": true,
+    "observable": true,
+    "why": "Profile B: backwards compatibility mode false."
+   },
+   "FiveG.Security.profilesAreImplemented": {
+    "digest": "adcf76ebddf8e840bfb2",
+    "match": true,
+    "observable": true,
+    "why": "C.3.4.2: the ME and SIDF shall implement Profile B."
+   },
+   "FiveG.Security.sharedSecretIsComputed": {
+    "digest": "d985a573b303c5e74a32",
+    "match": true,
+    "observable": true,
+    "why": "Profile B: cofactor ECDH on secp256r1, equal to plain ECDH since h = 1."
+   },
+   "FiveG.Security.tagIsTheMac": {
+    "digest": "35e3dd2daae98dabf033",
+    "match": true,
+    "observable": true,
+    "why": "Profile B: HMAC-SHA-256 truncated to 8 octets."
+   },
+   "FiveG.Security.textIsCiphered": {
+    "digest": "66b9178f53e9a5e42022",
+    "match": true,
+    "observable": true,
+    "why": "Profile B: ENC is AES-128 in CTR mode."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "D.1": {
+  "text": "abf84fef3e2f5f4c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.dataHaveNoNullIntegrity": {
+    "digest": "364e1e878061dd06d19f",
+    "match": true,
+    "observable": true,
+    "why": "D.1: NIA0 shall not be used for DRBs."
+   },
+   "FiveG.Security.integrityCodeHasItsSize": {
+    "digest": "37a420a48e75ddf40ad6",
+    "match": true,
+    "observable": true,
+    "why": "D.1 and D.3.1.1: a 32-bit MAC, all zeroes for NIA0."
+   },
+   "FiveG.Security.nullCipheringIsProcessedAlike": {
+    "digest": "f104fc8ab5c8dc52da0e",
+    "match": true,
+    "observable": true,
+    "why": "D.1: apart from the keystream, ciphering with NEA0 is processed exactly as with the other algorithms."
+   },
+   "FiveG.Security.nullIntegrityHasNoReplayProtection": {
+    "digest": "46fc9cf696e3368ecb2a",
+    "match": true,
+    "observable": true,
+    "why": "D.1: replay protection shall not be activated when NIA0 is activated."
+   },
+   "FiveG.Security.nullIntegrityIsProcessedAlike": {
+    "digest": "13fcf2dddaef7607d8a0",
+    "match": true,
+    "observable": true,
+    "why": "D.1: processing with NIA0 (except replay protection) is exactly as with the other integrity algorithms."
+   },
+   "FiveG.Security.nullKeystreamIsZero": {
+    "digest": "8ec87fd37c48983a37bb",
+    "match": true,
+    "observable": true,
+    "why": "D.1: NEA0 gives an all-zero keystream of LENGTH bits."
+   },
+   "FiveG.Security.nullKeystreamNeedsTheLengthOnly": {
+    "digest": "fa64b4978b86fa92c06c",
+    "match": true,
+    "observable": true,
+    "why": "D.1: the NEA0 keystream requires no input parameter but LENGTH."
+   },
+   "FiveG.Security.nullMacIsNotChecked": {
+    "digest": "ecae4e4690d4cc1adda5",
+    "match": true,
+    "observable": true,
+    "why": "D.1: with NIA0 the receiver does not check the received MAC."
+   },
+   "FiveG.Security.signallingHasNoNullIntegrity": {
+    "digest": "af09ffe8fbe81e320e5c",
+    "match": true,
+    "observable": true,
+    "why": "D.1: NIA0 shall not be used for SRBs except for unauthenticated emergency sessions of unauthenticated UEs in LSM."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "D.2.1.2": {
+  "text": "fcb0e940fb53208a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.algorithmsAreThoseOfEps": {
+    "digest": "606f8e06fc1dbdbf691a",
+    "match": true,
+    "observable": true,
+    "why": "D.2.1.2: 128-NEA1 is identical to 128-EEA1 of TS 33.401."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "D.2.1.3": {
+  "text": "e2de47199377ca59",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.algorithmsAreThoseOfEps": {
+    "digest": "606f8e06fc1dbdbf691a",
+    "match": true,
+    "observable": true,
+    "why": "D.2.1.3: 128-NEA2 is identical to 128-EEA2."
+   },
+   "FiveG.Security.secondCipheringIsAes": {
+    "digest": "61c858b1555e78cdea06",
+    "match": true,
+    "observable": true,
+    "why": "128-EEA2: AES-128 CTR with T1 = COUNT || BEARER || DIRECTION || 0^26 || 0^64."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "D.2.1.4": {
+  "text": "d34ebc6acf22e5cb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.algorithmsAreThoseOfEps": {
+    "digest": "606f8e06fc1dbdbf691a",
+    "match": true,
+    "observable": true,
+    "why": "D.2.1.4: 128-NEA3 is identical to 128-EEA3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "D.3.1.2": {
+  "text": "9e81d508afd09c48",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.algorithmsAreThoseOfEps": {
+    "digest": "606f8e06fc1dbdbf691a",
+    "match": true,
+    "observable": true,
+    "why": "D.3.1.2: 128-NIA1 is identical to 128-EIA1."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "D.3.1.3": {
+  "text": "62f4fbfb9bafe374",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.algorithmsAreThoseOfEps": {
+    "digest": "606f8e06fc1dbdbf691a",
+    "match": true,
+    "observable": true,
+    "why": "D.3.1.3: 128-NIA2 is identical to 128-EIA2."
+   },
+   "FiveG.Security.secondIntegrityIsAes": {
+    "digest": "046017d726b7f785bbb6",
+    "match": true,
+    "observable": true,
+    "why": "128-EIA2: AES-CMAC over COUNT || BEARER || DIRECTION || 0^26 || MESSAGE, truncated to 32 bits."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "D.3.1.4": {
+  "text": "b72aaef8eb2b7093",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.algorithmsAreThoseOfEps": {
+    "digest": "606f8e06fc1dbdbf691a",
+    "match": true,
+    "observable": true,
+    "why": "D.3.1.4: 128-NIA3 is identical to 128-EIA3."
    }
   },
   "missing": [],
