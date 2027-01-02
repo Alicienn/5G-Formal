@@ -27229,18 +27229,22 @@
  "8.3.3.2": {
   "text": "83a16721e7838fde",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.Nas.noBackOffWithTheseCauses": {
+    "digest": "c239ba476369f6201131",
+    "match": true,
+    "observable": true,
+    "why": "With one of the listed 5GSM causes the Back-off timer value must be left out, as the clause implies."
+   },
    "FiveG.Nas.sessionMayIes": {
     "digest": "46e063371b770ffc3043",
     "match": true,
     "observable": true,
-    "why": "The network may include the Back-off timer value IE in the establishment reject to ask for a least retry interval when the cause is none of those listed."
+    "why": "With any other cause the network may include the Back-off timer value."
    }
   },
-  "missing": [
-   "No item objects to the network including the Back-off timer value IE in a PDU SESSION ESTABLISHMENT REJECT whose 5GSM cause is #28, #39, #46, #50, #51, #54, #57, #58, #61, #68 or #86."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -27575,18 +27579,22 @@
  "8.3.8.2": {
   "text": "52db085bfae482fa",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
+   "FiveG.Nas.noBackOffWithTheseCauses": {
+    "digest": "c239ba476369f6201131",
+    "match": true,
+    "observable": true,
+    "why": "With one of the listed 5GSM causes the Back-off timer value must be left out."
+   },
    "FiveG.Nas.sessionMayIes": {
     "digest": "46e063371b770ffc3043",
     "match": true,
     "observable": true,
-    "why": "The network may include the Back-off timer value IE in the modification reject when the cause is none of those listed."
+    "why": "With any other cause the network may include the Back-off timer value."
    }
   },
-  "missing": [
-   "No item objects to the network including the Back-off timer value IE in a PDU SESSION MODIFICATION REJECT whose 5GSM cause is #26, #37, #44, #45, #46, #59, #67, #69, #83, #84 or #87."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -30088,6 +30096,5754 @@
     "match": true,
     "observable": true,
     "why": "On a not-forwarded indication with a 5GMM back-off value the UE stops and starts, deactivates or only stops T3396, T3584 or T3585 by value and by DNN or S-NSSAI given, as the clause says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.1.1": {
+  "text": "2b2efb8c5e49293f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "The direction of the table is required for each message."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks the 5GMM EPD, both spare half octets and the mandatory fields of the table as the clause lays them out."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "Every optional IE must carry an IEI of the table with a value length inside the table's range."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.1.2": {
+  "text": "0e3a74b5c5946234",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fillsAuthentication": {
+    "digest": "a8432fb26db9b43b1894",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE in the situation the clause names."
+   },
+   "FiveG.Nas.fillsAuthenticationOnlySo": {
+    "digest": "c70020c55b6c2ce71659",
+    "match": true,
+    "observable": true,
+    "why": "The IE is left out outside the case the clause ties it to, which its 'included if' presence condition implies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.1.3": {
+  "text": "cc1999faad5593b2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fillsAuthentication": {
+    "digest": "a8432fb26db9b43b1894",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE in the situation the clause names."
+   },
+   "FiveG.Nas.fillsAuthenticationOnlySo": {
+    "digest": "c70020c55b6c2ce71659",
+    "match": true,
+    "observable": true,
+    "why": "The IE is left out outside the case the clause ties it to, which its 'included if' presence condition implies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.1.5": {
+  "text": "a7a094b4d3ae47b6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fillsAuthentication": {
+    "digest": "a8432fb26db9b43b1894",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.2.1": {
+  "text": "be1e4cc1b25e6082",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "The direction of the table is required for each message."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks the 5GMM EPD, both spare half octets and the mandatory fields of the table as the clause lays them out."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "Every optional IE must carry an IEI of the table with a value length inside the table's range."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.2.2": {
+  "text": "0e526926d70050a0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fillsAnswer": {
+    "digest": "3fb5e5a2251620bb20df",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE in the situation the clause names."
+   },
+   "FiveG.Nas.fillsAnswerOnlySo": {
+    "digest": "2fba6552467b69d120e8",
+    "match": true,
+    "observable": true,
+    "why": "The UE must not include the IE outside the case the clause ties it to."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.2.3": {
+  "text": "84caa5dd5738e5d1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fillsAnswer": {
+    "digest": "3fb5e5a2251620bb20df",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE in the situation the clause names."
+   },
+   "FiveG.Nas.fillsAnswerOnlySo": {
+    "digest": "2fba6552467b69d120e8",
+    "match": true,
+    "observable": true,
+    "why": "The UE must not include the IE outside the case the clause ties it to."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.3.1": {
+  "text": "2a1330efeb9ee0f9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "The direction of the table is required for each message."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks the 5GMM EPD, both spare half octets and the mandatory fields of the table as the clause lays them out."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "Every optional IE must carry an IEI of the table with a value length inside the table's range."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.3.2": {
+  "text": "3f697eaa429766e1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fillsAuthentication": {
+    "digest": "a8432fb26db9b43b1894",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.3.3": {
+  "text": "046a7410ee93ac9f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fillsAuthentication": {
+    "digest": "a8432fb26db9b43b1894",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE in the situation the clause names."
+   },
+   "FiveG.Nas.fillsAuthenticationOnlySo": {
+    "digest": "c70020c55b6c2ce71659",
+    "match": true,
+    "observable": true,
+    "why": "The IE is left out outside the case the clause ties it to, which its 'included if' presence condition implies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.4.1": {
+  "text": "e9ebaae627aeed53",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "The direction of the table is required for each message."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks the 5GMM EPD, both spare half octets and the mandatory fields of the table as the clause lays them out."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "Every optional IE must carry an IEI of the table with a value length inside the table's range."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.4.2": {
+  "text": "45c494e32f98784d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fillsAnswer": {
+    "digest": "3fb5e5a2251620bb20df",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE in the situation the clause names."
+   },
+   "FiveG.Nas.fillsAnswerOnlySo": {
+    "digest": "2fba6552467b69d120e8",
+    "match": true,
+    "observable": true,
+    "why": "The UE must not include the IE outside the case the clause ties it to."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.5.1": {
+  "text": "476bed51c6173238",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "The direction of the table is required for each message."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks the 5GMM EPD, both spare half octets and the mandatory fields of the table as the clause lays them out."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "Every optional IE must carry an IEI of the table with a value length inside the table's range."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.5.2": {
+  "text": "c3c16e502ad9fd70",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fillsAuthentication": {
+    "digest": "a8432fb26db9b43b1894",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE in the situation the clause names."
+   },
+   "FiveG.Nas.fillsAuthenticationOnlySo": {
+    "digest": "c70020c55b6c2ce71659",
+    "match": true,
+    "observable": true,
+    "why": "The IE is left out outside the case the clause ties it to, which its 'included if' presence condition implies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.1": {
+  "text": "0e3037f5d8c89762",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "The message is only sent in the direction the table states."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "Checks the spare half octet and the mandatory fields of the table, whose rows agree with the clause."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "Every optional IE must carry an IEI of the table with a value length inside its range; the rows agree with the clause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.2": {
+  "text": "b49b18d27c5dc967",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestSecurityIes": {
+    "digest": "bbbac08b7580f50fbc2b",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.3": {
+  "text": "f0732d9075efaa82",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "The UE leaves the IE out in the case the clause excludes it (periodic update, no support, condition not met)."
+   },
+   "FiveG.Nas.requestSecurityIes": {
+    "digest": "bbbac08b7580f50fbc2b",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.4": {
+  "text": "f0732d9075efaa82",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "The UE leaves the IE out in the case the clause excludes it (periodic update, no support, condition not met)."
+   },
+   "FiveG.Nas.requestSecurityIes": {
+    "digest": "bbbac08b7580f50fbc2b",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.6": {
+  "text": "f73b2f341e0c16df",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.7": {
+  "text": "63edb4bcaf299dcd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "The UE leaves the IE out in the case the clause excludes it (periodic update, no support, condition not met)."
+   },
+   "FiveG.Nas.requestSecurityIes": {
+    "digest": "bbbac08b7580f50fbc2b",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.8": {
+  "text": "3c8e44289d7691b0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "The UE leaves the IE out in the case the clause excludes it (periodic update, no support, condition not met)."
+   },
+   "FiveG.Nas.requestSessionIes": {
+    "digest": "dd1aed8687a8d94908bc",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.9": {
+  "text": "5b1e68202d7f8bf8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestSessionIes": {
+    "digest": "dd1aed8687a8d94908bc",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.10": {
+  "text": "bf1459d3679d77a7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestMayIes": {
+    "digest": "a665e0c4040813c7d11f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.11": {
+  "text": "880db60ee497dda6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestInterworkingIes": {
+    "digest": "41145f010b6c6aaf0b55",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.12": {
+  "text": "9c14b5ab7276f829",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestSecurityIes": {
+    "digest": "bbbac08b7580f50fbc2b",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.13": {
+  "text": "e01983a7257f441a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestSessionIes": {
+    "digest": "dd1aed8687a8d94908bc",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.14": {
+  "text": "1fb10ca681512d3f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.15": {
+  "text": "349ad3d3822332a0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.16": {
+  "text": "34510578d6a3be89",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestInterworkingIes": {
+    "digest": "41145f010b6c6aaf0b55",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.17": {
+  "text": "b72bfaa0043d7cd8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.17A": {
+  "text": "b001256876f06526",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestPayloadIes": {
+    "digest": "3b1634dd6ecde99464b9",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.18": {
+  "text": "b44ade9dc32ce9a4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestPayloadIes": {
+    "digest": "3b1634dd6ecde99464b9",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.19": {
+  "text": "0e1a5a5f7d79e98a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestPayloadIes": {
+    "digest": "3b1634dd6ecde99464b9",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.20": {
+  "text": "db613db28678aceb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.21": {
+  "text": "797de2879621cc65",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestConnectionIes": {
+    "digest": "6d6f27b3f49613dc5804",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.22": {
+  "text": "8a0f244d01f4eb4a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.23": {
+  "text": "8234529ad16717e8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestInterworkingIes": {
+    "digest": "41145f010b6c6aaf0b55",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.24": {
+  "text": "aebae954e01d76d8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "The UE leaves the IE out in the case the clause excludes it (periodic update, no support, condition not met)."
+   },
+   "FiveG.Nas.requestMayIes": {
+    "digest": "a665e0c4040813c7d11f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.25": {
+  "text": "cac5640e28d1fda6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestInterworkingIes": {
+    "digest": "41145f010b6c6aaf0b55",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.26": {
+  "text": "aa05c44ebc4527be",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestInterworkingIes": {
+    "digest": "41145f010b6c6aaf0b55",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.27": {
+  "text": "a4de4d395ac4adfd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.28": {
+  "text": "b25752c301502e94",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestInterworkingIes": {
+    "digest": "41145f010b6c6aaf0b55",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.29": {
+  "text": "3e2fad259adb1207",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.30": {
+  "text": "50867c0749322df3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestMayIes": {
+    "digest": "a665e0c4040813c7d11f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.32": {
+  "text": "b5a84bd8e3e6a7a4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestOnBehalfIes": {
+    "digest": "6735de17efcd418bf5a4",
+    "match": true,
+    "observable": true,
+    "why": "The W-AGF or 5G-RG must include the indication at an initial registration on behalf of the device."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.33": {
+  "text": "1c86f70e8470bbfa",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.34": {
+  "text": "f730839bf5a8cdbf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestConnectionIes": {
+    "digest": "6d6f27b3f49613dc5804",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.35": {
+  "text": "19e3b3d876b30a24",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestConnectionIes": {
+    "digest": "6d6f27b3f49613dc5804",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.35~2": {
+  "text": "88c10d8458cf5671",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestPayloadIes": {
+    "digest": "3b1634dd6ecde99464b9",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.36": {
+  "text": "e7dc17b0f3856033",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestSecurityIes": {
+    "digest": "bbbac08b7580f50fbc2b",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.37": {
+  "text": "493927dcb01a8f98",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.38": {
+  "text": "5984f60736559438",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "The UE leaves the IE out in the case the clause excludes it (periodic update, no support, condition not met)."
+   },
+   "FiveG.Nas.requestMayIes": {
+    "digest": "a665e0c4040813c7d11f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.39": {
+  "text": "b11191cf49996ccf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "The UE leaves the IE out in the case the clause excludes it (periodic update, no support, condition not met)."
+   },
+   "FiveG.Nas.requestMayIes": {
+    "digest": "a665e0c4040813c7d11f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.40": {
+  "text": "37c6552dd6d599f5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestUseIes": {
+    "digest": "3ac91243d74e87ddeb53",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.41": {
+  "text": "a0800a3cffb487ba",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "The UE leaves the IE out in the case the clause excludes it (periodic update, no support, condition not met)."
+   },
+   "FiveG.Nas.requestMayIes": {
+    "digest": "a665e0c4040813c7d11f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [
+   "Nothing objects when the UE includes the Non-3GPP path switching information IE in a REGISTRATION REQUEST that is not for mobility registration updating."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.42": {
+  "text": "c6d702e899f3a986",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestOnBehalfIes": {
+    "digest": "6735de17efcd418bf5a4",
+    "match": true,
+    "observable": true,
+    "why": "The W-AGF or 5G-RG must include the indication at an initial registration on behalf of the device."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.6.43": {
+  "text": "1c8fa043607080c6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "The UE leaves the IE out in the case the clause excludes it (periodic update, no support, condition not met)."
+   },
+   "FiveG.Nas.requestMayIes": {
+    "digest": "a665e0c4040813c7d11f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.1": {
+  "text": "90d7cdf80dab1dff",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "The message is only sent in the direction the table states."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "Checks the spare half octet and the mandatory fields of the table, whose rows agree with the clause."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "Every optional IE must carry an IEI of the table with a value length inside its range; the rows agree with the clause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.2": {
+  "text": "aff8817b2336620a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.3": {
+  "text": "3dfa48788e5fc7a5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.4": {
+  "text": "c0de12d107bb50fd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.5": {
+  "text": "d9eae2c5e6f81af1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptSliceIes": {
+    "digest": "66718715315da3f0efc1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.6": {
+  "text": "f2e06bea727d5d0a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.7": {
+  "text": "04da471254f16239",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.8": {
+  "text": "0b50ae7e11dabd4b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAbsentAsZero": {
+    "digest": "2d9a95fcd14eeac52d86",
+    "match": true,
+    "observable": true,
+    "why": "The UE reads an absent IE as one whose value bits are all zero."
+   },
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.9": {
+  "text": "7d99e270f771d943",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.10": {
+  "text": "7c522afc06b4bf1e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.11": {
+  "text": "59f8a67878f8730e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.12": {
+  "text": "10b5f5643f3c8314",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.13": {
+  "text": "4ccfcfdaf64187bb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAnswerIes": {
+    "digest": "4b5e86f1bd432267e3d1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.14": {
+  "text": "017bbc3fb6d0e07a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptSliceIes": {
+    "digest": "66718715315da3f0efc1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.15": {
+  "text": "4048323463a743c6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.16": {
+  "text": "29e3e061f601cbf1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   },
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   },
+   "FiveG.Nas.timerOfTheAccess": {
+    "digest": "5ecefc2d714f10be2b8c",
+    "match": true,
+    "observable": true,
+    "why": "At an initial registration over 3GPP access, whose type is not periodic, the AMF must include the T3512 value."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.17": {
+  "text": "40a30efa40194b81",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.18": {
+  "text": "2709a4add55ab1ed",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.19": {
+  "text": "187f9e029fbc8262",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.20": {
+  "text": "c4391fdad6710950",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.21": {
+  "text": "c82df35195e59f03",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.23": {
+  "text": "0a3a21b34bd11ec7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.24": {
+  "text": "eddc3c9780fce4ea",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.25": {
+  "text": "9edf61dd6a38a659",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAnswerIes": {
+    "digest": "4b5e86f1bd432267e3d1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.26": {
+  "text": "f38a989b77a5d04b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAbsentAsZero": {
+    "digest": "2d9a95fcd14eeac52d86",
+    "match": true,
+    "observable": true,
+    "why": "The UE reads an absent IE as one whose value bits are all zero."
+   },
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   }
+  },
+  "missing": [
+   "No item requires the network to include the Non-3GPP NW policies IE when it needs to indicate whether emergency numbers provided via non-3GPP access can be used for UE detected emergency calls."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.26A": {
+  "text": "3c326ddf94bb8850",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.27": {
+  "text": "16283e12886b8cd8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAnswerIes": {
+    "digest": "4b5e86f1bd432267e3d1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.28": {
+  "text": "2e9e8f166de8600b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.29": {
+  "text": "699f0234305eb3e0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.30": {
+  "text": "804f962461a5be98",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAnswerIes": {
+    "digest": "4b5e86f1bd432267e3d1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.32": {
+  "text": "cda8dcac52c5f839",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.33": {
+  "text": "55d8993e99c2a411",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.34": {
+  "text": "e1b4da737a61b6d6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.36": {
+  "text": "215299936282dfc9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.37": {
+  "text": "0ab4db385cccbb37",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAnswerIes": {
+    "digest": "4b5e86f1bd432267e3d1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.38": {
+  "text": "6d522c48f883843d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAnswerIes": {
+    "digest": "4b5e86f1bd432267e3d1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.39": {
+  "text": "8e4eb35135ffa95a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAnswerIes": {
+    "digest": "4b5e86f1bd432267e3d1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.40": {
+  "text": "a2ce7561eac2b201",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.41": {
+  "text": "8a9cf805691bab5a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptAnswerIes": {
+    "digest": "4b5e86f1bd432267e3d1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.42": {
+  "text": "6fcf5d08c095dc8d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.43": {
+  "text": "f79da01f4fcce779",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.44": {
+  "text": "4dc6d2d363a76e5e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.45": {
+  "text": "c6acddeb3f4dab8c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.46": {
+  "text": "e38a5db0d7489dc8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.47": {
+  "text": "e30d42a27fae2465",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.50": {
+  "text": "99fa53cb9f755c1f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.51": {
+  "text": "e4aced9e80a8c1d3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.52": {
+  "text": "9556107534097d46",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE in the situation the clause names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.53": {
+  "text": "c529d463c8b7bf8a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must include the IE under the condition the clause states."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.54.1": {
+  "text": "558404c3d16a35ef",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptContainerTable": {
+    "digest": "5853ce43026406f6935d",
+    "match": true,
+    "observable": true,
+    "why": "The container holds only the IEs of table 8.2.7.54.1.1, with lengths inside its ranges."
+   },
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "The network leaves the IE out in the case the clause excludes it."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the IE under the condition the clause states."
+   },
+   "FiveG.Nas.acceptUnknownInContainer": {
+    "digest": "cc5e1154a9475d0f3473",
+    "match": true,
+    "observable": true,
+    "why": "An unknown IEI in the type 6 IE container is handled as clause 7.6.4.1 says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.54.2": {
+  "text": "10d813d5ba2281bf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Extended LADN information in the type 6 IE container in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.54.3": {
+  "text": "7f818cc1fd45b52e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the S-NSSAI location validity information in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.54.5": {
+  "text": "bc16cdf0e61baccc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the partially allowed NSSAI in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.54.6": {
+  "text": "f5dab7ec144f8b95",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the partially rejected NSSAI in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.55": {
+  "text": "d7323f6858c1dc57",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "By tying the RAN timing synchronization IE to a UE that set the RANtiming bit in its REGISTRATION REQUEST, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the RAN timing synchronization IE in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.56": {
+  "text": "d82b11b2a863ebe8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Alternative NSSAI in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.57": {
+  "text": "914edf9ebabeb08e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the discontinuous coverage maximum time offset in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.58": {
+  "text": "012e96e66844719a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "By tying the S-NSSAI time validity information to a UE that supports it, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the S-NSSAI time validity information for a UE supporting it in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.59": {
+  "text": "bc417dc4b6447429",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptShouldIes": {
+    "digest": "3a2155cbe90d3637a8d2",
+    "match": true,
+    "observable": true,
+    "why": "The clause recommends including the Unavailability configuration when the network needs to give those parameters, as the item does."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.60": {
+  "text": "cde2fc70dfce10d8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Feature authorization indication in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.61": {
+  "text": "07fa1aef9eef5a68",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the On-demand NSSAI in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.63": {
+  "text": "104c5f3bbb250bb5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptStateIes": {
+    "digest": "d69d8626437e0797392c",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Negotiated LP-WUSPS assistance information in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.7.64": {
+  "text": "fa0a81500665afe3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayAssign": {
+    "digest": "27c0fdd005a67f1c8d60",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the LP-WUS status in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.8.1": {
+  "text": "eac68a7f3a722da1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "The direction of each tabled message (REGISTRATION COMPLETE from UE to network) must be respected."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "Every tabled message must carry its mandatory fields with the table lengths, and the spare half octet of a plain 5GMM message must be zero."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs must be among those of the table and within its lengths, lower and upper bounds included."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.8.2": {
+  "text": "65ad3047dd88bb10",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.completeMaySor": {
+    "digest": "f2e70db8485986fd545a",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the UE may send the SOR transparent container in REGISTRATION COMPLETE, which the item allows."
+   },
+   "FiveG.Nas.completeSorNoSupport": {
+    "digest": "58c65d0f48d3ad2f7c0a",
+    "match": true,
+    "observable": true,
+    "why": "An ME without SOR-CMCI support must not set the support indicator when it sends the IE, as the item demands."
+   },
+   "FiveG.Nas.completeSorSupport": {
+    "digest": "899fc51dfe71458ad05d",
+    "match": true,
+    "observable": true,
+    "why": "When the IE is sent, it shall indicate the ME support of SOR-CMCI, so a supporting ME sets the indicator, as the item demands."
+   }
+  },
+  "missing": [
+   "When sent, the SOR transparent container in REGISTRATION COMPLETE is to carry the acknowledgement of successful reception of the SOR transparent container of the REGISTRATION ACCEPT (SOR data type 1); no item checks this content."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.1": {
+  "text": "a41f489ca5d132c9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "REGISTRATION REJECT goes from network to UE, and the item checks the direction of tabled messages."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "The mandatory 5GMM cause and the zero spare half octet are checked as the table requires."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs must be among those of the table and within its lengths, bounds included."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.2": {
+  "text": "383debf70449b6fd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.rejectLeavesOut": {
+    "digest": "2a3d4fb0de6d54c14aea",
+    "match": true,
+    "observable": true,
+    "why": "By tying the T3346 value in REGISTRATION REJECT to active general NAS level mobility management congestion control, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.rejectMayIes": {
+    "digest": "0e23cffaae914b090d51",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the T3346 value when congestion control is active in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.3": {
+  "text": "6ab1938900166f0e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.rejectLeavesOut": {
+    "digest": "2a3d4fb0de6d54c14aea",
+    "match": true,
+    "observable": true,
+    "why": "By tying the T3502 value in REGISTRATION REJECT to the initial registration, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.rejectMayIes": {
+    "digest": "0e23cffaae914b090d51",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the T3502 value during initial registration in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.5": {
+  "text": "f2e06bea727d5d0a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Rejected NSSAI for requested S-NSSAIs that were rejected in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.6": {
+  "text": "215299936282dfc9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the CAG information list to assign or delete it in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.7": {
+  "text": "a2ce7561eac2b201",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Extended rejected NSSAI to a UE supporting it, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Extended rejected NSSAI for a UE supporting it in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.8": {
+  "text": "e38a5db0d7489dc8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.rejectMayIes": {
+    "digest": "0e23cffaae914b090d51",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Disaster return wait range in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.9": {
+  "text": "99fa53cb9f755c1f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.acceptLeavesOut": {
+    "digest": "1194b5fadeb0195491df",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Extended CAG information list to a UE supporting it, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.acceptMayInform": {
+    "digest": "103b172ad7619db7c64e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Extended CAG information list for a UE supporting it in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.10": {
+  "text": "df4de4a982f65676",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.rejectLeavesOut": {
+    "digest": "2a3d4fb0de6d54c14aea",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Lower bound timer value to the 5GMM cause #78, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.rejectMayIes": {
+    "digest": "0e23cffaae914b090d51",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Lower bound timer value with cause #78 in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.13": {
+  "text": "4b3d32f2b0e7ba2e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.rejectLeavesOut": {
+    "digest": "2a3d4fb0de6d54c14aea",
+    "match": true,
+    "observable": true,
+    "why": "By tying the N3IWF identifier to a UE supporting slice-based N3IWF selection, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.rejectMayIes": {
+    "digest": "0e23cffaae914b090d51",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the N3IWF identifier for a UE supporting slice-based N3IWF selection in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.14": {
+  "text": "f2629246b5aef92c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.rejectLeavesOut": {
+    "digest": "2a3d4fb0de6d54c14aea",
+    "match": true,
+    "observable": true,
+    "why": "By tying the TNAN information to a UE supporting slice-based TNGF selection, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.rejectMayIes": {
+    "digest": "0e23cffaae914b090d51",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the TNAN information for a UE supporting slice-based TNGF selection in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.9.15": {
+  "text": "351b3194cf4c36f3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.rejectLeavesOut": {
+    "digest": "2a3d4fb0de6d54c14aea",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Extended 5GMM cause to the 5GMM cause #15, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.rejectMayIes": {
+    "digest": "0e23cffaae914b090d51",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Extended 5GMM cause with cause #15 in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.1": {
+  "text": "b53d8315e3e69306",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "UL NAS TRANSPORT goes from UE to network, as the item checks."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "The mandatory fields and both spare half octets (zero) are checked as the table requires."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs of UL NAS TRANSPORT must be among those of the table and within its lengths."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.2": {
+  "text": "6c837ae798a661df",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ulHasSessionId": {
+    "digest": "09343df0b5f00f6033a9",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the PDU session ID for N1 SM information or CIoT user data in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.3": {
+  "text": "47d6fa364514c143",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ulHasOldSessionId": {
+    "digest": "79287a9e08d2a5a5c28c",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Old PDU session ID after #39 reactivation requested in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.4": {
+  "text": "b2a02307454e77aa",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ulHasRequestType": {
+    "digest": "448053ea542e76797091",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Request type with an ESTABLISHMENT or non-data-off MODIFICATION REQUEST and a PDU session ID in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.5": {
+  "text": "8dd4f43daf51cd20",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesSessionInformation": {
+    "digest": "9ff365d9036e8c43fa49",
+    "match": true,
+    "observable": true,
+    "why": "Once the UE is to give an S-NSSAI in these allowed situations, the item has it put in the IE, consistent with the permission of the clause."
+   },
+   "FiveG.Nas.ulMayHaveSliceAndDnn": {
+    "digest": "8c4b60c438e4dedf325b",
+    "match": true,
+    "observable": true,
+    "why": "The clause lets the UE include the S-NSSAI for these request types with N1 SM information outside onboarding, as the item does."
+   },
+   "FiveG.Nas.ulSliceAndDnnOnlyThen": {
+    "digest": "832f7a31b8911b980458",
+    "match": true,
+    "observable": true,
+    "why": "By tying the S-NSSAI and DNN to these request types with N1 SM information outside onboarding, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.6": {
+  "text": "8dd4f43daf51cd20",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesSessionInformation": {
+    "digest": "9ff365d9036e8c43fa49",
+    "match": true,
+    "observable": true,
+    "why": "Once the UE is to give a DNN in these allowed situations, the item has it put in the IE, consistent with the permission of the clause."
+   },
+   "FiveG.Nas.ulMayHaveSliceAndDnn": {
+    "digest": "8c4b60c438e4dedf325b",
+    "match": true,
+    "observable": true,
+    "why": "The clause lets the UE include the DNN for these request types with N1 SM information outside onboarding, as the item does."
+   },
+   "FiveG.Nas.ulSliceAndDnnOnlyThen": {
+    "digest": "832f7a31b8911b980458",
+    "match": true,
+    "observable": true,
+    "why": "By tying the S-NSSAI and DNN to these request types with N1 SM information outside onboarding, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.7": {
+  "text": "f9ea4c94ecbb2d8f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ulAdditionalInformationOnlyThen": {
+    "digest": "57e6c33911decaa6874e",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Additional information to the LPP, SLPP, Location services or UPP-CMI payload types, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.ulHasAdditionalInformation": {
+    "digest": "e3d99a424b72b16e5ab7",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Additional information for LPP or SLPP payloads in the stated situation, and the item demands its presence."
+   },
+   "FiveG.Nas.ulMayHaveAdditionalInformation": {
+    "digest": "3c98ec9b2f4c45d84af4",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the Additional information with Location services or UPP-CMI payloads, as the item does."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.8": {
+  "text": "7ecc00f92353fe76",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesSessionInformation": {
+    "digest": "9ff365d9036e8c43fa49",
+    "match": true,
+    "observable": true,
+    "why": "Once the UE is to give MA PDU session information where it is allowed, the item has it put in the IE."
+   },
+   "FiveG.Nas.ulMaInformationOnlyThen": {
+    "digest": "d3423bc684db0a86a05a",
+    "match": true,
+    "observable": true,
+    "why": "By tying the MA PDU session information to a present Request type not set to an emergency value, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.ulMayHaveMaInformation": {
+    "digest": "8c1fa3b56bfceafa16d8",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the MA PDU session information when a non-emergency Request type is present, as the item does for the messages that carry a Request type."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.9": {
+  "text": "56b273d4267cdb62",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ulMayHaveReleaseAssistance": {
+    "digest": "8e9f88fa9dd84d0a69db",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the UE to include the Release assistance indication, as the item does."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.10": {
+  "text": "e2280febec452e9b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ulMayHavePathSwitching": {
+    "digest": "a066889128deca93319f",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the non-3GPP access path switching indication with N1 SM information, as the item does."
+   },
+   "FiveG.Nas.ulPathSwitchingOnlyThen": {
+    "digest": "f53de1755398b6b3082b",
+    "match": true,
+    "observable": true,
+    "why": "By tying the non-3GPP access path switching indication to the N1 SM information payload type, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.11": {
+  "text": "4e7eaf6f36cd9adf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ulHasAlternativeSlice": {
+    "digest": "1dd8bf73d5226ca9f43e",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Alternative S-NSSAI when the UE can provide one in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.10.12": {
+  "text": "945af6535415fa21",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ulMayHavePayloadInformation": {
+    "digest": "1477ee28d09c37ee1a6e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the Payload container information with Location services payloads, as the item does."
+   },
+   "FiveG.Nas.ulPayloadInformationOnlyThen": {
+    "digest": "399998b8777fcf004397",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Payload container information to the Location services message container payload type, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.11.1": {
+  "text": "61f8dfb3b8e337e1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "DL NAS TRANSPORT goes from network to UE, as the item checks."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "The mandatory fields and both zero spare half octets of DL NAS TRANSPORT are checked as the table requires."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs of DL NAS TRANSPORT must be among those of the table and within its lengths."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.11.2": {
+  "text": "6c7fb2582b1a57c0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.dlHasSessionId": {
+    "digest": "6affdd5a961fe468713d",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the PDU session ID for N1 SM information or CIoT user data container in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.11.3": {
+  "text": "f5f4b00fd7efe2d6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.dlAdditionalInformationOnlyThen": {
+    "digest": "d9ffaa686472067890c2",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Additional information to the LPP, UPP-CMI, SLPP or Location services payload types, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.dlHasAdditionalInformation": {
+    "digest": "0cd870bfa3d6e8a2d6b1",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Additional information for the four listed payload types in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.11.4": {
+  "text": "bab8efc49ad48f18",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.dlHasCause": {
+    "digest": "efb5e7131fd674c7862b",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the 5GMM cause with a returned uplink payload not of type Multiple payloads in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.11.5": {
+  "text": "0858b1c433d7b33c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.dlBackOffOnlyThen": {
+    "digest": "5413343a32853a5f5ab7",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Back-off timer value to a payload type other than Multiple payloads, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.dlMayHaveBackOff": {
+    "digest": "bbf7d4b0e2c9fe1565d3",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows a Back-off timer value when the payload type is not Multiple payloads, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.11.6": {
+  "text": "df4de4a982f65676",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.dlLowerBoundOnlyThen": {
+    "digest": "451022721971d55d500c",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Lower bound timer value to the 5GMM cause #78, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.dlMayHaveLowerBound": {
+    "digest": "b7b0495184c2a40f73e6",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Lower bound timer value with cause #78 in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.12.1": {
+  "text": "28582e03ff3f6bbc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ueRequestDirection": {
+    "digest": "52dddb223992ee5a38c3",
+    "match": true,
+    "observable": true,
+    "why": "This DEREGISTRATION REQUEST goes from UE to network, as the item checks."
+   },
+   "FiveG.Nas.ueRequestMandatory": {
+    "digest": "a0c4e55c12f3a72f991a",
+    "match": true,
+    "observable": true,
+    "why": "The mandatory fields, zero spare half octet and the LV-E 5GS mobile identity of at least 4 octets are checked."
+   },
+   "FiveG.Nas.ueRequestOptional": {
+    "digest": "66112814b24eb0ebe719",
+    "match": true,
+    "observable": true,
+    "why": "The optional IEs and their value lengths (3C 1-7, 71 at least 1) follow the table."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.12.2": {
+  "text": "c163af3ebd1fe6a1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayTellUnavailability": {
+    "digest": "b8a643c5c871a4178514",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the Unavailability information for an unavailability event not due to discontinuous coverage, as the item does."
+   },
+   "FiveG.Nas.unavailabilityOnlyThen": {
+    "digest": "e5d646f09de7ee6f0939",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Unavailability information to an unavailability event not due to NR satellite access discontinuous coverage, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.12.3": {
+  "text": "84bc1fbc9c2be7e6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.containerOnlyThen": {
+    "digest": "bd7fec32ed8db48ecef1",
+    "match": true,
+    "observable": true,
+    "why": "By tying the NAS message container to an initial NAS message that needs non-cleartext IEs, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.includesContainer": {
+    "digest": "7dc5281b5726f0ae4519",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the NAS message container for an initial NAS message with non-cleartext IEs in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.13.1": {
+  "text": "0a8c091467b3b924",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.networkAcceptContent": {
+    "digest": "6372b62fcd4e3045d2ba",
+    "match": true,
+    "observable": true,
+    "why": "DEREGISTRATION ACCEPT has only its three mandatory octets with a zero spare half octet."
+   },
+   "FiveG.Nas.networkAcceptDirection": {
+    "digest": "f53b57c6c64cb36a4b5d",
+    "match": true,
+    "observable": true,
+    "why": "This DEREGISTRATION ACCEPT goes from network to UE, as the item checks."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.1": {
+  "text": "ea876e0353d2be56",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.networkRequestDirection": {
+    "digest": "9e708c6a9ab6afa02776",
+    "match": true,
+    "observable": true,
+    "why": "This DEREGISTRATION REQUEST goes from network to UE, as the item checks."
+   },
+   "FiveG.Nas.networkRequestMandatory": {
+    "digest": "bf6496e50ed4a8f9e088",
+    "match": true,
+    "observable": true,
+    "why": "The mandatory octets and both zero spare half octets are checked as the table requires."
+   },
+   "FiveG.Nas.networkRequestOptional": {
+    "digest": "342e0b2be927ab27d8de",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs and value lengths follow the table, the 3B and 3C IEIs of the note being tolerated."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.2": {
+  "text": "be3b15ff6ad1ccb4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.causeIfProvided": {
+    "digest": "100abfd8993ad4c919af",
+    "match": true,
+    "observable": true,
+    "why": "The 5GMM cause IE is present exactly when a cause is provided."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.3": {
+  "text": "ce16378526765066",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveT3346": {
+    "digest": "58bf785f0b0c19e5d52d",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the T3346 value when congestion control is active in the stated situation, and the item gives that permission."
+   },
+   "FiveG.Nas.onlyGiveT3346": {
+    "digest": "a0bf785169f4cc135d13",
+    "match": true,
+    "observable": true,
+    "why": "By tying the T3346 value to active general congestion control, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.4": {
+  "text": "fb40db807bad4fdf",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveRejected": {
+    "digest": "a00650695df1ab2a67c8",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Rejected NSSAI in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.5": {
+  "text": "215299936282dfc9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveCagList": {
+    "digest": "5d71f611a103664346a1",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the CAG information list in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.6": {
+  "text": "d45fc068cfe33d0f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveExtendedRejected": {
+    "digest": "5ab07fd0697bd83dc39e",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Extended rejected NSSAI for a UE supporting it in the stated situation, and the item gives that permission."
+   },
+   "FiveG.Nas.onlyGiveExtendedRejected": {
+    "digest": "d888d63064c8c5f303cb",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Extended rejected NSSAI to a UE supporting it, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.7": {
+  "text": "e38a5db0d7489dc8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayAssignWaitRange": {
+    "digest": "25a3f16fbaea0e71b15c",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Disaster return wait range in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.7A": {
+  "text": "99fa53cb9f755c1f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveExtendedCagList": {
+    "digest": "1b881de5eb14db0131e8",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Extended CAG information list for a UE supporting it in the stated situation, and the item gives that permission."
+   },
+   "FiveG.Nas.onlyGiveExtendedCagList": {
+    "digest": "e7d61be4e248c27e8447",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Extended CAG information list to a UE supporting it, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.8": {
+  "text": "df4de4a982f65676",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveLowerBound": {
+    "digest": "79b442dfaaee452a99c8",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Lower bound timer value with cause #78 in the stated situation, and the item gives that permission."
+   },
+   "FiveG.Nas.onlyGiveLowerBound": {
+    "digest": "7a0d9db1763cdddbc73a",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Lower bound timer value to the 5GMM cause #78, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.9": {
+  "text": "2c180989febeb493",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.roamingTaisViaSatellite": {
+    "digest": "5cef54e75276a4c2d21d",
+    "match": true,
+    "observable": true,
+    "why": "The IE is included only via satellite NG-RAN access, as the item demands."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.10": {
+  "text": "9dbd1b1bf56d5bbd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.regionalTaisViaSatellite": {
+    "digest": "a16ef98df71a1e9eddd0",
+    "match": true,
+    "observable": true,
+    "why": "The IE is included only via satellite NG-RAN access, as the item demands."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.14.11": {
+  "text": "8b3a482fb6af8af7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.utilizationRestricts": {
+    "digest": "d72b2025319fdac50164",
+    "match": true,
+    "observable": true,
+    "why": "The IE indicates restricted access technologies, so at least one technology bit of octet 4 is set."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.15.1": {
+  "text": "8006b87fa94f6623",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.ueAcceptContent": {
+    "digest": "b05daa8afab540f3c71c",
+    "match": true,
+    "observable": true,
+    "why": "DEREGISTRATION ACCEPT has only its three mandatory octets with a zero spare half octet."
+   },
+   "FiveG.Nas.ueAcceptDirection": {
+    "digest": "0ea6b6f70972680a34eb",
+    "match": true,
+    "observable": true,
+    "why": "This DEREGISTRATION ACCEPT goes from UE to network, as the item checks."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.16.1": {
+  "text": "f72093ce4d4129b7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.serviceRequestDirection": {
+    "digest": "a3b14e42113dee9ba989",
+    "match": true,
+    "observable": true,
+    "why": "SERVICE REQUEST goes from UE to network, as the item checks."
+   },
+   "FiveG.Nas.serviceRequestMandatory": {
+    "digest": "907747f36ec58cf1a6a4",
+    "match": true,
+    "observable": true,
+    "why": "The mandatory fields, zero spare half octet and the 7-octet 5G-S-TMSI are checked."
+   },
+   "FiveG.Nas.serviceRequestOptional": {
+    "digest": "2ec83520b98344939f87",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs of SERVICE REQUEST and their value lengths follow the table."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.16.2": {
+  "text": "7ef3fe36fdd74b98",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.includesUplinkStatus": {
+    "digest": "af7700ee15054f44ac34",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Uplink data status when uplink user data is pending in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.16.3": {
+  "text": "5b1e68202d7f8bf8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.includesSessionStatus": {
+    "digest": "d232e6dda2d2963f60b8",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the PDU session status when the UE needs to indicate its active PDU sessions in the stated situation, and the item demands its presence."
+   },
+   "FiveG.Nas.statusOfActiveSessions": {
+    "digest": "433d0467eb40cf8c5502",
+    "match": true,
+    "observable": true,
+    "why": "A PDU session active on the access of the message is indicated as active, as the clause asks."
+   },
+   "FiveG.Nas.statusOfOtherSessions": {
+    "digest": "c988ef9bd281046ffd79",
+    "match": true,
+    "observable": true,
+    "why": "Only PDU sessions of the access the message goes over are indicated, so one of the other access is marked inactive."
+   }
+  },
+  "missing": [
+   "A PDU session that is not active in the UE on any access is not to be indicated as active; no item objects when it is."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.16.4": {
+  "text": "bdef5888fa6314f4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.includesAllowedStatus": {
+    "digest": "c33a5edb12c923ac5550",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Allowed PDU session status in response to such paging or notification in the stated situation, and the item demands its presence."
+   },
+   "FiveG.Nas.noAllowedStatus": {
+    "digest": "225eef118e29423bfcc1",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Allowed PDU session status to a response to paging for non-3GPP access or to a notification for non-3GPP sessions, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.16.5": {
+  "text": "77ff6bf20f9b0515",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.containerFromIdle": {
+    "digest": "81a7fd8536a160bf12e1",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the NAS message container for an initial NAS message with non-cleartext IEs in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [
+   "The NAS message container is tied to a SERVICE REQUEST sent as an initial NAS message with non-cleartext IEs to send; no item objects when it is included otherwise."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.16.6": {
+  "text": "5e41aa45b442e044",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.asksRelease": {
+    "digest": "553db80d4e176d005b42",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the UE request type set to NAS signalling connection release in the stated situation, and the item demands its presence."
+   },
+   "FiveG.Nas.noMusimIes": {
+    "digest": "41479618f2df304ef39b",
+    "match": true,
+    "observable": true,
+    "why": "By tying the UE request type and Paging restriction to a MUSIM UE releasing the connection or rejecting paging, the clause excludes it otherwise, and the item objects to it then."
+   },
+   "FiveG.Nas.rejectsPaging": {
+    "digest": "a6c136b56edbaec87c6c",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the UE request type set to rejection of paging in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.16.7": {
+  "text": "baa3a82f8fc771f0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.includesPagingRestriction": {
+    "digest": "e55f07526bc0e8e45e26",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Paging restriction when the UE requests paging restriction with these request types in the stated situation, and the item demands its presence."
+   },
+   "FiveG.Nas.noMusimIes": {
+    "digest": "41479618f2df304ef39b",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Paging restriction to the release or rejection of paging request types, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [
+   "In a service request for NAS signalling connection release or rejection of paging, the Paging restriction IE is tied to the UE requesting paging restriction; no item objects when it is included without that request."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.17.1": {
+  "text": "d3f8c0b1017597f9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.serviceAcceptDirection": {
+    "digest": "4eab737bc93dfe66afe3",
+    "match": true,
+    "observable": true,
+    "why": "SERVICE ACCEPT goes from network to UE, as the item checks."
+   },
+   "FiveG.Nas.serviceAcceptMandatory": {
+    "digest": "22affd1a5bd4f1d21942",
+    "match": true,
+    "observable": true,
+    "why": "SERVICE ACCEPT carries its mandatory octets with a zero spare half octet."
+   },
+   "FiveG.Nas.serviceAcceptOptional": {
+    "digest": "8efcbfc72ce532cc0df5",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs of SERVICE ACCEPT and their value lengths follow the table."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.17.2": {
+  "text": "fcad133b6283f535",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.answerGivesStatus": {
+    "digest": "5468a2dfaba664d3618b",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the PDU session status when the network needs to indicate its active sessions in the stated situation, and the item demands its presence."
+   },
+   "FiveG.Nas.answerStatusActive": {
+    "digest": "090a651390ed52f2bfc1",
+    "match": true,
+    "observable": true,
+    "why": "A PDU session active in the network on the access of the message is indicated as active."
+   },
+   "FiveG.Nas.answerStatusInactive": {
+    "digest": "bfa80549729728f14cf7",
+    "match": true,
+    "observable": true,
+    "why": "A PDU session not on the access of the message, or released, is indicated as inactive."
+   }
+  },
+  "missing": [
+   "A PDU session that is not active in the network on any access is not to be indicated as active; no item objects when it is."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.17.3": {
+  "text": "e1a025ecde21243e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesReactivation": {
+    "digest": "90bf469b6d2d3b04f133",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the PDU session reactivation result in the listed situations in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.17.4": {
+  "text": "1a5ffb211b6eea89",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayTellCause": {
+    "digest": "b6b03f048c3b7804ccde",
+    "match": false,
+    "observable": true,
+    "why": "The item allows the error cause whenever the reactivation result IE is present, dropping the clause condition that some user-plane resources could not be re-established."
+   },
+   "FiveG.Nas.noCauseWithoutResult": {
+    "digest": "b3fa29b545ac155815ad",
+    "match": true,
+    "observable": true,
+    "why": "By tying the PDU session reactivation result error cause to the presence of the PDU session reactivation result IE, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [
+   "The error cause IE may be included only when the reactivation result IE is present and some PDU session could not have its user-plane resources re-established; no accepted item gives this permission or objects to the IE when all were re-established."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.17.5": {
+  "text": "85601726cc2dd815",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.conveysEap": {
+    "digest": "8a143d6601206bef148b",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the EAP message conveying EAP-failure to a UE registered for emergency services in the stated situation, and the item demands its presence."
+   },
+   "FiveG.Nas.noOtherEap": {
+    "digest": "aaa02b21845deba3d539",
+    "match": true,
+    "observable": true,
+    "why": "By tying the EAP message to conveying an EAP-failure to a UE registered for emergency services, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.17.6": {
+  "text": "699f0234305eb3e0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveT3448": {
+    "digest": "af6b4ca6164876c94d5d",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the T3448 value in the stated situation, and the item gives that permission."
+   },
+   "FiveG.Nas.onlyGiveT3448": {
+    "digest": "5e3a002bfb4b8cd6cb0b",
+    "match": true,
+    "observable": true,
+    "why": "By tying the T3448 value to active control plane data congestion and UE support of control plane CIoT optimization, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.17.7": {
+  "text": "f79da01f4fcce779",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.decidesAccepted": {
+    "digest": "af0aee1f009997d0accb",
+    "match": true,
+    "observable": true,
+    "why": "The network informs the UE of the result of its additional request, here the accepted paging restriction, as the item demands."
+   },
+   "FiveG.Nas.decidesRejected": {
+    "digest": "a1d267053f3bad367291",
+    "match": true,
+    "observable": true,
+    "why": "The network informs the UE of the result of its additional request, here the rejected paging restriction, as the item demands."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.17.8": {
+  "text": "2c180989febeb493",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.forbiddenTaisViaSatellite": {
+    "digest": "f2a53494e68aa17c7f61",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAI IEs are included only via satellite NG-RAN access, so none outside it."
+   },
+   "FiveG.Nas.givesForbiddenTais": {
+    "digest": "14d46e9e9822333a3d7f",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the forbidden TAIs for roaming via satellite NG-RAN access in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.17.9": {
+  "text": "9dbd1b1bf56d5bbd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.forbiddenTaisViaSatellite": {
+    "digest": "f2a53494e68aa17c7f61",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAI IEs are included only via satellite NG-RAN access, so none outside it."
+   },
+   "FiveG.Nas.givesForbiddenTais": {
+    "digest": "14d46e9e9822333a3d7f",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the forbidden TAIs for regional provision of service via satellite NG-RAN access in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.1": {
+  "text": "90be76d13a522852",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.serviceRejectDirection": {
+    "digest": "d2d46f466b487110fa7c",
+    "match": true,
+    "observable": true,
+    "why": "SERVICE REJECT goes from network to UE, as the item checks."
+   },
+   "FiveG.Nas.serviceRejectMandatory": {
+    "digest": "6690fbaf1f09b0292d59",
+    "match": true,
+    "observable": true,
+    "why": "SERVICE REJECT carries its 4 mandatory octets with a zero spare half octet."
+   },
+   "FiveG.Nas.serviceRejectOptional": {
+    "digest": "4a7a479a19495dbfa979",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs of SERVICE REJECT and their value lengths follow the table, 3B and 3C of the note tolerated."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.2": {
+  "text": "95f8020257fdb123",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.answerGivesStatus": {
+    "digest": "5468a2dfaba664d3618b",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the PDU session status in the stated situation, and the item demands its presence."
+   },
+   "FiveG.Nas.answerStatusActive": {
+    "digest": "090a651390ed52f2bfc1",
+    "match": true,
+    "observable": true,
+    "why": "A PDU session active in the network on the access of the message is indicated as active."
+   },
+   "FiveG.Nas.answerStatusInactive": {
+    "digest": "bfa80549729728f14cf7",
+    "match": true,
+    "observable": true,
+    "why": "A PDU session not on the access of the message, or released, is indicated as inactive."
+   }
+  },
+  "missing": [
+   "A PDU session that is not active in the network on any access is not to be indicated as active; no item objects when it is."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.3": {
+  "text": "ce16378526765066",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayAssignT3346": {
+    "digest": "b3e6d383c39a1dbad561",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the T3346 value under general congestion control in the stated situation, and the item gives that permission."
+   },
+   "FiveG.Nas.noOtherT3346": {
+    "digest": "baf779fc93d34c9d0510",
+    "match": true,
+    "observable": true,
+    "why": "By tying the T3346 value to active general congestion control, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.4": {
+  "text": "128909639c05c20d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.conveysEap": {
+    "digest": "8a143d6601206bef148b",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the EAP message conveying an EAP-failure in the stated situation, and the item demands its presence."
+   },
+   "FiveG.Nas.noOtherEap": {
+    "digest": "aaa02b21845deba3d539",
+    "match": true,
+    "observable": true,
+    "why": "By tying the EAP message to conveying an EAP-failure, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.5": {
+  "text": "699f0234305eb3e0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveT3448": {
+    "digest": "af6b4ca6164876c94d5d",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the T3448 value in the stated situation, and the item gives that permission."
+   },
+   "FiveG.Nas.onlyGiveT3448": {
+    "digest": "5e3a002bfb4b8cd6cb0b",
+    "match": true,
+    "observable": true,
+    "why": "By tying the T3448 value to active control plane data congestion and UE support of control plane CIoT optimization, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.6": {
+  "text": "215299936282dfc9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveCagListToo": {
+    "digest": "08cea45abd6434b825d9",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the CAG information list in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.7": {
+  "text": "e38a5db0d7489dc8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveWaitRangeToo": {
+    "digest": "b5b12ce08ebff7e36bb9",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Disaster return wait range in the stated situation, and the item gives that permission."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.8": {
+  "text": "99fa53cb9f755c1f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveCagListToo": {
+    "digest": "08cea45abd6434b825d9",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Extended CAG information list for a UE supporting it in the stated situation, and the item gives that permission."
+   },
+   "FiveG.Nas.noExtendedCagList": {
+    "digest": "ee6590361b7dcd7ade59",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Extended CAG information list to a UE supporting it, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.9": {
+  "text": "df4de4a982f65676",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGiveLowerBoundToo": {
+    "digest": "0bd588adc54a31fd4906",
+    "match": true,
+    "observable": true,
+    "why": "The clause allows the network to include the Lower bound timer value with cause #78 in the stated situation, and the item gives that permission."
+   },
+   "FiveG.Nas.noOtherLowerBound": {
+    "digest": "668fcbdf0c567cc91e32",
+    "match": true,
+    "observable": true,
+    "why": "By tying the Lower bound timer value to the 5GMM cause #78, the clause excludes it otherwise, and the item objects to it then."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.10": {
+  "text": "2c180989febeb493",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.forbiddenTaisViaSatellite": {
+    "digest": "f2a53494e68aa17c7f61",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAI IEs are included only via satellite NG-RAN access, so none outside it."
+   },
+   "FiveG.Nas.givesForbiddenTais": {
+    "digest": "14d46e9e9822333a3d7f",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the forbidden TAIs via satellite NG-RAN access in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.11": {
+  "text": "9dbd1b1bf56d5bbd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.forbiddenTaisViaSatellite": {
+    "digest": "f2a53494e68aa17c7f61",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAI IEs are included only via satellite NG-RAN access, so none outside it."
+   },
+   "FiveG.Nas.givesForbiddenTais": {
+    "digest": "14d46e9e9822333a3d7f",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the forbidden TAIs via satellite NG-RAN access in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.18.12": {
+  "text": "8b3a482fb6af8af7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUtilization": {
+    "digest": "9831fe817f14b767a9dd",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges including the Access technology utilization control indicating the restricted technologies in the stated situation, and the item demands its presence."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.1": {
+  "text": "0290f1f505114719",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.configurationCommandDirection": {
+    "digest": "9cd980a2e8a63fb2b32b",
+    "match": true,
+    "observable": true,
+    "why": "The CONFIGURATION UPDATE COMMAND goes from network to UE."
+   },
+   "FiveG.Nas.configurationCommandMandatory": {
+    "digest": "c4e062eeb419044a0fee",
+    "match": true,
+    "observable": true,
+    "why": "Checks the extended protocol discriminator and the spare half octet, the mandatory fields besides the message type."
+   },
+   "FiveG.Nas.configurationCommandOptional": {
+    "digest": "9b5fd58b3b5509cbc937",
+    "match": true,
+    "observable": true,
+    "why": "Every optional IE of table 8.2.19.1.1 is listed with value lengths derived correctly from its format and length."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.2": {
+  "text": "e2993bcd2e4a3784",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.asksForAcknowledgement": {
+    "digest": "8af8e504b335095cf944",
+    "match": true,
+    "observable": true,
+    "why": "Acknowledgement must be requested whenever a parameter other than NITZ is included, as 5.4.4.2 sets out."
+   },
+   "FiveG.Nas.fitsItsContent": {
+    "digest": "fd9942edf298ab8a22ee",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the content (registration requested and others) that 5.4.4.2 ties to these conditions, which needs this IE."
+   },
+   "FiveG.Nas.requestsRegistration": {
+    "digest": "3b1c168c8a65d4f2f62f",
+    "match": true,
+    "observable": true,
+    "why": "The triggers of 5.4.4.2 that require registration requested in this IE are all obliged."
+   },
+   "FiveG.Nas.requestsRegistrationWith": {
+    "digest": "12374431081ac8b3d4c5",
+    "match": true,
+    "observable": true,
+    "why": "Including MICO indication, UE radio capability ID deletion or Additional configuration indication means asking for registration, which needs this IE with registration requested."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.3": {
+  "text": "f857820747a142b9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.4": {
+  "text": "945dfb195bbd4477",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.5": {
+  "text": "2d605a32aecf1845",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The allowed NSSAI and the other NSSAI IEs must not be given to a UE registering or registered for onboarding services in SNPN."
+   },
+   "FiveG.Nas.listsSlices": {
+    "digest": "7210ca4dfb53aea229ce",
+    "match": true,
+    "observable": true,
+    "why": "After NSSAA success the S-NSSAI must be put in the allowed or partially allowed NSSAI, as 5.4.4.2 obliges."
+   },
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.6": {
+  "text": "ef83b4e2c94de4eb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.7": {
+  "text": "19318f86a252ba33",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.8": {
+  "text": "207001bdbfc829ac",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.9": {
+  "text": "4ecbeb6e820e4d45",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.10": {
+  "text": "522d4927863179cc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.11": {
+  "text": "b9c99f3e6f090217",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.12": {
+  "text": "8806da00b5b72c38",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.13": {
+  "text": "709df507ea05f5f3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   },
+   "FiveG.Nas.requestsRegistrationWith": {
+    "digest": "12374431081ac8b3d4c5",
+    "match": true,
+    "observable": true,
+    "why": "A MICO indication asks for re-negotiation, which 5.4.4.2 ties to registration requested."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.14": {
+  "text": "017bbc3fb6d0e07a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "The Network slicing indication saying subscription changed must be given when the slicing subscription changed, as the clause obliges."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.15": {
+  "text": "a81be96626acb34c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   },
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.16": {
+  "text": "bac88cf89fed7fb0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   },
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   }
+  },
+  "missing": [
+   "No item objects to a Rejected NSSAI IE that carries an S-NSSAI never sent before in the allowed NSSAI or the pending NSSAI."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.17": {
+  "text": "eddc3c9780fce4ea",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.18": {
+  "text": "ff766f429937e0b7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.19": {
+  "text": "7448d31547cd8669",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.20": {
+  "text": "9ec4f3a0ebf94415",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.21": {
+  "text": "cda8dcac52c5f839",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   },
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.22": {
+  "text": "9dd5842b79a29e26",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   },
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.23": {
+  "text": "0358bc518a79196a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fitsItsContent": {
+    "digest": "fd9942edf298ab8a22ee",
+    "match": true,
+    "observable": true,
+    "why": "When only the emergency PDU session remains after the CAG update, the emergency registered bit must be set."
+   },
+   "FiveG.Nas.tellsStatus": {
+    "digest": "d0c05e190c233688b160",
+    "match": true,
+    "observable": true,
+    "why": "The 5GS registration result must say registered for emergency services when the network needs to tell this."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.24": {
+  "text": "15379b86ac564cef",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   },
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.25": {
+  "text": "c5f870417027e240",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestsRegistration": {
+    "digest": "3b1c168c8a65d4f2f62f",
+    "match": true,
+    "observable": true,
+    "why": "The triggers of 5.4.4.2 for registration without release (and other registration requests) are obliged."
+   },
+   "FiveG.Nas.requestsRegistrationWith": {
+    "digest": "12374431081ac8b3d4c5",
+    "match": true,
+    "observable": true,
+    "why": "The Additional configuration indication comes only with a request to register, so registration requested must be set with it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.26": {
+  "text": "d26729b2133b2b82",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   },
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   },
+   "FiveG.Nas.listsSlices": {
+    "digest": "7210ca4dfb53aea229ce",
+    "match": true,
+    "observable": true,
+    "why": "With maximum number of UEs reached, the S-NSSAI must be in the Extended rejected NSSAI with that cause when the UE supports it."
+   }
+  },
+  "missing": [
+   "No item objects to an Extended rejected NSSAI IE that carries an S-NSSAI never sent before in the allowed NSSAI or the pending NSSAI."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.27": {
+  "text": "8a448b6d02d38e8f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tellsStatus": {
+    "digest": "d0c05e190c233688b160",
+    "match": true,
+    "observable": true,
+    "why": "The Service-level-AA container must be included when the UUAA-MM result, payload or CAA-level UAV ID arrives."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.28": {
+  "text": "4dc6d2d363a76e5e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fitsItsContent": {
+    "digest": "fd9942edf298ab8a22ee",
+    "match": true,
+    "observable": true,
+    "why": "With subscribed NSSRG, a configured NSSAI and NSSRG support, the NSSRG information must be included."
+   },
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.29": {
+  "text": "c6acddeb3f4dab8c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.30": {
+  "text": "e38a5db0d7489dc8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.31": {
+  "text": "e30d42a27fae2465",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.32": {
+  "text": "99fa53cb9f755c1f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   },
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.33": {
+  "text": "89d7ba78b6aa756e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   },
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.34": {
+  "text": "9ae3c75291827019",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   },
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "NSAG information may be given to a UE that supports NSAG; the 3GPP access limit is stated by item 90."
+   },
+   "FiveG.Nas.onlyOver3gpp": {
+    "digest": "763421ac9d98705a6478",
+    "match": true,
+    "observable": true,
+    "why": "Over non-3GPP access the NSAG information IE must not be included, as the clause implies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.35": {
+  "text": "ce14a4c28bb16f7c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tellsStatus": {
+    "digest": "d0c05e190c233688b160",
+    "match": true,
+    "observable": true,
+    "why": "The validity of access identity 1 or 2 must be told by the Priority indicator or, as 5.4.4.2 allows, by registration requested."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.36": {
+  "text": "d7323f6858c1dc57",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.leavesOut": {
+    "digest": "ea8ce6f44471d56f3470",
+    "match": true,
+    "observable": true,
+    "why": "The IE must be left out when its conditions fail (onboarding, no support, NB-N1 and so on), which the clause implies."
+   },
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.37": {
+  "text": "3e8f2389690ea60d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.38": {
+  "text": "f1418d2ecce349b2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   },
+   "FiveG.Nas.listsSlices": {
+    "digest": "7210ca4dfb53aea229ce",
+    "match": true,
+    "observable": true,
+    "why": "When the UE supports replacement and the AMF gives a new alternative, the mapping must be in the Alternative NSSAI IE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.39": {
+  "text": "7f818cc1fd45b52e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.40": {
+  "text": "98962f5744c4759b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.41": {
+  "text": "914edf9ebabeb08e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.42": {
+  "text": "bc16cdf0e61baccc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   },
+   "FiveG.Nas.listsSlices": {
+    "digest": "7210ca4dfb53aea229ce",
+    "match": true,
+    "observable": true,
+    "why": "After NSSAA success over 3GPP access the S-NSSAI must be in the allowed or partially allowed NSSAI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.43": {
+  "text": "f5dab7ec144f8b95",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.44": {
+  "text": "cde2fc70dfce10d8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayGive": {
+    "digest": "2cc34aa033c12f7d31b6",
+    "match": true,
+    "observable": true,
+    "why": "The IE may be included when the AMF is to assign this item, as the clause allows."
+   },
+   "FiveG.Nas.tellsStatus": {
+    "digest": "d0c05e190c233688b160",
+    "match": true,
+    "observable": true,
+    "why": "The Feature authorization indication must tell a change of MBSR authorization, as 5.4.4.2 obliges."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.45": {
+  "text": "07fa1aef9eef5a68",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.46": {
+  "text": "8b3a482fb6af8af7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.47": {
+  "text": "8b2a198c97aabf60",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesUpdate": {
+    "digest": "aefc3163317f5fae94ac",
+    "match": true,
+    "observable": true,
+    "why": "Obliges the IE when the AMF needs to update this item and the UE supports it, as 5.4.4.2 obliges with this clause giving the IE's purpose."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.19.48": {
+  "text": "fa0a81500665afe3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.fitsItsContent": {
+    "digest": "fd9942edf298ab8a22ee",
+    "match": true,
+    "observable": true,
+    "why": "The LP-WUS status IE must say disabled or enabled for a UE supporting LP-WUS disabling."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.20.1": {
+  "text": "5d75eb2558208a7a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.configurationCompleteContent": {
+    "digest": "91842e9bba14e59555b0",
+    "match": true,
+    "observable": true,
+    "why": "Checks the discriminator, a spare half octet of 0 and no octet beyond the message type."
+   },
+   "FiveG.Nas.configurationCompleteDirection": {
+    "digest": "e5cce9d8ffb443208019",
+    "match": true,
+    "observable": true,
+    "why": "The CONFIGURATION UPDATE COMPLETE goes from UE to network."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.21.1": {
+  "text": "0fb401aa0077631f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "IDENTITY REQUEST is sent by the network only."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Discriminator, spare half octets and identity type are checked as in table 8.2.21.1.1."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "After the mandatory fields, IEs must be optional ones of the table; IDENTITY REQUEST has none."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.22.1": {
+  "text": "e181f1129f96e8f0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "IDENTITY RESPONSE is sent by the UE only."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks the discriminator, spare half octet and an LV-E mobile identity of at least one octet."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "After the mobile identity no IE may follow, as the table has no optional IE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.23.1": {
+  "text": "0c5b565caf966232",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.notificationContent": {
+    "digest": "2a450a81c05868f3632f",
+    "match": true,
+    "observable": true,
+    "why": "Checks discriminator, spare half octets, length 4 and an access type of 3GPP or non-3GPP."
+   },
+   "FiveG.Nas.notificationDirection": {
+    "digest": "2af98e31063213ee89ac",
+    "match": true,
+    "observable": true,
+    "why": "NOTIFICATION goes from network to UE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.24.1": {
+  "text": "de6c98b581d57c7d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.notificationResponseDirection": {
+    "digest": "8941a7bf345f9f168a42",
+    "match": true,
+    "observable": true,
+    "why": "NOTIFICATION RESPONSE goes from UE to network."
+   },
+   "FiveG.Nas.notificationResponseMandatory": {
+    "digest": "e900b920dc504debc5cc",
+    "match": true,
+    "observable": true,
+    "why": "Checks the discriminator and the spare half octet."
+   },
+   "FiveG.Nas.notificationResponseOptional": {
+    "digest": "2e2325ce6eb47180a969",
+    "match": true,
+    "observable": true,
+    "why": "Only the PDU session status IE with 2 to 32 value octets may follow."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.24.2": {
+  "text": "2b7ae30af2440fe0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesStatusInResponse": {
+    "digest": "3cb3f50127216d761d26",
+    "match": true,
+    "observable": true,
+    "why": "The UE must include PDU session status when it needs to show its active sessions, as the clause obliges."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.25.1": {
+  "text": "5dcb8794a55deacd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "SECURITY MODE COMMAND is sent by the network only."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Mandatory fields of table 8.2.25.1.1 are checked: algorithms, ngKSI with spare, replayed capabilities of 2 to 8 octets."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs of the SECURITY MODE COMMAND are bounded as in table 8.2.25.1.1."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.25.2": {
+  "text": "b8a9f89931179a93",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.mayAskForImeisv": {
+    "digest": "d8e7a07ddbdb6c5a2c58",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may ask for the IMEISV in the SECURITY MODE COMMAND."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.25.4": {
+  "text": "433068c990aff10e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesEpsAlgorithms": {
+    "digest": "bcbf126a5ffa24db57e3",
+    "match": true,
+    "observable": true,
+    "why": "With N26, S1 mode and a need to give EPS algorithms, the IE must be included."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.25.5": {
+  "text": "683d48e6abfb7919",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.asksForRetransmission": {
+    "digest": "c9d3f6a0f693bb0c1d1a",
+    "match": true,
+    "observable": true,
+    "why": "The IE with RINMR or the horizontal derivation parameter must be included in the cases of this clause and 5.4.2.2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.25.6": {
+  "text": "6a61b98fb1eb6147",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesWhatGoesWith": {
+    "digest": "c56106280af81c37df18",
+    "match": true,
+    "observable": true,
+    "why": "An EAP-success must be set when the SMC brings into use the context of EAP based authentication."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.25.7": {
+  "text": "3f697eaa429766e1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesWhatGoesWith": {
+    "digest": "c56106280af81c37df18",
+    "match": true,
+    "observable": true,
+    "why": "ABBA must accompany an EAP message IE with EAP-success."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.25.8": {
+  "text": "4735a2bad09f7995",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesWhatGoesWith": {
+    "digest": "c56106280af81c37df18",
+    "match": true,
+    "observable": true,
+    "why": "The Replayed S1 UE security capabilities must accompany the Selected EPS NAS security algorithms IE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.25.9": {
+  "text": "27dce4fc6b4db0c0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesWhatGoesWith": {
+    "digest": "c56106280af81c37df18",
+    "match": true,
+    "observable": true,
+    "why": "Towards a 5G-RG acting for an AUN3 device with an EAP-success, the AUN3 device security key must be included."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.26.1": {
+  "text": "9ca596aabda113a8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "SECURITY MODE COMPLETE is sent by the UE only."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks the discriminator and spare half octet; there is no other mandatory field."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "IMEISV, NAS message container and non-IMEISV PEI are bounded as in table 8.2.26.1.1."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.26.2": {
+  "text": "70fd159408e4ce00",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesItsIdentity": {
+    "digest": "6e894a75acde34821439",
+    "match": true,
+    "observable": true,
+    "why": "The IMEISV must be given when requested by a UE supporting 3GPP access, as 5.4.2.3 details."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.26.3": {
+  "text": "6221d304f330aee2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.returnsRequest": {
+    "digest": "5a8c0d67d0b7e1ca4365",
+    "match": true,
+    "observable": true,
+    "why": "The entire initial message must be returned when RINMR is set, or when a UE without valid context sent a REGISTRATION REQUEST."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.26.4": {
+  "text": "3223a8ecf1078480",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.givesItsIdentity": {
+    "digest": "6e894a75acde34821439",
+    "match": true,
+    "observable": true,
+    "why": "The EUI-64 or the MAC address must be given in the non-IMEISV PEI in the cases of 5.4.2.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.6.27.1": {
+  "text": "798eef445ae9b0c0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "SECURITY MODE REJECT is sent by the UE only."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks discriminator, spare half octet and the one-octet 5GMM cause."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "No IE may follow the 5GMM cause of SECURITY MODE REJECT."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.28.1": {
+  "text": "d0ccf51cfde747ed",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.protectedLayout": {
+    "digest": "c1239881be3ab58f5f45",
+    "match": true,
+    "observable": true,
+    "why": "Spare half octet 0 and at least 10 octets, or 9 with a test mode control message, as the table and note allow."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.29.1": {
+  "text": "125413ee58a758ea",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "5GMM STATUS goes both ways."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks discriminator, spare half octet and the 5GMM cause."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "No IE may follow the 5GMM cause."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.1": {
+  "text": "33812e45c086c0be",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.controlPlaneRequestWhenUsing": {
+    "digest": "ac4961da34e483896363",
+    "match": true,
+    "observable": true,
+    "why": "A CONTROL PLANE SERVICE REQUEST is sent only by a UE using control plane CIoT 5GS optimization."
+   },
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "CONTROL PLANE SERVICE REQUEST is sent by the UE only."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "Checks spare half octet and the control plane service type with ngKSI."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "Optional IEs of CONTROL PLANE SERVICE REQUEST are bounded as in table 8.2.30.1.1."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.2": {
+  "text": "e586bfa0a5259157",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestPayloadIes": {
+    "digest": "3b1634dd6ecde99464b9",
+    "match": true,
+    "observable": true,
+    "why": "Small uplink data of at most 254 octets with no other optional IE must go in the CIoT small data container."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.3": {
+  "text": "0b12d1a582368eb6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestPayloadIes": {
+    "digest": "3b1634dd6ecde99464b9",
+    "match": true,
+    "observable": true,
+    "why": "The Payload container type must accompany a Payload container."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.4": {
+  "text": "589b38a58035020f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestPayloadIes": {
+    "digest": "3b1634dd6ecde99464b9",
+    "match": true,
+    "observable": true,
+    "why": "The Payload container must be included when uplink CIoT data, SMS or location services message is to be sent."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.5": {
+  "text": "550a3ab133ed0450",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestSessionIes": {
+    "digest": "dd1aed8687a8d94908bc",
+    "match": true,
+    "observable": true,
+    "why": "With payload container type 8, CIoT user data container, the PDU session ID must be included."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.6": {
+  "text": "5b1e68202d7f8bf8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestSessionIes": {
+    "digest": "dd1aed8687a8d94908bc",
+    "match": true,
+    "observable": true,
+    "why": "PDU session status must be included when the UE needs to show its active sessions."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.7": {
+  "text": "56b273d4267cdb62",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestMayIes": {
+    "digest": "a665e0c4040813c7d11f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may include the Release assistance indication to tell its data expectation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.8": {
+  "text": "55f918128849ba4b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestSessionIes": {
+    "digest": "dd1aed8687a8d94908bc",
+    "match": true,
+    "observable": true,
+    "why": "Uplink data status must be included when user-plane data is pending."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.9": {
+  "text": "89f3dd4ace8098ae",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestConnectionIes": {
+    "digest": "6d6f27b3f49613dc5804",
+    "match": true,
+    "observable": true,
+    "why": "As initial NAS message with non-cleartext IEs to send, the NAS message container must be included."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.10": {
+  "text": "945af6535415fa21",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestLeavesOut": {
+    "digest": "e0c843abbed50fa8ce90",
+    "match": true,
+    "observable": true,
+    "why": "With a payload container type other than location services, Additional information must be left out."
+   },
+   "FiveG.Nas.requestMayIes": {
+    "digest": "a665e0c4040813c7d11f",
+    "match": true,
+    "observable": true,
+    "why": "Additional information may be included when the payload container type is location services message container (7)."
+   }
+  },
+  "missing": [
+   "No item objects to Additional information in a message that has no Payload container type IE at all, since the leave-out rule needs a known container type."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.11": {
+  "text": "98af149ccdee0f78",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestSessionIes": {
+    "digest": "dd1aed8687a8d94908bc",
+    "match": true,
+    "observable": true,
+    "why": "Allowed PDU session status must be included in answer to paging or notification for non-3GPP access."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.12": {
+  "text": "5e41aa45b442e044",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestConnectionIes": {
+    "digest": "6d6f27b3f49613dc5804",
+    "match": true,
+    "observable": true,
+    "why": "A MUSIM UE asking for release or rejecting paging must include the UE request type."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.30.13": {
+  "text": "baa3a82f8fc771f0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.requestConnectionIes": {
+    "digest": "6d6f27b3f49613dc5804",
+    "match": true,
+    "observable": true,
+    "why": "With request type release (1) or rejection of paging (2) and a wish to restrict paging, Paging restriction must be included."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.31.1": {
+  "text": "e590599d2ed60c70",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAA COMMAND is sent by the network only."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks discriminator, spare half octet, an LV S-NSSAI of 1 to 4 octets and an LV-E EAP message of 4 to 1500."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "No optional IE may follow the mandatory fields."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.32.1": {
+  "text": "1554d7571428b1fa",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAA COMPLETE is sent by the UE only."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks discriminator, spare half octet, S-NSSAI and EAP message lengths."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "No optional IE may follow the mandatory fields."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.33.1": {
+  "text": "a64487d453915030",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.commonDirections": {
+    "digest": "98c65709928743762c46",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAA RESULT is sent by the network only."
+   },
+   "FiveG.Nas.commonMandatory": {
+    "digest": "e16c67c3ca3c257fd60d",
+    "match": true,
+    "observable": true,
+    "why": "Checks discriminator, spare half octet, S-NSSAI and EAP message lengths."
+   },
+   "FiveG.Nas.commonOptional": {
+    "digest": "c6ac3b6f604d96c3f6cf",
+    "match": true,
+    "observable": true,
+    "why": "No optional IE may follow the mandatory fields."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.34.1": {
+  "text": "bfea62fa81ee2b33",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "RELAY KEY REQUEST is sent by the UE only."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "Checks spare half octet, PRTI and relay key request parameters of 20 to 65535 octets, read as type 6."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "RELAY KEY REQUEST has no optional IE."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.35.1": {
+  "text": "5af907287b8dec67",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "RELAY KEY ACCEPT is sent by the network only."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "Checks spare half octet, PRTI and relay key response parameters of 49 to 65535 octets."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "Only the EAP message IE of 4 to 1500 value octets may follow."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.35.2": {
+  "text": "74da40ac8873c6e1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.relayKeyEap": {
+    "digest": "87f6a1853ee3042f3860",
+    "match": true,
+    "observable": true,
+    "why": "The EAP message IE must carry the EAP-success received from the AUSF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.36.1": {
+  "text": "8b81e861f62970bd",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "RELAY KEY REJECT is sent by the network only."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "Checks spare half octet and PRTI."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "Only the EAP message IE may follow."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.37.1": {
+  "text": "068dab4350706934",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "RELAY AUTHENTICATION REQUEST is sent by the network only."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "Checks spare half octet, PRTI and an EAP message of 5 to 1501 octets, as the table states."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "No optional IE may follow."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.38.1": {
+  "text": "8d78042992f9ab3c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Nas.tablesDirections": {
+    "digest": "fa9fd65b7dbd5f682be5",
+    "match": true,
+    "observable": true,
+    "why": "RELAY AUTHENTICATION RESPONSE is sent by the UE only."
+   },
+   "FiveG.Nas.tablesMandatory": {
+    "digest": "ed4547a997f4a4b3d6cb",
+    "match": true,
+    "observable": true,
+    "why": "Checks spare half octet, PRTI and an EAP message of 4 to 1500 octets."
+   },
+   "FiveG.Nas.tablesOptional": {
+    "digest": "bdbfc9feab246d3ffe17",
+    "match": true,
+    "observable": true,
+    "why": "No optional IE may follow."
    }
   },
   "missing": [],
