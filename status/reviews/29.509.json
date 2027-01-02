@@ -474,48 +474,59 @@
  "5.2.2.2.5": {
   "text": "eceecac1b988d107",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Ausf.amfRemovesTheResult": {
     "digest": "8aad77f7e19901a19489",
     "match": true,
     "observable": true,
-    "why": "After a purge following deregistration or a failed NAS SMC the AMF requests the removal."
+    "why": "The AMF requests removal when subscriber data are purged after deregistration or NAS SMC fails after a successful authentication, by the DELETE of step 1."
    },
    "FiveG.Ausf.ausfFailureHasAListedCode": {
     "digest": "231de3d57fd0345674c3",
     "match": true,
     "observable": true,
-    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+    "why": "On failure or redirection only 307/308 from the table, or the mandatory 4xx/5xx codes for DELETE of TS 29.500 that the table's NOTE 1 adds, may be returned."
    },
    "FiveG.Ausf.ausfRemovesTheResultAtTheUdm": {
     "digest": "c368e9485b46150adf7c",
     "match": true,
     "observable": true,
-    "why": "After the DELETE the AUSF sends a DELETE to the UDM to remove the authentication result."
+    "why": "After receiving the DELETE request the AUSF shall send a DELETE request to the UDM to remove the authentication result."
    },
    "FiveG.Ausf.ausfSuccessHasItsCode": {
     "digest": "d69b833a0f151a6df166",
     "match": true,
     "observable": true,
-    "why": "On success 204 No Content is returned."
+    "why": "On success the removal operations return 204 No Content, as ausfCodesOfSuccess gives."
    },
    "FiveG.Ausf.removalsHaveNoBody": {
     "digest": "77ac6906742c7eb35bbb",
     "match": true,
     "observable": true,
-    "why": "The DELETE request body is empty (and so is the 204 No Content answer)."
+    "why": "The DELETE request body shall be empty and the 204 No Content answer carries no body."
    },
    "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
     "digest": "48e12e05206716ece957",
     "match": true,
     "observable": true,
-    "why": "The AMF sends a DELETE to the 5g-aka-confirmation sub-resource URI."
+    "why": "The consumer sends its request with the method and URI of the intended operation, here DELETE on .../5g-aka-confirmation."
+   },
+   "FiveG.Ausf.resultIsNotRemovedWithoutCause": {
+    "digest": "fb119717d78184febaac",
+    "match": true,
+    "observable": true,
+    "why": "The removal is tied to purge after deregistration or SMC failure, so the AMF must not request it without one of these causes."
+   },
+   "FiveG.Ausf.udmRemovalFollowsARequest": {
+    "digest": "a2dc578e46654777c702",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF sends the DELETE to the UDM only after receiving the consumer's DELETE, so it must not do so without that accepted request."
    }
   },
   "missing": [
-   "No accepted item objects to the AMF requesting the removal of the authentication result outside the cases the clause lists.",
-   "No accepted item objects to the AUSF deleting the authentication result at the UDM without having received the DELETE request."
+   "No item states that a 4xx/5xx answer to the DELETE may carry a ProblemDetails body with its cause set to an application error of table 6.1.3.3.3.2-3."
   ],
   "out": null,
   "failed": 0
@@ -523,48 +534,59 @@
  "5.2.2.2.6": {
   "text": "e9590edee820ad43",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Ausf.amfRemovesTheResult": {
     "digest": "8aad77f7e19901a19489",
     "match": true,
     "observable": true,
-    "why": "After a purge following deregistration or a failed NAS SMC the AMF requests the removal."
+    "why": "Same cause and action for the eap-session sub-resource: the AMF requests the removal by DELETE."
    },
    "FiveG.Ausf.ausfFailureHasAListedCode": {
     "digest": "231de3d57fd0345674c3",
     "match": true,
     "observable": true,
-    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+    "why": "Failure or redirection codes are those of table 6.1.3.4.3.2-3 (307/308) plus the mandatory DELETE error codes its NOTE 1 adds."
    },
    "FiveG.Ausf.ausfRemovesTheResultAtTheUdm": {
     "digest": "c368e9485b46150adf7c",
     "match": true,
     "observable": true,
-    "why": "After the DELETE the AUSF sends a DELETE to the UDM to remove the authentication result."
+    "why": "After the DELETE is received the AUSF shall send a DELETE to the UDM."
    },
    "FiveG.Ausf.ausfSuccessHasItsCode": {
     "digest": "d69b833a0f151a6df166",
     "match": true,
     "observable": true,
-    "why": "On success 204 No Content is returned."
+    "why": "Success of the removal is answered with 204 No Content."
    },
    "FiveG.Ausf.removalsHaveNoBody": {
     "digest": "77ac6906742c7eb35bbb",
     "match": true,
     "observable": true,
-    "why": "The DELETE request body is empty (and so is the 204 No Content answer)."
+    "why": "The DELETE request body shall be empty and the 204 answer has no content."
    },
    "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
     "digest": "48e12e05206716ece957",
     "match": true,
     "observable": true,
-    "why": "The AMF sends a DELETE to the eap-session sub-resource URI."
+    "why": "The consumer's DELETE must target the eap-session sub-resource URI with the DELETE method."
+   },
+   "FiveG.Ausf.resultIsNotRemovedWithoutCause": {
+    "digest": "fb119717d78184febaac",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must not request the removal without purge after deregistration or an SMC failure."
+   },
+   "FiveG.Ausf.udmRemovalFollowsARequest": {
+    "digest": "a2dc578e46654777c702",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF's DELETE to the UDM follows only the reception of the consumer's DELETE request."
    }
   },
   "missing": [
-   "No accepted item objects to the AMF requesting the removal of the authentication result outside the cases the clause lists.",
-   "No accepted item objects to the AUSF deleting the authentication result at the UDM without having received the DELETE request."
+   "No item states that a 4xx/5xx answer to the DELETE may carry a ProblemDetails body with its cause set to an application error of table 6.1.3.4.3.2-3."
   ],
   "out": null,
   "failed": 0
@@ -784,48 +806,59 @@
  "5.2.2.4.2": {
   "text": "7fa0717f9e63f746",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Ausf.amfRemovesTheResult": {
     "digest": "8aad77f7e19901a19489",
     "match": true,
     "observable": true,
-    "why": "When the ProSe authentication fails the AMF requests the removal of the result."
+    "why": "When the ProSe Remote UE or End UE authentication fails the AMF requests removal by DELETE on prose-auth."
    },
    "FiveG.Ausf.ausfFailureHasAListedCode": {
     "digest": "231de3d57fd0345674c3",
     "match": true,
     "observable": true,
-    "why": "Failure or redirection uses a code of the table (or a mandatory common code)."
+    "why": "Failure or redirection uses 307/308 or the mandatory DELETE error codes of TS 29.500, the same set in both cited tables."
    },
    "FiveG.Ausf.ausfRemovesTheResultAtTheUdm": {
     "digest": "c368e9485b46150adf7c",
     "match": true,
     "observable": true,
-    "why": "After the DELETE the AUSF sends a DELETE to the UDM to remove the authentication result."
+    "why": "After the DELETE is received the AUSF shall send a DELETE to the UDM."
    },
    "FiveG.Ausf.ausfSuccessHasItsCode": {
     "digest": "d69b833a0f151a6df166",
     "match": true,
     "observable": true,
-    "why": "On success 204 No Content is returned."
+    "why": "Success of the ProSe result removal is answered with 204 No Content."
    },
    "FiveG.Ausf.removalsHaveNoBody": {
     "digest": "77ac6906742c7eb35bbb",
     "match": true,
     "observable": true,
-    "why": "The DELETE request body is empty (and so is the 204 No Content answer)."
+    "why": "The DELETE request body shall be empty and the 204 answer has no content."
    },
    "FiveG.Ausf.requestsHaveTheirMethodAndUri": {
     "digest": "48e12e05206716ece957",
     "match": true,
     "observable": true,
-    "why": "The AMF sends a DELETE to the prose-auth sub-resource URI."
+    "why": "The consumer's DELETE must target the prose-auth sub-resource URI with the DELETE method."
+   },
+   "FiveG.Ausf.resultIsNotRemovedWithoutCause": {
+    "digest": "fb119717d78184febaac",
+    "match": true,
+    "observable": true,
+    "why": "ProSe result removal is tied to a failed ProSe authentication, so it must not be requested without it."
+   },
+   "FiveG.Ausf.udmRemovalFollowsARequest": {
+    "digest": "a2dc578e46654777c702",
+    "match": true,
+    "observable": true,
+    "why": "The AUSF removes the result at the UDM only after receiving the consumer's DELETE on prose-auth."
    }
   },
   "missing": [
-   "No accepted item objects to the AMF requesting the removal of the authentication result outside the cases the clause lists.",
-   "No accepted item objects to the AUSF deleting the authentication result at the UDM without having received the DELETE request."
+   "No item states that a 4xx/5xx answer to the DELETE may carry a ProblemDetails body with its cause set to an application error of the cited table."
   ],
   "out": null,
   "failed": 0
@@ -2257,7 +2290,7 @@
  "6.1.6.2.7": {
   "text": "1c54c3369d424179",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Ausf.ausfFeaturesAreTold": {
     "digest": "9c89add3a8d40e7fc177",
@@ -2269,19 +2302,25 @@
     "digest": "573e4386b0c128fcc104",
     "match": true,
     "observable": true,
-    "why": "The 200 body fits EapSession."
+    "why": "The AUSF's answer must follow the data type of its operation, here EapSession with its presence, cardinality and formats."
    },
    "FiveG.Ausf.authenticationRequestHasItsTypes": {
     "digest": "f30c88b059b7ad5a2e15",
     "match": true,
     "observable": true,
-    "why": "The request body fits EapSession."
+    "why": "The consumer's request body must follow its data type, EapSession for continuing the EAP session."
    },
    "FiveG.Ausf.eapPacketIsTheOneOfTheUe": {
     "digest": "6884051d9c492a96f5f5",
     "match": true,
     "observable": true,
-    "why": "eapPayload contains the EAP packet of the UE, or null if the UE provided none."
+    "why": "eapPayload carries the UE's EAP packet, or null when the UE provided none."
+   },
+   "FiveG.Ausf.noKeysWithoutSuccess": {
+    "digest": "945cc21e870416a769b7",
+    "match": true,
+    "observable": true,
+    "why": "Kseaf, MSK and SUPI are conditioned on a successful authentication, so they are absent from a 200 answer without success."
    },
    "FiveG.Ausf.noKseafForAnN5gcDevice": {
     "digest": "e05d740e935deef7f477",
@@ -2293,54 +2332,56 @@
     "digest": "aa82fbc117f91803c556",
     "match": true,
     "observable": true,
-    "why": "pvsInfo, optional, may give the onboarding Provisioning Servers."
+    "why": "pvsInfo is optional and carries the PVS addresses for SNPN UE onboarding, allowed in a final successful answer."
    },
    "FiveG.Ausf.sessionKeepsItsLink": {
     "digest": "14b052b20d8a09c49e79",
     "match": true,
     "observable": true,
-    "why": "If the session needs another exchange _links contains the eap-session member with its URI."
+    "why": "When another exchange is needed, _links holds one member eap-session with the URI to continue, and at most one link is given."
    },
    "FiveG.Ausf.successGivesTheKeys": {
     "digest": "35fd4661bf94839b5291",
     "match": true,
     "observable": true,
-    "why": "On success Kseaf is included for an AMF, MSK for an NSWOF or with the MSK indicator, and the SUPI when a SUCI was given."
+    "why": "On success kSeaf (consumer AMF, not N5GC), MSK (NSWO or MSK indicator) and SUPI (SUCI given) shall be included."
    }
   },
-  "missing": [
-   "No accepted item objects to the key or SUPI being given when the authentication failed, though the clause ties them to a successful authentication."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "6.1.6.2.8": {
   "text": "6d63e7eb75ae7908",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Ausf.authenticationAnswerHasItsTypes": {
     "digest": "573e4386b0c128fcc104",
     "match": true,
     "observable": true,
-    "why": "The 200 body fits ConfirmationDataResponse with its mandatory authResult."
+    "why": "The confirmation answer must follow ConfirmationDataResponse, with authResult mandatory."
+   },
+   "FiveG.Ausf.noKeysWithoutSuccess": {
+    "digest": "945cc21e870416a769b7",
+    "match": true,
+    "observable": true,
+    "why": "kseaf and supi are given only if the authentication is successful, so none appears without success."
    },
    "FiveG.Ausf.provisioningServersMayBeGiven": {
     "digest": "aa82fbc117f91803c556",
     "match": true,
     "observable": true,
-    "why": "pvsInfo, optional, may give the onboarding Provisioning Servers."
+    "why": "pvsInfo is optional and may give the onboarding PVS addresses in a successful confirmation answer."
    },
    "FiveG.Ausf.successGivesTheKeys": {
     "digest": "35fd4661bf94839b5291",
     "match": true,
     "observable": true,
-    "why": "On success kseaf is contained, and the SUPI when the AMF provided a SUCI."
+    "why": "A successful 5G AKA confirmation contains the Kseaf and, when a SUCI was provided, the SUPI."
    }
   },
-  "missing": [
-   "No accepted item objects to the key or SUPI being given when the authentication failed, though the clause ties them to a successful authentication."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -2837,30 +2878,28 @@
  "6.1.10": {
   "text": "9a729694113cb28c",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Ausf.ausfRedirectionMayBeUsed": {
     "digest": "90764f83f82310d34add",
     "match": true,
     "observable": true,
-    "why": "A request may be redirected to another AUSF service instance with 307 or 308."
+    "why": "The AUSF may redirect a request, using 307 Temporary Redirect or 308 Permanent Redirect."
    },
    "FiveG.Ausf.newAusfIsNamed": {
     "digest": "fc47db7f4b8a143377e5",
     "match": true,
     "observable": true,
-    "why": "An AUSF redirecting to another AUSF of its set shall name it in 3gpp-Sbi-Target-Nf-Id."
+    "why": "An AUSF redirecting with 307/308 to another AUSF of its set shall indicate it in 3gpp-Sbi-Target-Nf-Id."
    },
    "FiveG.Ausf.scpNamesTheNewAusf": {
-    "digest": "69f639897190220a0921",
-    "match": false,
+    "digest": "c4b6a1e0402a6ac06abd",
+    "match": true,
     "observable": true,
-    "why": "It requires the NF service instance ID in 3gpp-Sbi-Producer-Id, which the text does not ask and TS 29.500 only recommends; only the NF Instance ID is due."
+    "why": "An SCP that (re)selects the AUSF returns the new instance's NF Instance ID in 3gpp-Sbi-Producer-Id, per TS 29.500 clause 6.10.3.4."
    }
   },
-  "missing": [
-   "No accepted item requires an SCP that reselects a different AUSF producer instance to return the NF Instance ID of the new AUSF in the 3gpp-Sbi-Producer-Id header."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -3429,30 +3468,28 @@
  "6.2.10": {
   "text": "4cf6ef790044f092",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Ausf.ausfRedirectionMayBeUsed": {
     "digest": "90764f83f82310d34add",
     "match": true,
     "observable": true,
-    "why": "A request may be redirected to another AUSF service instance with 307 or 308."
+    "why": "The AUSF may redirect a SoR protection request with 307 or 308."
    },
    "FiveG.Ausf.newAusfIsNamed": {
     "digest": "fc47db7f4b8a143377e5",
     "match": true,
     "observable": true,
-    "why": "An AUSF redirecting to another AUSF of its set shall name it in 3gpp-Sbi-Target-Nf-Id."
+    "why": "A 307/308 redirection to another AUSF of the set shall carry 3gpp-Sbi-Target-Nf-Id."
    },
    "FiveG.Ausf.scpNamesTheNewAusf": {
-    "digest": "69f639897190220a0921",
-    "match": false,
+    "digest": "c4b6a1e0402a6ac06abd",
+    "match": true,
     "observable": true,
-    "why": "It requires the NF service instance ID in 3gpp-Sbi-Producer-Id, which the text does not ask and TS 29.500 only recommends."
+    "why": "An SCP that reselects the AUSF returns its NF Instance ID in 3gpp-Sbi-Producer-Id."
    }
   },
-  "missing": [
-   "No accepted item requires an SCP that reselects a different AUSF producer instance to return the NF Instance ID of the new AUSF in the 3gpp-Sbi-Producer-Id header."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -3989,30 +4026,28 @@
  "6.3.10": {
   "text": "84481ed7bf55ac92",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Ausf.ausfRedirectionMayBeUsed": {
     "digest": "90764f83f82310d34add",
     "match": true,
     "observable": true,
-    "why": "A request may be redirected to another AUSF service instance with 307 or 308."
+    "why": "The AUSF may redirect a UPU protection request with 307 or 308."
    },
    "FiveG.Ausf.newAusfIsNamed": {
     "digest": "fc47db7f4b8a143377e5",
     "match": true,
     "observable": true,
-    "why": "An AUSF redirecting to another AUSF of its set shall name it in 3gpp-Sbi-Target-Nf-Id."
+    "why": "A 307/308 redirection to another AUSF of the set shall carry 3gpp-Sbi-Target-Nf-Id."
    },
    "FiveG.Ausf.scpNamesTheNewAusf": {
-    "digest": "69f639897190220a0921",
-    "match": false,
+    "digest": "c4b6a1e0402a6ac06abd",
+    "match": true,
     "observable": true,
-    "why": "It requires the NF service instance ID in 3gpp-Sbi-Producer-Id, which the text does not ask and TS 29.500 only recommends."
+    "why": "An SCP that reselects the AUSF returns its NF Instance ID in 3gpp-Sbi-Producer-Id."
    }
   },
-  "missing": [
-   "No accepted item requires an SCP that reselects a different AUSF producer instance to return the NF Instance ID of the new AUSF in the 3gpp-Sbi-Producer-Id header."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  }
