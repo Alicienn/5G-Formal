@@ -192,23 +192,30 @@
     "digest": "be56ee14229d1493621f",
     "match": true,
     "observable": true,
-    "why": "JSON bodies are signalled as application/json and ProblemDetails bodies of error responses as application/problem+json."
+    "why": "A non-redirect response body of the check is EirResponseData (JSON) for 200 and ProblemDetails for 4xx/5xx, and the clause requires application/json and application/problem+json respectively."
    },
    "FiveG.Eir.eirCommonClausesAreFollowed": {
     "digest": "0f3f5c5d32c39c25430d",
     "match": true,
     "observable": true,
-    "why": "The clauses referred to, among them clause 5.4 of 29.500 named here, are to be followed."
+    "why": "The clause points to TS 29.500 clause 5.4 for JSON and the other sources bind both sides to the listed common clauses; the item asks each to follow them."
    },
    "FiveG.Eir.eirContentTypesAreSupported": {
     "digest": "c49b57996ef375da29da",
     "match": true,
     "observable": true,
-    "why": "application/json and application/problem+json shall be supported."
+    "why": "The clause obliges support of the JSON and Problem Details content types, which is what the item asks of both sides of the API."
+   },
+   "FiveG.Eir.redirectionBodyHasItsMediaType": {
+    "digest": "2012e24d4154e576483d",
+    "match": false,
+    "observable": true,
+    "why": "Too weak: it accepts application/problem+json for a 307/308 body, but the only body defined for a redirection (RedirectResponse in the OpenAPI, which prevails) is plain JSON, so the clause requires application/json."
    }
   },
   "missing": [
-   "A JSON body in a 307/308 response (RedirectResponse) shall also be signalled as application/json, but item 14 leaves 3xx responses out."
+   "No accepted item requires the body of a 307/308 response from the 5G-EIR (a RedirectResponse) to be signalled with the content type application/json.",
+   "No accepted item requires the media type for response bodies that the 5G-EIR sends to requests on other URIs of the API than the check (for example a ProblemDetails for an unknown resource path signalled as application/problem+json)."
   ],
   "out": null,
   "failed": 0
@@ -268,92 +275,104 @@
   "rules": {
    "FiveG.Eir.answerGivesTheStatus": {
     "digest": "c0e553b5da01b1d33eb9",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "Upon success a 200 response with EirResponseData giving the equipment status shall be returned."
+    "why": "Too strong: it demands 200 whenever the 5G-EIR knows the status of the equipment, so it refuses an allowed redirection or mandatory error (e.g. 429, 503), while the text asks for 200 with the status only on success."
    },
    "FiveG.Eir.checkGivesThePei": {
     "digest": "d708cc2f735c400c5f59",
     "match": true,
     "observable": true,
-    "why": "Same as item 7: the cardinalities of the query parameters and no request body."
+    "why": "pei is mandatory with cardinality 1, supi and gpsi are 0..1, and the GET request has no body (n/a)."
    },
    "FiveG.Eir.checkMayNameTheSubscriber": {
     "digest": "8425e7789ca554ff7dae",
     "match": true,
     "observable": true,
-    "why": "supi and gpsi are optional query parameters."
+    "why": "supi and gpsi are optional query parameters that the consumer may include."
    },
    "FiveG.Eir.eirAnswerHasAListedCode": {
     "digest": "3fdb8832b3890b22ae53",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "Response codes are those of table 6.1.3.2.3.1-3 and the mandatory GET codes of 29.500 per the NOTE."
+    "why": "Too strong: the OpenAPI of Annex A, which prevails on methods and their encoding, also lists 414 for this GET (and a default response), which the item refuses."
    },
    "FiveG.Eir.eirFeaturesAreTold": {
     "digest": "c7db8d013d61fd36988d",
     "match": true,
     "observable": true,
-    "why": "supported-features shall be present if at least one feature of clause 6.1.6 is supported."
+    "why": "supported-features is conditional and shall be present when the consumer supports at least one feature of clause 6.1.6."
    },
    "FiveG.Eir.eirRedirectionGivesAnotherUri": {
     "digest": "89404298080e8e606df9",
     "match": true,
     "observable": true,
-    "why": "A 307/308 from the 5G-EIR shall carry a Location with a different URI of the resource."
+    "why": "A redirection by the 5G-EIR itself must carry a Location with a different URI that is an alternative URI of the equipment-status resource."
    },
    "FiveG.Eir.eirRedirectsWithinItsSet": {
     "digest": "233ed664acdad297ad50",
     "match": true,
     "observable": true,
-    "why": "The alternative URI shall be on an alternative service instance in the same 5G-EIR or 5G-EIR (service) set."
+    "why": "The alternative URI shall be on an alternative service instance within the same 5G-EIR or 5G-EIR (service) set."
    },
    "FiveG.Eir.eirTargetMayBeNamed": {
     "digest": "9c0093957a62cf077610",
     "match": true,
     "observable": true,
-    "why": "3gpp-Sbi-Target-Nf-Id is optional (O 0..1) in 307/308 responses when not made mandatory by 6.1.8."
+    "why": "The 3gpp-Sbi-Target-Nf-Id header is optional on 307/308 responses, and only mandated by clause 6.1.8 for a redirection to another 5G-EIR of the set, which the item leaves out."
+   },
+   "FiveG.Eir.featuresAreGivenOnce": {
+    "digest": "5164e3faa0da57ebdb49",
+    "match": true,
+    "observable": true,
+    "why": "supported-features has cardinality 0..1."
    },
    "FiveG.Eir.noFeaturesWithoutSupport": {
     "digest": "ed6a58341b817d442eb2",
     "match": true,
     "observable": true,
-    "why": "The conditional IE is tied to the support of at least one feature, so it is left out when none is supported."
+    "why": "The conditional presence ties supported-features to support of at least one feature, which excludes sending it when none is supported."
+   },
+   "FiveG.Eir.scpGivesAUriOfTheSet": {
+    "digest": "bb4586144f4ca912cb3f",
+    "match": true,
+    "observable": true,
+    "why": "An SCP redirection that is not to another SCP (no SCP_REDIRECTION cause) must give a different URI, an alternative URI of the resource within the same 5G-EIR or its set."
    },
    "FiveG.Eir.scpMayRedirectTheCheck": {
-    "digest": "8ba59389ac66d8d0f356",
-    "match": false,
+    "digest": "61d6b8037b67777637bf",
+    "match": true,
     "observable": true,
-    "why": "NOTE 2 refers to 6.10.9.1 of 29.500, where an SCP may also redirect to a different 5G-EIR instance with only a Location header, so requiring targetScp narrows the permission."
+    "why": "NOTE 2 of the table says RedirectResponses may be inserted by an SCP, i.e. an SCP may answer the check with 307 or 308."
    },
    "FiveG.Eir.scpRedirectionHasALocation": {
     "digest": "9cd725e6bb3e8ad80f48",
     "match": true,
     "observable": true,
-    "why": "A 307/308 shall include a Location header with a URI of the resource (the same one, or an alternative one)."
+    "why": "A 307/308 inserted by an SCP must include a Location header that holds either the same URI or an alternative URI of the resource, so a URI of the equipment-status resource is required either way."
    },
    "FiveG.Eir.unknownEquipmentMayBeSaid": {
     "digest": "a82e9ee9e4b4d803dae4",
     "match": true,
     "observable": true,
-    "why": "Same as item 1."
+    "why": "The table allows the cause attribute of the 404 ProblemDetails to carry ERROR_EQUIPMENT_UNKNOWN."
    },
    "FiveG.Eir.unknownEquipmentMeansWhatItSays": {
     "digest": "308d8892e35189a8f076",
     "match": true,
     "observable": true,
-    "why": "ERROR_EQUIPMENT_UNKNOWN goes with 404 and means the equipment is not known (table 6.1.5.3-1)."
+    "why": "ERROR_EQUIPMENT_UNKNOWN is defined only for 404 and means the equipment is not known, so using it otherwise is excluded."
    },
    "FiveG.Eir.unknownPeiGets404": {
     "digest": "b8c9376aa60ca69c44bd",
     "match": true,
     "observable": true,
-    "why": "Same as item 3."
+    "why": "If the PEI is not known, the 5G-EIR answers 404 with a ProblemDetails body (clause 5.2.2.2.2 and the 404 row of the table), with redirections left aside."
    }
   },
   "missing": [
-   "supported-features has cardinality 0..1, so it must not appear more than once in the check.",
-   "When an SCP redirects to a different URI, that URI shall be an alternative URI of the resource on another service instance in the same 5G-EIR or 5G-EIR (service) set; no item states this for the SCP."
+   "No accepted item requires that a successful answer is 200 OK carrying an EirResponseData body whose mandatory status attribute is one of WHITELISTED, BLACKLISTED or GREYLISTED.",
+   "No accepted item restricts the status codes of the check to those the API lists (200, 307, 308, 404, the mandatory GET codes of TS 29.500 Table 5.2.7.1-1, and 414 from the OpenAPI), with a ProblemDetails body for those error codes when a body is needed."
   ],
   "out": null,
   "failed": 0
