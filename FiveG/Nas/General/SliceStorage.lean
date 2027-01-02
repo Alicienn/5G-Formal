@@ -389,13 +389,12 @@ def endsRejectedAndPendingCases : List StepCase :=
    ([registeredNewArea], [], [deletesRejectedRaAndPartial]),
    ([failedInNewArea], [], [deletesRejectedRaAndPartial]),
    ([tauAfterN1ToS1], [], [deletesRejectedRaAndPartial]),
-   ([partRejectedEmpty], [], [deletesRejectedRaAndPartial]),
    ([leftCurrentNetwork], [stillRegisteredWithProvider], [deletesPending]),
    ([registeredNewNonEquivalent], [stillRegisteredWithProvider], [deletesPending]),
    ([failedInNewNetwork], [stillRegisteredWithProvider], [deletesPending]),
    ([startedS1Single], [stillRegisteredWithProvider], [deletesPending])]
 
-/-- The rejected NSSAI for the current PLMN or SNPN and for the failed or revoked NSSAA are deleted after an unsuccessful registration for a cause other than #62, a registration with a new network, an unsuccessful one there, or a change to S1 mode with a completed tracking area update; the rejected NSSAI for the registration area of an access and the partially rejected NSSAI after a de-registration over the access, a registration in a new registration area, an unsuccessful one there, such a change to S1 mode, or an empty new partially rejected NSSAI; the pending NSSAI after leaving the current network, registering with a new non-equivalent PLMN or SNPN, failing there, or an attach or tracking area update in S1 mode in single-registration mode. Rejected for the PLMN, NSSAA and pending lists stay while the UE is still registered with the network that gave them over another access. -/
+/-- The rejected NSSAI for the current PLMN or SNPN and for the failed or revoked NSSAA are deleted after an unsuccessful registration for a cause other than #62, a registration with a new network, an unsuccessful one there, or a change to S1 mode with a completed tracking area update; the rejected NSSAI for the registration area of an access and the partially rejected NSSAI after a de-registration over the access, a registration in a new registration area, an unsuccessful one there, or such a change to S1 mode; the pending NSSAI after leaving the current network, registering with a new non-equivalent PLMN or SNPN, failing there, or an attach or tracking area update in S1 mode in single-registration mode. Rejected for the PLMN, NSSAA and pending lists stay while the UE is still registered with the network that gave them over another access. -/
 abbrev endsRejectedAndPending : Rule (Step ueSliceScopeEnds) where
   sources := [⟨"24.501", "4.6.2.2"⟩]
   strength := .must

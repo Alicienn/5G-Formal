@@ -234,89 +234,97 @@
  "5.2.2.2.3": {
   "text": "d9f3bd9289702516",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nssf.attributesAreUsedForTheirPurpose": {
     "digest": "a6959573f79fef203450",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The NRF returned is to be used to select NFs/services in the slice instance, and the access token URI shall be used when OAuth2 is required."
    },
    "FiveG.Nssf.causeOfARefusalIsGiven": {
     "digest": "d72bfeb5c8ff53f8c8f9",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "A 403 for the GET must carry the cause SNSSAI_NOT_SUPPORTED (or NOT_AUTHORIZED per Table 6.1.3.2.3.1-3), as step 2b and the table require."
    },
    "FiveG.Nssf.conditionalAttributesOfTheAnswerAreGiven": {
     "digest": "de898814941b5bb1b5b6",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "A 200 answer during PDU session establishment must contain nsiInformation, i.e. at least the NRF to use, as step 2a requires."
    },
    "FiveG.Nssf.conditionalSliceAttributesAreGiven": {
     "digest": "6676415e6b5a5d22009c",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The HPLMN S-NSSAI is required towards the serving NSSF in home routed roaming, as step 1 and the SliceInfoForPDUSession type say."
    },
    "FiveG.Nssf.failureHasAListedCode": {
     "digest": "7335d8e11669a2b26f7e",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "On failure or redirection the status must be one listed in Table 6.1.3.2.3.1-3 or a mandatory 29.500 code, which NOTE 1 of that table allows."
+   },
+   "FiveG.Nssf.homePlmnIsGivenInTheProcedure": {
+    "digest": "b7f7c443a0114baa4ba5",
+    "match": true,
+    "observable": true,
+    "why": "Towards an NSSF in the serving PLMN the query must also contain the PLMN ID of the SUPI, as the clause says without a roaming condition."
    },
    "FiveG.Nssf.operationsHaveTheirMethodAndUri": {
     "digest": "be25bcf44a14c75f1f0a",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The consumer's request must use GET on the network-slice-information resource of nnssf-nsselection."
    },
    "FiveG.Nssf.optionalAttributesOfTheAnswerMayBeGiven": {
     "digest": "89f06bd97d931421f098",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "Optional answer attributes such as the NSI ID may be given in their cases, a permission consistent with the clause and the types."
    },
    "FiveG.Nssf.procedureDecidesTheParameters": {
     "digest": "aed11a22711f3f01fdf7",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "During PDU session establishment the request carries slice-info-request-for-pdu-session and, towards the serving NSSF, the TAI (home-plmn-id for roamers per the query table)."
    },
    "FiveG.Nssf.reasonHasItsCode": {
     "digest": "b8967d26520d453c5601",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "When no slice instance is found the NSSF must answer 403, not another code, as step 2b says."
    },
    "FiveG.Nssf.requestNamesItsConsumer": {
     "digest": "582efb8d5a1923bd28b5",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The NF type and the requester ID in the query must be those of the consumer sending it."
    },
    "FiveG.Nssf.roamingIsIndicated": {
     "digest": "728e452ab30e0b982761",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The request must carry the non-roaming/LBO/HR roaming indication matching the UE's situation."
    },
    "FiveG.Nssf.sliceRequestIsTrue": {
     "digest": "6070f4d7ba6573d192c4",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The parameters the consumer sends (S-NSSAI, HPLMN S-NSSAI, PLMN of the SUPI, TAI, etc.) must be the true values the clause names."
    },
    "FiveG.Nssf.successHasTheCodeOfItsOperation": {
     "digest": "86d318de53762d543bba",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "A successful GET is answered with 200 OK, as step 2a says."
    }
   },
   "missing": [
-   "Towards an NSSF of the serving PLMN the query must carry the PLMN ID of the SUPI even for a UE that is not roaming; dueParameters asks for home-plmn-id only when roaming or with Indirect Network Sharing."
+   "No item requires the request to contain the NF type and the requester ID (nf-type, nf-id): item 10 only checks their values when they are given.",
+   "No item requires the S-NSSAI of the PDU session (sNssai) in slice-info-request-for-pdu-session: item 3 only compares it when given.",
+   "No item checks that a failure or redirection response carries the body listed in Table 6.1.3.2.3.1-3 (ProblemDetails, RedirectResponse)."
   ],
   "out": null,
   "failed": 0
@@ -324,101 +332,108 @@
  "5.2.2.2.4": {
   "text": "9ba6e907092fcc85",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nssf.allowedSlicesShareAGroup": {
     "digest": "37a6d3147140b82c4d59",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "When subscribed NSSRGs are provided the Allowed NSSAI and the Target NSSAI contain only compatible S-NSSAIs (sharing an NSSRG)."
    },
    "FiveG.Nssf.causeOfARefusalIsGiven": {
     "digest": "d72bfeb5c8ff53f8c8f9",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "A 403 must carry the cause SNSSAI_NOT_SUPPORTED when no slice instance is found, as step 2b says."
    },
    "FiveG.Nssf.conditionalAttributesOfTheAnswerAreGiven": {
     "digest": "de898814941b5bb1b5b6",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "A 200 answer must contain the Allowed and Configured NSSAI (Allowed left out when only the Target NSSAI is asked, per the NOTE) and nsagInfos when the UE supports NSAG and it is available."
    },
    "FiveG.Nssf.conditionalSliceAttributesAreGiven": {
     "digest": "6676415e6b5a5d22009c",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The request must include subscribed S-NSSAIs, the NSSRG support, UDM suppress indication, rejected S-NSSAIs for the RA and NSAG support in their cases."
    },
    "FiveG.Nssf.configuredSlicesIgnoreTheGroups": {
     "digest": "bcf68b0f143b74dd4a84",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "When the UE does not support NSSRG and the UDM asked for all subscribed S-NSSAIs, the Configured NSSAI ignores NSSRG restrictions."
    },
    "FiveG.Nssf.failureHasAListedCode": {
     "digest": "7335d8e11669a2b26f7e",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "On failure or redirection the status must be one of Table 6.1.3.2.3.1-3 or a mandatory 29.500 code."
+   },
+   "FiveG.Nssf.homePlmnIsGivenInTheProcedure": {
+    "digest": "b7f7c443a0114baa4ba5",
+    "match": true,
+    "observable": true,
+    "why": "The query during UE configuration update must contain the PLMN ID of the SUPI, listed without condition in step 1."
    },
    "FiveG.Nssf.indicationsAreTrue": {
     "digest": "e20ae73c846659f5f6fc",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The NSSRG support, UDM suppress and NSAG support indications must reflect the UE and UDM situation."
    },
    "FiveG.Nssf.operationsHaveTheirMethodAndUri": {
     "digest": "be25bcf44a14c75f1f0a",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The consumer's request must use GET on the network-slice-information resource."
    },
    "FiveG.Nssf.optionalAttributesOfTheAnswerMayBeGiven": {
     "digest": "89f06bd97d931421f098",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The Target NSSAI and other optional attributes may be given, as 'optionally Target NSSAI' allows."
    },
    "FiveG.Nssf.optionalSliceAttributesMayBeGiven": {
     "digest": "866a04f049f467d62431",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "Optional request attributes (e.g. allowed NSSAIs, requested NSSAI, mapping) may be given in their cases."
    },
    "FiveG.Nssf.procedureDecidesTheParameters": {
     "digest": "aed11a22711f3f01fdf7",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "During UE configuration update the request carries slice-info-request-for-ue-cu and the TAI towards the serving NSSF."
    },
    "FiveG.Nssf.reasonHasItsCode": {
     "digest": "b8967d26520d453c5601",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "When no slice instance is found the status must be 403, as step 2b says."
    },
    "FiveG.Nssf.requestNamesItsConsumer": {
     "digest": "582efb8d5a1923bd28b5",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "The NF type and the NF instance ID in the query must be those of the requester."
    },
    "FiveG.Nssf.sliceRequestIsTrue": {
     "digest": "6070f4d7ba6573d192c4",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "Subscribed S-NSSAIs with default marking and NSSRGs, rejected S-NSSAIs for the RA, PLMN ID and TAI must be the true values."
    },
    "FiveG.Nssf.successHasTheCodeOfItsOperation": {
     "digest": "86d318de53762d543bba",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause (a requirement shared with other clauses that this clause also states)."
+    "why": "A successful GET during UE configuration update is answered with 200 OK."
    }
   },
   "missing": [
-   "The UE configuration update request must carry the PLMN ID of the SUPI without condition; dueParameters asks for home-plmn-id only towards a serving NSSF when roaming or with Indirect Network Sharing."
+   "No item requires the request to contain the NF type and the NF instance ID of the requester (nf-type, nf-id): item 32 only checks their values when they are given.",
+   "No item checks that a failure or redirection response carries the body listed in Table 6.1.3.2.3.1-3 (ProblemDetails, RedirectResponse)."
   ],
   "out": null,
   "failed": 0
@@ -1466,133 +1481,137 @@
     "digest": "fca0aed65571e7187f25",
     "match": true,
     "observable": true,
-    "why": "The absence of nrfOauth2Required means that the NRF gave no indication about OAuth2, and the rule makes the consumer read it so, with the other absences from its other sources."
+    "why": "The absence of nrfOauth2Required means the NRF gave no indication, and the other listed absences have their defined meaning."
    },
    "FiveG.Nssf.allowedNssaiMayHaveOtherSlices": {
-    "digest": "f616aacb459a0c5e094f",
-    "match": false,
+    "digest": "6164ad77f0c9821b01c6",
+    "match": true,
     "observable": true,
-    "why": "NOTE 4 permits extra S-NSSAIs beyond the normal content, but the demand also counts a subscribed non-default S-NSSAI that was requested, which is the ordinary content of the Allowed NSSAI, so the permission is seen at work in every plain answer."
+    "why": "NOTE 4 allows the Allowed NSSAI to contain subscribed S-NSSAIs not marked default and/or not requested."
+   },
+   "FiveG.Nssf.attributesAnswerTheirParameter": {
+    "digest": "57244f44fc1b5596972a",
+    "match": true,
+    "observable": true,
+    "why": "mappingOfNssai and snssaiInfoRspData answer the corresponding query parameter and are not given without it."
    },
    "FiveG.Nssf.attributesAreUsedForTheirPurpose": {
     "digest": "a6959573f79fef203450",
     "match": true,
     "observable": true,
-    "why": "nrfAmfSet is to be used to find the candidate AMFs, the target AMF (service) set for NF discovery, and nrfAmfSetAccessTokenUri shall be used to request tokens when OAuth2 is required."
+    "why": "The NRF set URIs serve to find the AMFs and the access token URI shall be used to request tokens when OAuth2 is required."
    },
    "FiveG.Nssf.attributesDoNotCrowdEachOther": {
     "digest": "b76f23d67a649af1228c",
     "match": true,
     "observable": true,
-    "why": "The sets follow NOTE 2 (AMF attributes when targetNssai is present), NOTE 3 (no candidateAmfList with targetAmfSet) and NOTES 5 and 6 (attributes marked with them when mappingOfNssai or snssaiInfoRspData is present), all as should."
+    "why": "NOTES 2, 3, 5 and 6 say which attributes should be absent with targetNssai, targetAmfSet, mappingOfNssai or snssaiInfoRspData."
    },
    "FiveG.Nssf.attributesNeedTheirFeature": {
     "digest": "9d18e8137312405cfb33",
     "match": true,
     "observable": true,
-    "why": "The attributes with an applicability (targetNssai, mappingOfNssai, snssaiInfoRspData and their request parameters) are tied to TargetNssai, RSIPCE and SIOP, and features the peer lacks shall not be used under the negotiation of 29.500 clause 6.6 cited by 6.1.8."
+    "why": "targetNssai, mappingOfNssai and snssaiInfoRspData (and their request parameters) are used only if the TargetNssai, RSIPCE and SIOP features are supported, per the Applicability column."
    },
    "FiveG.Nssf.conditionalAttributesOfTheAnswerAreGiven": {
     "digest": "de898814941b5bb1b5b6",
     "match": true,
     "observable": true,
-    "why": "The conditional attributes are due in their cases (allowed and configured NSSAI, also during UE configuration update per 5.2.2.2.4, nsiInformation, nsagInfos, mappingOfNssai, snssaiInfoRspData, and nrfAmfSetAccessTokenUri when an nrfOauth2Required entry is true)."
+    "why": "The conditional attributes (allowedNssaiList, configuredNssai, nsiInformation, nsagInfos, mappingOfNssai, snssaiInfoRspData, nrfAmfSetAccessTokenUri) are present in their cases."
    },
    "FiveG.Nssf.homeInstanceIsPassedOn": {
     "digest": "e1ec6e2d68a83346a4f6",
     "match": true,
     "observable": true,
-    "why": "In HR roaming the nsiInformation of the hNSSF shall be forwarded by the vNSSF, which the rule checks on the vNSSF answer that relays the hNSSF response."
+    "why": "In HR roaming the vNSSF forwards the nsiInformation included by the hNSSF."
    },
    "FiveG.Nssf.managementUriGoesWithTheDiscoveryUri": {
     "digest": "f00d961d1c68f4b7d53d",
     "match": true,
     "observable": true,
-    "why": "nrfAmfSetNfMgtUri should be present where nrfAmfSet is present, and the same for the NRF of an NsiInformation from its other source, as an implication per place."
+    "why": "nrfAmfSetNfMgtUri should be present if nrfAmfSet is present (and nrfNfMgtUri with nrfId)."
    },
    "FiveG.Nssf.mappingAnswerHasNoAmf": {
     "digest": "009d2860ca81793e913c",
     "match": true,
     "observable": true,
-    "why": "targetAmfSet, candidateAmfList and nsiInformation shall not be included when requestMapping was set to true in the request."
+    "why": "targetAmfSet, candidateAmfList and nsiInformation shall not be included when requestMapping was true."
    },
    "FiveG.Nssf.mappingAnswersEachSlice": {
     "digest": "2123b2d1ba79b1a32204",
     "match": true,
     "observable": true,
-    "why": "mappingOfNssai shall map the HPLMN S-NSSAIs of the request, and with requestMapping the allowedNssaiList shall contain the mapping of the S-NSSAIs asked for."
+    "why": "The mapping must cover each HPLMN S-NSSAI given in the request (pdn-connection or sNssaiForMapping)."
    },
    "FiveG.Nssf.mappingsAreTrue": {
     "digest": "ee80a68270af82a97457",
     "match": true,
     "observable": true,
-    "why": "allowedNssaiList and mappingOfNssai shall contain the mapping of VPLMN S-NSSAIs to the corresponding HPLMN S-NSSAIs, so every mapping given must be the true one."
+    "why": "The mappings of VPLMN to HPLMN S-NSSAIs must be the true ones."
    },
    "FiveG.Nssf.nrfUrisAreOfTheirService": {
     "digest": "e3b08f8cfdfc9702565d",
     "match": true,
     "observable": true,
-    "why": "nrfAmfSet, nrfAmfSetNfMgtUri and nrfAmfSetAccessTokenUri shall contain the API URIs of the NRF NFDiscovery, NFManagement and Access Token services."
+    "why": "The NRF URIs must be those of the NFDiscovery, NFManagement and Access Token services."
    },
    "FiveG.Nssf.nsagOnlyForUesThatSupportIt": {
     "digest": "08f9ffbdbdc68aed92a1",
     "match": true,
     "observable": true,
-    "why": "nsagInfos is tied to the AMF indicating NSAG support by the UE, and the rule objects to it when that indication is absent."
+    "why": "nsagInfos is present only if the AMF indicated NSAG support by the UE."
    },
    "FiveG.Nssf.nssfFeaturesAreTold": {
     "digest": "e426b214d30096184f83",
     "match": true,
     "observable": true,
-    "why": "supportedFeatures shall be present if at least one feature of clause 6.1.8 is supported, checked on the 200 answer to the GET."
+    "why": "supportedFeatures shall be present when at least one feature of 6.1.8 is supported."
    },
    "FiveG.Nssf.nwdafGetsTheInstances": {
     "digest": "fd962dcd7454147e491c",
     "match": true,
     "observable": true,
-    "why": "With clause 5.2.2.2.6, an answer to an NWDAF asking with slice-info-request-for-other-purpose shall contain the NSI ID(s) for the requested S-NSSAIs."
+    "why": "When an NWDAF asks for other purposes, each S-NSSAI in snssaiInfoRspData carries NSI IDs, as SnssaiInfo (a source) requires."
    },
    "FiveG.Nssf.optionalAttributesOfTheAnswerMayBeGiven": {
     "digest": "89f06bd97d931421f098",
     "match": true,
     "observable": true,
-    "why": "The optional attributes may be included in their cases, targetAmfServiceSet and targetNssai among them as 5.2.2.2.2 allows."
+    "why": "The optional attributes may be included in their cases (targetAmfSet, rejected lists, nrfAmfSet, targetNssai, etc.)."
    },
    "FiveG.Nssf.optionalAttributesOfTheAnswerStayInTheirCase": {
     "digest": "73fe4632af3965f2ea90",
     "match": true,
     "observable": true,
-    "why": "Each optional attribute is only allowed in its case: targetAmfSet and candidateAmfList with Requested and subscribed S-NSSAIs, rejected lists with those or sNssaiForMapping in roaming, nrfAmfSet with targetAmfSet, nrfOauth2Required with nrfAmfSet or nrfAmfSetNfMgtUri, targetNssai with Requested NSSAI and TAI or the rejected NSSAI of the RA."
+    "why": "An optional attribute allowed only 'if' a condition holds is not included otherwise."
    },
    "FiveG.Nssf.overloadedSlicesMayBeExcluded": {
     "digest": "15f38f94db11ec38c221",
     "match": true,
     "observable": true,
-    "why": "The NSSF may consider the load level from the NWDAF to exclude overloaded slices from allowedNssaiList and configuredNssai."
+    "why": "The NSSF may use NWDAF load information to exclude overloaded slices from the Allowed and Configured NSSAI."
    },
    "FiveG.Nssf.overloadedSlicesMayBeRejected": {
     "digest": "1e7c5af05b9dc818029d",
     "match": true,
     "observable": true,
-    "why": "Slices excluded as overloaded from the NWDAF load information may be included in rejectedNssaiInPlmn and rejectedNssaiInTa."
+    "why": "Overloaded slices may be included in the rejected NSSAI in the PLMN or the TA."
    },
    "FiveG.Nssf.sliceInformationHasItsTypes": {
     "digest": "6e48189c6d982656c208",
     "match": true,
     "observable": true,
-    "why": "The forms follow the table: cardinalities 1..N, the targetAmfSet pattern, URIs, NRF service names as map keys, S-NSSAI keys and the referenced types."
+    "why": "The 200 answer must follow the types, cardinalities and patterns of Table 6.1.6.2.2-1."
    },
    "FiveG.Nssf.sliceInformationIsTrue": {
     "digest": "e410ac600e373fdef8be",
     "match": true,
     "observable": true,
-    "why": "Each attribute, when present, shall contain the authorized allowed, configured, rejected or target S-NSSAIs, the candidate AMFs, the target AMF (service) set and the OAuth2 indication of the NRF, which the rule compares with the known truth."
+    "why": "The allowed, configured, rejected and target S-NSSAIs, AMF set and OAuth2 indications must be the ones the NSSF authorized or knows."
    }
   },
   "missing": [
-   "NOTE 4: the authorized allowed S-NSSAIs may also contain subscribed S-NSSAIs not marked as default and/or not part of the Requested NSSAI, based on local policy, beyond the ordinary content.",
-   "mappingOfNssai is tied to the query parameter slice-info-request-for-pdn-connection (it maps the HPLMN S-NSSAIs of that request), and no item objects to it in an answer to a request without that parameter.",
-   "snssaiInfoRspData is tied to the query parameter slice-info-request-for-other-purpose, and no item objects to it in an answer to a request without that parameter."
+   "No item objects when allowedNssaiList, configuredNssai or nsiInformation are included although none of their inclusion conditions holds (e.g. Allowed NSSAI in a PDU session answer, nsiInformation outside a PDU session request)."
   ],
   "out": null,
   "failed": 0

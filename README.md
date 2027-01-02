@@ -162,5 +162,6 @@ python tools/check_figures.py
 
 - `check_spec.py` finds every paragraph of the Word files in the trees, about 6.5 million, except one equation of TS 26.445. It does not check that a table keeps its meaning.
 - Equations are flattened to plain text, or are images.
+- Some headings have no style in the original. They are found by their place in the outline of the document; about 350, most of them in test specifications, have not even that, and their clause is inside the one before.
 - One figure of TS 22.104 is damaged in the original. Twelve are blank once converted.
 - Clauses to cover are found by duty words (shall, should, must), by code, and by tables that say which fields are mandatory. A clause that states a rule otherwise is missed until someone adds it.

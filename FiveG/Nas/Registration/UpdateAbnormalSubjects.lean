@@ -23,8 +23,8 @@ def updAbnormal0Scenario : List Event :=
   ++ story 2500 "updAb0r3c0" (know [isUe, forUpdate] ++ lack [connectedNow, pagedNow, notifiedOverNon3gpp, highPriority, emergencyHereOrComing, fallbackAsked, gotConfigurationCommand, exceptionInT3346, musimNeedsNewGuti, reportsCoverageGap] ++ on needsUpdateInT3346 [] [startsUpdateAgain] ++ ends)
   ++ story 2600 "updAb0r4c0" (know [isUe, forUpdate] ++ on needsUpdateInT3346 [performs staysInCell, performs cellReselection] ++ ends)
   ++ story 2700 "updAb0r4c1" (know [isUe, forUpdate, forMmtelOrIms] ++ on needsUpdateInT3346 [notifiesCongestion] ++ ends)
-  ++ story 2800 "updAb0r5c0" (know [isUe, forUpdate, withFollowOnOrUplink] ++ lack [pagedNow, highPriority, emergencyHereOrComing, fallbackAsked, musimNeedsNewGuti, exceptionInT3346] ++ on needsUpdateInT3447 [] [startsUpdateWithFollowOn] ++ ends)
-  ++ story 2900 "updAb0r6c0" (know [isUe, forUpdate, withFollowOnIdle] ++ lack [highPriority, cpOnlyPaged, exceptionInT3346, emergencyHereOrComing, fallbackAsked] ++ on needsUpdateInT3448 [] [startsUpdateWithFollowOn] ++ ends)
+  ++ story 2800 "updAb0r5c0" (know [isUe, forUpdate, withFollowOnOrUplink] ++ lack [pagedNow, highPriority, emergencyHereOrComing, fallbackAsked, musimNeedsNewGuti, exceptionByReporting] ++ on needsUpdateInT3447 [] [startsUpdateWithFollowOn] ++ ends)
+  ++ story 2900 "updAb0r6c0" (know [isUe, forUpdate, withFollowOnIdle] ++ lack [highPriority, cpOnlyPaged, exceptionByReporting, emergencyHereOrComing, fallbackAsked] ++ on needsUpdateInT3448 [] [startsUpdateFollowOnOnly] ++ ends)
   ++ story 3000 "updAb0r7c0" (know [isUe, forUpdate] ++ on needsUpdateInT3447 [performs staysInCell, performs cellReselection] ++ ends)
 
 def updAbnormal0Subject : Subject where
@@ -43,7 +43,7 @@ def updAbnormal1Scenario : List Event :=
   ++ story 1600 "updAb1r5c0" (know [isUe, forUpdate, updateStillNeeded] ++ on updateBarringEnds [startsUpdateAgain] ++ ends)
   ++ story 1700 "updAb1r6c0" (know [isUe, forUpdate] ++ on updateTimesOut [abortsUpdateProcedure, releasesNasHere] ++ ends)
   ++ story 1800 "updAb1r6c1" (know [isUe, forUpdate, updatesForEmergencyFallback] ++ on updateTimesOut [tellsFallbackFailed] ++ ends)
-  ++ story 1900 "updAb1r7c0" (know [isUe, forUpdate, oddUpdateCause] ++ on updateGetsCause [takesRejectAsAbnormalCase] ++ ends)
+  ++ story 1900 "updAb1r7c0" (know [isUe, forUpdate, oddUpdateCause] ++ on updateGetsCause [takesUpdateRejectAsAbnormal] ++ ends)
 
 def updAbnormal1Subject : Subject where
   title := "The failures and abnormal cases of the registration for mobility and periodic registration update in the UE (24.501 5.5.1.3.6 to 5.5.1.3.7), part 2"
@@ -63,7 +63,7 @@ def updAbnormal2Scenario : List Event :=
   ++ story 1800 "updAb2r2c0" (know [isUe, forUpdate] ++ on updateLosesLayer [abortsUpdateProcedure] ++ ends)
   ++ story 1900 "updAb2r3c0" (know [isUe, forUpdate] ++ on updateSuspended [abortsUpdateProcedure, restartsUpdateAtOnce, setsUpdateStatus notUpdated] ++ ends)
   ++ story 2000 "updAb2r4c0" (know [isUe, forUpdate, runsT3510Still] ++ on updateFailed [stopsT3510Now] ++ ends)
-  ++ story 2100 "updAb2r4c1" (know [isUe, forUpdate] ++ lack [updatesForEmergencySession, updatesForEmergencyFallback, attemptsWereFive] ++ on updateFailed [countsAttempt] ++ ends)
+  ++ story 2100 "updAb2r4c1" (know [isUe, forUpdate] ++ lack [updatesForEmergencySession, updatesForEmergencyFallback, attemptsWereFive, failedByD1] ++ on updateFailed [countsAttempt] ++ ends)
   ++ story 2200 "updAb2r5c0" (know [isUe, forUpdate, attemptsWereFive] ++ on updateFailed [] [countsAttempt] ++ ends)
   ++ story 2300 "updAb2r6c0" (know [isUe, forUpdate, attemptsBelowFive, servingTaiOutside] ++ on updateFailed [startsT3511Now, setsUpdateStatus notUpdated, enters attemptingUpdate] ++ ends)
   ++ story 2400 "updAb2r6c1" (know [isUe, forUpdate, attemptsBelowFive, statusOtherThanUpdated] ++ on updateFailed [startsT3511Now, setsUpdateStatus notUpdated, enters attemptingUpdate] ++ ends)

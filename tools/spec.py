@@ -146,6 +146,10 @@ def convert(path):
             if style.lower().startswith("toc"): continue
             v = text(e); h = re.fullmatch(r"(?i)heading (\d)", style)
             if h and v: open_clause(1 if h[1] in "89" else int(h[1]), v); continue
+            plan = e.find(f"{W}pPr/{W}outlineLvl"); own = plan is not None and style == "Normal" and re.match(r"(?:\d+|[A-Z])((?:\.\d+[A-Za-z]*)+)\t\S", v)
+            if own:
+                near = v.split("\t")[0].rsplit(".", 1)[0] + "."
+                open_clause(next((c["level"] for c in reversed(clauses) if c["id"].startswith(near) and "." not in c["id"][len(near):]), own[1].count(".") + 1), v); continue       # a heading without the style of one: only its place in the outline of the document tells it
             pics = [rels.get(x.get(R + "id") or x.get(R + "embed"), "") for x in e.iter() if isinstance(x.tag, str) and x.tag.rsplit("}", 1)[1] in ("imagedata", "blip")]
             if pics:
                 keep = []

@@ -698,7 +698,7 @@ def startsUuaaInRegistrationCases : List StepCase :=
 
 /-- For a UE that gave its CAA-level UAV ID over 3GPP access, with a valid aerial subscription, if operator policy wants UUAA during the registration and the context has no valid successful result, the AMF initiates UUAA-MM with the UAS-NF, says in the REGISTRATION ACCEPT that it is pending and stores that. -/
 abbrev startsUuaaInRegistration : Rule (Step handlesUasInInitial) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase startsUuaaInRegistrationCases

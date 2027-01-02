@@ -47,15 +47,14 @@ def treatsRejectAsAbnormalCases : List StepCase :=
    ([causeIs 78, withIntegrity], [satelliteCombination], [takesRejectAsAbnormalCase]),
    ([causeIs 79], [registrationRequestHad "the CAA-level UAV ID"], [takesRejectAsAbnormalCase]),
    ([causeIs 80], [registeredForDisasterNow, forUpdate], [takesRejectAsAbnormalCase]),
-   ([causeIs 80, forUpdate], [disasterUpdate], [takesRejectAsAbnormalCase]),
    ([causeIs 81, withIntegrity], [usesN3iwf], [takesRejectAsAbnormalCase]),
    ([causeIs 81, withIntegrity], [registrationRequestHad "support of slice-based N3IWF selection"], [takesRejectAsAbnormalCase]),
    ([causeIs 82, withIntegrity], [usesTngf], [takesRejectAsAbnormalCase]),
    ([causeIs 82, withIntegrity], [registrationRequestHad "support of slice-based TNGF selection"], [takesRejectAsAbnormalCase])]
 
-/-- The UE treats as an abnormal case a cause received where it does not apply: from an SNPN cell in SNPN access operation mode for #11, #31, #73, #76, #80, elsewhere for #74 and #75; over the wrong access; without what the cause is about in the request or in the UE. #10 has such cases only at an initial registration; for #80 what the request must have said depends on the registration. -/
+/-- The UE treats as an abnormal case a cause received where it does not apply: from an SNPN cell in SNPN access operation mode for #11, #31, #73, #76, #80, elsewhere for #74 and #75; over the wrong access; without what the cause is about in the request or in the UE. #10 has such cases only at an initial registration. -/
 abbrev treatsRejectAsAbnormal : Rule (Step getsInitialReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase treatsRejectAsAbnormalCases
@@ -71,7 +70,7 @@ def treatsCongestionAsAbnormalCases : List StepCase :=
 
 /-- The UE treats #22 as an abnormal case without a T3346 value, or with one that is zero or deactivated. -/
 abbrev treatsCongestionAsAbnormal : Rule (Step getsCongestionReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase treatsCongestionAsAbnormalCases

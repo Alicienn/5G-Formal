@@ -872,37 +872,37 @@
     "digest": "53943fc70fa2f09ba0b5",
     "match": true,
     "observable": true,
-    "why": "On a successful heart-beat or update the NRF should return 204 No Content, unless it has to return something such as a new interval."
+    "why": "On success the NRF should return 204 No Content; leaving out the case with a new interval is right, because that value has to be returned in the body."
    },
    "FiveG.Nrf.changesAreNotified": {
     "digest": "41305d8f1894e711c35c",
     "match": true,
     "observable": true,
-    "why": "The NRF notifies subscribers of registrations, deregistrations and profile or status changes, such as SUSPENDED."
+    "why": "The NRF notifies subscribed NFs when the status changes to SUSPENDED; isOccasion includes statusChanged."
+   },
+   "FiveG.Nrf.emptyHeartBeatHasNoPrecondition": {
+    "digest": "6b2f95e4dd7c15dff331",
+    "match": true,
+    "observable": true,
+    "why": "A heart-beat that modifies no attribute shall not carry If-Match."
    },
    "FiveG.Nrf.entityTagStaysTheSame": {
     "digest": "c92127ecd879d540085b",
     "match": true,
     "observable": true,
-    "why": "The NRF shall not generate a new entity tag in a heart-beat that modifies no attribute."
+    "why": "The NRF shall not generate a new entity tag when the heart-beat modifies no attribute."
    },
    "FiveG.Nrf.failureHasItsStatus": {
     "digest": "39c53f75e41d5dcd9a4b",
     "match": true,
     "observable": true,
-    "why": "Each failure maps to the status the clauses give, such as 404 with ProblemDetails for an unknown instance, 403 for a refused retrieval and 500 with ProblemDetails."
-   },
-   "FiveG.Nrf.heartBeatHasNoPrecondition": {
-    "digest": "b4beffd25391c52c7b43",
-    "match": false,
-    "observable": true,
-    "why": "The clause bans If-Match only in a heart-beat that modifies no attribute, while this item bans it in every heart-beat, even one that changes the load or the status."
+    "why": "An unknown NF instance gives 404 with ProblemDetails, as in 2b."
    },
    "FiveG.Nrf.heartBeatIntervalIsGiven": {
     "digest": "cb38cd85f91e0a9a380e",
     "match": true,
     "observable": true,
-    "why": "The heart-beat interval is returned by the NRF as a result of a successful registration."
+    "why": "The heart-beat interval is returned to the NF in the 201 response to its registration (5.2.2.2.2 step 2a)."
    },
    "FiveG.Nrf.heartBeatMayTellTheLoad": {
     "digest": "1b41de7009ac5846159f",
@@ -914,95 +914,95 @@
     "digest": "79ae3bc17c591d2d58ac",
     "match": true,
     "observable": true,
-    "why": "A registered NF, SCP or SEPP shall contact the NRF periodically to show that it is still operative."
+    "why": "Each registered NF shall contact the NRF periodically; SCP and SEPP come from the other source."
    },
    "FiveG.Nrf.minorLoadChangesMayBeWithheld": {
     "digest": "0742985a2f43b0626f35",
     "match": true,
     "observable": true,
-    "why": "The consumer may limit the load it reports by configuration to avoid notifying minor load changes."
+    "why": "The NF may limit its load reports by configuration so that it does not report minor load changes."
    },
    "FiveG.Nrf.newIntervalIsToldAtTheHeartBeat": {
     "digest": "f6b7a4269ce9a9cbc4e8",
     "match": true,
     "observable": true,
-    "why": "A changed interval is returned in the answer to the next heart-beat, which then carries the profile with the new heartBeatTimer."
+    "why": "A modified interval shall be returned in the response to the next heart-beat, which needs a 200 carrying heartBeatTimer."
    },
    "FiveG.Nrf.newIntervalWaitsUntilItIsTold": {
     "digest": "49931f6a1f8181ad3229",
     "match": true,
     "observable": true,
-    "why": "Until the new interval has been returned, the NRF applies the heart-beat check with the original interval."
+    "why": "Until the new interval has been returned in a heart-beat response, the NRF shall keep checking with the original interval."
    },
    "FiveG.Nrf.nfIsNotSuspendedTooEarly": {
     "digest": "ad0d833f0d846d863b8a",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "The NRF changes the status to SUSPENDED when the NF has been silent longer than the configured time, not earlier."
+    "why": "Too strong: the clause only says what happens after a heart-beat silence, and the NFStatus definition (6.1.6.3.7) lets SUSPENDED also come from an NF failure or a certificate expiry or revocation, so the text does not forbid suspending for other reasons."
    },
    "FiveG.Nrf.onlyDiscoverableInstancesAreGiven": {
     "digest": "77c409f3769d4d4884d7",
     "match": true,
     "observable": true,
-    "why": "A suspended NF can no longer be discovered, so discovery returns only discoverable instances."
+    "why": "SUSPENDED (and UNDISCOVERABLE) instances cannot be discovered, so the profiles returned are REGISTERED or CANARY_RELEASE."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
     "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
+    "why": "A registered NF may invoke NFUpdate (heart-beat) on its own profile."
    },
    "FiveG.Nrf.redirectionNamesAnotherInstance": {
     "digest": "9c3bce335bd1f2a012eb",
     "match": true,
     "observable": true,
-    "why": "In the case of redirection the NRF returns a 3xx code with a Location header pointing to another NRF service instance."
+    "why": "A redirection shall use a 3xx code with a Location header pointing to another NRF service instance."
    },
    "FiveG.Nrf.requestHasItsContent": {
     "digest": "28d8927f6a758495ba49",
     "match": true,
     "observable": true,
-    "why": "Each request carries the content the clauses ask, such as a JSON Patch replacing nfStatus with REGISTERED or UNDISCOVERABLE in a heart-beat."
+    "why": "The PATCH content shall contain a replace of /nfStatus with REGISTERED or UNDISCOVERABLE."
    },
    "FiveG.Nrf.requestHasItsMethodAndPath": {
     "digest": "e0290b2dc7f0c71aab0f",
     "match": true,
     "observable": true,
-    "why": "The method and path of each Nnrf operation, with the API names of Table 5.1-1 and the version segment, are those the clauses give."
+    "why": "The heart-beat is a PATCH to the nf-instances/{nfInstanceID} resource."
    },
    "FiveG.Nrf.silentNfIsSuspended": {
     "digest": "7d9f3dcdc9aa6bbbf65b",
     "match": true,
     "observable": true,
-    "why": "An NF silent for longer than the configured time is set to SUSPENDED by the NRF."
+    "why": "An NF that has not updated for longer than the configured time is set to SUSPENDED."
    },
    "FiveG.Nrf.successHasItsContent": {
     "digest": "fbae57d91cb5c304dc0a",
     "match": true,
     "observable": true,
-    "why": "The success body of each operation is the one the clauses give, such as the full NF profile or an empty body with 204."
+    "why": "For the heart-beat, 204 has an empty body and 200 carries the NF profile, which is what the clause says."
    },
    "FiveG.Nrf.successHasItsStatus": {
     "digest": "7c17e3dd40fe0e169823",
     "match": true,
     "observable": true,
-    "why": "The success codes of each operation, 200 or 204 for a heart-beat, 200 for list and profile retrieval, are those the clauses give."
+    "why": "A successful heart-beat gives 204 or 200, which matches successCodes."
    },
    "FiveG.Nrf.suspendedNfIsNotDiscoverable": {
     "digest": "c00f71d4232064fac2bf",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "A suspended NF and its services can no longer be discovered by other NFs."
+    "why": "The added condition that operativeStatus is explicitly false is not in the text; a SUSPENDED NF can never be discovered, so the rule is weaker than the clause when operativeStatus is not stated."
    },
    "FiveG.Nrf.updateMayBeAnsweredWithTheResult": {
     "digest": "256b7295b6aaa7c5713c",
     "match": true,
     "observable": true,
-    "why": "The NRF may also answer a heart-beat with 200 OK and the full NF profile."
+    "why": "The NRF may answer a successful heart-beat with 200 OK and the NF profile."
    }
   },
   "missing": [
-   "No accepted item states that the NF Service Consumer shall not include If-Match in a heart-beat that modifies no attribute of the profile (item 63 bans it in every heart-beat)."
+   "The heart-beat PATCH shall target the resource of the NF's own registered instance; item 11 checks only the shape of the path, not that it names the sender's own instance."
   ],
   "out": null,
   "failed": 0
@@ -2509,63 +2509,61 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.cachedAuthorizationIsChecked": {
-    "digest": "9831f6622244d293ba42",
-    "match": false,
+    "digest": "8aee6a1960dae2e51113",
+    "match": true,
     "observable": true,
-    "why": "The SCP has to check the authorization only if it uses the cached complete profiles to serve a requester with other information; the item drops that condition and applies whenever such profiles are cached."
+    "why": "When it serves another requester from cached complete profiles, the SCP shall check their authorization parameters."
    },
    "FiveG.Nrf.cachedCompleteProfilesMayServe": {
     "digest": "706018fba1cd67308e8e",
     "match": true,
     "observable": true,
-    "why": "An SCP with cached complete profiles may serve requesters with other information, once they are authorized."
+    "why": "The SCP may serve other requesters from cached complete profiles."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
     "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
+    "why": "The same permission as item 20, for NFDiscover here."
    },
    "FiveG.Nrf.otherQueriesMayReuseTheResult": {
     "digest": "54f1993e91a9344bcca1",
     "match": true,
     "observable": true,
-    "why": "A previous result may be reused for a different query, subject to the operator's policy."
+    "why": "Reuse for a query that differs may be done, subject to the operator's policy."
    },
    "FiveG.Nrf.reuseIsConsidered": {
     "digest": "c78ec1a8e73355887d0c",
     "match": true,
-    "observable": true,
-    "why": "Before invoking NFDiscover the consumer shall consider whether a previous result can be reused."
+    "observable": false,
+    "why": "The consumer shall consider reuse before discovering; the consideration itself never shows in traffic."
    },
    "FiveG.Nrf.reusedResultIsFiltered": {
-    "digest": "4b580c7baf12323c0c66",
-    "match": false,
+    "digest": "00fa0b5f04d1fe457be4",
+    "match": true,
     "observable": true,
-    "why": "The consumer has to filter the result itself only when it reuses the earlier result; the item drops that condition."
+    "why": "When it reuses the results of a narrower query, the consumer has to filter them itself against the added attributes."
    },
    "FiveG.Nrf.sameQueryIsNotSentTwice": {
     "digest": "0906f443d17a281206b9",
     "match": true,
     "observable": true,
-    "why": "The consumer should avoid sending multiple discovery requests with the same query parameters simultaneously."
+    "why": "The consumer should avoid sending several simultaneous discovery requests with the same query parameters."
    },
    "FiveG.Nrf.sameQueryReusesTheResult": {
     "digest": "3c03a81c4c4033286228",
     "match": true,
     "observable": true,
-    "why": "The consumer should reuse the previous result for the same query while it is still valid."
+    "why": "The consumer should reuse a valid result for an identical query."
    },
    "FiveG.Nrf.unauthorizedRequesterIsNotServed": {
     "digest": "52e9b01b26ae7e9ea2fd",
     "match": true,
     "observable": true,
-    "why": "An SCP serving other requesters from cached complete profiles shall ascertain that they are authorized, so an unauthorized requester is not served from them."
+    "why": "The SCP shall make sure the requester is authorized before serving it from cached complete profiles, so it shall not serve one that is not."
    }
   },
-  "missing": [
-   "No accepted item states that a consumer reusing the result of an earlier query, for a new query that adds attributes, has to complete the filtering itself against the added attributes."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -3796,36 +3794,40 @@
     "digest": "f8c53e465c4b3c31c0de",
     "match": true,
     "observable": true,
-    "why": "The bootstrapping service may also be used inside the PLMN."
+    "why": "Bootstrapping may also be used inside the PLMN."
+   },
+   "FiveG.Nrf.bootstrappingMayTellWhoTheNrfIs": {
+    "digest": "045a9bb08ba3e59397eb",
+    "match": true,
+    "observable": true,
+    "why": "The bootstrapping response can give the NRF Instance ID and Set ID; both are optional in BootstrappingInfo, so may is right."
    },
    "FiveG.Nrf.nrfOffersItsServices": {
     "digest": "47b5f7623ca9fc4cc83e",
     "match": true,
     "observable": true,
-    "why": "The clause lists the services the NRF offers to other NFs."
+    "why": "The NRF offers the Nnrf_Bootstrapping service; the other sources cover its other services."
    },
    "FiveG.Nrf.operationsMayBeUsed": {
     "digest": "6d3c9abc45387ef3f02a",
     "match": true,
     "observable": true,
-    "why": "The permissions follow who may invoke each operation, about what kind of instance and across PLMNs or not, as the operation list and service descriptions say."
+    "why": "The same permission as item 20, covering bootstrap here."
    },
    "FiveG.Nrf.setIdentityMayBeLearned": {
     "digest": "d60387848a922e472830",
     "match": true,
     "observable": true,
-    "why": "The consumer may be configured with the NRF Set ID or may learn it from the bootstrapping response."
+    "why": "Bootstrapping lets the consumer learn the NRF Set ID when the NRF is part of a set."
    },
    "FiveG.Nrf.unknownVersionsAreBootstrapped": {
     "digest": "01ab703e2cd90ce16fec",
     "match": true,
     "observable": true,
-    "why": "An NRF needing services of an NRF in another PLMN without configured versions shall use bootstrapping."
+    "why": "An NRF that needs the services of an NRF in another PLMN, with no version configured, shall use bootstrapping."
    }
   },
-  "missing": [
-   "No item asks that the bootstrapping answer lets the consumer know the NRF Instance ID and, if the NRF is part of an NRF set, the NRF Set ID."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -4008,19 +4010,19 @@
  "6.1.2.2.5": {
   "text": "9e1dcfccc3a554c3",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.Nrf.entityTagIsSentBack": {
     "digest": "26dc82f99d3db32f132a",
     "match": true,
     "observable": true,
-    "why": "The consumer should include If-Match with the latest entity tag received for the resource."
+    "why": "A PATCH towards the NRF should be conditional, with If-Match carrying the latest entity tag received for that resource."
    },
    "FiveG.Nrf.heartBeatHasNoPrecondition": {
-    "digest": "b4beffd25391c52c7b43",
+    "digest": "824cacd4f23420ef53f7",
     "match": true,
     "observable": true,
-    "why": "The consumer includes no If-Match header in heart-beat requests."
+    "why": "A heart-beat shall not include If-Match."
    }
   },
   "missing": [],

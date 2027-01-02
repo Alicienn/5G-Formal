@@ -36,6 +36,7 @@ def holderOrEquivalentSnpns := fact "supporting access to an SNPN with the crede
 def globallyUniqueSnpns := fact "having a last registered SNPN and a newly selected SNPN both identified by globally unique SNPN identities"
 def barringOver := fact "told by the lower layers that the barring is alleviated for the access category of its registration update"
 def deregStillNeeded := fact "still needing its de-registration"
+def requestAnswersPaging := fact "sending a service request that answers a paging"
 def signalsEmergency := fact "initiating signalling for emergency services or emergency services fallback"
 def respondsToPaging := genDeed "responds to the paging"
 def relaysAuthentication := genDeed "initiates the authentication and key agreement procedure for the 5G ProSe relay"
@@ -342,7 +343,7 @@ def updateNeededActs.watch : Watch updateNeededActs where read := fun es => only
 
 def updateNeededNotCases : List StepCase :=
   [([], [], [sendsUserData]),
-   ([], [answeringPaging, signalsEmergency, barringOver], [sendsSignalling])]
+   ([], [requestAnswersPaging, signalsEmergency, barringOver], [sendsSignalling])]
 
 /-- In UPDATE-NEEDED the UE sends no user data, and no signalling information but a service request that answers a paging or that starts signalling for emergency services or their fallback. -/
 abbrev updateNeededNot : Rule (Step inUpdateNeeded) where

@@ -10041,6 +10041,27 @@
   "why": ""
  },
  {
+  "id": "24.501/381",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.1.6"
+  ],
+  "problem": "The sentence that makes the UE inform the upper layers or de-register and register for emergency services starts with 'Then', after one sentence on a request that the network does not accept and one on AUTHENTICATION REJECT: it does not say whether it follows both or only the second.",
+  "quotes": [
+   [
+    "24.501 5.6.1.6",
+    "Then if the UE is in the same selected PLMN"
+   ]
+  ],
+  "reading": "The rule asks for it after AUTHENTICATION REJECT and after the abnormal cases a), f) and l), not after a SERVICE REJECT.",
+  "rules": [
+   "FiveG.Nas.emergencyFailureNotice"
+  ],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [
@@ -13489,14 +13510,14 @@
   "id": "29.244/136",
   "kind": "wording",
   "clauses": [
-   "29.244 8.2.219",
+   "29.244 8.2.220",
    "29.244 8.2.223",
    "29.244 8.1.2"
   ],
   "problem": "The clauses 8.2.220 to 8.2.222 and 8.2.224, cited by Table 8.1.2-1, are written as plain paragraphs inside 8.2.219 and 8.2.223 rather than as clause headings, so they are missing from the clause structure. The text of 8.2.220 also calls the IE 'N6 Jitter Threshold' while its title and the table name it Traffic Parameter Threshold.",
   "quotes": [
    [
-    "29.244 8.2.219",
+    "29.244 8.2.220",
     "The N6 Jitter Threshold IE contains a N6 Jitter threshold in milliseconds"
    ]
   ],
@@ -16180,6 +16201,26 @@
   "why": ""
  },
  {
+  "id": "29.500/72",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 5.2.3.3.1",
+   "29.500 5.2.3.3.8"
+  ],
+  "problem": "Table 5.2.3.3-1 says a request answered with no-retry shall not be retried at all, while 5.2.3.3.8 forbids only retries at alternative server instances; a retry at the same instance is allowed by one reading only.",
+  "quotes": [
+   [
+    "29.500 5.2.3.3.1",
+    "to indicate that the failed request shall not be retried"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.500, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.502/1",
   "kind": "contradiction",
   "clauses": [
@@ -16827,6 +16868,358 @@
    "FiveG.Smf.objectsOfSmContextMessagesHaveTheirAttributes"
   ],
   "found_by": "author of 29.502 6, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/31",
+  "kind": "reference",
+  "clauses": [
+   "29.502 6.1.6.2.2"
+  ],
+  "problem": "onboardingInd cites TS 23.501 as reference [40], while the same table uses [2] for TS 23.501 and [40] for TS 29.531.",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.2",
+    "see clause 5.30.2.10.4 in TS 23.501 [40]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/32",
+  "kind": "reference",
+  "clauses": [
+   "29.502 6.1.6.2.8",
+   "29.502 6.1.6.3.8"
+  ],
+  "problem": "newSmfSetId depends on the causes ISMF_SERVICE_CONTEXT_TRANSFER and SMF_SERVICE_CONTEXT_TRANSFER, which the Cause enumeration does not define; it has ISMF_CONTEXT_TRANSFER and SMF_CONTEXT_TRANSFER, the values newSmfId uses.",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.8",
+    "The new I-SMF set identifier if cause in statusInfo is \"ISMF_SERVICE_CONTEXT_TRANSFER\""
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/33",
+  "kind": "contradiction",
+  "clauses": [
+   "29.502 6.1.2.4"
+  ],
+  "problem": "The clause limits multipart messages to one or two binary body parts, then allows one, two or three N4 payloads over N16a.",
+  "quotes": [
+   [
+    "29.502 6.1.2.4",
+    "shall include one JSON body part and one or two binary body parts"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/34",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.502 6.1.2.5",
+   "29.502 5.2.3.3.1.2"
+  ],
+  "problem": "It is unclear whether (if included) applies to both timestamps or only to the Sender-Timestamp; read the second way, a retry must carry an Origination-Timestamp even when 5.2.3.3.1.2 makes it optional.",
+  "quotes": [
+   [
+    "29.502 6.1.2.5",
+    "the 3gpp-Sbi-Sender-Timestamp header (if included) to the time"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/35",
+  "kind": "contradiction",
+  "clauses": [
+   "29.502 6.1.3.2.3.1",
+   "29.502 5.2.3.3.1.2",
+   "29.502 6.1.3.5.3.1"
+  ],
+  "problem": "5.2.3.3.1.2 makes the SMF reject a late Create SM Context or Create with 403 LATE_OVERLAPPING_REQUEST, but the 403 rows of both tables exclude any cause they do not list, and they do not list it.",
+  "quotes": [
+   [
+    "29.502 6.1.3.2.3.1",
+    "The \"cause\" attribute shall be set to one of the following application errors:"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/36",
+  "kind": "gap",
+  "clauses": [
+   "29.502 6.1.3.2.3.1",
+   "29.502 6.1.3.3.4.2.2"
+  ],
+  "problem": "For a 502 from the SMF when the AMF supports N1N2BGER but there is no N1/N2 information to return, neither the error type row nor the ExtProblemDetails row applies, so the body is not defined.",
+  "quotes": [
+   [
+    "29.502 6.1.3.2.3.1",
+    "shall be returned by an SMF if the AMF does not support N1N2BGER feature"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/37",
+  "kind": "gap",
+  "clauses": [
+   "29.502 6.1.3.3.4.2.2",
+   "29.502 6.1.7.3"
+  ],
+  "problem": "A V-SMF or I-SMF that gets no answer from the H-SMF or SMF during Update SM Context has no 504 cause, since the row allows only UPF_NOT_RESPONDING, while 6.1.7.3 describes PEER_NOT_RESPONDING for exactly this case.",
+  "quotes": [
+   [
+    "29.502 6.1.3.3.4.2.2",
+    "The \"cause\" attribute shall be set to one of the following application error:"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/38",
+  "kind": "wording",
+  "clauses": [
+   "29.502 6.1.3.5.4.1"
+  ],
+  "problem": "The column heading misspells operation.",
+  "quotes": [
+   [
+    "29.502 6.1.3.5.4.1",
+    "Custom operaration URI"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/39",
+  "kind": "reference",
+  "clauses": [
+   "29.502 6.1.6.2.11",
+   "29.571 5.4.3.20"
+  ],
+  "problem": "presenceInLadn is of type PresenceState, whose values are IN_AREA, OUT_OF_AREA, UNKNOWN and INACTIVE, but the text asks for the values \"IN\" or \"OUT\", which the type does not have.",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.11",
+    "it shall be set to \"IN\" or \"OUT\" to indicate that the UE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/40",
+  "kind": "reference",
+  "clauses": [
+   "29.502 6.1.6.2.11",
+   "29.502 6.1.6.2.12",
+   "29.502 6.1.6.2.15"
+  ],
+  "problem": "ueLocation points to the pendingUpdateInfoList IE in Table 6.1.6.2.12-1 (HsmfUpdatedData), which has no such IE; the IE is in Table 6.1.6.2.15-1 (VsmfUpdateData).",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.11",
+    "See the pendingUpdateInfoList IE in Table 6.1.6.2.10-1 and Table 6.1.6.2.12-1."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/41",
+  "kind": "wording",
+  "clauses": [
+   "29.502 6.1.6.2.11"
+  ],
+  "problem": "The pauseCharging description repeats a word (\"Pause Pause of Charging\").",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.11",
+    "enabled the use of Pause Pause of Charging for the PDU session"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/42",
+  "kind": "wording",
+  "clauses": [
+   "29.502 6.1.6.2.16"
+  ],
+  "problem": "The qosMonitoringCongestionSupported description has a doubled verb.",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.16",
+    "the QME feature and the EMECI feature are is supported"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/43",
+  "kind": "wording",
+  "clauses": [
+   "29.502 6.1.6.2.22"
+  ],
+  "problem": "dlPduSetMarkSupInd names the attribute pduSetQoSDl, whereas the attribute of the table is pduSetQosDl.",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.22",
+    "if the pduSetQoSDl attribute is not present"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/44",
+  "kind": "wording",
+  "clauses": [
+   "29.502 6.1.6.2.61"
+  ],
+  "problem": "The index attribute is mandatory, yet its description begins as if it were optional; and the note on maxDataBurstVol writes \"It\" for \"If\".",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.61",
+    "When present, this IE shall contain the index identifying the alternative QoS profile."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/45",
+  "kind": "wording",
+  "clauses": [
+   "29.502 6.1.6.2.39"
+  ],
+  "problem": "The cardinality of offloadIds is written \"1...N\" instead of \"1..N\", and its description repeats \"the\".",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.39",
+    "included in the the Retrieve SM Context Request"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/46",
+  "kind": "reference",
+  "clauses": [
+   "29.502 6.1.6.2.73",
+   "29.502 2"
+  ],
+  "problem": "The rows for targetDnai and trafficInfluInfo cite TS 23.548 as reference [74], while the other rows and clause 2 give it as [39]; clause 2 lists no reference [74].",
+  "quotes": [
+   [
+    "29.502 6.1.6.2.73",
+    "see clause 6.7.3.2 of TS 23.548 [74]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/47",
+  "kind": "wording",
+  "clauses": [
+   "29.502 6.1.6.3.18"
+  ],
+  "problem": "The prose spells the type QoSFlowAccessType while the table and the data type are QosFlowAccessType.",
+  "quotes": [
+   [
+    "29.502 6.1.6.3.18",
+    "The enumeration QoSFlowAccessType indicates the access type"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.502/48",
+  "kind": "wording",
+  "clauses": [
+   "29.502 6.1.7.3"
+  ],
+  "problem": "The description of HO_TAU_IN_PROGRESS misspells mobility.",
+  "quotes": [
+   [
+    "29.502 6.1.7.3",
+    "due to a mobilty procedure in progress"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.502, Opus 5.5",
   "check": "reported",
   "why": ""
  },
@@ -18163,6 +18556,25 @@
    [
     "29.510 5.2.2.7.1",
     "this service operation may also be used to remove and existing subscription"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.510, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/44",
+  "kind": "wording",
+  "clauses": [
+   "29.510 5.3.2.2.1"
+  ],
+  "problem": "Grammar slip: 'need consider' should be 'needs to consider'; the meaning is still clear.",
+  "quotes": [
+   [
+    "29.510 5.3.2.2.1",
+    "the service consumer need consider that the previous results will possibly include"
    ]
   ],
   "reading": "",
@@ -22561,12 +22973,12 @@
   "id": "29.518/67",
   "kind": "wording",
   "clauses": [
-   "29.518 5.2.2.3.5.7"
+   "29.518 5.2.2.3.5.8"
   ],
   "problem": "The title of clause 5.2.2.3.5.8 is plain text inside 5.2.2.3.5.7, so that this clause is not in the contents.",
   "quotes": [
    [
-    "29.518 5.2.2.3.5.7",
+    "29.518 5.2.2.3.5.8",
     "Using N1MessageNotify in the LCS-UPP connection procedure between UE and LMF"
    ]
   ],
@@ -22580,17 +22992,17 @@
   "id": "29.518/68",
   "kind": "reference",
   "clauses": [
-   "29.518 5.2.2.3.5.7",
+   "29.518 5.2.2.3.5.8",
    "29.518 5.2.2.3.5.1"
   ],
   "problem": "The request of the AMF is said to be the same as step 2a of the general figure, which is the answer of the consumer; the request is step 1. The specification given beside number 61 of the references is also another one than in the list.",
   "quotes": [
    [
-    "29.518 5.2.2.3.5.7",
+    "29.518 5.2.2.3.5.8",
     "Same as step 2a of Figure 5.2.2.3.5.1-1."
    ],
    [
-    "29.518 5.2.2.3.5.7",
+    "29.518 5.2.2.3.5.8",
     "TS 24.252 [61]"
    ]
   ],
@@ -23028,13 +23440,13 @@
   "id": "29.518/91",
   "kind": "contradiction",
   "clauses": [
-   "29.518 6.2.6.3.17",
+   "29.518 6.2.6.3.18",
    "29.518 A"
   ],
   "problem": "The event on the change of the RAN node of a UAV is RAN_NODE_CHANGE in the table, and RAN_NODE in the OpenAPI file.",
   "quotes": [
    [
-    "29.518 6.2.6.3.17",
+    "29.518 6.2.6.3.18",
     "\"RAN_NODE_CHANGE\""
    ]
   ],
@@ -23764,12 +24176,12 @@
   "id": "29.518/127",
   "kind": "reference",
   "clauses": [
-   "29.518 6.4.6.2.7"
+   "29.518 6.4.6.2.9"
   ],
   "problem": "The types 6.4.6.2.8 to 6.4.6.2.10 have no headings of their own, and the tables of two of them are numbered 6.1.6.2.9-1 and 6.1.6.2.10-1.",
   "quotes": [
    [
-    "29.518 6.4.6.2.7",
+    "29.518 6.4.6.2.9",
     "Table 6.1.6.2.9-1: Definition of type AddProvidePosInfos"
    ]
   ],
@@ -25195,6 +25607,25 @@
    "FiveG.Nssf.procedureDecidesTheParameters"
   ],
   "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/22",
+  "kind": "wording",
+  "clauses": [
+   "29.531 5.2.2.2.3"
+  ],
+  "problem": "A stray article: 'the optionally the NSI ID'.",
+  "quotes": [
+   [
+    "29.531 5.2.2.2.3",
+    "retrieves the NRF and the optionally the NSI ID"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.531, Opus 5.5",
   "check": "reported",
   "why": ""
  },
@@ -31956,6 +32387,355 @@
   "why": ""
  },
  {
+  "id": "38.321/30",
+  "kind": "reference",
+  "clauses": [
+   "38.321 6.1.3.38"
+  ],
+  "problem": "The Case-7 Timing advance offset MAC CE is said to follow Figure 6.1.3.21-2, which belongs to another clause; its own figure is 6.1.3.38-1.",
+  "quotes": [
+   [
+    "38.321 6.1.3.38",
+    "consists of two octets defined as follows (Figure 6.1.3.21-2)"
+   ]
+  ],
+  "reading": "Its own figure is meant.",
+  "rules": [
+   "FiveG.Mac.cesFollowFigures"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/31",
+  "kind": "gap",
+  "clauses": [
+   "38.321 6.1.3.38"
+  ],
+  "problem": "The offset takes values from -3072 to 1023 in a field of 12 bits, and nothing says how a value is coded: as a two's complement number, or as an index from the lowest value.",
+  "quotes": [
+   [
+    "38.321 6.1.3.38",
+    "This field indicates the value (-3072, -3071, …, 1023)"
+   ]
+  ],
+  "reading": "Only the range is demanded.",
+  "rules": [
+   "FiveG.Mac.ceUnusedValuesLeft"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/32",
+  "kind": "contradiction",
+  "clauses": [
+   "38.321 6.1.3.12a"
+  ],
+  "problem": "Without an SP CSI-IM resource set the field of the second resource configuration and the IM bit are said to be absent, while the figure keeps the bit and the field IM has a meaning for the value 0, that this configuration is not present.",
+  "quotes": [
+   [
+    "38.321 6.1.3.12a",
+    "this field and the IM field in the same octet are absent"
+   ]
+  ],
+  "reading": "IM is a bit of the octet in every activation, and 0 without the second configuration.",
+  "rules": [
+   "FiveG.Mac.cesFollowFigures"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/33",
+  "kind": "contradiction",
+  "clauses": [
+   "38.321 6.2.4"
+  ],
+  "problem": "The LCIDs of the duplicated logical channels are 21 to 36 in the description of the field and 23 to 38 in Table 6.2.4-1, where 20 to 22 are duplicates of the signalling channels.",
+  "quotes": [
+   [
+    "38.321 6.2.4",
+    "The values of LCID from 21 to 36 identify the logical channels"
+   ]
+  ],
+  "reading": "The table: 23 to 38 for the logical channels 4 to 19.",
+  "rules": [
+   "FiveG.Mac.macSduIdentity"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/34",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 6.2.2a",
+   "38.321 6.1.5a"
+  ],
+  "problem": "In an MSGB, E tells whether another subPDU that has no MAC SDU follows. A subPDU with padding is one, so E would be 1 in the successRAR followed by MAC SDUs and padding, whereas the Random Access Response has no subPDU for padding and E is then 0.",
+  "quotes": [
+   [
+    "38.321 6.2.2a",
+    "at least another MAC subPDU (other than MAC subPDU for MAC SDU) follows"
+   ]
+  ],
+  "reading": "Both values are accepted before a subPDU with padding; E is 0 without one.",
+  "rules": [
+   "FiveG.Mac.pduFollowsFormat",
+   "FiveG.Mac.responseSubheaders"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/35",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 6.1.3.70",
+   "38.321 6.1.3.71"
+  ],
+  "problem": "The bits F and S are associated with the codepoint i, which the figures number from 1 to 8, while the codepoint of a TCI state is also said to follow from its place among all the TCI state ID fields. With a pair without any TCI state, or two states in a pair, the two readings give different codepoints, and nothing says whether the first one is 0.",
+  "quotes": [
+   [
+    "38.321 6.1.3.71",
+    "determined by its ordinal position among all the TCI state ID fields"
+   ]
+  ],
+  "reading": "The states of one pair have one codepoint, and those of a later pair a later one.",
+  "rules": [
+   "FiveG.Mac.codepointsOfPairs"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/36",
+  "kind": "gap",
+  "clauses": [
+   "38.321 6.1.3.61"
+  ],
+  "problem": "The type of a restricted beam has a meaning for 00, 01 and 11, and none for 10.",
+  "quotes": [
+   [
+    "38.321 6.1.3.61",
+    "If the value of the field is set to 11, CSI-RS index"
+   ]
+  ],
+  "reading": "The value 10 is not sent.",
+  "rules": [
+   "FiveG.Mac.ceUnusedValuesLeft"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/37",
+  "kind": "gap",
+  "clauses": [
+   "38.321 6.1.3.79"
+  ],
+  "problem": "The introduction gives the SpCell of the other MAC entity an octet with PCMAX for an assumed PUSCH, but neither a bit E nor the figures have a place for it: the bits E count only the PCell and the cells with C at 1.",
+  "quotes": [
+   [
+    "38.321 6.1.3.79",
+    "are indexed sequentially starting with PCell"
+   ]
+  ],
+  "reading": "The figures: no such octet.",
+  "rules": [
+   "FiveG.Mac.cesFollowFigures"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/38",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.31.2"
+  ],
+  "problem": "The recovery timer of the consistent LBT failure is introduced for resource allocation mode 2, but the step that starts it has no such condition.",
+  "quotes": [
+   [
+    "38.321 5.31.2",
+    "start the sl-LBT-RecoveryTimer"
+   ]
+  ],
+  "reading": "The start is demanded in mode 2 only, for which the timer is introduced.",
+  "rules": [
+   "FiveG.Mac.slLbtRecoveryTimerStarts"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/39",
+  "kind": "wording",
+  "clauses": [
+   "38.321 5.22.1.1",
+   "38.321 5.31.2"
+  ],
+  "problem": "The parameter of the recovery from sidelink consistent LBT failures is spelt sl-lbt-FailureRecoveryConfig in one clause and sl-LBT-FailureRecoveryConfig in the other.",
+  "quotes": [
+   [
+    "38.321 5.22.1.1",
+    "sl-lbt-FailureRecoveryConfig"
+   ],
+   [
+    "38.321 5.31.2",
+    "sl-LBT-FailureRecoveryConfig"
+   ]
+  ],
+  "reading": "One parameter.",
+  "rules": [
+   "FiveG.Mac.slSelectionTold",
+   "FiveG.Mac.slLbtEverySet"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/40",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.36.3"
+  ],
+  "problem": "With a condition met on L3 measurements and no valid Timing Advance in the first CG occasion, the MAC entity considers the cell switch RACH-based but no step initiates the Random Access procedure, which the last branch does in one step with the same words.",
+  "quotes": [
+   [
+    "38.321 5.36.3",
+    "consider the RACH-based CLTM cell switch to be ongoing"
+   ]
+  ],
+  "reading": "Nothing is demanded about the Random Access procedure in these branches.",
+  "rules": [
+   "FiveG.Mac.cltmExecuted"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/41",
+  "kind": "wording",
+  "clauses": [
+   "38.321 5.28.2"
+  ],
+  "problem": "The choice of the longest on-duration timer adds, for the default configuration, sl-DRX-GC-BC-Cycle, where the parallel step for the inactivity timer names the timer of the default configuration.",
+  "quotes": [
+   [
+    "38.321 5.28.2",
+    "if applicable, sl-DRX-GC-BC-Cycle configured in sl-DefaultDRX-GC-BC"
+   ]
+  ],
+  "reading": "The on-duration timer of the default configuration is meant.",
+  "rules": [
+   "FiveG.Mac.slGroupParameters"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/42",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.35.3.4"
+  ],
+  "problem": "The event LTM4 compares with Thresh, whose unit is given but not what it is, as the other events do for their thresholds.",
+  "quotes": [
+   [
+    "38.321 5.35.3.4",
+    "Thresh is expressed in the same unit as Mn"
+   ]
+  ],
+  "reading": "The threshold configured for this event.",
+  "rules": [
+   "FiveG.Mac.ltmEventConditions"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/43",
+  "kind": "contradiction",
+  "clauses": [
+   "38.321 6.1.3.61"
+  ],
+  "problem": "The Cell info field is given 15 bits, but its parts are the DU cell in the first nine bits and the Serving Cell index in the next five, 14 bits, which is also what its figure has room for beside the type and M bits.",
+  "quotes": [
+   [
+    "38.321 6.1.3.61",
+    "The length of the field is 15 bits"
+   ]
+  ],
+  "reading": "The field has 14 bits, as the figure.",
+  "rules": [
+   "FiveG.Mac.cesFollowFigures"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/44",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 6.1.3.60",
+   "38.321 6.1.3.59",
+   "38.321 6.1.3.26",
+   "38.321 6.1.3.29"
+  ],
+  "problem": "With C at 0 the octets with the cell and the BWP of the TCI state or of the relation resource are said not to be present, and the MAC entity is told to ignore these fields, which only makes sense if they are there.",
+  "quotes": [
+   [
+    "38.321 6.1.3.60",
+    "otherwise they are not present so MAC entity shall ignore"
+   ]
+  ],
+  "reading": "Both forms are read: without these octets, or with them kept, and then nothing is taken from them.",
+  "rules": [
+   "FiveG.Mac.cesFollowFigures",
+   "FiveG.Mac.ceFieldsIgnored"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/45",
+  "kind": "gap",
+  "clauses": [
+   "38.321 6.1.3.60"
+  ],
+  "problem": "The figure of the Serving Cell Set based SRS TCI State Indication starts with an A/D bit, but no field A/D is described.",
+  "quotes": [
+   [
+    "38.321 6.1.3.60",
+    "Serving Cell Set based SRS TCI State Indication"
+   ]
+  ],
+  "reading": "The bit is read and nothing is demanded about its value.",
+  "rules": [
+   "FiveG.Mac.cesFollowFigures"
+  ],
+  "found_by": "author, 38.321 sidelink and formats",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.322/1",
   "kind": "contradiction",
   "clauses": [
@@ -35898,6 +36678,161 @@
    [
     "38.331 5.7.3b.4",
     "Field measResultSCG-Failure is used to report available results for NR frequencies"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/128",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.6.1.4"
+  ],
+  "problem": "The shall on consistent feature set IDs lists the fields that must have the same values and does not include rrc-MaxCapaSegAllowed, yet NOTE 3a says IDs might not be consistent when it is used and the containers are not requested in one enquiry; it is unclear whether the requirement applies then.",
+  "quotes": [
+   [
+    "38.331 5.6.1.4",
+    "The UE shall ensure that the feature set IDs are consistent across feature sets"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/129",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.7.13.0"
+  ],
+  "problem": "With mixed DRX cycles, the permission to relax while drx-ShortCycleTimer is running can be read as an extension of the general permission or as a restriction to that time; the two readings differ during the long DRX cycle.",
+  "quotes": [
+   [
+    "38.331 5.7.13.0",
+    "the UE is allowed to perform RLM and/or BFD relaxation while drx-ShortCycleTimer is running"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/130",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.9.1.2",
+   "38.331 5.9.2.1"
+  ],
+  "problem": "The field is written searchspaceMCCH in 5.9.1.2 but searchSpaceMCCH in 5.9.2.1 and 5.9.3.1.",
+  "quotes": [
+   [
+    "38.331 5.9.1.2",
+    "determined according to the common search space indicated by searchspaceMCCH"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/131",
+  "kind": "reference",
+  "clauses": [
+   "38.331 5.10.2.2",
+   "38.331 5.10.1.1"
+  ],
+  "problem": "5.10.2.2 says the overwriting of stored multicast MCCH information is specified in 5.10.1.1, but 5.10.1.1 says nothing about overwriting.",
+  "quotes": [
+   [
+    "38.331 5.10.2.2",
+    "overwrites any stored multicast MCCH information as specified in 5.10.1.1"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/132",
+  "kind": "wording",
+  "clauses": [
+   "38.331 UEAssistanceInformation"
+  ],
+  "problem": "Slips in the field descriptions: F2-2 for FR2-2 in musim-MaxCC, value 0dot5 for ms0dot5 in jitterRange, and perference in perUE.",
+  "quotes": [
+   [
+    "38.331 UEAssistanceInformation",
+    "per DL/UL in total, and per FR1/FR2-1/F2-2"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/133",
+  "kind": "contradiction",
+  "clauses": [
+   "38.331 5.7.10.5",
+   "38.331 UEInformationResponse"
+  ],
+  "problem": "5.7.10.5 includes contentionDetected for every attempt on contention based resources unless the purpose is requestForOtherSI, while the field description excludes it for 2-step attempts without fallback to 4-step.",
+  "quotes": [
+   [
+    "38.331 5.7.10.5",
+    "and if raPurpose is not equal to 'requestForOtherSI', include contentionDetected as follows:"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/134",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.7.10.3"
+  ],
+  "problem": "The PLMN condition for the connection establishment failure report ends with a colon and has no actions under it; it should end with '; or' before the SNPN condition.",
+  "quotes": [
+   [
+    "38.331 5.7.10.3",
+    "in VarConnEstFailReport or in at least one of the entries of VarConnEstFailReportList:"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/135",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.7.10.4"
+  ],
+  "problem": "A missing space ('SIB1is') and SIB1's plmn-IdentityInfoList called plmn-IdentityList in the clearing condition.",
+  "quotes": [
+   [
+    "38.331 5.7.10.4",
+    "included in the NPN-IdentityInfoList in SIB1is not included in snpn-IdentityList"
    ]
   ],
   "reading": "",

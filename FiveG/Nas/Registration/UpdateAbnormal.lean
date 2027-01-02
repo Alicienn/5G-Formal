@@ -97,7 +97,7 @@ abbrev staysForUpdateBackOff : Rule (Step needsUpdateInT3346) where
 def staysForUpdateBackOff.watch : Watch staysForUpdateBackOff where read := fun es => onlyAbout (staysForUpdateBackOffCases.flatMap (·.2.2)) (ueSteps needsUpdateInT3346 .whole es)
 
 def noFollowOnInT3447Cases : List StepCase :=
-  [([forUpdate, withFollowOnOrUplink], [pagedNow, highPriority, emergencyHereOrComing, fallbackAsked, musimNeedsNewGuti, exceptionInT3346], [startsUpdateWithFollowOn])]
+  [([forUpdate, withFollowOnOrUplink], [pagedNow, highPriority, emergencyHereOrComing, fallbackAsked, musimNeedsNewGuti, exceptionByReporting], [startsUpdateWithFollowOn])]
 
 /-- While T3447 runs, the UE does not start an update with the Uplink data status IE or the Follow-on request pending, unless paged, configured for high priority access, with an emergency PDU session established or being established, asked for an emergency services fallback, as a MUSIM UE needing a new 5G-GUTI, or for exception data in NB-N1 mode as allowed. -/
 abbrev noFollowOnInT3447 : Rule (Step needsUpdateInT3447) where
@@ -106,14 +106,14 @@ abbrev noFollowOnInT3447 : Rule (Step needsUpdateInT3447) where
   actors := ["UE"]
   applies x := x.inCase noFollowOnInT3447Cases
   demands x := x.done = false
-  respected := { facts := [(forUpdate, true), (withFollowOnOrUplink, true), (pagedNow, false), (highPriority, false), (emergencyHereOrComing, false), (fallbackAsked, false), (musimNeedsNewGuti, false), (exceptionInT3346, false)], deed := startsUpdateWithFollowOn, done := false }
-  broken := { facts := [(forUpdate, true), (withFollowOnOrUplink, true), (pagedNow, false), (highPriority, false), (emergencyHereOrComing, false), (fallbackAsked, false), (musimNeedsNewGuti, false), (exceptionInT3346, false)], deed := startsUpdateWithFollowOn, done := true }
+  respected := { facts := [(forUpdate, true), (withFollowOnOrUplink, true), (pagedNow, false), (highPriority, false), (emergencyHereOrComing, false), (fallbackAsked, false), (musimNeedsNewGuti, false), (exceptionByReporting, false)], deed := startsUpdateWithFollowOn, done := false }
+  broken := { facts := [(forUpdate, true), (withFollowOnOrUplink, true), (pagedNow, false), (highPriority, false), (emergencyHereOrComing, false), (fallbackAsked, false), (musimNeedsNewGuti, false), (exceptionByReporting, false)], deed := startsUpdateWithFollowOn, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noFollowOnInT3447.watch : Watch noFollowOnInT3447 where read := fun es => onlyAbout (noFollowOnInT3447Cases.flatMap (·.2.2)) (ueSteps needsUpdateInT3447 .whole es)
 
 def noFollowOnInT3448Cases : List StepCase :=
-  [([forUpdate, withFollowOnIdle], [highPriority, cpOnlyPaged, exceptionInT3346, emergencyHereOrComing, fallbackAsked], [startsUpdateWithFollowOn])]
+  [([forUpdate, withFollowOnIdle], [highPriority, cpOnlyPaged, exceptionByReporting, emergencyHereOrComing, fallbackAsked], [startsUpdateFollowOnOnly])]
 
 /-- While T3448 runs, the UE in 5GMM-IDLE mode does not start an update with the Follow-on request pending, unless configured for high priority access, paged while using only control plane CIoT 5GS optimization, for exception data in NB-N1 mode as allowed, with an emergency PDU session established or being established, or asked for an emergency services fallback. -/
 abbrev noFollowOnInT3448 : Rule (Step needsUpdateInT3448) where
@@ -122,8 +122,8 @@ abbrev noFollowOnInT3448 : Rule (Step needsUpdateInT3448) where
   actors := ["UE"]
   applies x := x.inCase noFollowOnInT3448Cases
   demands x := x.done = false
-  respected := { facts := [(forUpdate, true), (withFollowOnIdle, true), (highPriority, false), (cpOnlyPaged, false), (exceptionInT3346, false), (emergencyHereOrComing, false), (fallbackAsked, false)], deed := startsUpdateWithFollowOn, done := false }
-  broken := { facts := [(forUpdate, true), (withFollowOnIdle, true), (highPriority, false), (cpOnlyPaged, false), (exceptionInT3346, false), (emergencyHereOrComing, false), (fallbackAsked, false)], deed := startsUpdateWithFollowOn, done := true }
+  respected := { facts := [(forUpdate, true), (withFollowOnIdle, true), (highPriority, false), (cpOnlyPaged, false), (exceptionByReporting, false), (emergencyHereOrComing, false), (fallbackAsked, false)], deed := startsUpdateFollowOnOnly, done := false }
+  broken := { facts := [(forUpdate, true), (withFollowOnIdle, true), (highPriority, false), (cpOnlyPaged, false), (exceptionByReporting, false), (emergencyHereOrComing, false), (fallbackAsked, false)], deed := startsUpdateFollowOnOnly, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noFollowOnInT3448.watch : Watch noFollowOnInT3448 where read := fun es => onlyAbout (noFollowOnInT3448Cases.flatMap (·.2.2)) (ueSteps needsUpdateInT3448 .whole es)
@@ -167,7 +167,7 @@ Differs: FiveG.Nas.updatesAfterCongestionCases, the same cases for another rule 
 def updatesAfterBackOffCases : List StepCase :=
   [([forUpdate, updateStillNeeded], [], [startsUpdateAgain])]
 
-/-- When T3346 or T3447 expires or is stopped, or T3448 expires, the UE starts the update if it still needs it. -/
+/-- When T3447 expires or is stopped, or T3448 expires, the UE starts the update if it still needs it. -/
 abbrev updatesAfterBackOff : Rule (Step backOffEndsForUpdate) where
   sources := [⟨"24.501", "5.5.1.3.7"⟩]
   strength := .must
@@ -267,17 +267,17 @@ abbrev abortsUpdateOnTimeout : Rule (Step updateTimesOut) where
 def abortsUpdateOnTimeout.watch : Watch abortsUpdateOnTimeout where read := fun es => onlyAbout (abortsUpdateOnTimeoutCases.flatMap (·.2.2)) (ueSteps updateTimesOut .whole es)
 
 def treatsOddCauseInUpdateCases : List StepCase :=
-  [([forUpdate, oddUpdateCause], [], [takesRejectAsAbnormalCase])]
+  [([forUpdate, oddUpdateCause], [], [takesUpdateRejectAsAbnormal])]
 
-/-- A cause that 5.5.1.3.5 does not treat makes the REGISTRATION REJECT an abnormal case. -/
+/-- A cause that 5.5.1.3.5 does not treat makes the REGISTRATION REJECT an abnormal case of 5.5.1.3.7. -/
 abbrev treatsOddCauseInUpdate : Rule (Step updateGetsCause) where
   sources := [⟨"24.501", "5.5.1.3.7"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase treatsOddCauseInUpdateCases
   demands x := x.done = true
-  respected := { facts := [(forUpdate, true), (oddUpdateCause, true)], deed := takesRejectAsAbnormalCase, done := true }
-  broken := { facts := [(forUpdate, true), (oddUpdateCause, true)], deed := takesRejectAsAbnormalCase, done := false }
+  respected := { facts := [(forUpdate, true), (oddUpdateCause, true)], deed := takesUpdateRejectAsAbnormal, done := true }
+  broken := { facts := [(forUpdate, true), (oddUpdateCause, true)], deed := takesUpdateRejectAsAbnormal, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def treatsOddCauseInUpdate.watch : Watch treatsOddCauseInUpdate where read := fun es => onlyAbout (treatsOddCauseInUpdateCases.flatMap (·.2.2)) (ueSteps updateGetsCause .whole es)
@@ -354,9 +354,9 @@ def restartsOnSuspension.watch : Watch restartsOnSuspension where read := fun es
 
 def countsUpdateFailureCases : List StepCase :=
   [([forUpdate, runsT3510Still], [], [stopsT3510Now]),
-   ([forUpdate], [updatesForEmergencySession, updatesForEmergencyFallback, attemptsWereFive], [countsAttempt])]
+   ([forUpdate], [updatesForEmergencySession, updatesForEmergencyFallback, attemptsWereFive, failedByD1], [countsAttempt])]
 
-/-- After cases c), d), d1) and e), the UE stops T3510 and, for an update for neither emergency reason, increments the registration attempt counter unless it was already 5. -/
+/-- After cases c), d), d1) and e), the UE stops T3510 and, for an update for neither emergency reason and not after d1), increments the registration attempt counter unless it was already 5. -/
 abbrev countsUpdateFailure : Rule (Step updateFailed) where
   sources := [⟨"24.501", "5.5.1.3.7"⟩]
   strength := .must
