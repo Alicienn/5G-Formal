@@ -90,89 +90,96 @@
     "digest": "dc837762e7f0660d2dc2",
     "match": true,
     "observable": true,
-    "why": "With shared spectrum channel access in FR1, SRB0, SRB1 and SRB3 get CAPC 1."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalContentsOfSrbs": {
     "digest": "6fbcadc121e64225a398",
     "match": true,
     "observable": true,
-    "why": "NAS messages go on SRB1 before SRB2 is established and on SRB2 after; SRB4/SRB5 carry application layer reports and SRB6 network-side logs."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalDownlinkPiggyback": {
     "digest": "7a23a908e1fb4c43f424",
     "match": true,
     "observable": true,
-    "why": "Downlink NAS piggybacking is used only for bearer establishment, modification or release, which a radioBearerConfig carries."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
+   },
+   "FiveG.NrRrc.generalLogsGoOnSrb2": {
+    "digest": "8b194cc54b07c3f817a7",
+    "match": true,
+    "observable": true,
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalNoSplitOfOthers": {
     "digest": "564ec7b4f67a9063f29b",
     "match": true,
     "observable": true,
-    "why": "Split SRB is not supported for SRB0, SRB3, SRB4, SRB5 and SRB6."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalProtectedOnceActive": {
     "digest": "88f584fe8efb9979d9e8",
     "match": true,
     "observable": true,
-    "why": "Once AS security is activated all RRC messages on SRB1 to SRB6 are integrity protected and ciphered, RRCReestablishment and the activation messages being treated elsewhere."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalSrb0Unprotected": {
     "digest": "90c4cc96a0a1f2733299",
     "match": true,
     "observable": true,
-    "why": "Messages on CCCH (SRB0) are sent without integrity protection or ciphering."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalSrb2AfterSecurity": {
     "digest": "9ee09889eb582635a58c",
     "match": true,
     "observable": true,
-    "why": "SRB2 may be configured by the network after AS security activation."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalSrb2OnlyAfterSecurity": {
     "digest": "1851b14770484140414a",
     "match": true,
     "observable": true,
-    "why": "SRB2 comes after AS security activation, the network being allowed to set it up once it has initiated security activation."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalSrb3InDc": {
     "digest": "f4f5c48e53fd17b0e646",
     "match": true,
     "observable": true,
-    "why": "SRB3 is only for a UE in (NG)EN-DC or NR-DC."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalSrb4And6AfterSecurity": {
     "digest": "8b0b8ae5ac66f63f6e62",
     "match": true,
     "observable": true,
-    "why": "SRB4 and SRB6 can only be configured after AS security activation."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalSrb5BySn": {
     "digest": "b34648ec3be571b37f30",
     "match": true,
     "observable": true,
-    "why": "SRB5 can only be configured by the SN serving the SCG in NR-DC after AS security activation."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalSrbPriorities": {
     "digest": "e2acf762f718918461de",
     "match": true,
     "observable": true,
-    "why": "SRB2, SRB4, SRB6 have lower priority than SRB1, and SRB5 lower than SRB1 and SRB3."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalSrbsThroughRelay": {
     "digest": "0fff32471746b07c7b79",
     "match": true,
     "observable": true,
-    "why": "Without MP or in multi hop, SRB0/1/2 of a Remote UE or Intermediate Relay UE do not use Uu CCCH/DCCH but the PC5 Relay RLC channels."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    },
    "FiveG.NrRrc.generalUplinkPiggyback": {
     "digest": "07b17409f751edfbbb88",
     "match": true,
     "observable": true,
-    "why": "Uplink NAS piggybacking is used only for the initial NAS message at connection setup and resume."
+    "why": "States the SRB rule of 4.2.2 with its condition, actor and strength."
    }
   },
   "missing": [
-   "SRB2 also carries the RRC messages that include logged measurement information, and no accepted item says on which SRB such a message must go."
+   "No item demands that CCCH messages use SRB0 and DCCH messages use SRB1 to SRB6 as the clause sets out.",
+   "No item adds the SRB2 security condition that item 5 should state: SRB2 is set up only after AS security activation."
   ],
   "out": null,
   "failed": 0
@@ -348,83 +355,89 @@
     "digest": "2821e35cae13dcc7c83f",
     "match": true,
     "observable": true,
-    "why": "The algorithms can only be changed with reconfiguration with sync."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalBearerIsSrbIdentity": {
     "digest": "573a9d2cb5bb82cfd4be",
     "match": true,
     "observable": true,
-    "why": "The BEARER input of an SRB is its srb-Identity padded with zeroes in a 5-bit field."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalCipheringWithIntegrity": {
     "digest": "d66bea534aa79d2c75e5",
     "match": true,
     "observable": true,
-    "why": "RRC integrity protection and ciphering are always activated together."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalCommonAlgorithms": {
     "digest": "77bc1f7e28a5d53e0232",
     "match": true,
     "observable": true,
-    "why": "The integrity and ciphering algorithms are common to the SRBs and DRBs using the same keyToUse."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalCountUsedOnce": {
     "digest": "d798135e9b9a07d857ff",
     "match": true,
     "observable": true,
-    "why": "The same COUNT must not be used more than once with the same key and RB, which the network must avoid."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalKeysChange": {
     "digest": "d8ec39b4ff0870ff465d",
     "match": true,
     "observable": true,
-    "why": "KgNB changes upon re-establishment and upon reconfiguration with sync with masterKeyUpdate."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalKeysChangeOnResume": {
     "digest": "77ec615b99f9fa7133e1",
     "match": true,
     "observable": true,
-    "why": "All AS keys change upon connection resume."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalMayGiveSkCounter": {
     "digest": "aac23034c1e2d1551270",
     "match": true,
     "observable": true,
-    "why": "The network may provide an sk-Counter to a UE in NR-DC with an SCG, or with SN terminated MCG bearers."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalNeverDeactivated": {
     "digest": "305404ca1b69a5154004",
     "match": true,
     "observable": true,
-    "why": "RRC integrity protection and ciphering for SRBs are never de-activated."
+    "why": "States the security activation rule of 5.3.1.2 as written."
+   },
+   "FiveG.NrRrc.generalNia0BringsNea0": {
+    "digest": "cdabfbe6de0041cc1871",
+    "match": true,
+    "observable": true,
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalNia0Limited": {
     "digest": "1fb465df348efbe7604c",
     "match": true,
     "observable": true,
-    "why": "nia0 is used only for a UE in limited service mode, and nea0 is then used too."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalNoDrbIntegrityWithNia0": {
     "digest": "dd477eb9d9ec2aebc349",
     "match": true,
     "observable": true,
-    "why": "When nia0 is used for the SRBs, integrity protection is disabled for DRBs."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalOtherKeysChange": {
     "digest": "cb4f0ac2ccf975855fbe",
     "match": true,
     "observable": true,
-    "why": "KRRCint, KRRCenc, KUPint and KUPenc change upon re-establishment and upon reconfiguration with sync with masterKeyUpdate."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    },
    "FiveG.NrRrc.generalSrb0Unprotected": {
     "digest": "90c4cc96a0a1f2733299",
     "match": true,
     "observable": true,
-    "why": "Neither integrity protection nor ciphering applies to SRB0."
+    "why": "States the security activation rule of 5.3.1.2 as written."
    }
   },
   "missing": [
-   "When nia0 is used for the SRBs in any configuration, nea0 must also be used; the only item checks this for SecurityModeCommand and not for a securityAlgorithmConfig in RRCReconfiguration."
+   "No item objects when ciphering is activated without integrity protection, although the clause activates them together or ciphering after integrity."
   ],
   "out": null,
   "failed": 0
@@ -2208,61 +2221,67 @@
     "digest": "38ad519699d37d5743f9",
     "match": true,
     "observable": true,
-    "why": "The MAC entity picks the FeatureCombinationPreambles the feature priorities lead to when a feature maps to more than one."
+    "why": "Uses featurePriorities with lower values as higher priority to choose among feature combination preambles, as the field description says."
    },
    "FiveG.NrRrc.sib1AbsenceCloses": {
     "digest": "2fe72551a32e2f2f33ac",
     "match": true,
     "observable": true,
-    "why": "The UE treats the cell as not allowed or barred when the NTN, ATG, VSAT, RedCap or eRedCap fields are absent."
+    "why": "Applies the meaning the field descriptions give to the absence of the NTN, ATG, VSAT and (e)RedCap fields."
    },
    "FiveG.NrRrc.sib1AsksForMeasurements": {
     "digest": "969380bb0f24f10df2d3",
     "match": true,
     "observable": true,
-    "why": "A UE configured for idle/inactive measurements performs them while camping and reports availability on establishment or resumption when SIB1 carries the field."
+    "why": "Performs idle/inactive measurements while camping and reports their availability on establishment or resumption when SIB1 asks."
    },
    "FiveG.NrRrc.sib1ConditionalPresence": {
     "digest": "5b85d84c6efda32579b3",
     "match": true,
     "observable": true,
-    "why": "The conditionally present fields of SIB1 are present or absent as the Conditional Presence table says."
+    "why": "Checks each conditional presence of the SIB1 table (2RxXR, MT-SDT1/2, EDRX-RC, EM-Barring, MINT, NTN, Standalone)."
    },
    "FiveG.NrRrc.sib1DefaultValues": {
     "digest": "0ec3a95e4d1cbb34321e",
     "match": true,
     "observable": true,
-    "why": "Absent q-QualMin, q-QualMinOffset, q-RxLevMinOffset and the MT-SDT fields take the default or fallback values given."
+    "why": "Applies the default values and fallbacks the field descriptions give for absent fields."
    },
    "FiveG.NrRrc.sib1EdrxOnlyIfAllowed": {
     "digest": "498676fa0e1cba60365b",
     "match": true,
     "observable": true,
-    "why": "The UE stops using each kind of extended DRX when its allowing field is absent."
+    "why": "The UE stops using each extended DRX kind when the SIB1 field that allows it is absent."
    },
    "FiveG.NrRrc.sib1FeaturePriorities": {
     "digest": "0d5da8bee50d7f2adc8d",
     "match": true,
     "observable": true,
-    "why": "The network signals a priority for every feature mapped to a FeatureCombinationPreambles and never the same priority for two features."
+    "why": "The network signals a priority for every mapped feature and never the same priority for two features."
    },
    "FiveG.NrRrc.sib1HyperSfnNotIndicated": {
     "digest": "1637f17c9ce7a2f859d1",
     "match": true,
     "observable": true,
-    "why": "A change of hyperSFN alone should not lead the network to send a system information change notification."
+    "why": "A hyperSFN change should not lead to a system information change notification."
    },
    "FiveG.NrRrc.sib1IgnoresFieldsOfOthers": {
     "digest": "ba7da5c9ce9adf5304e1",
     "match": true,
     "observable": true,
-    "why": "The UE ignores the 2Rx XR, RedCap, eRedCap and VSAT barring fields in the cases the descriptions give."
+    "why": "Ignores the 2Rx XR, (e)RedCap and VSAT barring fields in the cases the descriptions say."
    },
    "FiveG.NrRrc.sib1IgnoresOldAssistance": {
     "digest": "46aef8405dbf9e23bad9",
     "match": true,
     "observable": true,
-    "why": "With uac-AC1-SelectAssistInfo-r16 present the UE ignores uac-AccessCategory1-SelectionAssistanceInfo."
+    "why": "The UE ignores uac-AccessCategory1-SelectionAssistanceInfo when uac-AC1-SelectAssistInfo-r16 is present."
+   },
+   "FiveG.NrRrc.sib1NoDelayTimerNoDelay": {
+    "digest": "4d83ca1c410053779ce7",
+    "match": true,
+    "observable": true,
+    "why": "Without the delay timer field, logicalChannelSR-DelayTimer is not applied for SDT logical channels."
    },
    "FiveG.NrRrc.sib1NtnBarring": {
     "digest": "c9660e821c6b9d9bab60",
@@ -2274,7 +2293,7 @@
     "digest": "4582b64d9b1de9c7e859",
     "match": true,
     "observable": true,
-    "why": "The UE uses fullI-RNTI and RRCResumeRequest1 with useFullResumeID, and shortI-RNTI and RRCResumeRequest without."
+    "why": "Uses RRCResumeRequest1 with fullI-RNTI when useFullResumeID is present, otherwise RRCResumeRequest with shortI-RNTI."
    },
    "FiveG.NrRrc.sib1TimersInPCell": {
     "digest": "65416b8812435c0a2b79",
@@ -2286,17 +2305,20 @@
     "digest": "5a743581ef9c771b0830",
     "match": true,
     "observable": true,
-    "why": "A 2Rx XR UE on a 4Rx band treats the cell as not barred when cellBarred2RxXR is absent."
+    "why": "A 2Rx XR UE treats a 4Rx-band cell without cellBarred2RxXR as not barred."
    },
    "FiveG.NrRrc.sib1TwoRxOnlyOnFourRxBand": {
     "digest": "acdcdbe9c2af7830d2ad",
     "match": true,
     "observable": true,
-    "why": "cellBarred2RxXR and intraFreqReselection2RxXR are configured only on bands where 4Rx antenna ports are mandated."
+    "why": "cellBarred2RxXR and intraFreqReselection2RxXR are configured only on bands where 4Rx is mandated."
    }
   },
   "missing": [
-   "When sdt-LogicalChannelSR-DelayTimer is not configured, the UE does not apply logicalChannelSR-DelayTimer to SDT logical channels; no item says so."
+   "No item makes non-NTN-capable UEs disregard cellBarredNTN, or non-ATG-capable UEs disregard cellBarredATG, although the descriptions say these fields apply only to capable UEs.",
+   "No item applies the value mappings Qrxlevminoffset = field value * 2 dB and Qqualminoffset = field value dB.",
+   "No item states how the UE maps uac-AccessCategory1-SelectionAssistanceInfo and uac-AC1-SelectAssistInfo entries (plmnCommon or per network in order) to the PLMNs and SNPNs.",
+   "No item objects when the UE sends musim-CapRestrictionInd although musim-CapRestrictionAllowed is absent."
   ],
   "out": null,
   "failed": 0
@@ -3466,17 +3488,23 @@
     "digest": "c41fa16cda6167b40a2f",
     "match": true,
     "observable": true,
-    "why": "requestedSIB-List for required SIBs, the periodic list with deliveryStatusReq when onDemandPosSIB-RequestCtrlParam is configured and periodic delivery changes, requestedPosSIB-List-r16 otherwise."
+    "why": "Matches the DedicatedSIBRequest actions of 5.2.2.3.6 with their conditions."
+   },
+   "FiveG.NrRrc.siDedicatedRequestIsSent": {
+    "digest": "fb39be58d3677ca43eb2",
+    "match": false,
+    "observable": true,
+    "why": "Adds an exemption for broadcast acquisition disrupting unicast that the clause does not give to the DedicatedSIBRequest."
    },
    "FiveG.NrRrc.siDedicatedRequestNames": {
     "digest": "0728d1fe980b716f0bfc",
     "match": true,
     "observable": true,
-    "why": "The lists name exactly the requested SIBs and posSIBs and deliveryStatusReq is set to the requirement of upper layers."
+    "why": "Matches the DedicatedSIBRequest actions of 5.2.2.3.6 with their conditions."
    }
   },
   "missing": [
-   "The UE shall submit the DedicatedSIBRequest message to lower layers for transmission; no item requires the submission."
+   "No item demands that the UE submit the DedicatedSIBRequest to lower layers when the procedure is initiated (item 20 was rejected)."
   ],
   "out": null,
   "failed": 0
@@ -3895,22 +3923,22 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.NrRrc.reconfSetsSpCell": {
-    "digest": "c4702be9da2304006cd9",
+    "digest": "e80f4fd3162a2eca5ff7",
     "match": true,
     "observable": true,
-    "why": "The SIB1 values on release (with the DAPS target cell group variant), the configured values on setup, and the T310/T312 stops and counter reset only without DAPS are all stated, and deeds that are not due are judged as not to be done."
+    "why": "Matches the T312 handling of 5.3.5.5.6."
    },
    "FiveG.NrRrc.reconfStopsT310OnlyThen": {
     "digest": "4ce7bcaf8e4e31731457",
     "match": true,
     "observable": true,
-    "why": "It objects to stopping T310 outside the cases that this clause and the other stopping clauses allow, which is the exclusion the conditional stop implies."
+    "why": "Matches the T312 handling of 5.3.5.5.6."
    },
    "FiveG.NrRrc.reconfStopsT312OnlyThen": {
     "digest": "62e93e30d9b25c441474",
     "match": true,
     "observable": true,
-    "why": "It objects to stopping T312 outside the cases that allow it, which is the exclusion the conditional stop implies."
+    "why": "Matches the T312 handling of 5.3.5.5.6."
    }
   },
   "missing": [],
@@ -3926,43 +3954,40 @@
     "digest": "7ffb4b6ef1144c4533df",
     "match": true,
     "observable": true,
-    "why": "Logging as in 5.5c is required when csi-LoggedMeasurementConfigToAddModList comes with spCellConfigDedicated (and not for a Remote UE without MP), and refused when the list is absent."
+    "why": "Matches the SPCell/BWP configuration steps of 5.3.5.5.7."
    },
    "FiveG.NrRrc.reconfMayRelaxMonitoring": {
     "digest": "33d1fcdc4d66a83ad83b",
     "match": true,
     "observable": true,
-    "why": "With lowMobilityEvaluationConnected, goodServingCellEvaluationRLM or goodServingCellEvaluationBFD configured, the UE may run the matching evaluation, with strength may as in the text."
+    "why": "Matches the SPCell/BWP configuration steps of 5.3.5.5.7."
    },
    "FiveG.NrRrc.reconfRelaxesNoOther": {
     "digest": "a743edd83cb464a6a69e",
     "match": true,
     "observable": true,
-    "why": "It objects to running a relaxation evaluation that the SpCellConfig did not configure, which is the exclusion the permission implies."
+    "why": "Matches the SPCell/BWP configuration steps of 5.3.5.5.7."
    },
    "FiveG.NrRrc.reconfSetsSpCell": {
-    "digest": "c4702be9da2304006cd9",
-    "match": false,
+    "digest": "e80f4fd3162a2eca5ff7",
+    "match": true,
     "observable": true,
-    "why": "For a Remote UE without MP, the applies condition drops every message that carries spCellConfigDedicated, so the T311 values from rlf-TimersAndConstants or SIB1 that the clause still demands go unchecked there."
+    "why": "Matches the SPCell/BWP configuration steps of 5.3.5.5.7."
    },
    "FiveG.NrRrc.reconfStopsT310OnlyThen": {
     "digest": "4ce7bcaf8e4e31731457",
     "match": true,
     "observable": true,
-    "why": "It objects to stopping T310 when neither the reconfigured RLM reference signals nor another clause ask for it."
+    "why": "Matches the SPCell/BWP configuration steps of 5.3.5.5.7."
    },
    "FiveG.NrRrc.reconfStopsT312OnlyThen": {
     "digest": "62e93e30d9b25c441474",
     "match": true,
     "observable": true,
-    "why": "It objects to stopping T312 when neither the reconfigured RLM reference signals nor another clause ask for it."
+    "why": "Matches the SPCell/BWP configuration steps of 5.3.5.5.7."
    }
   },
-  "missing": [
-   "A UE acting as L2 U2N Remote UE and not configured with MP must use T311 from rlf-TimersAndConstants (setup) or from SIB1 (release or not configured) even when the SpCellConfig also carries spCellConfigDedicated.",
-   "A UE acting as L2 U2N Remote UE and not configured with MP must not configure the SpCell by spCellConfigDedicated, since the text ties that step to the other branch; no accepted item objects."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -4393,223 +4418,232 @@
     "digest": "4ef4ff85a91d9503032b",
     "match": true,
     "observable": true,
-    "why": "SCG activation and deactivation, activation without SN message and Random Access on the PSCell follow the E-UTRA, NR SRB1, DLInformationTransferMRDC and SRB1 branches, including the LTM skip and the bfd-and-RLM conditions."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfAppliesFields": {
     "digest": "0c646509154ad91b058f",
     "match": true,
     "observable": true,
-    "why": "Each optional field from measConfig to srs-PosResourceSetAggBW-CombinationList triggers its clause or its consideration as the text says, including T350 and the LTM release."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfAppliesGroups": {
     "digest": "64fef9867314f437a841",
     "match": true,
     "observable": true,
-    "why": "masterCellGroup, secondaryCellGroup, masterKeyUpdate, sk-Counter with its LTM conditions, MR-DC release, nr-SCG, eutra-SCG and radioBearerConfig(2) each trigger their own clause, and only those."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCleansConditions": {
     "digest": "1d6f5edcf70e9129c0ee",
     "match": true,
     "observable": true,
-    "why": "Storing the subsequent conditions and removing conditional entries, E-UTRA entries and condTriggerConfig reportConfigs, measObjects and measIds no longer needed follow the text."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteAppLayer": {
     "digest": "5bbe5e6c8d6471e127c9",
     "match": true,
     "observable": true,
-    "why": "measConfigReportAppLayerAvailable is included exactly when an untransmitted appLayerIdleInactiveConfig configuration is still stored."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteApplicability": {
     "digest": "443fc0dde2bf80094a61",
     "match": true,
     "observable": true,
-    "why": "applicabilityReportList holds one entry for each cell and configuration that is included or changed, with its status and releaseConfigurationPreference exactly when the status is inapplicable and the UE prefers release, and nothing else."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteExecution": {
     "digest": "0e3152ec728692ed577c",
     "match": true,
     "observable": true,
-    "why": "selectedCondRRCReconfig, selectedSK-Counter, selectedPSCellForCHO-WithSCG and appliedLTM-CandidateId appear with their values exactly under their conditions."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteFlightPath": {
     "digest": "6126865517f4375f5917",
     "match": true,
     "observable": true,
-    "why": "flightPathInfoAvailable is included when one of the listed triggers holds and otherwise left out, except where NOTE 0c leaves this to the UE."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteGaps": {
     "digest": "4e65b9d30dbb7cb2de01",
     "match": true,
     "observable": true,
-    "why": "NeedForGapsInfoNR and the NCSG NR and E-UTRA information are included on SRB1 when configured and triggered, with intra-frequency entries per serving cell and inter-frequency entries per supported (filtered) band."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteInterruption": {
     "digest": "f2a30544f9c564488148",
     "match": true,
     "observable": true,
-    "why": "needForInterruptionInfoNR goes with NeedForGapsInfoNR when needForInterruptionConfigNR is enabled, with the same entries in the same order and values for the no-gap entries, and is absent otherwise."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteLocations": {
     "digest": "9ed71ebd6f6ce90de2ab",
     "match": true,
     "observable": true,
-    "why": "When this message configures assisted SMTC/MG reporting and the location is known, the report gives the closest reference locations."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteLogs": {
     "digest": "f494fe39180e7d873ef5",
     "match": true,
     "observable": true,
-    "why": "On MCG sync, logMeasAvailable, BT and WLAN and sigLogMeasConfigAvailable true or false are set as the text says."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteLogsOnlyOnSync": {
     "digest": "514a90d687445c721b5d",
     "match": true,
     "observable": true,
-    "why": "The logged measurement availability fields are set only in the MCG reconfigurationWithSync branch."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteReports": {
     "digest": "1f7ef51644f865a70b60",
     "match": true,
     "observable": true,
-    "why": "connEstFailInfoAvailable, rlf-InfoAvailable, successHO-InfoAvailable (MCG sync or the LTM branch on SRB1), successPSCell-InfoAvailable (MCG sync or plain SRB3 in NR-DC) and csi-LogMeasAvailable are included exactly under their conditions."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteScg": {
     "digest": "248bff8fed0fb0630896",
     "match": true,
     "observable": true,
-    "why": "eutra-SCG-Response and nr-SCG-Response carry the matching completion messages exactly when mrdc-SecondaryCellGroup is eutra-SCG or nr-SCG."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompleteTxDc": {
     "digest": "7d9e914b289c9ef4c789",
     "match": true,
     "observable": true,
-    "why": "The uplink Tx DC lists are included for each serving cell with UL or SUL when requested, the two-carrier and more-carrier lists exactly when requested, and the basic list not otherwise."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfCompletesSync": {
     "digest": "00f47526489ef2a9ae84",
     "match": true,
     "observable": true,
-    "why": "On sync completion: stop T304/T310, release the dedicated RA resources for RACH-less/LTM, path-switch steps, the RACH-less grant, early parts, DAPS switching, T390 with 5.3.14.4, T350 and SIB1 acquisition (NOTE 3 respected)."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfDropsCsiLogs": {
     "digest": "912502dbef0c7f45bd55",
     "match": true,
     "observable": true,
-    "why": "The VarCSI-LogMeasReport entries are discarded on MCG sync without retainLoggedMeasurements, and not otherwise."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfEndsAppLayer": {
     "digest": "408e9ca5e72c49a8d5b1",
     "match": true,
     "observable": true,
-    "why": "When appLayerMeasConfig arrives and the RPLMN is outside the list, or idleInactiveReportAllowed is absent, the four release steps are performed for configurations that have appLayerIdleInactiveConfig."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfFirstSteps": {
     "digest": "a260120308dcf7bfd0b0",
     "match": true,
     "observable": true,
-    "why": "Removing conditional entries after a T311 execution, the daps-SourceRelease steps, stopping T348 within the restriction, and reusing source SDAP/PDCP on inter-RAT delta handover are done exactly when their conditions hold."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfForwardsNasInOrder": {
     "digest": "7b560b94edbf83c48be6",
     "match": true,
     "observable": true,
-    "why": "Each element of dedicatedNAS-MessageList is forwarded in the listed order, and none is skipped."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfFullConfiguration": {
     "digest": "2bf0dc90826c50dff0ce",
     "match": true,
     "observable": true,
-    "why": "The full configuration procedure is performed when fullConfig is included, outside the inter-RAT branch, and not otherwise."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
+   },
+   "FiveG.NrRrc.reconfGoesOnReporting": {
+    "digest": "f475e22df9cc64331973",
+    "match": true,
+    "observable": true,
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfInterruptionOnlyThen": {
     "digest": "79915e188d28ca963dca",
     "match": true,
     "observable": true,
-    "why": "An interruptionIndication is included only for an entry whose corresponding needForGap entry is no-gap."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfKeepsAppLayer": {
     "digest": "d7d34b752b48e78c3c15",
     "match": true,
     "observable": true,
-    "why": "Outside the release conditions (RPLMN outside the list, idleInactiveReportAllowed absent, release list, full configuration, SCG release) the configuration is kept."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfLocationsOnlyThen": {
     "digest": "03659e2fb083be1f69fe",
     "match": true,
     "observable": true,
-    "why": "assisted-SSB-MTC-MG-Report is set only when this message configures it and location information is available."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfReportsAppLayer": {
     "digest": "a970aa8397fd0e4648a7",
     "match": true,
     "observable": true,
-    "why": "5.7.16.2 is initiated after the Complete when idleInactiveReportAllowed is included and an appLayerIdleInactiveConfig configuration remains."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfReportsHandover": {
     "digest": "6a9fa30f8b9a35f1bc4d",
     "match": true,
     "observable": true,
-    "why": "On MCG Random Access or LTM switch completion, 5.7.10.6 is performed if successHO-Config was configured and no T316 or T311 exclusion applies; the case the text makes contradictory is left out."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfReportsPsCellChange": {
     "digest": "4efe6fc32f7bbef802b9",
     "match": true,
     "observable": true,
-    "why": "5.7.10.7 follows SCG Random Access completion in NR-DC when successPSCell-Config came from the source PSCell, or from the PCell except on plain SRB3, and is never triggered by MCG access."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
+   },
+   "FiveG.NrRrc.reconfResumesOnlyAtFirst": {
+    "digest": "ccecf8eb820bcbf8ff6b",
+    "match": true,
+    "observable": true,
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfSendsAgain": {
     "digest": "76777f1715029c68faf3",
     "match": true,
     "observable": true,
-    "why": "After the sync completes, UEAssistanceInformation with its timers, SidelinkUEInformationNR, resubmitting or discarding MeasurementReportAppLayer, session status on SRB4 and MBSInterestIndication follow the text's conditions."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfStepsAround": {
     "digest": "84bfc4a72b3c38923491",
     "match": true,
     "observable": true,
-    "why": "The releases of successPSCell-Config, successHO-Config and thresholdPercentageT304, the TA report indication and the resumption of suspended bearers after re-establishment follow their conditions."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfStopsT421": {
     "digest": "10f84b6393427dbc0483",
     "match": true,
     "observable": true,
-    "why": "T421 stops on the PC5 RLC acknowledgement when split SRB1 with duplication is configured, and otherwise on RRCReconfigurationCompleteSidelink."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfStopsTimersOnlyThen": {
     "digest": "e27acebc2fcad5e11e5e",
     "match": true,
     "observable": true,
-    "why": "Upon an RRCReconfiguration, T304, T316, T390, T420, T430, T350 and T421 are stopped only in the cases that the listed clauses give."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfSubmitsByWay": {
     "digest": "976a798fe86fb1372b17",
     "match": true,
     "observable": true,
-    "why": "RRCReconfigurationComplete goes by the one way that each reception path requires (E-UTRA embeddings, ULInformationTransferMRDC, SRB3 or SRB1), and by no other."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfSubmitsComplete": {
     "digest": "8a6c5e8ef01686a4fc51",
     "match": true,
     "observable": true,
-    "why": "A UE that applied the message, when its path needs a Complete, must submit it."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfUsesSib1": {
     "digest": "49ca28c34077e1e6d61b",
     "match": true,
     "observable": true,
-    "why": "After acquiring SIB1 of the target SpCell following the sync, the UE performs 5.2.2.4.2."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    },
    "FiveG.NrRrc.reconfWaitsForSfn": {
     "digest": "1d28b19d70a11af43e0c",
     "match": true,
     "observable": true,
-    "why": "The parts that require the SFN of the target SpCell are applied once that SFN is acquired."
+    "why": "States the reconfiguration-complete action of 5.3.5.3 with its condition."
    }
   },
-  "missing": [
-   "The text resumes SRB2, SRB4, SRB6, DRBs, multicast MRBs and the BH and Uu relay channels only on the first RRCReconfiguration after re-establishment, yet no item objects to resuming them upon a later RRCReconfiguration.",
-   "Only releasing the application layer configuration is forbidden outside the appLayerMeasConfig conditions; no item objects to forwarding measConfigAppLayerId, discarding reports or ceasing to report when those conditions do not hold."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -6324,85 +6358,85 @@
     "digest": "1de6feaff2ac59b93091",
     "match": true,
     "observable": true,
-    "why": "CBR measurement pools follow the clause for RRC_IDLE/RRC_INACTIVE, RRC_CONNECTED (tx-PoolMeasToAddModList, dedicated, else SIB) and preconfiguration."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measCellFromBeams": {
-    "digest": "ffb90e175197688646b4",
-    "match": false,
+    "digest": "d2cfda572018b650f990",
+    "match": true,
     "observable": true,
-    "why": "Lets the UE average fewer than the highest min(nrofSS-BlocksToAverage, beams above the threshold) beams, while the text averages the highest beams above the threshold up to that number; weaker."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measCriteria": {
     "digest": "0283ad1697c9d16f4e0a",
     "match": true,
     "observable": true,
-    "why": "Evaluate the reporting criteria of 5.5.4 except for condTriggerConfig, and perform CLI measurements for cli reportTypes."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measDelaysOfPdcp": {
     "digest": "224f962c54939ab62a5f",
     "match": true,
     "observable": true,
-    "why": "With ul-DelayValueConfig or ul-ExcessDelayConfig: ignore the measObject and configure PDCP per configured DRB."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measFilteredOrNot": {
     "digest": "c9d4574b611a03612109",
     "match": true,
     "observable": true,
-    "why": "Layer 3 filtering for cell (in RRC_CONNECTED), beam, CLI, relay and sidelink results, and none for CBR, Rx-Tx time difference and altitude."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measForMeasId": {
     "digest": "2521a68f8f1ac65e3725",
     "match": true,
     "observable": true,
-    "why": "Per active measId, with a gap or no gap needed and s-MeasureConfig allowing: cell and beam results on NR, neighbour cells of E-UTRA and UTRA-FDD, relay UEs, and RSSI."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measNetworkConditions": {
     "digest": "a44776cd5c042e367156",
     "match": true,
     "observable": true,
-    "why": "Same rule as item 2: up to 2 quantities with the same RS type for conditional reconfiguration execution."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measNetworkMay": {
     "digest": "3d92544fcfa46c400e4c",
     "match": true,
     "observable": true,
-    "why": "Same permission as item 11, here for beam information."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measNetworkQuantities": {
     "digest": "d955758c3c5824abcad8",
     "match": true,
     "observable": true,
-    "why": "Permission to configure the listed trigger quantities and combinations of reporting quantities, and one of SRS-RSRP or CLI-RSSI for CLI."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measReadsCgi": {
     "digest": "7926415265c51d97ec2b",
     "match": true,
     "observable": true,
-    "why": "While T321 runs for reportCGI: measure with autonomous gaps or idle periods, and try to acquire SIB1 or SystemInformationBlockType1."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measRelayAndRxTx": {
     "digest": "0c622ec209019d12c370",
     "match": true,
     "observable": true,
-    "why": "A remote UE with measConfig measures its serving relay UE; a capable UE with measObjectRxTxDiff measures Rx-Tx time difference."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measServingCells": {
     "digest": "a5d4c05e64f8323ad64f",
     "match": true,
     "observable": true,
-    "why": "Serving cell RSRP/RSRQ (and SINR when configured) per SSB or CSI-RS, on servingCellMO or servingCellMO-OD, by the three cases of absoluteFrequencySSB, od-ssb and OD-SSB activation."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measSftdMeasured": {
     "digest": "8dbacb5ef84870d84b85",
     "match": true,
     "observable": true,
-    "why": "SFTD and RSRP measurements of the PSCell or of the NR neighbours, with idle periods when drx-SFTD-NeighMeas is present, while no report has been sent."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    },
    "FiveG.NrRrc.measUsesFiltered": {
     "digest": "b7c38a5f79f1ac264330",
     "match": true,
     "observable": true,
-    "why": "Results that must be filtered must not be used unfiltered for evaluation, reporting and the other uses."
+    "why": "Matches the measurement performance rule of 5.5.3.1."
    }
   },
   "missing": [],
@@ -6449,34 +6483,37 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.NrRrc.measCellFromBeams": {
-    "digest": "ffb90e175197688646b4",
-    "match": false,
+    "digest": "d2cfda572018b650f990",
+    "match": true,
     "observable": true,
-    "why": "Same as item 86: allows averaging fewer than the highest beams above the threshold up to the maximum."
+    "why": "Matches the derivation rule of 5.5.3.3."
    },
    "FiveG.NrRrc.measDerivedFrom": {
     "digest": "3a1b38046157f00f6ccc",
     "match": true,
     "observable": true,
-    "why": "Beam quantities come from SS/PBCH block or CSI-RS, and relay UE quantities from PSSCH/PSCCH DMRS, per TS 38.215."
+    "why": "Matches the derivation rule of 5.5.3.3."
    },
    "FiveG.NrRrc.measFilteredOrNot": {
     "digest": "c9d4574b611a03612109",
     "match": true,
     "observable": true,
-    "why": "Same rule as item 75, including cell filtering in RRC_CONNECTED."
+    "why": "Matches the derivation rule of 5.5.3.3."
    },
    "FiveG.NrRrc.measNetworkMay": {
     "digest": "3d92544fcfa46c400e4c",
     "match": true,
     "observable": true,
-    "why": "Same permission as item 11, for per-cell RSRP, RSRQ and SINR in RRC_CONNECTED."
+    "why": "Matches the derivation rule of 5.5.3.3."
+   },
+   "FiveG.NrRrc.measNetworkMayInIdle": {
+    "digest": "74ec87977e4f39f45ef3",
+    "match": true,
+    "observable": true,
+    "why": "Matches the derivation rule of 5.5.3.3."
    }
   },
-  "missing": [
-   "How a cell quantity is derived from its beams: the highest beam when nrofSS-BlocksToAverage/nrofCSI-RS-ResourcesToAverage or the threshold is missing, or when the highest beam is at or below the threshold; otherwise the linear average of the highest beams above the threshold, up to the maximum number. Only the CSI-RS resources in the cell's csi-rs-CellMobility count. No accepted item states this.",
-   "The network may configure a UE in RRC_IDLE or RRC_INACTIVE to derive per-cell RSRP and RSRQ of NR carriers from measIdleCarrierListNR in VarMeasIdleConfig (5.7.8.2a). No item states this permission."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -6597,19 +6634,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6625,19 +6662,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6653,19 +6690,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6681,24 +6718,22 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
-    "match": false,
+    "digest": "11e71b61438075c390f0",
+    "match": true,
     "observable": true,
-    "why": "The source table always lets the serving PSCell stand for Mn, while the clause allows this only when the PSCell is configured as a candidate PSCell for CondEvent A4 with candidate SCGs."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
-  "missing": [
-   "Take Mn from the neighbour cell, or from the serving PSCell only when it is configured as candidate PSCell for CondEvent A4 with candidate SCGs, and Ofn, Ocn, Hys and Thresh from offsetMO, cellIndividualOffset (zero if absent), hysteresis and a4-Threshold."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -6711,19 +6746,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6739,19 +6774,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6767,19 +6802,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6795,19 +6830,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6823,19 +6858,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6851,19 +6886,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6879,19 +6914,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6907,19 +6942,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6935,19 +6970,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6963,19 +6998,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -6991,19 +7026,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -7019,19 +7054,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -7047,19 +7082,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -7075,19 +7110,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -7103,19 +7138,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -7131,19 +7166,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -7159,19 +7194,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -7187,24 +7222,22 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
-    "match": false,
+    "digest": "11e71b61438075c390f0",
+    "match": true,
     "observable": true,
-    "why": "The source table also accepts hysteresis of reportConfigNR for Hys1, while the clause names only a3-Hysteresis."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
-  "missing": [
-   "Take each variable from the field the clause names, in particular Hys1 only from a3-Hysteresis of reportConfigNR and not from hysteresis."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -7217,24 +7250,22 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
-    "match": false,
+    "digest": "11e71b61438075c390f0",
+    "match": true,
     "observable": true,
-    "why": "The source table also accepts hysteresis of reportConfigNR for Hys1, while the clause names only a3-Hysteresis."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
-  "missing": [
-   "Take each variable from the field the clause names, in particular Hys1 only from a3-Hysteresis of reportConfigNR and not from hysteresis."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -7247,19 +7278,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -7275,19 +7306,19 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
+    "digest": "11e71b61438075c390f0",
     "match": true,
     "observable": true,
-    "why": "The source table lists for each variable of this event exactly the fields the clause names (zero for an unconfigured cell offset); a listed source must be taken when it is the only one and an unlisted one never."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
   "missing": [],
@@ -7303,24 +7334,22 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
-    "match": false,
+    "digest": "11e71b61438075c390f0",
+    "match": true,
     "observable": true,
-    "why": "The source table also accepts hysteresis of reportConfigNR for Hys1, while the clause names only a5-Hysteresis."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
-  "missing": [
-   "Take each variable from the field the clause names, in particular Hys1 only from a5-Hysteresis of reportConfigNR and not from hysteresis."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -7333,24 +7362,22 @@
     "digest": "e876b2d5cfa181a31a85",
     "match": true,
     "observable": true,
-    "why": "The event table gives this clause's entering and leaving inequalities, entering needs all of them and leaving any one, and the UE must consider each satisfied exactly when that holds, unconfigured cell offsets counting as zero."
+    "why": "The entering (all) and leaving (any) inequalities in measEventTable match those of this event."
    },
    "FiveG.NrRrc.measEventSources": {
-    "digest": "75afd6fd723463000285",
-    "match": false,
+    "digest": "11e71b61438075c390f0",
+    "match": true,
     "observable": true,
-    "why": "The source table also accepts hysteresis of reportConfigNR for Hys1, while the clause names only a5-Hysteresis."
+    "why": "Each variable of the event is taken from the field the clause names, with a choice allowed only where several are listed."
    },
    "FiveG.NrRrc.measEventUnits": {
     "digest": "e9abdad49eae82ee0c7f",
     "match": true,
     "observable": true,
-    "why": "measUnit gives for each variable of this event the unit the clause states (dBm or dB by quantity, dB for offsets and hysteresis, metres, ms or the 0 to 1 ratio where stated), and the UE must express it so."
+    "why": "measUnit gives each variable of this event the unit the clause states."
    }
   },
-  "missing": [
-   "Take each variable from the field the clause names, in particular Hys1 only from a5-Hysteresis of reportConfigNR and not from hysteresis."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -7363,172 +7390,184 @@
     "digest": "fb1a14019a52b49c6b85",
     "match": true,
     "observable": true,
-    "why": "After a report the periodical timer is stopped if running and restarted with reportInterval while numberOfReportsSent stays below reportAmount, and otherwise for periodical types the entry and the measId are removed, exactly as stated."
+    "why": "Stops the periodic timer, restarts it while reports remain, and removes entry and measId for periodical types when done."
+   },
+   "FiveG.NrRrc.measAfterSharedReport": {
+    "digest": "a818a9e2f12657c48ec7",
+    "match": true,
+    "observable": true,
+    "why": "Applies the same end-of-report steps to the single remaining entry after altitude-based removal."
    },
    "FiveG.NrRrc.measBeamsReported": {
     "digest": "e5b7e8cdd1d5e59bd1d8",
     "match": true,
     "observable": true,
-    "why": "When reportQuantityRS-Indexes and maxNrofRS-IndexesToReport are configured, beam information per 5.5.5.2 is given for serving cells with servingCellMO, reported best neighbours and listed neighbour cells, and none is given otherwise."
+    "why": "Includes beam information for serving, best neighbour and neighbour cells only when reportQuantityRS-Indexes and maxNrofRS-IndexesToReport are set."
    },
    "FiveG.NrRrc.measCountsOne": {
     "digest": "64fc64fc4019bbff59dd",
     "match": true,
     "observable": true,
-    "why": "numberOfReportsSent of the entry for this measId is incremented by exactly one."
+    "why": "Increments numberOfReportsSent by 1."
    },
    "FiveG.NrRrc.measNothingBeforeSecurity": {
     "digest": "3b1ca9b677ae473abb28",
     "match": true,
     "observable": true,
-    "why": "The UE must not initiate measurement reporting before successful AS security activation; the entry and triggered-list actions come from the other source."
+    "why": "Forbids measurement reporting before successful AS security activation."
    },
    "FiveG.NrRrc.measRemembersBest": {
     "digest": "54d70b7441d8fe03034e",
     "match": true,
     "observable": true,
-    "why": "With reportOnBestCellChange n1 or n2 on an eventTriggered report, reportedBestNeighbourCell is set to the first one or two reported cells, which are the best ones, and not set otherwise."
+    "why": "Sets reportedBestNeighbourCell to the first one or two cells for n1 and n2."
    },
    "FiveG.NrRrc.measReportAltitude": {
     "digest": "cef19c62cf1a23a69055",
     "match": true,
     "observable": true,
-    "why": "coarseLocationInfo when coarseLocationRequest is true and it is available, altitudeUE when includeAltitudeUE is true, neither otherwise."
+    "why": "Includes coarseLocationInfo when requested and available and altitudeUE when includeAltitudeUE is true."
    },
    "FiveG.NrRrc.measReportBest": {
     "digest": "c094ffbad4e05dbc6cff",
     "match": true,
     "observable": true,
-    "why": "For each serving cell whose servingCellMO is another measObject of measIdList with the RS configuration of rsType, measResultBestNeighCell holds the best non-serving cell by RSRP, else RSRQ, else SINR, with the reportQuantityCell quantities."
+    "why": "Sets measResultBestNeighCell for the other measObjects of serving cells, best by RSRP, then RSRQ, then SINR."
    },
    "FiveG.NrRrc.measReportCgiLte": {
     "digest": "48add355609f87cdeaf1",
     "match": true,
     "observable": true,
-    "why": "For an E-UTRA cell, cgi-Info-EPC, cgi-Info-5GC (if E-UTRA/5GC capable), the band fields and hsdn-Cell (if supported) are copied when obtained, as the clause says."
+    "why": "Copies the E-UTRA CGI fields under the conditions written in the clause."
    },
    "FiveG.NrRrc.measReportCgiNr": {
     "digest": "4b96a9ab2c43ea1cf721",
     "match": true,
     "observable": true,
-    "why": "For an NR cell, plmn-IdentityInfoList with frequencyBandList and gNB-ID-Length, the NPN fields with cellReservedForOtherUse when supported, hsdn-Cell when supported, else noSIB1 when the MIB says SIB1 is not broadcast, each only when obtained."
+    "why": "Copies the NR CGI fields, NPN, HSDN and noSIB1 information under the conditions written in the clause."
    },
    "FiveG.NrRrc.measReportCli": {
     "digest": "32a56a667054efde8de1",
     "match": true,
     "observable": true,
-    "why": "For CLI reporting, the triggered or new SRS-RSRP or CLI-RSSI resources of the right quantity, up to maxReportCLI, most interfering first, with their filtered results."
+    "why": "Sets measResultCLI to the most interfering SRS or CLI-RSSI resources up to maxReportCLI, in decreasing order, as the clause says."
    },
    "FiveG.NrRrc.measReportDelays": {
     "digest": "3f2ca22d109daea3bef5",
     "match": true,
     "observable": true,
-    "why": "Available average UL PDCP delay and excess delay values are included in their lists."
+    "why": "Includes the available uplink PDCP delay and excess delay results."
    },
    "FiveG.NrRrc.measReportEntering": {
     "digest": "8301b1b2d490cfb188a5",
     "match": true,
     "observable": true,
-    "why": "With eventTriggered and enteringLeavingReport, entering is true exactly for NR cells just added to cellsTriggeredList, and cellsMetReportOnLeaveList holds the cells of cellsMetLeavingCond."
+    "why": "Sets entering and cellsMetReportOnLeaveList as the clause says."
    },
    "FiveG.NrRrc.measReportNear": {
     "digest": "d37c3d145ab225abeed9",
     "match": true,
     "observable": true,
-    "why": "Cells of cellsTriggeredList or applicable cells with new results, up to maxReportCells, best first by the 5.5.5.3 sorting quantity, with the quantities of reportQuantityCell, reportQuantity or reportQuantityUTRA-FDD in the right result field."
+    "why": "Includes the triggered or newly measured cells up to maxReportCells, ordered by the sorting quantity, with the configured quantities."
    },
    "FiveG.NrRrc.measReportOwn": {
-    "digest": "93e7bb9c34cfa680ff60",
-    "match": false,
+    "digest": "d89fcffe765d2c9c6e3d",
+    "match": true,
     "observable": true,
-    "why": "For eventD1, D2, H1 and H2 it only caps the list and checks the quantities, so a report that leaves out the applicable cells with new results passes, although the clause says to include them up to maxReportCells."
+    "why": "For D1, D2, H1 and H2 includes the applicable cells with new results, up to maxReportCells, with the configured quantities."
    },
    "FiveG.NrRrc.measReportPlace": {
     "digest": "9e8efc195860a3c1909d",
     "match": true,
     "observable": true,
-    "why": "commonLocationInfo, sensor, WLAN and Bluetooth information are included when configured and available, WLAN and BT by decreasing RSSI, and left out when not configured."
+    "why": "Includes commonLocationInfo, sensor, WLAN and BT location information when configured and available."
    },
    "FiveG.NrRrc.measReportPools": {
     "digest": "7eb39c18ae257ea6cf26",
     "match": true,
     "observable": true,
-    "why": "The pools of poolsTriggeredList, or the applicable pools with new results for periodical reporting, each with its sl-poolReportIdentity and the CBR provided by lower layers."
+    "why": "Reports the CBR of the triggered or newly measured transmission resource pools."
    },
    "FiveG.NrRrc.measReportRelays": {
     "digest": "335aea9f1e7933b27540",
     "match": true,
     "observable": true,
-    "why": "The best candidate relay UEs (triggered list or new periodical results), up to 32 in decreasing SD-RSRP, with cellIdentity, Source L2 ID, SD-RSRP, hop type when supported and sl-RelayIndicationMP when supported and indicated, as the clause says."
+    "why": "Includes the best candidate relay UEs up to maxNrofRelayMeas with the fields the clause lists."
    },
    "FiveG.NrRrc.measReportRssi": {
-    "digest": "b507b4e29f5afdcb1171",
-    "match": false,
+    "digest": "f3ad47f62adba9bc6c79",
+    "match": true,
     "observable": true,
-    "why": "It compares rssi-Result with the plain arithmetic mean of the samples while comparing the same samples with channelOccupancyThreshold on the RSSI-Range scale, so it does not check a linear average reported on that scale."
+    "why": "Sets rssi-Result to the linear average and channelOccupancy to the rounded share of samples above the threshold."
    },
    "FiveG.NrRrc.measReportRxTx": {
     "digest": "c958d054c140bdb11ab7",
     "match": true,
     "observable": true,
-    "why": "For rxTxPeriodical, measResultRxTxTimeDiff is the latest measurement result."
+    "why": "Sets measResultRxTxTimeDiff to the latest measurement result."
    },
    "FiveG.NrRrc.measReportScgLte": {
     "digest": "a315ef11aabd8aa85dde",
     "match": true,
     "observable": true,
-    "why": "In NE-DC for an MCG measId and the listed events, one entry per E-UTRA SCG serving frequency with its serving cell quantities and, with reportAddNeighMeas, the best non-serving cell by RSRP."
+    "why": "Fills measResultServFreqListEUTRA-SCG for NE-DC with serving and best neighbour results for the listed events."
    },
    "FiveG.NrRrc.measReportScgNr": {
     "digest": "17291322674a668d1be8",
     "match": true,
     "observable": true,
-    "why": "In NR-DC for an MCG measId and the listed events, each SCG serving cell with servingCellMO is reported with its serving results, the matching ssbFrequency or refFreqCSI-RS and the best neighbour when reportAddNeighMeas applies, and the list is absent otherwise."
+    "why": "Fills measResultServFreqListNR-SCG in NR-DC for the listed events, with serving results, frequencies and the best neighbour."
    },
    "FiveG.NrRrc.measReportSent": {
     "digest": "50063f4b052b16ad0816",
     "match": true,
     "observable": true,
-    "why": "Once reporting is triggered with AS security active, a MeasurementReport is submitted with the measId that triggered it."
+    "why": "Submits the MeasurementReport with the measId that triggered the reporting."
    },
    "FiveG.NrRrc.measReportServing": {
     "digest": "cc05a4c123bac98e3550",
     "match": true,
     "observable": true,
-    "why": "measResultServingMOList has one entry per serving cell with servingCellMO or servingCellMO-OD, with RSRP, RSRQ and available SINR from rsType, or SSB, else CSI-RS, when available."
+    "why": "Includes each serving cell with servingCellMO and its RSRP, RSRQ and SINR from the right reference signal."
    },
    "FiveG.NrRrc.measReportServingRelay": {
     "digest": "a0525efcd1caddd12734",
     "match": true,
     "observable": true,
-    "why": "A Remote UE reports sl-MeasResultServingRelay with cellIdentity, Source L2 ID, SL-RSRP or SD-RSRP as measured, and sl-MeasQuantity only if supported; other UEs leave it out."
+    "why": "Fills sl-MeasResultServingRelay for an L2 U2N Remote UE with the fields the clause lists."
    },
    "FiveG.NrRrc.measReportSftd": {
     "digest": "485f81bb0a6b692f602e",
     "match": true,
     "observable": true,
-    "why": "measResultSFTD-NR or measResultSFTD-EUTRA when reportSFTD-Meas is true, otherwise one measResultCellListSFTD-NR entry per cell with results when reportSFTD-NeighMeas is present, with rsrp only if reportRSRP is true."
+    "why": "Includes the SFTD results of the PSCell or of the applicable neighbour cells as the clause describes."
    },
    "FiveG.NrRrc.measReportWay": {
     "digest": "00c5ef159e1fabc786b9",
     "match": true,
     "observable": true,
-    "why": "The report goes via ULInformationTransferIRAT for sl-ConfigDedicatedNR, via SRB3 or ULInformationTransferMRDC in (NG)EN-DC and for SCG measIds in NR-DC, and via SRB1 otherwise, as stated."
+    "why": "Submits the report by the way the clause sets for sl-ConfigDedicatedNR, (NG)EN-DC, NR-DC and other cases."
+   },
+   "FiveG.NrRrc.measScgBestHasBeams": {
+    "digest": "133b80fa53b0423a05c2",
+    "match": true,
+    "observable": true,
+    "why": "Gives the best SCG neighbour cell beam information only when configured."
+   },
+   "FiveG.NrRrc.measScgBestHasResults": {
+    "digest": "4c515208e540da56108a",
+    "match": true,
+    "observable": true,
+    "why": "Gives the best E-UTRA SCG neighbour cell its quantities."
    },
    "FiveG.NrRrc.measSingleReport": {
     "digest": "cb97c3e4329d73c00700",
     "match": true,
     "observable": true,
-    "why": "Among altitude-event entries triggered together with the same eventId and simulMultiTriggerSingleMeasReport, all but the one with the smallest altitude difference are removed and their periodical timers stopped if running."
+    "why": "Keeps only the entry with the smallest altitude difference and removes the others, stopping their periodic timers, as the clause says."
    }
   },
-  "missing": [
-   "If measRSSI-ReportConfig is configured, set rssi-Result to the linear average of the samples of the reportInterval and channelOccupancy to the rounded percentage of samples beyond channelOccupancyThreshold.",
-   "For eventD1, eventD2, eventH1 and eventH2, include in measResultNeighCells the applicable cells with new results, up to maxReportCells, with the quantities of reportQuantityCell.",
-   "In measResultServFreqListNR-SCG, include beam information for the best non-serving cell of measResultNeighCellListNR when reportQuantityRS-Indexes and maxNrofRS-IndexesToReport are configured.",
-   "In measResultServFreqListEUTRA-SCG, include the quantities of the best non-serving cell in measResultBestNeighCell, not only its identity.",
-   "When several altitude-event entries were triggered together, the stop and restart of the periodical reporting timer and the removal of the entry and measId for the reporting measId are still due, and no item checks them then."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -7635,22 +7674,26 @@
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
+   "FiveG.NrRrc.measScalesNothingElse": {
+    "digest": "e6816f722af21673bec1",
+    "match": true,
+    "observable": true,
+    "why": "Only timeToTrigger is scaled by speed, so scaling another parameter is excluded."
+   },
    "FiveG.NrRrc.measSpeedDetected": {
     "digest": "dbb2cedd9eef3e26abf6",
     "match": true,
     "observable": true,
-    "why": "In RRC_CONNECTED the mobility state detection counts handovers and uses speedStatePars of VarMeasConfig."
+    "why": "Mobility state detection counts handovers and uses speedStatePars of VarMeasConfig."
    },
    "FiveG.NrRrc.measTimeScaled": {
     "digest": "f59a56bedef093f34294",
     "match": true,
     "observable": true,
-    "why": "timeToTrigger is multiplied by sf-High in high mobility, sf-Medium in medium mobility, and not scaled otherwise."
+    "why": "Multiplies timeToTrigger by sf-High or sf-Medium in high or medium mobility state, and leaves it unscaled otherwise."
    }
   },
-  "missing": [
-   "Only timeToTrigger is scaled by speed: no item objects if the UE scales another measurement parameter."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  }

@@ -1374,95 +1374,103 @@
     "digest": "49cc7af53ba540f85e87",
     "match": true,
     "observable": true,
-    "why": "AMF ID is region (8 bits), set (10 bits), pointer (6 bits) as 24 bits in hexadecimal."
+    "why": "AmfId is the 24 bits of Region ID (8), Set ID (10) and Pointer (6) in that order, so its value is region*65536 + set*64 + pointer."
+   },
+   "FiveG.CommonData.applicationLayerIdFitsInItsElement": {
+    "digest": "87ce49decae9129cd825",
+    "match": true,
+    "observable": true,
+    "why": "The format is that of the Application layer ID IE of TS 24.554 clause 11.3.4, a type 4 IE whose one-octet length allows 1 to 255 octets of contents."
    },
    "FiveG.CommonData.dnnHasOneOfItsForms": {
     "digest": "ee409d5468b6a8e6c496",
     "match": true,
     "observable": true,
-    "why": "Dnn must be a DNN Network Identifier or NI plus Operator Identifier."
+    "why": "A Dnn must be a DNN Network Identifier, or a Network Identifier followed by the mncXXX.mccYYY.gprs Operator Identifier, with the TS 23.003 limits on the labels."
    },
    "FiveG.CommonData.everyUuidIsAcceptedForAnInstance": {
     "digest": "5ad3120cbc28236bd98e",
     "match": true,
     "observable": true,
-    "why": "NOTE 3: NFs shall be able to receive an NF Instance Id in any UUID format."
+    "why": "NOTE 3: NFs shall be able to receive an NF Instance ID in any UUID format, not only version 4."
    },
    "FiveG.CommonData.groupIdentityNamesItsService": {
     "digest": "2bbebad92676f4580c5a",
     "match": true,
     "observable": true,
-    "why": "GroupServiceId part of GroupId must identify the service."
+    "why": "The GroupServiceId, the first part of the IMSI-Group-Id, must identify the service for which the group identifier is used."
    },
    "FiveG.CommonData.hexadecimalStringsWriteTheirNumber": {
     "digest": "2cbe97370caba034d177",
     "match": true,
     "observable": true,
-    "why": "AmfRegionId and AmfSetId are hexadecimal strings of their number."
+    "why": "AmfRegionId and AmfSetId are 2 and 3 hexadecimal characters that encode the 8-bit and 10-bit numbers of TS 23.003 clause 2.10.1."
    },
    "FiveG.CommonData.identityIsWrittenWithItsKind": {
     "digest": "52381e103c67d1f3b1dc",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 and the formats require each identity to carry the prefix of its kind."
+    "why": "When the kind of identity is known, the string must take the prefix and form of that kind (imsi-, nai-, gci-, gli-, msisdn-, extid-, imei-, mac-...untrusted, eui-), as the table and NOTE 1 require."
    },
    "FiveG.CommonData.identitySimpleValuesHaveTheirForm": {
     "digest": "7aebcb02cb136221b409",
     "match": true,
     "observable": true,
-    "why": "Forms match the patterns and prose of the table (UUID v4, hex lengths, AmfSetId 0-3, RfspIndex 1..256, GroupId, ExternalGroupId, Imsi...)."
+    "why": "The forms match the table and the Annex A patterns: dotted Dnn, '*', Gpsi and Supi kinds, the GroupId and ExternalGroupId patterns, UUID v4, 6/2/3 hex digits, RFSP 1 to 256, 8 hex digits for CagId, 5 to 15 digits for Imsi."
    },
    "FiveG.CommonData.instanceShouldBeInLowerCase": {
     "digest": "5aebb9071a2963916f9c",
     "match": true,
     "observable": true,
-    "why": "Sender should write the hexadecimal letters of an NF Instance Id in lower case."
+    "why": "The sender should write the hexadecimal letters of an NF Instance ID in lower case, as recommended by the table."
    },
    "FiveG.CommonData.namesAreComparedWithoutCase": {
     "digest": "2e0f38a7558625d5d836",
     "match": true,
     "observable": true,
-    "why": "DNNs and NF Instance Ids are handled as case-insensitive."
+    "why": "DNNs are handled as case-insensitive strings and the receiver handles an NF Instance ID case-insensitively, so comparing them ignores case."
    },
    "FiveG.CommonData.nullMayStandForSimpleValues": {
     "digest": "790d431cbc6b90442a83",
     "match": true,
     "observable": true,
-    "why": "Rm types are nullable, so null may be sent for them."
+    "why": "DnnRm, WildcardDnnRm, GpsiRm, GroupIdRm, ExternalGroupIdRm, PeiRm, SupiRm and RfspIndexRm are the base types with nullable: true, so null is allowed there."
    },
    "FiveG.CommonData.nullableSimpleValuesHaveTheirForm": {
     "digest": "770fe57234f5b35f197c",
     "match": true,
     "observable": true,
-    "why": "Nullable simple types take null or a value of their base type."
+    "why": "Each Rm type is defined like its base type with nullable: true, so its value is null or has the form of the base type."
    },
    "FiveG.CommonData.numbersAreUnderstood": {
     "digest": "1f24ff5edd6b0aedb141",
     "match": true,
     "observable": true,
-    "why": "Receiver must read reserved and numbered values with their meaning."
+    "why": "A receiver reads ENTIRE_PLMN and the numbered values with the meaning defined for them."
    },
    "FiveG.CommonData.numbersSayWhatIsMeant": {
     "digest": "9b152a1f94985942dde0",
     "match": true,
     "observable": true,
-    "why": "Reserved value ENTIRE_PLMN (and GroupServiceId values) must be written for their meaning."
+    "why": "The reserved NsacSai value ENTIRE_PLMN means that the NSACF serves the entire PLMN, and the numbered values stand for what they are defined to mean."
    },
    "FiveG.CommonData.simpleValuesSayWhatIsKnown": {
     "digest": "f6a5e60e865a82fbd9e9",
     "match": true,
     "observable": true,
-    "why": "Simple values such as Dnn, CagId, RfspIndex must carry what they represent."
+    "why": "Dnn, Imsi, CagId, RfspIndex, NfGroupId, MtcProviderInformation, ApplicationlayerId and NsacSai must carry the data network, IMSI, CAG and so on that they stand for."
    },
    "FiveG.CommonData.supiFitsInAUri": {
     "digest": "e3c197645e90792af767",
     "match": true,
     "observable": true,
-    "why": "Text says the Supi string shall only contain lower-with-hyphen characters; the item reads this literally."
+    "why": "The Supi string may only contain the characters of lower-with-hyphen (lower-case letters, digits, hyphen), which is what the table says, literally."
    }
   },
   "missing": [
-   "ApplicationlayerId shall have the format of the Application layer ID of TS 24.554 clause 11.3.4; no item checks it."
+   "NOTE 2: each API that uses Dnn shall document whether it holds only the Network Identifier or the Network Identifier and the Operator Identifier (a duty of the API specifications, and no item states it).",
+   "An NF Instance ID uniquely represents one NF instance: no item objects to two NF instances that use the same identifier.",
+   "GroupId is a globally unique identifier of its set of IMSIs, and MtcProviderInformation and NsacSai uniquely identify the MTC provider and the NSAC service area: no item states this uniqueness."
   ],
   "out": null,
   "failed": 0
@@ -3466,25 +3474,25 @@
  "5.4.4.15": {
   "text": "9b2dad5b8498b5ed",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.trafficAttributesAgree": {
-    "digest": "eb67ecb79af9e88caf76",
+    "digest": "0d032b72436073128eb1",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesAgree states for the type of clause 5.4.4.15 what its table requires, with the same strength, condition and values."
+    "why": "The NOTE requires at least one of routeInfo and routeProfId."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.15 what its table requires, with the same strength, condition and values."
+    "why": "Each attribute of RouteToLocation (dnai, routeInfo, routeProfId) must carry the location, route or routing profile it identifies."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
-    "match": true,
+    "digest": "7aa98b49417a573da3c5",
+    "match": false,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.15 what its table requires, with the same strength, condition and values."
+    "why": "For RouteToLocation the form gives routeProfId a plain string, but Annex A (which prevails on encoding) declares routeProfId nullable: true, so a valid routeProfId: null would be refused."
    }
   },
   "missing": [],
@@ -3494,25 +3502,25 @@
  "5.4.4.16": {
   "text": "f010c5330896fb70",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.trafficAttributesAgree": {
-    "digest": "eb67ecb79af9e88caf76",
+    "digest": "0d032b72436073128eb1",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesAgree states for the type of clause 5.4.4.16 what its table requires, with the same strength, condition and values."
+    "why": "The NOTE requires at least one of ipv4Addr and ipv6Addr in RouteInformation."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.16 what its table requires, with the same strength, condition and values."
+    "why": "ipv4Addr, ipv6Addr and portNumber must give the address and UDP port of the tunnel end point in the data network."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.16 what its table requires, with the same strength, condition and values."
+    "why": "RouteInformation has portNumber mandatory, the addresses optional with their forms, and the type is nullable in Annex A."
    }
   },
   "missing": [],
@@ -4356,31 +4364,31 @@
  "5.4.4.45": {
   "text": "d9bcd5b48650e7a5",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.optionalTrafficAttributesMayBeGiven": {
     "digest": "196e7ab46f4a55782060",
     "match": true,
     "observable": true,
-    "why": "Rule optionalTrafficAttributesMayBeGiven states for the type of clause 5.4.4.45 what its table requires, with the same strength, condition and values."
+    "why": "acsUrl, acsIpv4Addr and acsIpv6Addr are optional and may each be included."
    },
    "FiveG.CommonData.trafficAttributesAgree": {
-    "digest": "eb67ecb79af9e88caf76",
+    "digest": "0d032b72436073128eb1",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesAgree states for the type of clause 5.4.4.45 what its table requires, with the same strength, condition and values."
+    "why": "The NOTE requires at least one of acsUrl, acsIpv4Addr and acsIpv6Addr."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.45 what its table requires, with the same strength, condition and values."
+    "why": "When present, the attributes must give the URL or addresses of the ACS."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.45 what its table requires, with the same strength, condition and values."
+    "why": "AcsInfo has three optional attributes with the forms Uri, Ipv4Addr and Ipv6Addr."
    }
   },
   "missing": [],
@@ -4744,31 +4752,31 @@
  "5.4.4.58": {
   "text": "0bad7bfc2284f2f1",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.optionalTrafficAttributesMayBeGiven": {
     "digest": "196e7ab46f4a55782060",
     "match": true,
     "observable": true,
-    "why": "Rule optionalTrafficAttributesMayBeGiven states for the type of clause 5.4.4.58 what its table requires, with the same strength, condition and values."
+    "why": "portNumber is optional and may be included."
    },
    "FiveG.CommonData.trafficAttributesAgree": {
-    "digest": "eb67ecb79af9e88caf76",
+    "digest": "0d032b72436073128eb1",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesAgree states for the type of clause 5.4.4.58 what its table requires, with the same strength, condition and values."
+    "why": "The NOTE requires either an IP address (one or both of ipv4Addr and ipv6Addr) or the MAC address, which the bond reads as one group and not the other."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.58 what its table requires, with the same strength, condition and values."
+    "why": "The attributes must give the address, port and MAC address of the source of the downlink data."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.58 what its table requires, with the same strength, condition and values."
+    "why": "DddTrafficDescriptor has four attributes of at most one occurrence with the forms Ipv4Addr, Ipv6Addr, Uinteger and MacAddr48."
    }
   },
   "missing": [],
@@ -5064,25 +5072,25 @@
  "5.4.4.69": {
   "text": "18feaf1acd48f07d",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.availableServerDataAreGiven": {
     "digest": "85432b9ac4fcaf5f675b",
     "match": true,
     "observable": true,
-    "why": "Rule availableServerDataAreGiven states for the type of clause 5.4.4.69 what its table requires, with the same strength, condition and values."
+    "why": "Each of the four attributes shall be included if available."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.69 what its table requires, with the same strength, condition and values."
+    "why": "When present, each attribute shall contain the FQDNs, IP addresses, URIs or provider identifier of the Edge Configuration Servers."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.69 what its table requires, with the same strength, condition and values."
+    "why": "EcsServerAddr has three non-empty lists of Fqdn, IpAddr and Uri and a string for the provider."
    }
   },
   "missing": [],
@@ -5114,25 +5122,25 @@
  "5.4.4.71": {
   "text": "33c8e01dcc8c3c5a",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.trafficAttributesAgree": {
-    "digest": "eb67ecb79af9e88caf76",
+    "digest": "0d032b72436073128eb1",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesAgree states for the type of clause 5.4.4.71 what its table requires, with the same strength, condition and values."
+    "why": "The NOTE requires one and only one of ipv4Addr, ipv6Addr and ipv6Prefix."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.71 what its table requires, with the same strength, condition and values."
+    "why": "When present, each attribute shall contain the IPv4 address, IPv6 address or IPv6 prefix."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.71 what its table requires, with the same strength, condition and values."
+    "why": "IpAddr has three optional attributes with the forms Ipv4Addr, Ipv6Addr and Ipv6Prefix."
    }
   },
   "missing": [],
@@ -5278,31 +5286,31 @@
  "5.4.4.76": {
   "text": "867f43cba637b1c1",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.trafficAttributesAgree": {
-    "digest": "eb67ecb79af9e88caf76",
+    "digest": "0d032b72436073128eb1",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesAgree states for the type of clause 5.4.4.76 what its table requires, with the same strength, condition and values."
+    "why": "The NOTE requires at least one of ipv4Addresses, ipv6Addresses and fqdnList."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.76 what its table requires, with the same strength, condition and values."
+    "why": "The lists must give the addresses and FQDNs of the server."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.76 what its table requires, with the same strength, condition and values."
+    "why": "ServerAddressingInfo has three lists (1..N) of Ipv4Addr, Ipv6Addr and Fqdn."
    },
    "FiveG.CommonData.trafficValuesAreFollowed": {
     "digest": "b8b965b9ca1ea5cea1a5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficValuesAreFollowed states for the type of clause 5.4.4.76 what its table requires, with the same strength, condition and values."
+    "why": "The NOTE says that all the addressing parameters shall be understood as referring to the same server."
    }
   },
   "missing": [],
@@ -5362,25 +5370,25 @@
  "5.4.4.79": {
   "text": "a2de19413fdf69de",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.79 what its table requires, with the same strength, condition and values."
+    "why": "source and target must carry the addresses of the source EAS and the target EAS."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.79 what its table requires, with the same strength, condition and values."
+    "why": "EasIpReplacementInfo has source and target, both mandatory, of type EasServerAddress."
    },
    "FiveG.CommonData.trafficValuesAreFollowed": {
     "digest": "b8b965b9ca1ea5cea1a5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficValuesAreFollowed states for the type of clause 5.4.4.79 what its table requires, with the same strength, condition and values."
+    "why": "The source address shall be used on the N3 side of the UPF and the target address on the N6 side."
    }
   },
   "missing": [],
@@ -5390,19 +5398,19 @@
  "5.4.4.80": {
   "text": "b30d3a631f07c94a",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.80 what its table requires, with the same strength, condition and values."
+    "why": "ip and port must carry the IP address and port of the EAS."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.80 what its table requires, with the same strength, condition and values."
+    "why": "EasServerAddress has ip (IpAddr) and port (Uinteger), both mandatory."
    }
   },
   "missing": [],
@@ -5530,64 +5538,66 @@
  "5.4.4.85": {
   "text": "a0b5376e63bc4a2f",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.absenceIsMeant": {
     "digest": "da1936885917c0d98346",
     "match": true,
     "observable": true,
-    "why": "Rule absenceIsMeant states for the type of clause 5.4.4.85 what its table requires, with the same strength, condition and values."
+    "why": "When vplmnId is absent, the PLMN ID of the PLMN that serves the UE shall be assumed."
    },
    "FiveG.CommonData.absenceIsUnderstood": {
     "digest": "aeb0fc2afae0122f92c5",
     "match": true,
     "observable": true,
-    "why": "Rule absenceIsUnderstood states for the type of clause 5.4.4.85 what its table requires, with the same strength, condition and values."
+    "why": "A receiver reads an absent vplmnId as the PLMN that serves the UE."
    },
    "FiveG.CommonData.networkFlagsAreUnderstood": {
     "digest": "dc0ed6e773470f25917b",
     "match": true,
     "observable": true,
-    "why": "Rule networkFlagsAreUnderstood states for the type of clause 5.4.4.85 what its table requires, with the same strength, condition and values."
+    "why": "A receiver reads allowedTraffic true or absent as allowed and false as disallowed."
    },
    "FiveG.CommonData.networkFlagsSayWhatIsMeant": {
     "digest": "9fe8d3224bf571390eb1",
     "match": true,
     "observable": true,
-    "why": "Rule networkFlagsSayWhatIsMeant states for the type of clause 5.4.4.85 what its table requires, with the same strength, condition and values."
+    "why": "allowedTraffic true, or absent (default true), means that the traffic described is allowed to be offloaded; false means that it is not."
    },
    "FiveG.CommonData.optionalTrafficAttributesMayBeGiven": {
     "digest": "196e7ab46f4a55782060",
     "match": true,
     "observable": true,
-    "why": "Rule optionalTrafficAttributesMayBeGiven states for the type of clause 5.4.4.85 what its table requires, with the same strength, condition and values."
+    "why": "All the attributes of VplmnOffloadingInfo are optional and may be included."
    },
    "FiveG.CommonData.trafficAttributesAgree": {
-    "digest": "eb67ecb79af9e88caf76",
+    "digest": "0d032b72436073128eb1",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesAgree states for the type of clause 5.4.4.85 what its table requires, with the same strength, condition and values."
+    "why": "The NOTE requires at least one of the six lists when allowedTraffic is false."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Rule trafficAttributesSayWhatIsKnown states for the type of clause 5.4.4.85 what its table requires, with the same strength, condition and values."
+    "why": "The attributes must give the identifier, the VPLMN and the ranges, subnets, prefixes, FQDNs or patterns they stand for."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficObjectsHaveTheirAttributes states for the type of clause 5.4.4.85 what its table requires, with the same strength, condition and values."
+    "why": "VplmnOffloadingInfo has optional attributes with their forms and lists of at least one entry, and is nullable in Annex A."
    },
    "FiveG.CommonData.trafficValuesAreFollowed": {
     "digest": "b8b965b9ca1ea5cea1a5",
     "match": true,
     "observable": true,
-    "why": "Rule trafficValuesAreFollowed states for the type of clause 5.4.4.85 what its table requires, with the same strength, condition and values."
+    "why": "The NOTE says that when none of the six lists is present, all the traffic of the PDU session may be routed to the local part of the DN."
    }
   },
-  "missing": [],
+  "missing": [
+   "offloadIdentifier uniquely identifies the VPLMN offloading information provided by the HPLMN: no item objects to one identifier that stands for two different sets of this information."
+  ],
   "out": null,
   "failed": 0
  },
@@ -5922,19 +5932,19 @@
  "5.4.4.96": {
   "text": "3c1ef0b80c000d48",
   "reader": "Opus 5.5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Each attribute present carries what its description says it indicates."
+    "why": "vplmnId and sessionDlAmbr must carry the VPLMN and the DL Session AMBR authorized for offloading."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
+    "digest": "7aa98b49417a573da3c5",
     "match": true,
     "observable": true,
-    "why": "The traffic types, VplmnDlAmbr and LocalOffloadingManagementInfo included, are given their attributes, presence, cardinality and data types as the tables say."
+    "why": "VplmnDlAmbr has vplmnId and sessionDlAmbr, both mandatory, and is nullable in Annex A."
    }
   },
   "missing": [],
@@ -5950,55 +5960,52 @@
     "digest": "086e2d6cdc1dfde65f23",
     "match": true,
     "observable": true,
-    "why": "offloadIdentifier must uniquely identify the information within the PLMN."
+    "why": "When present, offloadIdentifier shall uniquely identify the Local Offloading Management Information within a PLMN."
    },
    "FiveG.CommonData.networkFlagsAreUnderstood": {
     "digest": "dc0ed6e773470f25917b",
     "match": true,
     "observable": true,
-    "why": "Receiver must read allowedTraffic with its table meaning, absent as true."
+    "why": "A receiver reads allowedTraffic true or absent as allowed and false as disallowed."
    },
    "FiveG.CommonData.networkFlagsSayWhatIsMeant": {
     "digest": "9fe8d3224bf571390eb1",
     "match": true,
     "observable": true,
-    "why": "allowedTraffic true or absent means allowed, false means disallowed."
+    "why": "allowedTraffic true, or absent (default true), means that the traffic described is allowed to be offloaded; false means that it is not."
    },
    "FiveG.CommonData.optionalTrafficAttributesMayBeGiven": {
     "digest": "196e7ab46f4a55782060",
     "match": true,
     "observable": true,
-    "why": "allowedTraffic is optional and may be given."
+    "why": "allowedTraffic is optional and may be included."
    },
    "FiveG.CommonData.trafficAttributesAgree": {
-    "digest": "eb67ecb79af9e88caf76",
-    "match": false,
+    "digest": "0d032b72436073128eb1",
+    "match": true,
     "observable": true,
-    "why": "Refuses a null LocalOffloadingManagementInfo, which Annex A (winning place for encoding) declares nullable; otherwise NOTE 2 is right."
+    "why": "NOTE 2 requires at least one of offloadIdentifier and the six lists."
    },
    "FiveG.CommonData.trafficAttributesSayWhatIsKnown": {
     "digest": "acde72b18f146c22900c",
     "match": true,
     "observable": true,
-    "why": "Attributes must carry the ranges, FQDNs or identifier they stand for."
+    "why": "The attributes must give the identifier and the ranges, subnets, prefixes, FQDNs or patterns they stand for."
    },
    "FiveG.CommonData.trafficObjectsHaveTheirAttributes": {
-    "digest": "d2c89404e082a78f749e",
-    "match": false,
+    "digest": "7aa98b49417a573da3c5",
+    "match": true,
     "observable": true,
-    "why": "Refuses null for LocalOffloadingManagementInfo although Annex A declares the type nullable."
+    "why": "LocalOffloadingManagementInfo has optional or conditional attributes with their forms and lists of at least one entry, and is nullable in Annex A."
    },
    "FiveG.CommonData.trafficValuesAreFollowed": {
     "digest": "b8b965b9ca1ea5cea1a5",
     "match": true,
     "observable": true,
-    "why": "NOTE 1: with no traffic list, offloading is decided by the policy of the offload identifier."
+    "why": "NOTE 1: with none of the six lists, the stored or pre-configured policy identified by the offload identifier decides whether the traffic may be offloaded."
    }
   },
-  "missing": [
-   "No accepted item requires at least one of offloadIdentifier and the traffic lists to be included in a non-null LocalOffloadingManagementInfo (NOTE 2).",
-   "No accepted item checks the types and 1..N cardinality of the attributes of LocalOffloadingManagementInfo."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -10589,44 +10596,40 @@
     "digest": "086e2d6cdc1dfde65f23",
     "match": true,
     "observable": true,
-    "why": "Session ID and Media ID must be unique in their IMS service area or session."
+    "why": "A Media ID identifies one media flow within an IMS session, and a Session ID, when present, one IMS session in an IMS service area."
    },
    "FiveG.CommonData.identitiesAreNotGivenTwice": {
     "digest": "846e702f59466ef7efc8",
     "match": true,
     "observable": true,
-    "why": "Media ID uniquely identifies one media flow, so a new one must not reuse one given before."
+    "why": "Since a Media ID uniquely identifies one media flow of the IMS session, a new flow may not get an identifier already given."
    },
    "FiveG.CommonData.imsSimpleValuesHaveTheirForm": {
-    "digest": "c3a746d4984f538368b4",
-    "match": false,
+    "digest": "94cbdb7858fea76612cd",
+    "match": true,
     "observable": true,
-    "why": "MaxMessageSize is left without upper bound, while Annex A (winning place) sets maximum 64."
+    "why": "The forms follow the patterns of Fingerprint and TlsId, and MaxMessageSize is bounded by the maximum 64 of Annex A, which prevails on encoding."
    },
    "FiveG.CommonData.nullMayStandForServiceData": {
     "digest": "944fdf686a064d5ce8f5",
     "match": true,
     "observable": true,
-    "why": "MediaIdRm is nullable, so null may be sent."
+    "why": "MediaIdRm is nullable, so null may be sent there."
    },
    "FiveG.CommonData.nullableServiceDataHaveTheirForm": {
     "digest": "f9320e525d311eeb9e0d",
     "match": true,
     "observable": true,
-    "why": "MediaIdRm is MediaId or null."
+    "why": "MediaIdRm is MediaId with nullable: true, so its value is null or a MediaId."
    },
    "FiveG.CommonData.serviceValuesSayWhatIsKnown": {
     "digest": "549bfc0402b67e9931e2",
     "match": true,
     "observable": true,
-    "why": "Fingerprint, MediaId, MaxMessageSize, SessionId (Call-ID) and TlsId must carry what they stand for."
+    "why": "Fingerprint, MediaId, MaxMessageSize, SessionId (the Call-ID) and TlsId must carry what the table says they represent."
    }
   },
-  "missing": [
-   "No accepted item checks the Fingerprint pattern of RFC 8122.",
-   "No accepted item checks the TlsId pattern of 20 to 255 characters.",
-   "No accepted item checks that MaxMessageSize is an integer of at most 64 (Annex A)."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -11163,43 +11166,43 @@
     "digest": "53edcc1dda2f2c24d27f",
     "match": true,
     "observable": true,
-    "why": "Receiver reads absent reportMode and the flags as tabled."
+    "why": "A receiver reads an absent reportMode as ON_EVENT_DETECTION and the report flags as the table defines them."
    },
    "FiveG.CommonData.channelAndReportSettingsSayWhatIsMeant": {
     "digest": "c86359b4502c37c2b723",
     "match": true,
     "observable": true,
-    "why": "Absent reportMode means ON_EVENT_DETECTION; oneTimeReport and oneTimeNotification true or false/absent as tabled."
+    "why": "An absent reportMode means ON_EVENT_DETECTION, and the oneTimeReport and oneTimeNotification values mean what the table says."
    },
    "FiveG.CommonData.expiryIsGivenWhenThePolicyAsks": {
     "digest": "175b03827482bb6248da",
     "match": true,
     "observable": true,
-    "why": "expiry shall be in the subscription response when operator policy makes the IMS AS include one."
+    "why": "expiry shall be included in a subscription response when operator policy makes the IMS AS give an expiry time."
    },
    "FiveG.CommonData.expiryMayBeAskedFor": {
     "digest": "5f04f0448e943b5a4967",
     "match": true,
     "observable": true,
-    "why": "expiry may be included in a subscription request."
+    "why": "expiry may be included in an event subscription request."
    },
    "FiveG.CommonData.imsEventAttributesAgree": {
-    "digest": "96e0e5da8fccdadf8ceb",
+    "digest": "31f8597f2a061faa61a4",
     "match": true,
     "observable": true,
-    "why": "reportMode/oneTimeReport and maxNumOfReports/oneTimeReport exclusive; PERIODIC needs reportPeriod and maxNumOfReports or expiry."
+    "why": "reportMode and maxNumOfReports are not included together with oneTimeReport, PERIODIC needs reportPeriod and at least one of maxNumOfReports and expiry."
    },
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "Attributes of ImsReportingOptions must carry what they stand for."
+    "why": "The attributes must give the report mode, the limits, the period and the expiry they stand for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
     "digest": "119990d09f2814afe095",
     "match": true,
     "observable": true,
-    "why": "Attributes have the types of the table."
+    "why": "ImsReportingOptions has optional attributes with their forms (ImsReportMode, booleans, integer, DurationSec, DateTime)."
    },
    "FiveG.CommonData.oneReportMayBeAskedFor": {
     "digest": "4b8deef99bfbf1855256",
@@ -11217,25 +11220,25 @@
     "digest": "0b5f9520fa3a641ba48e",
     "match": true,
     "observable": true,
-    "why": "Optional attributes may be given."
+    "why": "reportMode and oneTimeNotification are optional and may be included."
    },
    "FiveG.CommonData.presentStatusIsNoReport": {
     "digest": "9c6f7e3f96ff2adf173a",
     "match": true,
     "observable": true,
-    "why": "Returned current status is not a report (NOTE 1) and monitoring ceases at expiry."
+    "why": "NOTE 1: the current status returned for an immediate report does not count as a report, and monitoring shall cease at the expiry time."
    },
    "FiveG.CommonData.reportingFollowsItsOptions": {
     "digest": "b71f900d95825914885c",
     "match": true,
     "observable": true,
-    "why": "Per-UE counting for groups, end at maxNumOfReports or expiry, reportPeriod between periodic reports."
+    "why": "maxNumOfReports applies to each UE of a group, the subscription expires when either limit is met, and periodic reports are reportPeriod apart."
    },
    "FiveG.CommonData.subscriptionWithItsOnlyReportExpiresAtOnce": {
     "digest": "9dddf252c3602ee3e5b6",
     "match": true,
     "observable": true,
-    "why": "With maxNumOfReports 1 and a report in the response, expiry must be an immediate timestamp."
+    "why": "If maxNumOfReports is 1 in a subscription response that includes an event report, the expiry included shall be an immediate timestamp."
    }
   },
   "missing": [],
@@ -11356,33 +11359,31 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEventAttributesAgree": {
-    "digest": "96e0e5da8fccdadf8ceb",
-    "match": false,
+    "digest": "31f8597f2a061faa61a4",
+    "match": true,
     "observable": true,
-    "why": "Accepts the event under the name imsevent alone, while Annex A, which wins on encoding, requires imsEvent."
+    "why": "The event is mandatory; Annex A, which prevails on encoding, names it imsEvent and makes it required."
    },
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "Attributes must carry what they stand for."
+    "why": "The attributes must give the event, reference, report and session they stand for."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
     "digest": "119990d09f2814afe095",
     "match": true,
     "observable": true,
-    "why": "Attributes have their types; presence of the event is left to other rules."
+    "why": "ImsEventReport has the event mandatory and referenceId, eventReport and sessionId optional with their forms."
    },
    "FiveG.CommonData.optionalImsEventAttributesMayBeGiven": {
     "digest": "0b5f9520fa3a641ba48e",
     "match": true,
     "observable": true,
-    "why": "Optional attributes may be given."
+    "why": "referenceId, eventReport and sessionId are optional and may be included."
    }
   },
-  "missing": [
-   "No accepted item requires the mandatory event attribute, named imsEvent in Annex A, to be present."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -11420,22 +11421,22 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.CommonData.imsEventAttributesAgree": {
-    "digest": "96e0e5da8fccdadf8ceb",
+    "digest": "31f8597f2a061faa61a4",
     "match": true,
     "observable": true,
-    "why": "callingId shall be contained when the status is ADC_IWK_ESTABLISHED."
+    "why": "callingId shall be included when adcStatus is ADC_IWK_ESTABLISHED."
    },
    "FiveG.CommonData.imsEventAttributesSayWhatIsKnown": {
     "digest": "d9c81543376f059db653",
     "match": true,
     "observable": true,
-    "why": "Attributes must carry what they stand for."
+    "why": "adcStatus and callingId must give the status of the channel and the public identity of the calling subscriber."
    },
    "FiveG.CommonData.imsEventObjectsHaveTheirAttributes": {
     "digest": "119990d09f2814afe095",
     "match": true,
     "observable": true,
-    "why": "adcStatus mandatory and callingId in the SIP/TEL pattern."
+    "why": "AdcReport has adcStatus mandatory and callingId in the SIP URI or TEL URI form of the pattern."
    }
   },
   "missing": [],
