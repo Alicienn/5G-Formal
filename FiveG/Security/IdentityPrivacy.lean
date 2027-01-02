@@ -437,22 +437,6 @@ abbrev identificationIsUsedWithoutSupi : Rule (SecurityStep "needs to identify a
   broken_ok := by decide +kernel
 def identificationIsUsedWithoutSupi.watch : Watch identificationIsUsedWithoutSupi where read := onOccasion "needs to identify a UE" identificationIsUsedWithoutSupiCases
 
-def knownUeIsNotAskedCases : List SecurityCase :=
-  [{ who := ["AMF"], so := ["the UE can be identified by its 5G-GUTI", "it can retrieve the SUPI from the 5G-GUTI of the UE"], deeds := ["requests the UE to send its SUCI"] }]
-
-/-- A UE that its 5G-GUTI identifies is not asked for its SUCI. -/
-abbrev knownUeIsNotAsked : Rule (SecurityStep "needs to identify a UE") where
-  sources := [⟨"33.501", "6.12.4"⟩]
-  strength := .must
-  actors := ["AMF"]
-  applies x := x.inCase knownUeIsNotAskedCases
-  demands x := x.done = false
-  respected := { roles := ["AMF"], facts := [("the UE can be identified by its 5G-GUTI", true), ("it can retrieve the SUPI from the 5G-GUTI of the UE", true)], deed := "requests the UE to send its SUCI", done := false }
-  broken := { roles := ["AMF"], facts := [("the UE can be identified by its 5G-GUTI", true), ("it can retrieve the SUPI from the 5G-GUTI of the UE", true)], deed := "requests the UE to send its SUCI", done := true }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def knownUeIsNotAsked.watch : Watch knownUeIsNotAsked where read := onOccasion "needs to identify a UE" knownUeIsNotAskedCases
-
 def ueAnswersWithAFreshSuciCases : List SecurityCase :=
   [{ who := ["UE"], deeds := ["responds with an Identity Response that carries the SUCI"] },
    { who := ["UE"], no := ["it registers for emergency services", "the null-scheme is used"], deeds := ["calculates a fresh SUCI from the SUPI with the Home Network Public Key"] }]

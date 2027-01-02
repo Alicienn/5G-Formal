@@ -266,10 +266,9 @@ def furtherSecuritySubject17 : Subject where
 
 def furtherSecuritySubject18 : Subject where
   title := "5G security: identification of a subscriber, and the SIDF (33.501 6.12.4 and 6.12.5)"
-  members := [⟨identificationMayBeUsed.watch⟩, ⟨identificationIsUsedWithoutSupi.watch⟩, ⟨knownUeIsNotAsked.watch⟩, ⟨ueAnswersWithAFreshSuci.watch⟩, ⟨freshSucisAreLimited.watch⟩, ⟨amfMayAskForTheSupi.watch⟩, ⟨sidfFindsTheSupi.watch⟩, ⟨sidfServesTheHomeNetworkOnly.watch⟩, ⟨sidfHasAccessRights.watch⟩]
+  members := [⟨identificationMayBeUsed.watch⟩, ⟨identificationIsUsedWithoutSupi.watch⟩, ⟨ueAnswersWithAFreshSuci.watch⟩, ⟨freshSucisAreLimited.watch⟩, ⟨amfMayAskForTheSupi.watch⟩, ⟨sidfFindsTheSupi.watch⟩, ⟨sidfServesTheHomeNetworkOnly.watch⟩, ⟨sidfHasAccessRights.watch⟩]
   scenario := securityCourse 1 identificationMayBeUsed.respected ++
     securityCourse 2 identificationIsUsedWithoutSupi.respected ++
-    securityCourse 3 knownUeIsNotAsked.respected ++
     securityCourse 4 ueAnswersWithAFreshSuci.respected ++
     securityCourse 5 freshSucisAreLimited.respected ++
     securityCourse 6 amfMayAskForTheSupi.respected ++
@@ -372,10 +371,9 @@ def furtherSecuritySubject24 : Subject where
 
 def furtherSecuritySubject25 : Subject where
   title := "5G security: re-establishment without AS security (33.501 6.16.1.2)"
-  members := [⟨ueMayReestablishWithoutAs.watch⟩, ⟨nasProtectsTheReestablishment.watch⟩, ⟨asDoesNotProtectTheReestablishment.watch⟩, ⟨nasMacHasItsInputs.watch⟩, ⟨nasMacIsCutInTwo.watch⟩, ⟨reestablishmentRequestNamesTheUe.watch⟩, ⟨ngEnbRelaysTheReestablishment.watch⟩, ⟨amfVerifiesTheReestablishment.watch⟩, ⟨amfAnswersTheReestablishment.watch⟩, ⟨ngEnbPassesTheAnswerOn.watch⟩, ⟨ueRecognisesTheNetwork.watch⟩, ⟨falseNetworkIsNotFollowed.watch⟩]
+  members := [⟨ueMayReestablishWithoutAs.watch⟩, ⟨nasProtectsTheReestablishment.watch⟩, ⟨nasMacHasItsInputs.watch⟩, ⟨nasMacIsCutInTwo.watch⟩, ⟨reestablishmentRequestNamesTheUe.watch⟩, ⟨ngEnbRelaysTheReestablishment.watch⟩, ⟨amfVerifiesTheReestablishment.watch⟩, ⟨amfAnswersTheReestablishment.watch⟩, ⟨ngEnbPassesTheAnswerOn.watch⟩, ⟨ueRecognisesTheNetwork.watch⟩, ⟨falseNetworkIsNotFollowed.watch⟩]
   scenario := securityCourse 1 ueMayReestablishWithoutAs.respected ++
     securityCourse 2 nasProtectsTheReestablishment.respected ++
-    securityCourse 3 asDoesNotProtectTheReestablishment.respected ++
     securityCourse 4 nasMacHasItsInputs.respected ++
     securityCourse 5 nasMacIsCutInTwo.respected ++
     securityCourse 6 reestablishmentRequestNamesTheUe.respected ++

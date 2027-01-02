@@ -91,7 +91,7 @@ def otherMeansMayReplaceTlsCases : List SecurityCase :=
 
 /-- Where other means secure the network, TLS can be left out, as long as the PLMN does not authorize by tokens. -/
 abbrev otherMeansMayReplaceTls : Rule (SecurityStep "exchanges messages with another network function of its PLMN") where
-  sources := [⟨"33.501", "13.1.0"⟩, ⟨"33.501", "13.3.2.1"⟩]
+  sources := [⟨"33.501", "13.3.2.1"⟩]
   strength := .may
   actors := ["NF"]
   applies x := x.inCase otherMeansMayReplaceTlsCases

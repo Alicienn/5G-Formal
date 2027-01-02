@@ -865,19 +865,19 @@ abbrev snDefersEarlyMessages : Rule (SecurityStep "receives uplink messages of a
 def snDefersEarlyMessages.watch : Watch snDefersEarlyMessages where read := onOccasion "receives uplink messages of a UE during an inter-MN MCG LTM" snDefersEarlyMessagesCases
 
 def snActivatesInMcgLtmCases : List SecurityCase :=
-  [{ who := ["SN"], deeds := ["has activated the chosen encryption, decryption and integrity protection with the UE"] }]
+  [{ who := ["SN"], so := ["it has received KSN"], deeds := ["activates the chosen encryption, decryption and integrity protection with the UE"] }]
 
-/-- Either of the two messages makes the secondary node activate the protection; after both, it is active. -/
-abbrev snActivatesInMcgLtm : Rule (SecurityStep "has received both the SN Reconfiguration Complete and the Random Access request of a UE in an inter-MN MCG LTM") where
+/-- Either of the two messages is enough: with the first that comes, the secondary node activates the protection, and does not wait for the other. It needs KSN for this; while KSN is missing it defers what it receives, as another rule says. -/
+abbrev snActivatesInMcgLtm : Rule (SecurityStep "receives the first of the SN Reconfiguration Complete and the Random Access request of a UE in an inter-MN MCG LTM") where
   sources := [⟨"33.501", "6.17.2"⟩]
   strength := .must
   actors := ["SN", "NG-RAN"]
   applies x := x.inCase snActivatesInMcgLtmCases
   demands x := x.done = true
-  respected := { roles := ["SN"], deed := "has activated the chosen encryption, decryption and integrity protection with the UE", done := true }
-  broken := { roles := ["SN"], deed := "has activated the chosen encryption, decryption and integrity protection with the UE", done := false }
+  respected := { roles := ["SN"], facts := [("it has received KSN", true)], deed := "activates the chosen encryption, decryption and integrity protection with the UE", done := true }
+  broken := { roles := ["SN"], facts := [("it has received KSN", true)], deed := "activates the chosen encryption, decryption and integrity protection with the UE", done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def snActivatesInMcgLtm.watch : Watch snActivatesInMcgLtm where read := onOccasion "has received both the SN Reconfiguration Complete and the Random Access request of a UE in an inter-MN MCG LTM" snActivatesInMcgLtmCases
+def snActivatesInMcgLtm.watch : Watch snActivatesInMcgLtm where read := onOccasion "receives the first of the SN Reconfiguration Complete and the Random Access request of a UE in an inter-MN MCG LTM" snActivatesInMcgLtmCases
 
 end FiveG.Security

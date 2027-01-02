@@ -58,20 +58,19 @@ abbrev exposedInterfacesSupportTls : Rule (SecurityStep "declares what it suppor
 def exposedInterfacesSupportTls.watch : Watch exposedInterfacesSupportTls where read := onOccasion "declares what it supports on an interface of exposure or monitoring" exposedInterfacesSupportTlsCases
 
 def exposedInterfacesUseTlsCases : List SecurityCase :=
-  [{ who := ["NEF", "AF", "STM Management Producer", "STM Management Consumer"], deeds := ["authenticates both sides by TLS", "protects integrity, confidentiality and against replay by TLS"] },
-   { who := ["management service producer", "management service consumer"], so := ["the consumer is outside the trust domain of the operator"], deeds := ["authenticates both sides by TLS", "protects integrity, confidentiality and against replay by TLS"] },
+  [{ who := ["STM Management Producer", "STM Management Consumer"], deeds := ["authenticates both sides by TLS", "protects integrity, confidentiality and against replay by TLS"] },
    { who := ["STM Data Producer", "STM Data Consumer"], so := ["TCP transports the monitoring data"], deeds := ["authenticates both sides by TLS", "protects integrity, confidentiality and against replay by TLS"] },
    { who := ["STM Data Producer", "STM Data Consumer"], so := ["UDP transports the monitoring data"], deeds := ["authenticates both sides by DTLS", "protects integrity, confidentiality and against replay by DTLS"] }]
 
-/-- The same protocol gives mutual authentication, and protection of integrity, against replay and of confidentiality. For the management of slices, this is asked when the consumer is outside the trust domain of the operator. -/
+/-- On the interfaces of monitoring, the same protocol gives mutual authentication, and protection of integrity, against replay and of confidentiality: TLS, or DTLS for data over UDP. The NEF and the management of slices have rules of their own, with the scope of their clauses. -/
 abbrev exposedInterfacesUseTls : Rule (SecurityStep "communicates over an interface of exposure, management or monitoring") where
-  sources := [⟨"33.501", "12.2"⟩, ⟨"33.501", "12.3"⟩, ⟨"33.501", "15.2"⟩, ⟨"33.501", "15.3"⟩, ⟨"33.501", "17.2"⟩, ⟨"33.501", "17.3"⟩]
+  sources := [⟨"33.501", "17.2"⟩, ⟨"33.501", "17.3"⟩]
   strength := .must
-  actors := ["NEF", "AF", "STM Management Producer", "STM Management Consumer", "management service producer", "management service consumer", "STM Data Producer", "STM Data Consumer"]
+  actors := ["STM Management Producer", "STM Management Consumer", "STM Data Producer", "STM Data Consumer"]
   applies x := x.inCase exposedInterfacesUseTlsCases
   demands x := x.done = true
-  respected := { roles := ["NEF"], deed := "authenticates both sides by TLS", done := true }
-  broken := { roles := ["NEF"], deed := "authenticates both sides by TLS", done := false }
+  respected := { roles := ["STM Management Producer"], deed := "authenticates both sides by TLS", done := true }
+  broken := { roles := ["STM Management Producer"], deed := "authenticates both sides by TLS", done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def exposedInterfacesUseTls.watch : Watch exposedInterfacesUseTls where read := onOccasion "communicates over an interface of exposure, management or monitoring" exposedInterfacesUseTlsCases
@@ -126,17 +125,17 @@ abbrev certificatesAuthenticateTheAf : Rule (SecurityStep "communicates over an 
 def certificatesAuthenticateTheAf.watch : Watch certificatesAuthenticateTheAf where read := onOccasion "communicates over an interface of exposure, management or monitoring" certificatesAuthenticateTheAfCases
 
 def exposedCertificatesFollowTheProfileCases : List SecurityCase :=
-  [{ who := ["NEF", "AF", "management service producer", "management service consumer", "STM Management Producer", "STM Management Consumer", "STM Data Producer", "STM Data Consumer"], deeds := ["follows the certificate profile of 33.310 6.1.3a", "uses the identities in the end entity certificates for authentication and policy checks"] }]
+  [{ who := ["STM Management Producer", "STM Management Consumer", "STM Data Producer", "STM Data Consumer"], deeds := ["follows the certificate profile of 33.310 6.1.3a", "uses the identities in the end entity certificates for authentication and policy checks"] }]
 
-/-- Certificates follow the profile of 33.310 6.1.3a, and the identities in the end entity certificates serve for the authentication and for the checks of policy. -/
+/-- On the interfaces of monitoring, certificates follow the profile of 33.310 6.1.3a, and the identities in the end entity certificates serve for the authentication and for the checks of policy. -/
 abbrev exposedCertificatesFollowTheProfile : Rule (SecurityStep "uses certificates on an interface of exposure, management or monitoring") where
-  sources := [⟨"33.501", "12.2"⟩, ⟨"33.501", "15.2"⟩, ⟨"33.501", "15.3"⟩, ⟨"33.501", "17.2"⟩, ⟨"33.501", "17.3"⟩]
+  sources := [⟨"33.501", "17.2"⟩, ⟨"33.501", "17.3"⟩]
   strength := .must
-  actors := ["NEF", "AF", "management service producer", "management service consumer", "STM Management Producer", "STM Management Consumer", "STM Data Producer", "STM Data Consumer"]
+  actors := ["STM Management Producer", "STM Management Consumer", "STM Data Producer", "STM Data Consumer"]
   applies x := x.inCase exposedCertificatesFollowTheProfileCases
   demands x := x.done = true
-  respected := { roles := ["NEF"], deed := "follows the certificate profile of 33.310 6.1.3a", done := true }
-  broken := { roles := ["NEF"], deed := "follows the certificate profile of 33.310 6.1.3a", done := false }
+  respected := { roles := ["STM Management Producer"], deed := "follows the certificate profile of 33.310 6.1.3a", done := true }
+  broken := { roles := ["STM Management Producer"], deed := "follows the certificate profile of 33.310 6.1.3a", done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def exposedCertificatesFollowTheProfile.watch : Watch exposedCertificatesFollowTheProfile where read := onOccasion "uses certificates on an interface of exposure, management or monitoring" exposedCertificatesFollowTheProfileCases

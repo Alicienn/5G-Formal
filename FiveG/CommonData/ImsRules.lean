@@ -180,13 +180,13 @@ abbrev oneLimitOfTransmissionAtMost : Rule (CommonValue "one limit of transmissi
   broken_ok := by decide +kernel
 def oneLimitOfTransmissionAtMost.watch : Watch oneLimitOfTransmissionAtMost where read := commonValues "one limit of transmission at most"
 
-/-- In the types about IMS events, the attributes of an object agree with each other as the table or its note asks: one at least, one alone, one with another, or one according to the value of another (the bonds of `imsEventTypes`). -/
+/-- In the types about IMS events, the attributes of an object agree with each other as the table or its note asks: one at least, one alone, one with another, or one according to the value of another (the bonds of `imsEventTypes`). An ImsEventReport always has its event, under the name imsEvent: the OpenAPI annex requires it, and wins over the table, which writes imsevent. -/
 abbrev imsEventAttributesAgree : Rule (CommonValue "ims event attributes agree") where
   sources := [⟨"29.571", "5.11.4.8"⟩, ⟨"29.571", "5.11.4.12"⟩, ⟨"29.571", "5.11.4.14"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.isOf imsEventTypes && !(bondsOf x.type).isEmpty
-  demands x := (bondsOf x.type).all fun b => b.holds x.value
+  demands x := if x.type == "ImsEventReport" then textIn x.value "imsEvent" != "" else (bondsOf x.type).all fun b => b.holds x.value
   respected := { type := "ImsReportingOptions", value := readJson "{\"reportMode\":\"PERIODIC\",\"reportPeriod\":60,\"maxNumOfReports\":5}" }
   broken := { type := "ImsReportingOptions", value := readJson "{\"reportMode\":\"PERIODIC\",\"reportPeriod\":60}" }
   respected_ok := by decide +kernel

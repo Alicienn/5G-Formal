@@ -28,11 +28,9 @@ def notificationQosTscRulesOfThePcfSubject : Subject where
 
 def notificationQosTscaiOfTheSmfSubject : Subject where
   title := "5G session policies: QoS of the notification: TSCAI of the SMF"
-  members := [⟨tscaiIsConvertedToThe5gClock.watch⟩, ⟨uncorrectedTscaiStaysAsItIs.watch⟩, ⟨batAdaptationReachesTheNetwork.watch⟩, ⟨clockDriftMayBeWatched.watch⟩, ⟨clockDriftUsesN4.watch⟩,
-    ⟨tscaiOfAnotherClockStays.watch⟩]
+  members := [⟨tscaiIsConvertedToThe5gClock.watch⟩, ⟨uncorrectedTscaiStaysAsItIs.watch⟩, ⟨batAdaptationReachesTheNetwork.watch⟩, ⟨clockDriftMayBeWatched.watch⟩, ⟨clockDriftUsesN4.watch⟩]
   scenario := courseOfPolicyDeed 1 tscaiIsConvertedToThe5gClock.respected ++ courseOfPolicyDeed 2 uncorrectedTscaiStaysAsItIs.respected ++
-    courseOfPolicyDeed 3 batAdaptationReachesTheNetwork.respected ++ courseOfPolicyDeed 4 clockDriftMayBeWatched.respected ++ courseOfPolicyDeed 5 clockDriftUsesN4.respected ++
-    courseOfPolicyDeed 6 tscaiOfAnotherClockStays.respected
+    courseOfPolicyDeed 3 batAdaptationReachesTheNetwork.respected ++ courseOfPolicyDeed 4 clockDriftMayBeWatched.respected ++ courseOfPolicyDeed 5 clockDriftUsesN4.respected
   together := Or.inr (by decide +kernel)
 
 end FiveG.SmPolicy

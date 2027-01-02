@@ -37,8 +37,7 @@ def ueRequestContents : List PolicyContent := [
   ⟨"UeInitiatedResourceRequest", ["the UE asks to delete a QoS rule"], [(["packFiltInfo", "packFiltId"], "")]⟩,
   ⟨"UeInitiatedResourceRequest", ["the UE asks for a new QoS rule"], [(["precedence"], "")]⟩,
   ⟨"UeInitiatedResourceRequest", ["the UE asks to add packet filters to a QoS rule"], [(["precedence"], "")]⟩,
-  ⟨"UeInitiatedResourceRequest", ["the UE asks to replace all packet filters of a QoS rule"], [(["precedence"], "")]⟩,
-  ⟨"UeInitiatedResourceRequest", ["the UE asks to delete packet filters of a QoS rule"], [(["precedence"], "")]⟩]
+  ⟨"UeInitiatedResourceRequest", ["the UE asks to replace all packet filters of a QoS rule"], [(["precedence"], "")]⟩]
 example : contentsExist ueRequestContents = true := by decide +kernel
 
 /-- When the UE asks for a modification of resources (24.501 6.4.2.2), the update has the trigger RES_MO_RE and the request in `ueInitResReq`: in `ruleOp` what the UE asks for; the packet filters in `packFiltInfo`; except for a new rule, the PCC rule of the QoS rule in `pccRuleId`; in `reqQos` the QoS, for a new rule, for a change of the QoS alone, and for other changes when the UE asks for another QoS. Filters to delete, and the one named when no filter changes or the rule is deleted, have their `packFiltId`. For a new or changed filter, the precedence of the QoS rule is in `precedence`. (`ueRequestContents`) -/
@@ -380,23 +379,6 @@ abbrev tscContainersArePassedOnUnchanged : Rule (CommonValue "tsc containers are
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def tscContainersArePassedOnUnchanged.watch : Watch tscContainersArePassedOnUnchanged where read := valuesInMessages policyBook "tsc containers are passed on unchanged"
-
-/-- What the SMF or the PCF does, and when. -/
-def sessionOfTheNodeIsIdentifiedTable : List CommonDuty := [
-  ⟨"identifies the PDU session of the information on the TSC user plane node by the IP address of the UE", [["the PDU session is of an IP type"]]⟩,
-  ⟨"identifies the PDU session of the information on the TSC user plane node by the MAC address of the DS-TT port", [["the PDU session is of the Ethernet type"]]⟩]
-/-- The PDU session to which the information on the TSC user plane node relates is identified by the IP address of the UE for a session of an IP type, and by the MAC address of the DS-TT port for an Ethernet session. (`sessionOfTheNodeIsIdentifiedTable`) -/
-abbrev sessionOfTheNodeIsIdentified : Rule (PolicyDeed "session of the node is identified") where
-  sources := [⟨"29.512", "4.2.4.23"⟩]
-  strength := .must
-  actors := ["SMF", "PCF"]
-  applies x := x.isNf ["SMF", "PCF"] && x.isCalled sessionOfTheNodeIsIdentifiedTable
-  demands x := x.done
-  respected := { nfType := "SMF", deed := "identifies the PDU session of the information on the TSC user plane node by the IP address of the UE", told := [("the PDU session is of an IP type", true)], done := true }
-  broken := { nfType := "SMF", deed := "identifies the PDU session of the information on the TSC user plane node by the MAC address of the DS-TT port", told := [("the PDU session is of the Ethernet type", true)], done := false }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def sessionOfTheNodeIsIdentified.watch : Watch sessionOfTheNodeIsIdentified where read := policyDeeds "session of the node is identified"
 
 /-! ## Accesses of an MA PDU session -/
 

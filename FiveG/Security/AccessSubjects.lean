@@ -12,12 +12,11 @@ namespace FiveG.Security
 
 def accessSubject1 : Subject where
   title := "5G security: trust in non-3GPP access networks, trust in the access network (33.501 7.1, 7.1a)"
-  members := [⟨udmDecidesTheTrustWhenRoaming.watch⟩, ⟨udmMayWeighTheVisitedPolicy.watch⟩, ⟨visitedNetworkFollowsTheUdm.watch⟩, ⟨oneTrustForAllDataNetworks.watch⟩, ⟨trustedNetworksMayBeConfigured.watch⟩, ⟨usimMayListTrustedNetworks.watch⟩, ⟨usimWithoutTheServiceHasNoList.watch⟩, ⟨usimListGoesFirst.watch⟩]
+  members := [⟨udmDecidesTheTrustWhenRoaming.watch⟩, ⟨udmMayWeighTheVisitedPolicy.watch⟩, ⟨visitedNetworkFollowsTheUdm.watch⟩, ⟨oneTrustForAllDataNetworks.watch⟩, ⟨usimMayListTrustedNetworks.watch⟩, ⟨usimWithoutTheServiceHasNoList.watch⟩, ⟨usimListGoesFirst.watch⟩]
   scenario := securityCourse 1 udmDecidesTheTrustWhenRoaming.respected ++
     securityCourse 2 udmMayWeighTheVisitedPolicy.respected ++
     securityCourse 3 visitedNetworkFollowsTheUdm.respected ++
     securityCourse 4 oneTrustForAllDataNetworks.respected ++
-    securityCourse 5 trustedNetworksMayBeConfigured.respected ++
     securityCourse 6 usimMayListTrustedNetworks.respected ++
     securityCourse 7 usimWithoutTheServiceHasNoList.respected ++
     securityCourse 8 usimListGoesFirst.respected
@@ -198,7 +197,7 @@ def accessSubject13 : Subject where
 
 def accessSubject14 : Subject where
   title := "5G security: devices without NAS over trusted WLAN, identity and request (33.501 7A.2.4.1, steps 0 to 5)"
-  members := [⟨deviceSelectsItsWlan.watch⟩, ⟨deviceStartsEapAkaPrime.watch⟩, ⟨deviceGivesItsNai.watch⟩, ⟨newDeviceGivesItsSuci.watch⟩, ⟨registeredDeviceGivesItsGuti.watch⟩, ⟨twapSelectsATwif.watch⟩, ⟨twifRegistersTheDevice.watch⟩, ⟨twifSendsItToAnAmf.watch⟩, ⟨gutiLeadsToTheServingAmf.watch⟩, ⟨deviceIsAlwaysAuthenticated.watch⟩]
+  members := [⟨deviceSelectsItsWlan.watch⟩, ⟨deviceStartsEapAkaPrime.watch⟩, ⟨deviceGivesItsNai.watch⟩, ⟨newDeviceGivesItsSuci.watch⟩, ⟨registeredDeviceGivesItsGuti.watch⟩, ⟨twapSelectsATwif.watch⟩, ⟨twifRegistersTheDevice.watch⟩, ⟨twifSendsItToAnAmf.watch⟩, ⟨deviceIsAlwaysAuthenticated.watch⟩]
   scenario := securityCourse 1 deviceSelectsItsWlan.respected ++
     securityCourse 2 deviceStartsEapAkaPrime.respected ++
     securityCourse 3 deviceGivesItsNai.respected ++
@@ -207,7 +206,6 @@ def accessSubject14 : Subject where
     securityCourse 6 twapSelectsATwif.respected ++
     securityCourse 7 twifRegistersTheDevice.respected ++
     securityCourse 8 twifSendsItToAnAmf.respected ++
-    securityCourse 9 gutiLeadsToTheServingAmf.respected ++
     securityCourse 10 deviceIsAlwaysAuthenticated.respected
   together := Or.inr (by decide +kernel)
 

@@ -17,3 +17,5 @@ The third part (6.10 to 6.17, 8, 9 and annex A), the same day, by another author
 The fourth part (7, 7A, 7B, 10 to 12, 14 to 18, annexes B, C and D), the night after, by another author on Opus 5.6, for **$10.17**: 556 rules, 29 problems of the text. The schemes that conceal the identity are computed, curves included, and proved against the test data of annex C.4.
 
 The fifth part (clause 13, the services between functions and between operators), 2 January 2027, by another author on Opus 5.6, for **$6.73**: 277 rules, 14 problems of the text. 33.501 is now written whole.
+
+**Second common repair**, 2 January 2027, by an author on Opus 5.6, for **$10.98**: 169 remarks on 94 clauses of 33.501, 29.512, 38.331, 29.510 and 29.571; 88 new rules, 7 deleted because the text only describes there. 52 accepted readings lapse. Left open: a null `ddNotifCtrl2` in 29.512 5.6.2.49, which needs a change in a shared definition.

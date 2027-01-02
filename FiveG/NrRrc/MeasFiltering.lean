@@ -118,9 +118,9 @@ def measBeamsRight {l : List Act} (x : RrcDeed l) : Bool :=
     | some _, some t => all.filter (t < ·.2)
     | _, _ => []
   used.length == named.length && used != [] && used.all (fun u => left.all fun o => o.2 ≤ u.2) &&
-  (if above == [] then (rcfEntry x).says "as" FiveG.NrIdle.highest && used.length == 1 else (rcfEntry x).says "as" measAverage && used.all above.contains && decide ((used.length : Int) ≤ (measToAverage x rs).getD 0))
-/-- The UE derives each result of a cell, on SS/PBCH blocks or on CSI-RS, from its beams. It is the highest beam result when the number of beams to average or the consolidation threshold is not configured, or when the highest beam is not above this threshold. Otherwise it is the average, in the linear power scale, of the highest beam results above the threshold, of no more beams than the number configured.
-    The number is nrofSS-BlocksToAverage or nrofCSI-RS-ResourcesToAverage, the threshold absThreshSS-BlocksConsolidation or absThreshCSI-RS-Consolidation: of the measurement object in RRC_CONNECTED, and, on SS/PBCH blocks, of the entry of measIdleCarrierListNR in RRC_IDLE and RRC_INACTIVE. On CSI-RS, only the resources of csi-rs-CellMobility with the physCellId of the cell count. How many beams below the number configured are averaged is not judged. -/
+  (if above == [] then (rcfEntry x).says "as" FiveG.NrIdle.highest && used.length == 1 else (rcfEntry x).says "as" measAverage && used.all above.contains && decide ((used.length : Int) = min ((measToAverage x rs).getD 0) above.length))
+/-- The UE derives each result of a cell, on SS/PBCH blocks or on CSI-RS, from its beams. It is the highest beam result when the number of beams to average or the consolidation threshold is not configured, or when the highest beam is not above this threshold. Otherwise it is the average, in the linear power scale, of the highest beam results above the threshold: of as many beams as configured, or of all those above the threshold when they are fewer.
+    The number is nrofSS-BlocksToAverage or nrofCSI-RS-ResourcesToAverage, the threshold absThreshSS-BlocksConsolidation or absThreshCSI-RS-Consolidation: of the measurement object in RRC_CONNECTED, and, on SS/PBCH blocks, of the entry of measIdleCarrierListNR in RRC_IDLE and RRC_INACTIVE. On CSI-RS, only the resources of csi-rs-CellMobility with the physCellId of the cell count. -/
 abbrev measCellFromBeams : Rule (RrcDeed [rcfKind measCellDerivation]) where
   sources := [⟨"38.331", "5.5.3.1"⟩, ⟨"38.331", "5.5.3.3"⟩]
   strength := .must

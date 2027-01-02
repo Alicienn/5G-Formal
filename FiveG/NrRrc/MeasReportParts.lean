@@ -100,16 +100,21 @@ def measSamples (values : List Nat) : Act := { verb := "has the RSSI samples of 
 def measSamplesOf {l : List Act} (x : RrcDeed l) : List Nat := ((x.known.find? (·.verb == (measSamples []).verb)).map fun a => unpack a.about).getD []
 /-- `n` is `part` divided by `whole`, rounded to a whole number. -/
 def measRounded (n part whole : Nat) : Bool := 2 * part ≤ 2 * n * whole + whole && 2 * n * whole ≤ 2 * part + whole
-/-- With measRSSI-ReportConfig, and only then, the report has rssi-Result, the linear average of the sample values that lower layers gave in the reportInterval, and channelOccupancy, the rounded percentage of these values that are beyond channelOccupancyThreshold. -/
+/-- The power of a step of the reported range, which counts in steps of 1 dB, in billionths of the lowest one. -/
+def measRssiPower (step : Nat) : Nat := ([1000000000, 1258925412, 1584893192, 1995262315, 2511886432, 3162277660, 3981071706, 5011872336, 6309573445, 7943282347].getD (step % 10) 0) * 10 ^ (step / 10)
+/-- The mean of the powers of these samples is at the step `n`, or between it and the next one on either side. -/
+def measLinearMean (n : Nat) (samples : List Nat) : Bool :=
+  let sum := (samples.map measRssiPower).sum; decide (n = 0 ∨ measRssiPower (n - 1) * samples.length < sum) && decide (sum < measRssiPower (n + 1) * samples.length)
+/-- With measRSSI-ReportConfig, and only then, the report has rssi-Result, the average of the sample values that lower layers gave in the reportInterval, taken on the powers themselves and not on their levels in dB and then put on the reported range, to the step, and channelOccupancy, the rounded percentage of these values that are beyond channelOccupancyThreshold. -/
 abbrev measReportRssi : Rule (RrcDeed [submission measurementReport]) where
   sources := [⟨"38.331", "5.5.5.1"⟩]
   strength := .must
   actors := ["UE"]
   applies x := measIsReport x ∧ ((measR x).has "measRSSI-ReportConfig" = false ∨ measSamplesOf x ≠ [])
   demands x := (let all := measSamplesOf x; let t := ((measR x).number "channelOccupancyThreshold").getD 0; let said := [x.sent.number "rssi-Result", x.sent.number "channelOccupancy"]
-  if (measR x).has "measRSSI-ReportConfig" then said.all (·.isSome) && measRounded ((x.sent.number "rssi-Result").getD 0) all.sum all.length && measRounded ((x.sent.number "channelOccupancy").getD 0) (100 * (all.filter (t < ·)).length) all.length else said.all (·.isNone)) = true
-  respected := siOn (measReportStarts "MCG 3") (submitsRrc { name := measurementReport, fields := [("measId", "3")], numbers := [("rssi-Result", 30), ("channelOccupancy", 67)] }) [asSecurityOn, reconfMeasId "MCG 3" "MCG 1" "MCG 2", measReport "MCG 1" [("reportType", "periodical"), ("measRSSI-ReportConfig", present)] [("channelOccupancyThreshold", 25)], measSamples [20, 30, 40]]
-  broken := siOn (measReportStarts "MCG 3") (submitsRrc { name := measurementReport, fields := [("measId", "3")], numbers := [("rssi-Result", 40), ("channelOccupancy", 67)] }) [asSecurityOn, reconfMeasId "MCG 3" "MCG 1" "MCG 2", measReport "MCG 1" [("reportType", "periodical"), ("measRSSI-ReportConfig", present)] [("channelOccupancyThreshold", 25)], measSamples [20, 30, 40]]
+  if (measR x).has "measRSSI-ReportConfig" then said.all (·.isSome) && measLinearMean ((x.sent.number "rssi-Result").getD 0) all && measRounded ((x.sent.number "channelOccupancy").getD 0) (100 * (all.filter (t < ·)).length) all.length else said.all (·.isNone)) = true
+  respected := siOn (measReportStarts "MCG 3") (submitsRrc { name := measurementReport, fields := [("measId", "3")], numbers := [("rssi-Result", 36), ("channelOccupancy", 67)] }) [asSecurityOn, reconfMeasId "MCG 3" "MCG 1" "MCG 2", measReport "MCG 1" [("reportType", "periodical"), ("measRSSI-ReportConfig", present)] [("channelOccupancyThreshold", 25)], measSamples [20, 30, 40]]
+  broken := siOn (measReportStarts "MCG 3") (submitsRrc { name := measurementReport, fields := [("measId", "3")], numbers := [("rssi-Result", 30), ("channelOccupancy", 67)] }) [asSecurityOn, reconfMeasId "MCG 3" "MCG 1" "MCG 2", measReport "MCG 1" [("reportType", "periodical"), ("measRSSI-ReportConfig", present)] [("channelOccupancyThreshold", 25)], measSamples [20, 30, 40]]
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def measReportRssi.watch : Watch measReportRssi where read := rrcDeeds [submission measurementReport]
@@ -238,7 +243,7 @@ def measPartsScenario : List Event :=
    siPlain (measReportStarts "MCG 3") (link ++ [measCgiEutra, measHasAll "cgi-Info-EPC", measReport "MCG 1" [("reportType", "reportCGI")], measHasCgi [("cgi-Info-EPC", "a")]]) [submitsRrc { name := measurementReport, fields := [("measId", "3"), ("cgi-Info-EPC", "a")] }],
    siPlain (measReportStarts "MCG 3") (link ++ [measReport "MCG 1" [("reportType", "reportSFTD"), ("reportSFTD-Meas", "true"), ("measRSSI-ReportConfig", present), ("includeAltitudeUE", "true"), ("includeCommonLocationInfo", "true")] [("channelOccupancyThreshold", 25)], measObject "MCG 2" [("measObject", "measObjectEUTRA")],
        measHasSftd "PSCell" "12" "-40" "70", measSamples [20, 30], measHasDelay "ul-PDCP-DelayValueResultList" "5" "120", measHasPlace "commonLocationInfo" [("locationTimestamp", "t")]])
-     [submitsRrc { name := measurementReport, fields := [("measId", "3"), ("measResultSFTD-EUTRA", present), ("sfn-OffsetResult of measResultSFTD-EUTRA", "12"), ("frameBoundaryOffsetResult of measResultSFTD-EUTRA", "-40"), ("ul-PDCP-DelayValueResultList", "5"), ("ul-PDCP-DelayValueResultList of 5", "120"), ("commonLocationInfo", present), ("locationTimestamp", "t"), ("altitudeUE", "120")], numbers := [("rssi-Result", 25), ("channelOccupancy", 50)] }] [] [("altitude of the UE", "120")]]
+     [submitsRrc { name := measurementReport, fields := [("measId", "3"), ("measResultSFTD-EUTRA", present), ("sfn-OffsetResult of measResultSFTD-EUTRA", "12"), ("frameBoundaryOffsetResult of measResultSFTD-EUTRA", "-40"), ("ul-PDCP-DelayValueResultList", "5"), ("ul-PDCP-DelayValueResultList of 5", "120"), ("commonLocationInfo", present), ("locationTimestamp", "t"), ("altitudeUE", "120")], numbers := [("rssi-Result", 27), ("channelOccupancy", 50)] }] [] [("altitude of the UE", "120")]]
 def measPartsSubject : Subject where
   title := "Identities, times and places in a measurement report"
   members := [⟨measReportCgiNr.watch⟩, ⟨measReportCgiLte.watch⟩, ⟨measReportSftd.watch⟩, ⟨measReportRssi.watch⟩, ⟨measReportDelays.watch⟩, ⟨measReportPlace.watch⟩, ⟨measReportAltitude.watch⟩]

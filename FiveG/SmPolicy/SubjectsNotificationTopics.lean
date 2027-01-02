@@ -12,8 +12,8 @@ def notificationTopicsRevalidationSubject : Subject where
 
 def notificationTopicsAmbrAndDefaultQosSubject : Subject where
   title := "5G session policies: topics of the notification: AMBR and default QoS"
-  members := [⟨pcfMayModifyAmbrAndQos.watch⟩, ⟨modifiedAmbrAndQosFitTheVplmn.watch⟩, ⟨splitSessionsEnforceTheAmbr.watch⟩]
-  scenario := courseOfPolicyDeed 1 pcfMayModifyAmbrAndQos.respected ++ courseOfPolicyDeed 2 modifiedAmbrAndQosFitTheVplmn.respected ++ courseOfPolicyDeed 3 splitSessionsEnforceTheAmbr.respected
+  members := [⟨pcfMayModifyAmbrAndQos.watch⟩, ⟨modifiedAmbrAndQosFitTheVplmn.watch⟩]
+  scenario := courseOfPolicyDeed 1 pcfMayModifyAmbrAndQos.respected ++ courseOfPolicyDeed 2 modifiedAmbrAndQosFitTheVplmn.respected
   together := Or.inr (by decide +kernel)
 
 def notificationTopicsApplicationDetectionSubject : Subject where

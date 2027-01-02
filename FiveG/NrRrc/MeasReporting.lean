@@ -225,14 +225,18 @@ abbrev measReportNear : Rule (RrcDeed [submission measurementReport]) where
   broken_ok := by decide +kernel
 def measReportNear.watch : Watch measReportNear where read := rrcDeeds [submission measurementReport]
 
-/-- In a report for the event D1, D2, H1 or H2, the cells of measResultNeighCells are at most maxReportCells, and each of them has new results since the last periodical report, or since the measurement began or was reset. Each has its filtered results in the reporting quantities of the report configuration, and in no other. The clauses say neither which cells are applicable for these events nor which quantity sorts them, so the choice of the cells and their order are not judged. -/
+/-- The object does not rule out this neighbour cell: with useAllowedCellList it is in the allowed list, without it, outside the excluded one. -/
+def measOnAllowed (r o t : RrcMessage) : Bool := let pci := (t.get "pci").getD t.name; if r.says "useAllowedCellList" "true" then o.says "allowedCellsToAddModList" pci else !o.says "excludedCellsToAddModList" pci
+/-- In a report for the event D1, D2, H1 or H2, measResultNeighCells has neighbour cells of the object of the measId with new results since the last periodical report, or since the measurement began or was reset: all of them, or maxReportCells of them when there are more. Each has its filtered results in the reporting quantities of the report configuration, and in no other. The clauses say neither which cells are applicable for these events nor which quantity sorts them, so which of more cells than maxReportCells are taken, and their order, are not judged, nor a cell that the lists of the object exclude or do not allow. -/
 abbrev measReportOwn : Rule (RrcDeed [submission measurementReport]) where
   sources := [⟨"38.331", "5.5.5.1"⟩]
   strength := .must
   actors := ["UE"]
   applies x := measIsReport x ∧ measOfEvent (measR x) measOwnEvents ∧ measTypeIn (measR x) ["eventTriggered"] ∧ (measR x).says "measured" "NR sidelink" = false ∧ measOnNr (measO x)
   demands x := (let r := measR x; let o := measO x; let said := x.sent.all measNearList
-  decide (said.length ≤ (r.number "maxReportCells").getD 0) && said.all fun c => (measHeld x measThingKind c).has "new" && ["RSRP", "RSRQ", "SINR"].all fun q => x.sent.number (resumeEntryOf q (resumeEntryOf (measCellPart r o) c)) == if r.says "reportQuantityCell" q then (measHeld x measThingKind c).number (measResultName r o q) else none) = true
+  let fresh := (measThings x).filter fun t => t.says "kind" measNear && t.has "new" && measOnAllowed r o t
+  let most := min ((r.number "maxReportCells").getD 0) fresh.length
+  said.eraseDups.length == said.length && decide (most ≤ said.length) && decide (said.length ≤ (r.number "maxReportCells").getD 0) && said.all fun c => (measHeld x measThingKind c).has "new" && ["RSRP", "RSRQ", "SINR"].all fun q => x.sent.number (resumeEntryOf q (resumeEntryOf (measCellPart r o) c)) == if r.says "reportQuantityCell" q then (measHeld x measThingKind c).number (measResultName r o q) else none) = true
   respected := siOn (measReportStarts "MCG 3") (submitsRrc { name := measurementReport, fields := [("measId", "3"), (measNearList, "17")], numbers := [("RSRP of resultsSSB-Cell of 17", 60)] })
     [asSecurityOn, reconfMeasId "MCG 3" "MCG 1" "MCG 2", measReport "MCG 1" [("reportType", "eventTriggered"), ("eventId", "eventH1"), ("rsType", "ssb"), ("reportQuantityCell", "RSRP")] [("maxReportCells", 4)], measObject "MCG 2" [("measObject", "measObjectNR")], measThing "17" [("kind", measNear), ("new", present)] [("ssb RSRP", 60)]]
   broken := siOn (measReportStarts "MCG 3") (submitsRrc { name := measurementReport, fields := [("measId", "3"), (measNearList, "17")], numbers := [("RSRP of resultsSSB-Cell of 17", 60)] })

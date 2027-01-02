@@ -244,28 +244,32 @@ def tscRuleHasItsInformation.watch : Watch tscRuleHasItsInformation where read :
 
 /-- What a value has, and when. -/
 def tscaiContents : List PolicyContent := [
-  ⟨"PccRule", ["the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the periodicity for uplink"], [(["tscaiInputUl", "periodicity"], "")]⟩,
-  ⟨"PccRule", ["the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the burst arrival time for uplink"], [(["tscaiInputUl", "burstArrivalTime"], "")]⟩,
+  ⟨"PccRule", [(feature "TimeSensitiveNetworking"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the periodicity for uplink"], [(["tscaiInputUl", "periodicity"], "")]⟩,
+  ⟨"PccRule", [(feature "TimeSensitiveCommunication"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the periodicity for uplink"], [(["tscaiInputUl", "periodicity"], "")]⟩,
+  ⟨"PccRule", [(feature "TimeSensitiveNetworking"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the burst arrival time for uplink"], [(["tscaiInputUl", "burstArrivalTime"], "")]⟩,
+  ⟨"PccRule", [(feature "TimeSensitiveCommunication"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the burst arrival time for uplink"], [(["tscaiInputUl", "burstArrivalTime"], "")]⟩,
   ⟨"PccRule", [(feature "TimeSensitiveCommunication"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the survival time for uplink"], [(["tscaiInputUl", "surTimeInNumMsg"], ""), (["tscaiInputUl", "surTimeInTime"], "")]⟩,
   ⟨"PccRule", [(feature "EnTSCAC"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the window of the burst arrival time for uplink"], [(["tscaiInputUl", "burstArrivalTimeWnd"], "")]⟩,
   ⟨"PccRule", [(feature "EnTSCAC"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave a range of acceptable periodicities for uplink"], [(["tscaiInputUl", "periodicityRange", "lowerBound"], "")]⟩,
   ⟨"PccRule", [(feature "EnTSCAC"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave a range of acceptable periodicities for uplink"], [(["tscaiInputUl", "periodicityRange", "upperBound"], "")]⟩,
   ⟨"PccRule", [(feature "EnTSCAC"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave a list of acceptable periodicities for uplink"], [(["tscaiInputUl", "periodicityRange", "periodicVals"], ""), (["tscaiInputUl", "periodicityRange", "addPeriodicVals"], "")]⟩,
-  ⟨"PccRule", ["the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the periodicity for downlink"], [(["tscaiInputDl", "periodicity"], "")]⟩,
-  ⟨"PccRule", ["the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the burst arrival time for downlink"], [(["tscaiInputDl", "burstArrivalTime"], "")]⟩,
+  ⟨"PccRule", [(feature "TimeSensitiveNetworking"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the periodicity for downlink"], [(["tscaiInputDl", "periodicity"], "")]⟩,
+  ⟨"PccRule", [(feature "TimeSensitiveCommunication"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the periodicity for downlink"], [(["tscaiInputDl", "periodicity"], "")]⟩,
+  ⟨"PccRule", [(feature "TimeSensitiveNetworking"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the burst arrival time for downlink"], [(["tscaiInputDl", "burstArrivalTime"], "")]⟩,
+  ⟨"PccRule", [(feature "TimeSensitiveCommunication"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the burst arrival time for downlink"], [(["tscaiInputDl", "burstArrivalTime"], "")]⟩,
   ⟨"PccRule", [(feature "TimeSensitiveCommunication"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the survival time for downlink"], [(["tscaiInputDl", "surTimeInNumMsg"], ""), (["tscaiInputDl", "surTimeInTime"], "")]⟩,
   ⟨"PccRule", [(feature "EnTSCAC"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave the window of the burst arrival time for downlink"], [(["tscaiInputDl", "burstArrivalTimeWnd"], "")]⟩,
   ⟨"PccRule", [(feature "EnTSCAC"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave a range of acceptable periodicities for downlink"], [(["tscaiInputDl", "periodicityRange", "lowerBound"], "")]⟩,
   ⟨"PccRule", [(feature "EnTSCAC"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave a range of acceptable periodicities for downlink"], [(["tscaiInputDl", "periodicityRange", "upperBound"], "")]⟩,
   ⟨"PccRule", [(feature "EnTSCAC"), "the PCC rule is for time sensitive traffic", "the TSN AF or the TSCTSF gave a list of acceptable periodicities for downlink"], [(["tscaiInputDl", "periodicityRange", "periodicVals"], ""), (["tscaiInputDl", "periodicityRange", "addPeriodicVals"], "")]⟩]
-/-- What `tscaiInputUl` and `tscaiInputDl` have of what the TSN AF or the TSCTSF gave for the direction: the periodicity and the burst arrival time; with TimeSensitiveCommunication, the survival time; with EnTSCAC, the window of the burst arrival time, and the acceptable periodicities, as a range with its two bounds or as a list. These inner attributes are those of 29.514. (`tscaiContents`) -/
+/-- What `tscaiInputUl` and `tscaiInputDl` have of what the TSN AF or the TSCTSF gave for the direction: with TimeSensitiveNetworking or TimeSensitiveCommunication, the periodicity and the burst arrival time; with TimeSensitiveCommunication, the survival time; with EnTSCAC, the window of the burst arrival time, and the acceptable periodicities, as a range with its two bounds or as a list. These inner attributes are those of 29.514. (`tscaiContents`) -/
 abbrev tscaiInputIsPassedOn : Rule (CommonValue "tscai input is passed on") where
   sources := [⟨"29.512", "4.2.3.24"⟩]
   strength := .must
   actors := ["PCF"]
   applies x := !(contentsIn tscaiContents x).isEmpty
   demands x := hasContents tscaiContents x
-  respected := { type := "PccRule", value := readJson "{\"pccRuleId\":\"r1\",\"tscaiInputUl\":{\"periodicity\":1000}}", told := [("the PCC rule is for time sensitive traffic", true), ("the TSN AF or the TSCTSF gave the periodicity for uplink", true)] }
+  respected := { type := "PccRule", value := readJson "{\"pccRuleId\":\"r1\",\"tscaiInputUl\":{\"periodicity\":1000}}", told := [(feature "TimeSensitiveNetworking", true), ("the PCC rule is for time sensitive traffic", true), ("the TSN AF or the TSCTSF gave the periodicity for uplink", true)] }
   broken := { type := "PccRule", value := readJson "{\"pccRuleId\":\"r1\",\"tscaiInputUl\":{\"periodicityRange\":{\"lowerBound\":1000}}}", told := [(feature "EnTSCAC", true), ("the PCC rule is for time sensitive traffic", true), ("the TSN AF or the TSCTSF gave a range of acceptable periodicities for uplink", true)] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
@@ -433,21 +437,5 @@ abbrev clockDriftUsesN4 : Rule (PolicyDeed "clock drift uses n 4") where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def clockDriftUsesN4.watch : Watch clockDriftUsesN4 where read := policyDeeds "clock drift uses n 4"
-
-/-- What the SMF does not do, and when. -/
-def tscaiOfAnotherClockStaysTable : List CommonDuty := [
-  ⟨"adjusts the TSCAI information", [["the SMF received the clock drift from the UPF", "the PCC rule has tscaiTimeDom", (notSo "the time domain of the clock drift is that of tscaiTimeDom")], ["the PCC rule has tscaiTimeDom", "tscaiTimeDom says the time domain of the 5G system"]]⟩]
-/-- The SMF does not adjust the TSCAI when the clock drift of the UPF is for another time domain than the one in `tscaiTimeDom`, or when `tscaiTimeDom` names the time domain of the 5G system. (`tscaiOfAnotherClockStaysTable`) -/
-abbrev tscaiOfAnotherClockStays : Rule (PolicyDeed "tscai of another clock stays") where
-  sources := [⟨"29.512", "4.2.3.24"⟩]
-  strength := .must
-  actors := ["SMF"]
-  applies x := x.isNf ["SMF"] && x.isCalled tscaiOfAnotherClockStaysTable
-  demands x := x.done == false
-  respected := { nfType := "SMF", deed := "adjusts the TSCAI information", told := [("the SMF received the clock drift from the UPF", true), ("the PCC rule has tscaiTimeDom", true), ("the time domain of the clock drift is that of tscaiTimeDom", false)], done := false }
-  broken := { nfType := "SMF", deed := "adjusts the TSCAI information", told := [("the PCC rule has tscaiTimeDom", true), ("tscaiTimeDom says the time domain of the 5G system", true)], done := true }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def tscaiOfAnotherClockStays.watch : Watch tscaiOfAnotherClockStays where read := policyDeeds "tscai of another clock stays"
 
 end FiveG.SmPolicy

@@ -45,15 +45,15 @@ abbrev otherQueriesMayReuseTheResult : Rule (NrfDecided .reusesResult) where
   broken_ok := by decide +kernel
 def otherQueriesMayReuseTheResult.watch : Watch otherQueriesMayReuseTheResult where read := nrfDecided .reusesResult
 
-/-- A consumer that uses the result of an earlier query for one with more criteria applies the added criteria itself, because the result may have profiles that do not satisfy them. -/
+/-- `about`: the earlier result, when the consumer answers the new query with it instead of asking the NRF again. A consumer that uses the result of an earlier query for one with more criteria applies the added criteria itself, because the result may have profiles that do not satisfy them. -/
 abbrev reusedResultIsFiltered : Rule (NrfDecided .filtersItself) where
   sources := [⟨"29.510", "5.3.2.2.1"⟩]
   strength := .must
   actors := ["NF service consumer", "SCP"]
-  applies x := x.is .extendsQuery = true ∧ x.is .extraCriteria = true
+  applies x := x.about = "reused result" ∧ x.is .extendsQuery = true ∧ x.is .extraCriteria = true
   demands x := x.done = true
-  respected := { nfType := "AMF", told := [(.extendsQuery, true), (.extraCriteria, true)], done := true }
-  broken := { nfType := "AMF", told := [(.extendsQuery, true), (.extraCriteria, true)], done := false }
+  respected := { nfType := "AMF", about := "reused result", told := [(.extendsQuery, true), (.extraCriteria, true)], done := true }
+  broken := { nfType := "AMF", about := "reused result", told := [(.extendsQuery, true), (.extraCriteria, true)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reusedResultIsFiltered.watch : Watch reusedResultIsFiltered where read := nrfDecided .filtersItself
@@ -71,15 +71,15 @@ abbrev cachedCompleteProfilesMayServe : Rule (NrfDecided .servesOtherRequesters)
   broken_ok := by decide +kernel
 def cachedCompleteProfilesMayServe.watch : Watch cachedCompleteProfilesMayServe where read := nrfDecided .servesOtherRequesters
 
-/-- An SCP that uses cached complete profiles for service requests checks their authorization attributes to be sure that the requesting NF may have access to the service. -/
+/-- `about`: the service request of an NF with other data of the requester than the query had, such as its NF type or its domain, when the SCP serves it with the cached profiles. An SCP that serves such a request with complete profiles that it cached checks their authorization attributes to be sure that the requesting NF may have access to the service. -/
 abbrev cachedAuthorizationIsChecked : Rule (NrfDecided .checksCachedAuthorization) where
   sources := [⟨"29.510", "5.3.2.2.1"⟩]
   strength := .must
   actors := ["SCP"]
-  applies x := x.kind = .scp ∧ x.is .completeProfilesCached = true
+  applies x := x.kind = .scp ∧ x.about = "request of another requester, served with the cached profiles" ∧ x.is .completeProfilesCached = true
   demands x := x.done = true
-  respected := { kind := .scp, nfType := "SCP", told := [(.completeProfilesCached, true)], done := true }
-  broken := { kind := .scp, nfType := "SCP", told := [(.completeProfilesCached, true)], done := false }
+  respected := { kind := .scp, nfType := "SCP", about := "request of another requester, served with the cached profiles", told := [(.completeProfilesCached, true)], done := true }
+  broken := { kind := .scp, nfType := "SCP", about := "request of another requester, served with the cached profiles", told := [(.completeProfilesCached, true)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def cachedAuthorizationIsChecked.watch : Watch cachedAuthorizationIsChecked where read := nrfDecided .checksCachedAuthorization

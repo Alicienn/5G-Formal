@@ -56,13 +56,13 @@ abbrev mbsSimpleValuesHaveTheirForm : Rule (CommonValue "mbs simple values have 
   broken_ok := by decide +kernel
 def mbsSimpleValuesHaveTheirForm.watch : Watch mbsSimpleValuesHaveTheirForm where read := commonValues "mbs simple values have their form"
 
-/-- A value of a simple type about the IMS has the type and the pattern of its row (`imsSimpleTypes`). -/
+/-- A value of a simple type about the IMS has the type and the pattern of its row (`imsSimpleTypes`), among them the pattern of a certificate fingerprint and that of a TLS ID. A MaxMessageSize is at most 64, as the OpenAPI annex has it. -/
 abbrev imsSimpleValuesHaveTheirForm : Rule (CommonValue "ims simple values have their form") where
   sources := [⟨"29.571", "5.11.2"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := imsSimpleTypes.any (·.1 == x.type)
-  demands x := fitsType x.type x.value
+  demands x := fitsType x.type x.value && (x.type != "MaxMessageSize" || fits 2 (.whole none (some 64)) x.value)
   respected := { type := "TlsId", value := readJson "\"abc3de65cddef001be82\"" }
   broken := { type := "TlsId", value := readJson "\"abc3de65\"" }
   respected_ok := by decide +kernel

@@ -85,8 +85,6 @@ theorem deviceGivesItsNai_or_newDeviceGivesItsSuci : Apart deviceGivesItsNai new
 theorem deviceGivesItsNai_or_registeredDeviceGivesItsGuti : Apart deviceGivesItsNai registeredDeviceGivesItsGuti := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem newDeviceGivesItsSuci_or_registeredDeviceGivesItsGuti : Apart newDeviceGivesItsSuci registeredDeviceGivesItsGuti := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem twifRegistersTheDevice_or_twifSendsItToAnAmf : Apart twifRegistersTheDevice twifSendsItToAnAmf := ⟨fun _ => casesApart (by decide +kernel)⟩
-theorem twifRegistersTheDevice_or_gutiLeadsToTheServingAmf : Apart twifRegistersTheDevice gutiLeadsToTheServingAmf := ⟨fun _ => casesApart (by decide +kernel)⟩
-theorem twifSendsItToAnAmf_or_gutiLeadsToTheServingAmf : Apart twifSendsItToAnAmf gutiLeadsToTheServingAmf := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem amfTellsTheAusfOfTheDevice_or_amfNamesTheDevice : Apart amfTellsTheAusfOfTheDevice amfNamesTheDevice := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmInvokesTheSidfForTheDevice_or_udmMayChooseTheMethodSo : Apart udmInvokesTheSidfForTheDevice udmMayChooseTheMethodSo := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem amfDerivesKtwif_or_nullSecurityTowardsTheTwif : Apart amfDerivesKtwif nullSecurityTowardsTheTwif := ⟨fun _ => casesApart (by decide +kernel)⟩

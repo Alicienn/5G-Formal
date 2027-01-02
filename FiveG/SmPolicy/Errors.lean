@@ -107,22 +107,6 @@ abbrev policyErrorMeansWhatItSays : Rule (PolicySent "policy error means what it
   broken_ok := by decide +kernel
 def policyErrorMeansWhatItSays.watch : Watch policyErrorMeansWhatItSays where read := policyMessages "policy error means what it says"
 
-/-- The application errors that the SMF turns into a 5GSM cause. -/
-def errorsFor5gsm : List String := ["USER_UNKNOWN", "ERROR_INITIAL_PARAMETERS", "ERROR_TRIGGER_EVENT", "ERROR_TRAFFIC_MAPPING_INFO_REJECTED", "ERROR_CONFLICTING_REQUEST", "POLICY_CONTEXT_DENIED", "VALIDATION_CONDITION_NOT_MET"]
-
-/-- When the SMF turns one of these application errors of the PCF into a value of 5GSM (`errorsFor5gsm`), it uses the mapping of 29.524 5.2.2.2. `about`: the error. -/
-abbrev policyErrorsBecome5gsmCauses : Rule (PolicyDeed "policy errors become 5 gsm causes") where
-  sources := [⟨"29.512", "5.7.3"⟩]
-  strength := .must
-  actors := ["SMF"]
-  applies x := x.isNf ["SMF"] && x.deed == "uses the mapping of 29.524 5.2.2.2 for the 5GSM cause" && errorsFor5gsm.contains x.about
-  demands x := x.done
-  respected := { nfType := "SMF", deed := "uses the mapping of 29.524 5.2.2.2 for the 5GSM cause", about := "USER_UNKNOWN", done := true }
-  broken := { nfType := "SMF", deed := "uses the mapping of 29.524 5.2.2.2 for the 5GSM cause", about := "POLICY_CONTEXT_DENIED", done := false }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def policyErrorsBecome5gsmCauses.watch : Watch policyErrorsBecome5gsmCauses where read := policyDeeds "policy errors become 5 gsm causes"
-
 /-- When the PCF answers with ERROR_CONFLICTING_REQUEST, the SMF rejects the attempt of the UE to request resources. -/
 abbrev conflictingUeRequestIsRejected : Rule (PolicyDeed "conflicting ue request is rejected") where
   sources := [⟨"29.512", "5.7.3"⟩]
