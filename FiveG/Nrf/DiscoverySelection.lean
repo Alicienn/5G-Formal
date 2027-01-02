@@ -20,12 +20,12 @@ abbrev returnedProfilesMatchTheQuery : Rule (NrfSent "profiles that match a quer
   broken_ok := by decide +kernel
 def returnedProfilesMatchTheQuery.watch : Watch returnedProfilesMatchTheQuery where read := nrfMessages "profiles that match a query"
 
-/-- An answer without any NF instance means that none matches: when a registered profile matches the query and the requester may discover it, the answer has one at least, as a profile or in the map of instances, or says where the search is stored. -/
+/-- An answer without any NF instance means that none matches: when a registered profile matches the query and the requester may discover it, the answer has one at least, as a profile or in the map of instances, or says where the search is stored. The queries for which the clause itself asks for an empty answer in some cases are for other rules: `area-session-id` (`mbSmfServesTheAreaSession`) and feature IDs in `vfl-caps` (`vflClientsTogetherHaveTheFeatures`). -/
 abbrev matchingProfilesAreFound : Rule (NrfSent "empty result of a discovery") where
   sources := [⟨"29.510", "6.2.3.2.3.1"⟩]
   strength := .must
   actors := ["NRF"]
-  applies x := answersPlainQuery x = true ∧ candidates x ≠ []
+  applies x := answersPlainQuery x = true ∧ candidates x ≠ [] ∧ hasParam x "area-session-id" = false ∧ (itemsAsked x "vfl-caps").any (·.has "featureIds") = false
   demands x := returnedIds x.json ≠ [] ∨ x.json.has "searchId" = true
   respected := { sent := finds "SMF" [("snssais", "[{'sst':1}]")] [(profileText instanceOne "SMF" "'sNssais':[{'sst':1,'sd':'0000ab'}]"), (profileText instanceTwo "SMF" "'sNssais':[{'sst':1}]")] (profileText instanceTwo "SMF" "'sNssais':[{'sst':1}]") }
   broken := { sent := finds "SMF" [("snssais", "[{'sst':1}]")] [(profileText instanceOne "SMF" "'sNssais':[{'sst':1,'sd':'0000ab'}]"), (profileText instanceTwo "SMF" "'sNssais':[{'sst':1}]")] "" }

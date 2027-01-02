@@ -323,14 +323,14 @@ abbrev mbsValuesAreUnderstood : Rule (CommonConclusion "mbs values are understoo
   broken_ok := by decide +kernel
 def mbsValuesAreUnderstood.watch : Watch mbsValuesAreUnderstood where read := commonConclusions "mbs values are understood"
 
-/-- A value of an enumeration about the IMS is one of those that its table defines (`imsEnumerations`). -/
+/-- A value of an enumeration about the IMS is one of those that its table defines (`imsEnumerations`). The events of the IMS are open: an `ImsEvent` may also be another text, for an event that is standardized later or not at all. -/
 abbrev imsEnumerationsHaveOneOfTheirValues : Rule (CommonValue "ims enumerations have one of their values") where
   sources := [⟨"29.571", "5.11.3.1"⟩, ⟨"29.571", "5.11.3.2"⟩, ⟨"29.571", "5.11.3.3"⟩, ⟨"29.571", "5.11.3.4"⟩, ⟨"29.571", "5.11.3.5"⟩, ⟨"29.571", "5.11.3.6"⟩, ⟨"29.571", "5.11.3.7"⟩, ⟨"29.571", "5.11.3.8"⟩,
     ⟨"29.571", "5.11.3.9"⟩, ⟨"29.571", "5.11.3.10"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := imsEnumerations.any (·.name == x.type)
-  demands x := fitsType x.type x.value
+  demands x := fitsType x.type x.value = true ∨ (x.type = "ImsEvent" ∧ x.text ≠ "" ∧ x.value.string?.isSome = true)
   respected := { type := "SecuritySetup", value := readJson "\"ACTIVE\"" }
   broken := { type := "SecuritySetup", value := readJson "\"ACTIVE_\"" }
   respected_ok := by decide +kernel

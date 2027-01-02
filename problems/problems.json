@@ -16629,6 +16629,44 @@
   "why": ""
  },
  {
+  "id": "29.512/48",
+  "kind": "contradiction",
+  "clauses": [
+   "29.512 5.6.3.6"
+  ],
+  "problem": "Table 5.6.3.6-1 marks PS_DA_OFF as always reported (NOTE), but the text makes its report depend on the trigger being provisioned.",
+  "quotes": [
+   [
+    "29.512 5.6.3.6",
+    "If the \"PS_DA_OFF\" is provisioned, when the NF service consumer receives a change"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.512, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.512/49",
+  "kind": "wording",
+  "clauses": [
+   "29.512 5.6.2.46"
+  ],
+  "problem": "\"Maybe included\" stands for \"may be included\".",
+  "quotes": [
+   [
+    "29.512 5.6.2.46",
+    "Maybe included if the \"ipv4MulAddr\" attribute is included."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 29.512, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.531/1",
   "kind": "contradiction",
   "clauses": [
@@ -17076,6 +17114,34 @@
   "found_by": "author, 29.531",
   "check": "rejected",
   "why": "Table 6.2.6.2.11-1 states snssaiToSubscribe holds the S-NSSAIs whose replacement is to be notified, which settles the loose prose."
+ },
+ {
+  "id": "29.531/21",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 5.2.2.2.3",
+   "29.531 5.2.2.2.4",
+   "29.531 6.1.3.2.3.1"
+  ],
+  "problem": "At a PDU session establishment and in a UE configuration update the request to an NSSF of the serving PLMN has the PLMN ID of the SUPI without condition, while the table of the query parameters makes home-plmn-id conditional: only for a roamer or with Indirect Network Sharing.",
+  "quotes": [
+   [
+    "29.531 5.2.2.2.3",
+    "the query parameters shall also contain the PLMN ID of the SUPI and TAI"
+   ],
+   [
+    "29.531 6.1.3.2.3.1",
+    "if the subscriber is a roamer to the serving PLMN"
+   ]
+  ],
+  "reading": "The parameter is asked for in these two procedures in every case, and by the table in the others; giving it is never a fault.",
+  "rules": [
+   "FiveG.Nssf.homePlmnIsGivenInTheProcedure",
+   "FiveG.Nssf.procedureDecidesTheParameters"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "29.536/1",
@@ -21695,6 +21761,217 @@
    [
     "33.501 C.3.2",
     "defined in [29]. with the following changes to Section 3.8"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/144",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.4.1.1.2"
+  ],
+  "problem": "The expiry check compares the expiration time with the current 'data/time'; date/time is meant.",
+  "quotes": [
+   [
+    "33.501 13.4.1.1.2",
+    "verifying the expiration time in the access token against the current data/time"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/145",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.4.1.2.2",
+   "33.501 13.4.1.0"
+  ],
+  "problem": "The hNRF is told to digitally sign the token based on a shared secret, but a shared secret gives a MAC, not a digital signature (13.4.1.0 keeps the two apart).",
+  "quotes": [
+   [
+    "33.501 13.4.1.2.2",
+    "The hNRF shall digitally sign the generated access token based on a shared secret"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/146",
+  "kind": "gap",
+  "clauses": [
+   "33.501 13.5"
+  ],
+  "problem": "The responding SEPP must select a mechanism that both SEPPs support, but nothing says what happens when the two lists have none in common.",
+  "quotes": [
+   [
+    "33.501 13.5",
+    "a security mechanism, which is supported by both initiating SEPP and responding SEPP."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/147",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.1.2"
+  ],
+  "problem": "The reference to TS 33.310 repeats the word clause.",
+  "quotes": [
+   [
+    "33.501 13.1.2",
+    "TS 33.210 [3] and clause clause 6.1.3a of TS 33.310 [5]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/148",
+  "kind": "gap",
+  "clauses": [
+   "33.501 13.1.2"
+  ],
+  "problem": "For an SNPN peer the SEPP compares the SNPN-IDs of the N32-c and N32-f certificates, but nothing says what it does when they differ, unlike the PLMN case where the N32-f certificate is rejected.",
+  "quotes": [
+   [
+    "33.501 13.1.2",
+    "the SEPP compares the SNPN-ID contained in the SEPP TLS certificates"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/149",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.2.2"
+  ],
+  "problem": "Step 2c names a Security Parameter Negotiation Response, while the other steps use Security Parameter Exchange Request and Response.",
+  "quotes": [
+   [
+    "33.501 13.2.2.2",
+    "send a Security Parameter Negotiation Response message to the initiating SEPP"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/150",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.3.4"
+  ],
+  "problem": "Partner is misspelt.",
+  "quotes": [
+   [
+    "33.501 13.2.3.4",
+    "For each roaming parter, the SEPP shall be able to store a policy for receiving."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/151",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.4.2"
+  ],
+  "problem": "Input is misspelt, and the clear part is called clearTextEncapsulationMessage while its own clause names it clearTextEncapsulatedMessage.",
+  "quotes": [
+   [
+    "33.501 13.2.4.2",
+    "two temporary JSON objects that will be intput to JWE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/152",
+  "kind": "gap",
+  "clauses": [
+   "33.501 13.2.4.4.1"
+  ],
+  "problem": "N32-KDF is based on HKDF, but the hash function that HKDF-Expand needs is never named.",
+  "quotes": [
+   [
+    "33.501 13.2.4.4.1",
+    "The N32 key derivation function N32-KDF shall be based on HKDF"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/153",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 13.2.4.5.2a",
+   "33.501 13.2.4.3.1.2"
+  ],
+  "problem": "The metadata of a hub error may hold only the message ID and the context ID, while 13.2.4.3.1.2 requires the authorizedIPX ID to be always present in the metadata.",
+  "quotes": [
+   [
+    "33.501 13.2.4.5.2a",
+    "shall only contain metadata with N32-f message ID and N32-f context ID"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 33.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/154",
+  "kind": "wording",
+  "clauses": [
+   "33.501 13.2.4.7"
+  ],
+  "problem": "The tag is verified with the JWE AEAD algorithm, written AAD here.",
+  "quotes": [
+   [
+    "33.501 13.2.4.7",
+    "by verifying the JWE Authentication Tag in the JWE object with the JWE AAD algorithm"
    ]
   ],
   "reading": "",
@@ -26357,6 +26634,140 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 38.331 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/82",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.4.1"
+  ],
+  "problem": "In the SCell activation part, 'initiate the measurement reporting procedure' is indented under the step that sets numberOfReportsSent, and the entry step ends with a colon. It reads as nested under that step, though it is surely meant as its own step.",
+  "quotes": [
+   [
+    "38.331 5.5.4.1",
+    "include a measurement reporting entry within the VarMeasReportList for this measId:"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/83",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.2.9"
+  ],
+  "problem": "NOTE 2 has a stray word: 'indicated by the refServCellIndicator in is used'.",
+  "quotes": [
+   [
+    "38.331 5.5.2.9",
+    "the SFN and subframe of the serving cell indicated by the refServCellIndicator in is used"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/84",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.5.5.1"
+  ],
+  "problem": "When two altitude-event entries triggered together have the same smallest difference between threshold and altitude, the text does not say which entry to keep.",
+  "quotes": [
+   [
+    "38.331 5.5.5.1",
+    "except for the entry corresponding to the event for which the difference"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/85",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.5.5.1"
+  ],
+  "problem": "The difference between altitude threshold and UE altitude may be read as signed or absolute; for eventH1 the signed reading keeps the entry farthest from its threshold, the absolute one the nearest.",
+  "quotes": [
+   [
+    "38.331 5.5.5.1",
+    "between the configured altitude threshold and the altitude of the UE is the smallest"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/86",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.4.6"
+  ],
+  "problem": "A missing space joins Thresh1 and is.",
+  "quotes": [
+   [
+    "38.331 5.5.4.6",
+    "Thresh1is expressed in the same unit as Mp."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/87",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.4.11",
+   "38.331 5.5.4.12"
+  ],
+  "problem": "A doubled verb in the unit of Hys.",
+  "quotes": [
+   [
+    "38.331 5.5.4.11",
+    "Hys is expressed is in the same unit as Ms."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/88",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.5.5.1"
+  ],
+  "problem": "Two notes are both numbered NOTE 1, the second one void.",
+  "quotes": [
+   [
+    "38.331 5.5.5.1",
+    "NOTE 1:\tVoid."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.331, Opus 5.5",
   "check": "reported",
   "why": ""
  },

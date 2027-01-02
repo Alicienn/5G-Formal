@@ -16282,5 +16282,3188 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "13.3.1.3": {
+  "text": "a70a1e91da88abce",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nrfAuthorizesTheDiscovery": {
+    "digest": "fe8d7245da518c8a9e4e",
+    "match": true,
+    "observable": true,
+    "why": "The NRF shall check the producer's authorization parameters and authorizes by the expected profile and consumer type, adding the serving network ID in roaming at the producer's NRF."
+   },
+   "FiveG.Security.nrfDecidesOnTheFunction": {
+    "digest": "377492bfebb34ddb2978",
+    "match": true,
+    "observable": true,
+    "why": "After successful authentication the NRF shall decide whether the NF is authorized to perform discovery and registration."
+   },
+   "FiveG.Security.nrfServicesMayGoWithoutTokens": {
+    "digest": "9e696b540cac20b555d5",
+    "match": true,
+    "observable": true,
+    "why": "Use of the OAuth 2.0 access token between NF and NRF for the management and discovery services is optional, so either is allowed."
+   },
+   "FiveG.Security.onlyAllowedProducersAreReturned": {
+    "digest": "5247e4415c5c55aa6fa2",
+    "match": true,
+    "observable": true,
+    "why": "The NRF shall only return information on producer instances the consumer is authorized to discover, so returning others is forbidden."
+   },
+   "FiveG.Security.refusedDiscoveryIsHandled": {
+    "digest": "d605e25b7801a72671aa",
+    "match": true,
+    "observable": true,
+    "why": "If the NRF finds the consumer is not allowed to discover the expected instances, it shall support error handling, as stated."
+   },
+   "FiveG.Security.refusedDiscoveryMayBeAnswered": {
+    "digest": "d67d9084f8f9732e587e",
+    "match": true,
+    "observable": true,
+    "why": "For a consumer not allowed to discover, the NRF may send back an error message, as stated."
+   },
+   "FiveG.Security.unauthenticatedPeerIsHandled": {
+    "digest": "8b0170200d47147c8a5b",
+    "match": true,
+    "observable": true,
+    "why": "The NRF receiving from an unauthenticated NF shall support error handling, and the same applies vice versa (and 13.3.2.4 for NFs)."
+   },
+   "FiveG.Security.unauthenticatedPeerMayBeAnswered": {
+    "digest": "463647615f658535cdf6",
+    "match": true,
+    "observable": true,
+    "why": "The receiver of a message from an unauthenticated NF or NRF may send back an error message."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.2.1": {
+  "text": "e1a0d0d69a27283e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authenticationMayBeImplicit": {
+    "digest": "4db020e979dd3b00dfc3",
+    "match": true,
+    "observable": true,
+    "why": "Without transport layer protection, authentication within the PLMN may be implicit by NDS/IP or physical security."
+   },
+   "FiveG.Security.implicitAuthenticationHasItsCase": {
+    "digest": "1e48838b69d310a63eed",
+    "match": true,
+    "observable": true,
+    "why": "When the PLMN uses transport layer protection, its authentication shall be used, which excludes taking authentication as implicit."
+   },
+   "FiveG.Security.otherMeansMayReplaceTls": {
+    "digest": "46429f323124a293ddde",
+    "match": true,
+    "observable": true,
+    "why": "TLS is required unless network security is provided by other means (13.1.0), and token-based authorization still needs transport protection, so leaving TLS out is only allowed in that case."
+   },
+   "FiveG.Security.peersAuthenticateAtTheTransport": {
+    "digest": "39741937dca141329d90",
+    "match": true,
+    "observable": true,
+    "why": "When the PLMN uses transport layer protection, the authentication it provides shall be used between the peers."
+   },
+   "FiveG.Security.tokensNeedTransportProtection": {
+    "digest": "2d8a5d7c68aed90234fb",
+    "match": true,
+    "observable": true,
+    "why": "If the PLMN uses token-based authorization the network shall use protection at the transport layer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.2.2": {
+  "text": "91d67442d73630fc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.assertionAddsAuthentication": {
+    "digest": "59359df03855791841d3",
+    "match": true,
+    "observable": true,
+    "why": "If additional authentication of the consumer is required, the producer authenticates it with CCA based authentication."
+   },
+   "FiveG.Security.assertionFollowsThePolicy": {
+    "digest": "25727d8b1a9c7b6192a7",
+    "match": true,
+    "observable": true,
+    "why": "CCA based authentication is optional and based on operator policy, so a producer without that policy or need does not use it."
+   },
+   "FiveG.Security.assertionIsOptional": {
+    "digest": "d8ec258ab0766b42509f",
+    "match": true,
+    "observable": true,
+    "why": "CCA based authentication is optional and based on operator policy, so it may be used when the policy has it."
+   },
+   "FiveG.Security.indirectFunctionsRelyOnEachHop": {
+    "digest": "1c9d7f229a7b12bf8bf8",
+    "match": true,
+    "observable": false,
+    "why": "In indirect communication producer and consumer shall rely on hop-by-hop authentication with the SCP."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.2.4": {
+  "text": "fc82de27aecd6315",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.unauthenticatedPeerIsHandled": {
+    "digest": "8b0170200d47147c8a5b",
+    "match": true,
+    "observable": true,
+    "why": "The receiving NF shall support error handling for a message from an unauthenticated NF."
+   },
+   "FiveG.Security.unauthenticatedPeerMayBeAnswered": {
+    "digest": "463647615f658535cdf6",
+    "match": true,
+    "observable": true,
+    "why": "The receiving NF may send back an error message to an unauthenticated NF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.3": {
+  "text": "ee78ca48651895cc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authenticationMayBeImplicit": {
+    "digest": "4db020e979dd3b00dfc3",
+    "match": true,
+    "observable": true,
+    "why": "Without transport layer protection, SEPP and NFs may authenticate implicitly by NDS/IP or physical security."
+   },
+   "FiveG.Security.implicitAuthenticationHasItsCase": {
+    "digest": "1e48838b69d310a63eed",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection its authentication shall be used between SEPP and NFs, excluding implicit authentication."
+   },
+   "FiveG.Security.peersAuthenticateAtTheTransport": {
+    "digest": "39741937dca141329d90",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection, its authentication shall be used between SEPP and NFs."
+   },
+   "FiveG.Security.unauthenticatedPeersAreNotServed": {
+    "digest": "a84bca55bece070a4df8",
+    "match": true,
+    "observable": true,
+    "why": "NF and SEPP shall mutually authenticate before the SEPP forwards messages in either direction, so forwarding without it is forbidden."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.4": {
+  "text": "0367a82572d7cda0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authenticationMayBeImplicit": {
+    "digest": "4db020e979dd3b00dfc3",
+    "match": true,
+    "observable": true,
+    "why": "Without transport layer protection, SEPP and SCP may authenticate implicitly by NDS/IP or physical security."
+   },
+   "FiveG.Security.implicitAuthenticationHasItsCase": {
+    "digest": "1e48838b69d310a63eed",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection, SEPP and SCP shall use its authentication, excluding implicit authentication."
+   },
+   "FiveG.Security.peersAuthenticateAtTheTransport": {
+    "digest": "39741937dca141329d90",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection, SEPP and SCP shall use the authentication it provides."
+   },
+   "FiveG.Security.seppsAuthenticateByTheirOwnClause": {
+    "digest": "ba59c0b3221bd23f7436",
+    "match": true,
+    "observable": true,
+    "why": "Authentication and authorization between SEPPs of different PLMNs is defined by clause 13.2."
+   },
+   "FiveG.Security.unauthenticatedPeersAreNotServed": {
+    "digest": "a84bca55bece070a4df8",
+    "match": true,
+    "observable": true,
+    "why": "SCP and SEPP shall mutually authenticate before forwarding requests, so forwarding without it is forbidden."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.6": {
+  "text": "80727d15e7be0a3a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authenticationMayBeImplicit": {
+    "digest": "4db020e979dd3b00dfc3",
+    "match": true,
+    "observable": true,
+    "why": "Without transport layer protection, SCP and NFs may authenticate implicitly by NDS/IP or physical security."
+   },
+   "FiveG.Security.colocationIsNeededForThat": {
+    "digest": "92b57718899667eb5492",
+    "match": true,
+    "observable": true,
+    "why": "Implicit authentication by co-location is allowed only for a co-located SCP and NF."
+   },
+   "FiveG.Security.colocationMayAuthenticate": {
+    "digest": "28ab30b1b85e2e481a74",
+    "match": true,
+    "observable": true,
+    "why": "Authentication between the SCP and the NF may be implicit by co-location."
+   },
+   "FiveG.Security.implicitAuthenticationHasItsCase": {
+    "digest": "1e48838b69d310a63eed",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection its authentication shall be used, excluding implicit authentication, with the co-location exception of this clause."
+   },
+   "FiveG.Security.peersAuthenticateAtTheTransport": {
+    "digest": "39741937dca141329d90",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection, SCP and NFs shall use its authentication, unless co-located."
+   },
+   "FiveG.Security.scpAuthorizationIsLocal": {
+    "digest": "4fbac196854d8040380d",
+    "match": true,
+    "observable": false,
+    "why": "Authorization between the SCP and NFs is based on local authorization policy."
+   },
+   "FiveG.Security.unauthenticatedPeersAreNotServed": {
+    "digest": "a84bca55bece070a4df8",
+    "match": true,
+    "observable": true,
+    "why": "SCP and NFs shall mutually authenticate before service layer messages are exchanged, so exchange without it is forbidden."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.7": {
+  "text": "cef8ad9ce37a40cc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authenticationMayBeImplicit": {
+    "digest": "4db020e979dd3b00dfc3",
+    "match": true,
+    "observable": true,
+    "why": "Without transport layer protection, two SCPs may authenticate implicitly by NDS/IP or physical security."
+   },
+   "FiveG.Security.implicitAuthenticationHasItsCase": {
+    "digest": "1e48838b69d310a63eed",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection, SCPs shall use its authentication, excluding implicit authentication."
+   },
+   "FiveG.Security.peersAuthenticateAtTheTransport": {
+    "digest": "39741937dca141329d90",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection, SCPs shall use the authentication it provides."
+   },
+   "FiveG.Security.scpAuthorizationIsLocal": {
+    "digest": "4fbac196854d8040380d",
+    "match": true,
+    "observable": false,
+    "why": "Authorization between SCPs is based on local authorization policy."
+   },
+   "FiveG.Security.unauthenticatedPeersAreNotServed": {
+    "digest": "a84bca55bece070a4df8",
+    "match": true,
+    "observable": true,
+    "why": "SCPs shall mutually authenticate before service layer messages are exchanged."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.8.1": {
+  "text": "be687acb525eb3c9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.assertionHasItsSignature": {
+    "digest": "da9a05b6b55f37f8fee3",
+    "match": true,
+    "observable": true,
+    "why": "The CCA is a token signed by the consumer, a JWT signed per RFC 7515 with its private key (13.3.8.2)."
+   },
+   "FiveG.Security.assertionStaysInTheNetwork": {
+    "digest": "f07a0690f66361eb8a0b",
+    "match": true,
+    "observable": true,
+    "why": "The CCA cannot be used in the roaming case unless cross-certification is established between the PLMNs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.8.2": {
+  "text": "0779498cdc6bec68",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.assertionHasItsSignature": {
+    "digest": "da9a05b6b55f37f8fee3",
+    "match": true,
+    "observable": true,
+    "why": "CCAs shall be JWTs and the consumer shall sign them with its private key per RFC 7515."
+   },
+   "FiveG.Security.assertionShowsItsContents": {
+    "digest": "cb56eed275e29bd8a3f0",
+    "match": false,
+    "observable": true,
+    "why": "It only checks that sub, iat, exp and aud are present, not that sub is the consumer's NF instance ID or that aud is NRF and/or the producer's NF type, so it is weaker than the text."
+   }
+  },
+  "missing": [
+   "The CCA shall carry the consumer's NF instance ID as subject, an iat and an exp, and as audience the NF type NRF and/or the producer's NF type.",
+   "The signed CCA shall include an x5u or an x5c header field for the certificate used to sign it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.8.3": {
+  "text": "7102111920a20cc2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nrfVerifiesTheTimeOfIssue": {
+    "digest": "0eaaa8972213542b73de",
+    "match": true,
+    "observable": true,
+    "why": "If the receiving node is the NRF, it validates the timestamp (iat)."
+   },
+   "FiveG.Security.producerMayVerifyTheTimeOfIssue": {
+    "digest": "13ab0e6cb8415479c260",
+    "match": true,
+    "observable": true,
+    "why": "The NF Service Producer may validate the timestamp."
+   },
+   "FiveG.Security.receiverVerifiesTheAssertion": {
+    "digest": "9624c8efd60bf615bfea",
+    "match": true,
+    "observable": true,
+    "why": "The receiving node validates the JWS signature, the expiration time, the audience against its own type, and the NF instance ID against the signing certificate."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.0": {
+  "text": "faf8de908ed42142",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.accessTokenIsASignedJwt": {
+    "digest": "dcdcaff330f17e4e014c",
+    "match": true,
+    "observable": true,
+    "why": "Access tokens shall be JWTs secured by JWS signature or MAC with the mandatory claims of 13.4.1.1.2."
+   },
+   "FiveG.Security.claimsMayRestrictTheToken": {
+    "digest": "e32143a2d7f9de03ac49",
+    "match": true,
+    "observable": true,
+    "why": "The token may carry S-NSSAI or NSI ID lists, iat, NF Set or NF Service Set IDs and additional scope, as the clauses allow."
+   },
+   "FiveG.Security.notificationsNeedNoToken": {
+    "digest": "875689ddaf73e06fd316",
+    "match": true,
+    "observable": true,
+    "why": "The OAuth 2.0 framework does not apply to the notification operation."
+   },
+   "FiveG.Security.tokenFollowsItsProfile": {
+    "digest": "446456c3a3da4a9812a3",
+    "match": true,
+    "observable": true,
+    "why": "The access token shall follow the JWS profile of TS 33.210 clause 6.3.3."
+   },
+   "FiveG.Security.tokenRequestUsesClientCredentials": {
+    "digest": "1c37e5bcdbcd9b548abb",
+    "match": true,
+    "observable": true,
+    "why": "Grants shall be of the type Client Credentials Grant."
+   },
+   "FiveG.Security.tokensAreSupported": {
+    "digest": "6089febf80e8ba53340f",
+    "match": true,
+    "observable": true,
+    "why": "The authorization framework is mandatory to support for NRF and NF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.1.1": {
+  "text": "d0664c4d60524d48",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.clientIdIsTheInstance": {
+    "digest": "fc3cfc7367cf576924c5",
+    "match": true,
+    "observable": true,
+    "why": "The client id used during OAuth 2.0 registration shall be the NF Instance Id of the NF."
+   },
+   "FiveG.Security.clientMayRegisterByTheService": {
+    "digest": "39d11bb0fc26eb5209d7",
+    "match": true,
+    "observable": true,
+    "why": "The client may register by the NF service registration procedure or by OAM."
+   },
+   "FiveG.Security.oauthHasItsRoles": {
+    "digest": "35ecb2e3ad4b1af0d450",
+    "match": true,
+    "observable": true,
+    "why": "NRF is the authorization server, the consumer the client and the producer the resource server; across networks the consumer's NRF authenticates and the producer's NRF generates the token."
+   },
+   "FiveG.Security.producerMayGiveAdditionalScopes": {
+    "digest": "72199a602c7ba5211c34",
+    "match": true,
+    "observable": true,
+    "why": "The producer may include additional scope in its NF profile, per consumer NF type or per consumer instance ID."
+   },
+   "FiveG.Security.producerRegistersByTheService": {
+    "digest": "abd56cfac8433bdae9d9",
+    "match": true,
+    "observable": true,
+    "why": "The NF Service registration procedure shall be used to register the producer as resource server."
+   },
+   "FiveG.Security.registrationIsAnswered": {
+    "digest": "56150894a3b2531a4a47",
+    "match": true,
+    "observable": true,
+    "why": "After storing the NF profile, the NRF responds successfully."
+   },
+   "FiveG.Security.unregisteredClientCanGetAToken": {
+    "digest": "a64db9362ff9a08185bb",
+    "match": true,
+    "observable": true,
+    "why": "An NF not registered as OAuth client shall still get a token as long as the NRF can authenticate and authorize it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.1.2": {
+  "text": "d9dad9bb61c4ecb9",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.accessTokenIsASignedJwt": {
+    "digest": "dcdcaff330f17e4e014c",
+    "match": true,
+    "observable": true,
+    "why": "Access tokens shall be JWTs secured by JWS signature or MAC with the mandatory claims."
+   },
+   "FiveG.Security.accessTokenNamesItsParties": {
+    "digest": "fa9997c4bf6c8aa321f7",
+    "match": true,
+    "observable": true,
+    "why": "The token shall name the NRF as issuer, the consumer as subject, the producer type or instances as audience, the scope and the expiration time."
+   },
+   "FiveG.Security.authorizedConsumerGetsAToken": {
+    "digest": "c44ea44b1e9c2f7e99e8",
+    "match": true,
+    "observable": true,
+    "why": "If the consumer is authorized the NRF shall generate a token with claims, protect it by signature or MAC and send it in the Nnrf_AccessToken_Get response."
+   },
+   "FiveG.Security.bothEndsAuthenticate": {
+    "digest": "840ca0b9b4f4944975d9",
+    "match": true,
+    "observable": true,
+    "why": "Consumer and producer shall authenticate each other following clause 13.3."
+   },
+   "FiveG.Security.claimsAreVerified": {
+    "digest": "4d51c78377a543ed00d4",
+    "match": true,
+    "observable": true,
+    "why": "After a successful integrity check the producer shall verify subject (direct case), audience, expiry, slices, NF Set, NF Service Set, scope and additional scope as listed."
+   },
+   "FiveG.Security.claimsMayRestrictTheToken": {
+    "digest": "e32143a2d7f9de03ac49",
+    "match": true,
+    "observable": true,
+    "why": "The claims may include S-NSSAI or NSI ID lists, iat, NF Set or NF Service Set IDs and additional scope."
+   },
+   "FiveG.Security.falseRequestStops": {
+    "digest": "4ceba8eee5da5c8f6988",
+    "match": true,
+    "observable": true,
+    "why": "If the verification of the parameters fails, the access token request is not further processed."
+   },
+   "FiveG.Security.invalidTokenIsRefused": {
+    "digest": "514b4338823449a22882",
+    "match": true,
+    "observable": true,
+    "why": "If verification fails the producer shall reply with an OAuth 2.0 error response."
+   },
+   "FiveG.Security.invalidTokenOpensNothing": {
+    "digest": "848cc35c3490da18ad86",
+    "match": true,
+    "observable": true,
+    "why": "The producer shall execute the service only if verification succeeds, otherwise it replies with an OAuth error."
+   },
+   "FiveG.Security.issuerAndIntegrityAreVerified": {
+    "digest": "49d65bca7bb66e6fb232",
+    "match": true,
+    "observable": true,
+    "why": "The producer shall check the issuer and verify the signature or MAC of the token."
+   },
+   "FiveG.Security.moreMayBeVerified": {
+    "digest": "784e5e58c1194964ca3b",
+    "match": true,
+    "observable": true,
+    "why": "The producer may check UE slices, reject by iat per local policy, and verify a present CCA and its subject."
+   },
+   "FiveG.Security.nrfChecksTheAuthorization": {
+    "digest": "478d5376c78679099351",
+    "match": true,
+    "observable": true,
+    "why": "The NRF checks whether the consumer is authorized to access the requested services."
+   },
+   "FiveG.Security.nrfLooksAtTheSlices": {
+    "digest": "0eec6a21485f727ac48d",
+    "match": true,
+    "observable": true,
+    "why": "The NRF shall additionally verify the consumer's S-NSSAIs and check slice restrictions."
+   },
+   "FiveG.Security.nrfVerifiesTheRequest": {
+    "digest": "313dce9a27e8c6038ea5",
+    "match": true,
+    "observable": true,
+    "why": "The NRF shall verify NF Instance ID, NF type and PLMN IDs, if present, against the consumer's certificate or profile."
+   },
+   "FiveG.Security.producerAuthenticatesTheConsumer": {
+    "digest": "a6a7a52c863beeb89500",
+    "match": true,
+    "observable": true,
+    "why": "The producer shall authenticate the consumer following clause 13.3."
+   },
+   "FiveG.Security.refusalIsAnOauthError": {
+    "digest": "0af4a931e7c17100c23b",
+    "match": true,
+    "observable": true,
+    "why": "For a type-level token request, the NRF shall reply with an OAuth 2.0 error response when authorization fails."
+   },
+   "FiveG.Security.requestForATypeIsComplete": {
+    "digest": "141656df2e4a13cc74f6",
+    "match": true,
+    "observable": true,
+    "why": "A type-level request shall include consumer instance ID, consumer NF type, producer NF type and scope."
+   },
+   "FiveG.Security.requestForAnInstanceIsComplete": {
+    "digest": "538016748275a9bfbd90",
+    "match": true,
+    "observable": true,
+    "why": "An instance-level request shall include the consumer's NF Instance Id, the producer's NF Instance Id(s) and the service name (scope)."
+   },
+   "FiveG.Security.requestMayHaveAdditionalScopes": {
+    "digest": "7f53e8525701f03868b9",
+    "match": true,
+    "observable": true,
+    "why": "The token request may include additional scope information."
+   },
+   "FiveG.Security.requestMayNarrowTheProducers": {
+    "digest": "a0ded2594c0a32133b2a",
+    "match": true,
+    "observable": true,
+    "why": "A type-level request may include S-NSSAI or NSI ID lists and the NF Set or NF Service Set IDs of the expected producers."
+   },
+   "FiveG.Security.requestMayTellMoreOfTheConsumer": {
+    "digest": "0eaa293355600c02187c",
+    "match": true,
+    "observable": true,
+    "why": "The request may include the consumer's PLMN ID(s) and, for type-level tokens, its S-NSSAIs."
+   },
+   "FiveG.Security.scopesMayBeDiscovered": {
+    "digest": "0e86b09d0dd2e880e061",
+    "match": true,
+    "observable": true,
+    "why": "Before the request the consumer may discover a producer with the requested additional scopes."
+   },
+   "FiveG.Security.serviceRequestHasTheToken": {
+    "digest": "fb15304f30c96f3d658d",
+    "match": true,
+    "observable": true,
+    "why": "The consumer shall include the access token in the service request."
+   },
+   "FiveG.Security.tokenIsNotReusedElsewhere": {
+    "digest": "3df55a3b150c6e9ae7e0",
+    "match": true,
+    "observable": true,
+    "why": "Tokens may be reused only during their validity and within their scope and audience, so other reuse is excluded."
+   },
+   "FiveG.Security.tokenIsRequestedFromTheOwnNrf": {
+    "digest": "eb3513f455a3679535e7",
+    "match": true,
+    "observable": true,
+    "why": "The consumer shall request the token with Nnrf_AccessToken_Get from the NRF of its PLMN where it is registered as OAuth client."
+   },
+   "FiveG.Security.tokenMayBeStored": {
+    "digest": "44b172fc718d33c22830",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may store tokens and reuse them within their validity for producers listed in scope and audience."
+   },
+   "FiveG.Security.unauthorizedConsumerGetsNoToken": {
+    "digest": "d8bb4e440991e93c34d5",
+    "match": true,
+    "observable": true,
+    "why": "If the consumer is not authorized the NRF shall not issue an access token."
+   },
+   "FiveG.Security.validTokenOpensTheService": {
+    "digest": "0f16be75f5618760677b",
+    "match": true,
+    "observable": true,
+    "why": "If verification succeeds the producer shall execute the service and respond."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.1.3": {
+  "text": "6ab509f1ba6abf9d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authorizedConsumerGetsAToken": {
+    "digest": "c44ea44b1e9c2f7e99e8",
+    "match": true,
+    "observable": true,
+    "why": "An authorized consumer gets a token generated, protected and returned in the response."
+   },
+   "FiveG.Security.consumerIsAuthenticatedByItsNrf": {
+    "digest": "bb963ac3c5cc58c3a4d1",
+    "match": true,
+    "observable": true,
+    "why": "The NRF authenticates the NF Service Consumer that sends it the request."
+   },
+   "FiveG.Security.falseRequestStops": {
+    "digest": "4ceba8eee5da5c8f6988",
+    "match": true,
+    "observable": true,
+    "why": "If parameter verification fails the request is not further processed."
+   },
+   "FiveG.Security.forwardingNrfIsTrusted": {
+    "digest": "3eff436f2b113a41a334",
+    "match": true,
+    "observable": true,
+    "why": "The producer's NRF needs to trust the NRF that forwarded the request before issuing a token."
+   },
+   "FiveG.Security.localNrfIssuesTheToken": {
+    "digest": "414ed3813576bfe161c5",
+    "match": true,
+    "observable": true,
+    "why": "The local NRF of the producer checks authorization and, if granted, issues and signs the token."
+   },
+   "FiveG.Security.nrfChecksTheAuthorization": {
+    "digest": "478d5376c78679099351",
+    "match": true,
+    "observable": true,
+    "why": "The NRF that decides checks whether the consumer is authorized."
+   },
+   "FiveG.Security.nrfVerifiesTheRequest": {
+    "digest": "313dce9a27e8c6038ea5",
+    "match": true,
+    "observable": true,
+    "why": "The NRF shall verify the input parameters as under Step 1 of 13.4.1.1.2."
+   },
+   "FiveG.Security.requestIsNotForwardedUnverified": {
+    "digest": "e2b3cb0d89a9b622156d",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding is allowed only after successful authentication and verification."
+   },
+   "FiveG.Security.requestMayGoToAnotherNrf": {
+    "digest": "33ddd93e4b3acbbc3467",
+    "match": true,
+    "observable": true,
+    "why": "After successful authentication and verification the NRF may forward the request to another NRF."
+   },
+   "FiveG.Security.requestReachesTheNrfOfTheProducer": {
+    "digest": "06b95a13dce4eea3a7aa",
+    "match": true,
+    "observable": true,
+    "why": "An NRF receiving a request for a producer not registered there determines the target NRF and forwards the request."
+   },
+   "FiveG.Security.tokenIsRequestedFromTheOwnNrf": {
+    "digest": "eb3513f455a3679535e7",
+    "match": true,
+    "observable": true,
+    "why": "The consumer shall send its access token requests to the NRF where it is registered as OAuth 2.0 client."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.1A": {
+  "text": "527f211950a436eb",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.consumerIsAuthenticatedByItsNrf": {
+    "digest": "bb963ac3c5cc58c3a4d1",
+    "match": true,
+    "observable": true,
+    "why": "The NRF in the consumer PLMN authenticates the consumer."
+   },
+   "FiveG.Security.falseRequestStops": {
+    "digest": "4ceba8eee5da5c8f6988",
+    "match": true,
+    "observable": true,
+    "why": "If parameter verification fails the request is not further processed."
+   },
+   "FiveG.Security.nrfChecksTheAuthorization": {
+    "digest": "478d5376c78679099351",
+    "match": true,
+    "observable": true,
+    "why": "The NRF in the producer PLMN checks whether the consumer is authorized."
+   },
+   "FiveG.Security.nrfVerifiesTheRequest": {
+    "digest": "313dce9a27e8c6038ea5",
+    "match": true,
+    "observable": true,
+    "why": "The NRF in the consumer PLMN shall verify the input parameters."
+   },
+   "FiveG.Security.oauthHasItsRoles": {
+    "digest": "35ecb2e3ad4b1af0d450",
+    "match": true,
+    "observable": true,
+    "why": "cNRF is authorization server and authenticates the consumer, pNRF generates the token, consumer is client and producer resource server."
+   },
+   "FiveG.Security.requestGoesToTheOtherNetwork": {
+    "digest": "cbc7fef7c5675e4fbb73",
+    "match": true,
+    "observable": true,
+    "why": "After success the consumer-PLMN NRF forwards the request with the consumer's parameters and type to the producer-PLMN NRF identified by home PLMN ID."
+   },
+   "FiveG.Security.requestIsNotForwardedUnverified": {
+    "digest": "e2b3cb0d89a9b622156d",
+    "match": true,
+    "observable": true,
+    "why": "The request is forwarded only after successful authentication and verification."
+   },
+   "FiveG.Security.tokenIsRequestedFromTheOwnNrf": {
+    "digest": "eb3513f455a3679535e7",
+    "match": true,
+    "observable": true,
+    "why": "The consumer shall send its token requests to the NRF of its PLMN where it is registered as OAuth client."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.2.1": {
+  "text": "656b4b14c060f069",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.clientIdIsTheInstance": {
+    "digest": "fc3cfc7367cf576924c5",
+    "match": true,
+    "observable": true,
+    "why": "Client registration as in the non-roaming case, where the client id shall be the NF Instance Id."
+   },
+   "FiveG.Security.clientMayRegisterByTheService": {
+    "digest": "39d11bb0fc26eb5209d7",
+    "match": true,
+    "observable": true,
+    "why": "Client registration is as in the non-roaming case: NF service registration or OAM may be used."
+   },
+   "FiveG.Security.oauthHasItsRoles": {
+    "digest": "35ecb2e3ad4b1af0d450",
+    "match": true,
+    "observable": true,
+    "why": "vNRF authorization server authenticating the consumer, hNRF generating the token, consumer client and producer resource server."
+   },
+   "FiveG.Security.producerMayGiveAdditionalScopes": {
+    "digest": "72199a602c7ba5211c34",
+    "match": true,
+    "observable": true,
+    "why": "Producer registration is as in the non-roaming case, where additional scope may be included."
+   },
+   "FiveG.Security.producerRegistersByTheService": {
+    "digest": "abd56cfac8433bdae9d9",
+    "match": true,
+    "observable": true,
+    "why": "Producer registration is as in the non-roaming case: the NF service registration procedure shall be used."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.2.2": {
+  "text": "a497a849c9822f92",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.accessTokenIsASignedJwt": {
+    "digest": "dcdcaff330f17e4e014c",
+    "match": true,
+    "observable": true,
+    "why": "The token shall be a signed JWT with the mandatory claims."
+   },
+   "FiveG.Security.accessTokenNamesItsParties": {
+    "digest": "fa9997c4bf6c8aa321f7",
+    "match": true,
+    "observable": true,
+    "why": "The roaming token shall name issuer, subject, audience, scope and expiration."
+   },
+   "FiveG.Security.accessTokenNamesTheNetworks": {
+    "digest": "e4b445597151ddb0be2f",
+    "match": true,
+    "observable": true,
+    "why": "The claims shall include consumerPlmnId and producerPlmnId (or SNPN variants) if the NRF supports providing them."
+   },
+   "FiveG.Security.answerGoesBackToTheConsumer": {
+    "digest": "e4ebb5052374ecdd6353",
+    "match": true,
+    "observable": true,
+    "why": "The vNRF shall forward the Nnrf_AccessToken_Get response or error message to the consumer."
+   },
+   "FiveG.Security.authorizedConsumerGetsAToken": {
+    "digest": "c44ea44b1e9c2f7e99e8",
+    "match": true,
+    "observable": true,
+    "why": "If authorized the hNRF generates the token, signs it and returns it in the response."
+   },
+   "FiveG.Security.claimsMayRestrictTheToken": {
+    "digest": "e32143a2d7f9de03ac49",
+    "match": true,
+    "observable": true,
+    "why": "The claims may include slices, iat, additional scope and NF Set or NF Service Set IDs."
+   },
+   "FiveG.Security.contextMayServeForTheCheck": {
+    "digest": "3f2d4d106429771e6989",
+    "match": true,
+    "observable": true,
+    "why": "With PRINS the pSEPP can check the serving PLMN ID against the PLMN IDs of the N32-f context."
+   },
+   "FiveG.Security.falseRequestStops": {
+    "digest": "4ceba8eee5da5c8f6988",
+    "match": true,
+    "observable": true,
+    "why": "If parameter verification fails the request is not further processed."
+   },
+   "FiveG.Security.networkOfTheConsumerIsVerified": {
+    "digest": "18939203299164de630e",
+    "match": true,
+    "observable": true,
+    "why": "If consumerPlmnId (or consumerSnpnId for an SNPN peer) is present, the pSEPP shall check it against the remote network."
+   },
+   "FiveG.Security.networkOfTheProducerIsVerified": {
+    "digest": "9b3d558932852e89cb33",
+    "match": true,
+    "observable": true,
+    "why": "If producerPlmnId or producerSnpnId is present the producer shall verify the network in the API request and its own PLMN, with the SNPN variant."
+   },
+   "FiveG.Security.nrfChecksTheAuthorization": {
+    "digest": "478d5376c78679099351",
+    "match": true,
+    "observable": true,
+    "why": "The hNRF checks whether the consumer is authorized."
+   },
+   "FiveG.Security.nrfVerifiesTheRequest": {
+    "digest": "313dce9a27e8c6038ea5",
+    "match": true,
+    "observable": true,
+    "why": "The vNRF shall verify the input parameters as in 13.4.1.1.2."
+   },
+   "FiveG.Security.refusalIsAnOauthError": {
+    "digest": "0af4a931e7c17100c23b",
+    "match": true,
+    "observable": true,
+    "why": "For a type-level token the hNRF shall otherwise reply with an OAuth 2.0 error response."
+   },
+   "FiveG.Security.requestAcrossNetworksNamesThem": {
+    "digest": "be95e8322774d5dd6262",
+    "match": true,
+    "observable": true,
+    "why": "The request shall carry home and serving PLMN IDs (1a) or target and requester PLMN IDs (1b), with the SNPN IDs in their place."
+   },
+   "FiveG.Security.requestForATypeIsComplete": {
+    "digest": "141656df2e4a13cc74f6",
+    "match": true,
+    "observable": true,
+    "why": "The roaming type-level request shall include consumer instance ID, scope, producer NF type and consumer NF type."
+   },
+   "FiveG.Security.requestForAnInstanceIsComplete": {
+    "digest": "538016748275a9bfbd90",
+    "match": true,
+    "observable": true,
+    "why": "The roaming instance-level request shall include the producer instance ID, the service name and the consumer instance ID."
+   },
+   "FiveG.Security.requestGoesToTheOtherNetwork": {
+    "digest": "cbc7fef7c5675e4fbb73",
+    "match": true,
+    "observable": true,
+    "why": "The vNRF shall identify the hNRF by home PLMN ID and forward the consumer's parameters including its type."
+   },
+   "FiveG.Security.requestIsNotForwardedUnverified": {
+    "digest": "e2b3cb0d89a9b622156d",
+    "match": true,
+    "observable": true,
+    "why": "The vNRF forwards only after successful verification."
+   },
+   "FiveG.Security.requestMayHaveAdditionalScopes": {
+    "digest": "7f53e8525701f03868b9",
+    "match": true,
+    "observable": true,
+    "why": "The roaming type-level request optionally includes additional scope; the instance-level request lists none."
+   },
+   "FiveG.Security.requestMayNarrowTheProducers": {
+    "digest": "a0ded2594c0a32133b2a",
+    "match": true,
+    "observable": true,
+    "why": "The roaming type-level request optionally includes S-NSSAI or NSI ID lists and NF Set or NF Service Set IDs."
+   },
+   "FiveG.Security.tokenIsNotReusedElsewhere": {
+    "digest": "3df55a3b150c6e9ae7e0",
+    "match": true,
+    "observable": true,
+    "why": "Reuse is allowed only within validity and the claims' scope and audience."
+   },
+   "FiveG.Security.tokenIsRequestedFromTheOwnNrf": {
+    "digest": "eb3513f455a3679535e7",
+    "match": true,
+    "observable": true,
+    "why": "The consumer invokes Nnrf_AccessToken_Get at the NRF in the same PLMN."
+   },
+   "FiveG.Security.tokenMayBeStored": {
+    "digest": "44b172fc718d33c22830",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may store tokens and reuse them within validity, scope and audience."
+   },
+   "FiveG.Security.unauthorizedConsumerGetsNoToken": {
+    "digest": "d8bb4e440991e93c34d5",
+    "match": true,
+    "observable": true,
+    "why": "If not authorized the hNRF shall not issue an access token."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.3.1.1": {
+  "text": "bc1eb097274e4fc2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.assertionNamesItsReaders": {
+    "digest": "3f032b49aa134c1b1ef5",
+    "match": true,
+    "observable": true,
+    "why": "If the CCA is included its audience shall contain the producer NF type, and NRF too if reselection by the SCP is allowed."
+   },
+   "FiveG.Security.directTokenRequestFollowsItsProcedure": {
+    "digest": "d373a6c90e28f0f58a93",
+    "match": true,
+    "observable": true,
+    "why": "After mutual TLS authentication consumer and NRF perform the access token request of 13.4.1.1."
+   },
+   "FiveG.Security.indirectRequestHasTheToken": {
+    "digest": "c33bc6cdebcab54ce5e2",
+    "match": true,
+    "observable": true,
+    "why": "The consumer sends the service request to the SCP including the access token."
+   },
+   "FiveG.Security.indirectRequestMayHaveAnAssertion": {
+    "digest": "76ed86806fce167195fc",
+    "match": true,
+    "observable": true,
+    "why": "The service request may include the consumer CCA."
+   },
+   "FiveG.Security.knownProducerMayBeNamed": {
+    "digest": "da6263304085d0b1ac6d",
+    "match": true,
+    "observable": true,
+    "why": "If the producer is already discovered the consumer can request a token for the specific instance."
+   },
+   "FiveG.Security.producerAuthenticatesThroughTheScp": {
+    "digest": "54695ec5d1e62a6e5eec",
+    "match": true,
+    "observable": true,
+    "why": "The producer authenticates the consumer by 13.3.2.2 and, if successful, validates the token."
+   },
+   "FiveG.Security.producerIsDiscoveredThroughTheScp": {
+    "digest": "777155f93236d5b69c2e",
+    "match": true,
+    "observable": true,
+    "why": "If no cached data is available, the consumer discovers the producer via the SCP."
+   },
+   "FiveG.Security.producerMayBeDiscoveredFirst": {
+    "digest": "64c0fb096c0e949ef364",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may discover the producer before requesting authorization."
+   },
+   "FiveG.Security.producerNeedsBothChecks": {
+    "digest": "83ece88514233a95cb44",
+    "match": true,
+    "observable": true,
+    "why": "Processing without successful authentication and token validation is excluded."
+   },
+   "FiveG.Security.producerServesThroughTheScp": {
+    "digest": "2979515f31cd3aad7a1d",
+    "match": true,
+    "observable": true,
+    "why": "If both checks succeed the producer processes the request and answers."
+   },
+   "FiveG.Security.scpForwardsTheServiceRequest": {
+    "digest": "51e6e91423348587fd9a",
+    "match": true,
+    "observable": true,
+    "why": "The SCP forwards the request with the token, selecting an instance and modifying the API root in this scenario."
+   },
+   "FiveG.Security.scpMayPassTheAssertionWithTheService": {
+    "digest": "1d00e9374ef91586859e",
+    "match": true,
+    "observable": true,
+    "why": "The SCP's forwarded request may contain the consumer CCA if received."
+   },
+   "FiveG.Security.scpReturnsTheResponse": {
+    "digest": "2a1c7fbd0eede7538398",
+    "match": true,
+    "observable": true,
+    "why": "The SCP forwards the response, reversing any API root modification."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.3.1.2": {
+  "text": "fa8ae8ea3ae15fb3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.accessTokenNamesItsParties": {
+    "digest": "fa9997c4bf6c8aa321f7",
+    "match": true,
+    "observable": true,
+    "why": "The NRF uses the consumer NF Instance ID as subject, with the other mandatory claims."
+   },
+   "FiveG.Security.assertionForTheNrfNamesIt": {
+    "digest": "35e8e037475693a5ad64",
+    "match": true,
+    "observable": true,
+    "why": "If the CCA is included in the token request its audience shall contain NF type NRF."
+   },
+   "FiveG.Security.assertionNamesItsReaders": {
+    "digest": "3f032b49aa134c1b1ef5",
+    "match": true,
+    "observable": true,
+    "why": "If the CCA is included its audience shall contain the producer NF type, and NRF too if reselection is allowed."
+   },
+   "FiveG.Security.indirectRequestHasTheToken": {
+    "digest": "c33bc6cdebcab54ce5e2",
+    "match": true,
+    "observable": true,
+    "why": "The service request to the SCP includes the access token received."
+   },
+   "FiveG.Security.indirectRequestMayHaveAnAssertion": {
+    "digest": "76ed86806fce167195fc",
+    "match": true,
+    "observable": true,
+    "why": "The service request may include the consumer CCA."
+   },
+   "FiveG.Security.nrfAuthenticatesThroughTheScp": {
+    "digest": "029a609110733c93b648",
+    "match": true,
+    "observable": true,
+    "why": "The NRF authenticates the consumer by a method of 13.3.1.2."
+   },
+   "FiveG.Security.nrfIssuesThroughTheScp": {
+    "digest": "40da60a0c6e3558f0487",
+    "match": true,
+    "observable": true,
+    "why": "On success the NRF issues the token with the consumer instance ID as subject and sends it to the SCP."
+   },
+   "FiveG.Security.nrfNeedsBothConditions": {
+    "digest": "d2f9cb880937060a3bd2",
+    "match": true,
+    "observable": true,
+    "why": "The NRF issues a token only if authentication succeeds and the consumer is authorized by policy."
+   },
+   "FiveG.Security.producerAuthenticatesThroughTheScp": {
+    "digest": "54695ec5d1e62a6e5eec",
+    "match": true,
+    "observable": true,
+    "why": "The producer authenticates the consumer by 13.3.2.2 and then validates the token."
+   },
+   "FiveG.Security.producerMayBeDiscoveredFirst": {
+    "digest": "64c0fb096c0e949ef364",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may discover the producer before requesting authorization."
+   },
+   "FiveG.Security.producerNeedsBothChecks": {
+    "digest": "83ece88514233a95cb44",
+    "match": true,
+    "observable": true,
+    "why": "Processing without successful authentication and token validation is excluded."
+   },
+   "FiveG.Security.producerServesThroughTheScp": {
+    "digest": "2979515f31cd3aad7a1d",
+    "match": true,
+    "observable": true,
+    "why": "If token validation succeeds the producer sends the service response to the SCP."
+   },
+   "FiveG.Security.scpForwardsTheServiceRequest": {
+    "digest": "51e6e91423348587fd9a",
+    "match": true,
+    "observable": true,
+    "why": "The SCP forwards the service request to the producer with the token."
+   },
+   "FiveG.Security.scpForwardsTheTokenRequest": {
+    "digest": "2585235c8153a9d88d27",
+    "match": true,
+    "observable": true,
+    "why": "The SCP forwards the access token request to the NRF."
+   },
+   "FiveG.Security.scpMayPassTheAssertionOn": {
+    "digest": "3c22fa30ccfe69f54653",
+    "match": true,
+    "observable": true,
+    "why": "The SCP's forwarded token request may include the consumer CCA if received."
+   },
+   "FiveG.Security.scpMayPassTheAssertionWithTheService": {
+    "digest": "1d00e9374ef91586859e",
+    "match": true,
+    "observable": true,
+    "why": "The forwarded service request may include the consumer CCA if received."
+   },
+   "FiveG.Security.scpReturnsTheResponse": {
+    "digest": "2a1c7fbd0eede7538398",
+    "match": true,
+    "observable": true,
+    "why": "The SCP forwards the service response to the consumer."
+   },
+   "FiveG.Security.scpReturnsTheToken": {
+    "digest": "e214108d2089141a8368",
+    "match": true,
+    "observable": true,
+    "why": "The SCP forwards the access token response with the token to the consumer."
+   },
+   "FiveG.Security.tokenRequestGoesThroughTheScp": {
+    "digest": "0855c35abbb13a73f476",
+    "match": true,
+    "observable": true,
+    "why": "Without mutual authentication the consumer sends the access token request with the 13.4.1.1 parameters to the SCP."
+   },
+   "FiveG.Security.tokenRequestMayHaveAnAssertion": {
+    "digest": "e93f414a39198c966ba7",
+    "match": true,
+    "observable": true,
+    "why": "The token request via the SCP may include the consumer CCA."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.3.2": {
+  "text": "bfd0071b7bdc0f1b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.accessTokenNamesItsParties": {
+    "digest": "fa9997c4bf6c8aa321f7",
+    "match": true,
+    "observable": true,
+    "why": "The token names the consumer instance as subject with the other mandatory claims."
+   },
+   "FiveG.Security.delegatedAssertionNamesBothReaders": {
+    "digest": "110729c3ed038ca79c02",
+    "match": true,
+    "observable": true,
+    "why": "If the CCA is included its audience shall contain NRF and the producer NF type."
+   },
+   "FiveG.Security.delegatedRequestGoesToTheScp": {
+    "digest": "4763f1198dea7d9afecf",
+    "match": true,
+    "observable": true,
+    "why": "The consumer sends the service request to the SCP."
+   },
+   "FiveG.Security.delegatedRequestMayHaveMore": {
+    "digest": "524400b993016fd3c358",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may include its CCA, a previously received token, and discovery parameters when that token expired."
+   },
+   "FiveG.Security.nrfAuthenticatesThroughTheScp": {
+    "digest": "029a609110733c93b648",
+    "match": true,
+    "observable": true,
+    "why": "The NRF authenticates the consumer by a method of 13.3.1.2."
+   },
+   "FiveG.Security.nrfIssuesThroughTheScp": {
+    "digest": "40da60a0c6e3558f0487",
+    "match": true,
+    "observable": true,
+    "why": "On success the NRF issues the token with the consumer instance ID as subject and sends it to the SCP."
+   },
+   "FiveG.Security.nrfNeedsBothConditions": {
+    "digest": "d2f9cb880937060a3bd2",
+    "match": true,
+    "observable": true,
+    "why": "The NRF issues a token only after successful authentication and authorization by policy."
+   },
+   "FiveG.Security.producerAuthenticatesThroughTheScp": {
+    "digest": "54695ec5d1e62a6e5eec",
+    "match": true,
+    "observable": true,
+    "why": "The producer authenticates the consumer by 13.3.2.2 and then validates the token."
+   },
+   "FiveG.Security.producerNeedsBothChecks": {
+    "digest": "83ece88514233a95cb44",
+    "match": true,
+    "observable": true,
+    "why": "Processing without successful authentication and token validation is excluded."
+   },
+   "FiveG.Security.producerServesThroughTheScp": {
+    "digest": "2979515f31cd3aad7a1d",
+    "match": true,
+    "observable": true,
+    "why": "If validation succeeds the producer sends the response to the SCP."
+   },
+   "FiveG.Security.scpMayDiscoverTheProducer": {
+    "digest": "ff4a87885294c4a262a2",
+    "match": true,
+    "observable": true,
+    "why": "The SCP may discover with the NRF and may reuse a token from the consumer or its cache."
+   },
+   "FiveG.Security.scpMayGiveTheToken": {
+    "digest": "7d8cf3a41a3af3312d44",
+    "match": true,
+    "observable": true,
+    "why": "The SCP may include the access token in the service response."
+   },
+   "FiveG.Security.scpMayPassTheDelegatedAssertion": {
+    "digest": "41a2c70e887f323a40dd",
+    "match": true,
+    "observable": true,
+    "why": "The SCP may include the consumer CCA in the token request and in the service request."
+   },
+   "FiveG.Security.scpRequestsAToken": {
+    "digest": "a0804901ff01bad4d27f",
+    "match": true,
+    "observable": true,
+    "why": "Unless it reuses a token, the SCP sends an access token request with the 13.4.1.1 parameters to the NRF."
+   },
+   "FiveG.Security.scpReturnsTheResponse": {
+    "digest": "2a1c7fbd0eede7538398",
+    "match": true,
+    "observable": true,
+    "why": "The SCP forwards the service response to the consumer."
+   },
+   "FiveG.Security.scpSendsTheTokenOn": {
+    "digest": "1557221424ab3e7925bf",
+    "match": true,
+    "observable": true,
+    "why": "The SCP sends the service request to the producer including an access token."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.4": {
+  "text": "9cf12665e06eadd3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.subscriptionsMoveWithTheContext": {
+    "digest": "f5b14c31a9647cf598a6",
+    "match": true,
+    "observable": true,
+    "why": "Subscriptions at the source NF are transferred to the target NF as part of the context transfer."
+   },
+   "FiveG.Security.targetAuthorizesTheSubscription": {
+    "digest": "c3dcf23d572b8b80a8ca",
+    "match": true,
+    "observable": false,
+    "why": "The target NF authorizes the transferred subscription based on its local policy."
+   },
+   "FiveG.Security.targetMayUseTheToken": {
+    "digest": "daaac1c5998995700985",
+    "match": true,
+    "observable": false,
+    "why": "The target NF may use the token received from the source NF to authorize the subscription."
+   },
+   "FiveG.Security.tokenMayMoveWithTheSubscription": {
+    "digest": "d6ab72b8f8849af326b7",
+    "match": true,
+    "observable": true,
+    "why": "The source NF may store the token with the subscription and forward it in the context transfer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.5.2.1": {
+  "text": "e55de083ebeb1bb5",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.sourceScpReachesTheProducer": {
+    "digest": "0ae9ed61c222efddc80c",
+    "match": true,
+    "observable": true,
+    "why": "With selection at the source PLMN the source SCP sends the token request to the target PLMN and forwards the service request there."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.5.2.2": {
+  "text": "b56a6cc8ea9a3a53",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.sourceNrfDoesNotAuthorize": {
+    "digest": "8cdcbf9be37155c2661f",
+    "match": true,
+    "observable": true,
+    "why": "The NRF in the source PLMN itself does not perform the authorization of the consumer."
+   },
+   "FiveG.Security.sourceNrfForwardsTheRequest": {
+    "digest": "89bdf0b3ddb6b39651b8",
+    "match": true,
+    "observable": true,
+    "why": "The source NRF forwards the token request to an NRF in the target PLMN via the SEPPs."
+   },
+   "FiveG.Security.sourceScpReachesTheProducer": {
+    "digest": "0ae9ed61c222efddc80c",
+    "match": true,
+    "observable": true,
+    "why": "The SCP in the source PLMN forwards the service request to the selected producer in the target PLMN."
+   },
+   "FiveG.Security.targetNrfAuthorizes": {
+    "digest": "16280bb8059aa9e1287a",
+    "match": true,
+    "observable": true,
+    "why": "The NRF in the target PLMN authorizes the consumer as the hNRF of 13.4.1.2.2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.5.3.2": {
+  "text": "59014b502e90d9c3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.sourceNrfDoesNotAuthorize": {
+    "digest": "8cdcbf9be37155c2661f",
+    "match": true,
+    "observable": true,
+    "why": "NRF1 does not perform the authorization of the consumer."
+   },
+   "FiveG.Security.sourceNrfForwardsTheRequest": {
+    "digest": "89bdf0b3ddb6b39651b8",
+    "match": true,
+    "observable": true,
+    "why": "NRF1 forwards the token request to NRF2 via the SEPPs."
+   },
+   "FiveG.Security.targetNrfAuthorizes": {
+    "digest": "16280bb8059aa9e1287a",
+    "match": true,
+    "observable": true,
+    "why": "NRF2 authorizes the consumer as the hNRF of 13.4.1.2.2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4.1.5.3.3": {
+  "text": "95d8bf5acc65254c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.scpsPassTheRequestOn": {
+    "digest": "3442bf186e79fe242cc5",
+    "match": true,
+    "observable": true,
+    "why": "Request and response go between the consumer and SCP2 via SCP1 and the SEPPs of both PLMNs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.5": {
+  "text": "fda897a4a4e332f2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.capabilitiesAreNegotiated": {
+    "digest": "95d5971d15bad1d668ac",
+    "match": true,
+    "observable": true,
+    "why": "Without an agreed mechanism, or after its capabilities change, the SEPP shall negotiate over N32-c."
+   },
+   "FiveG.Security.capabilityAnswerSelectsOne": {
+    "digest": "d1b7411ede8fe64855c4",
+    "match": true,
+    "observable": true,
+    "why": "The selected mechanism must be one the initiator offered, as both must support it."
+   },
+   "FiveG.Security.capabilityRequestListsTheMechanisms": {
+    "digest": "da217e43f702c363f4cb",
+    "match": true,
+    "observable": true,
+    "why": "The initiator's exchange-capability POST shall include its supported security mechanisms."
+   },
+   "FiveG.Security.initiatorOffersItsMechanisms": {
+    "digest": "6cde72cd8a87b545de97",
+    "match": true,
+    "observable": true,
+    "why": "The initiator posts its supported mechanisms to exchange-capability, ordered by its priority."
+   },
+   "FiveG.Security.negotiationIsProtected": {
+    "digest": "cffd86a652fad4ce14c1",
+    "match": true,
+    "observable": true,
+    "why": "Negotiation uses a mutually authenticated TLS connection with integrity, confidentiality and replay protection, and certificates follow 33.210 clause 6.2."
+   },
+   "FiveG.Security.nothingPassesBeforeTheAgreement": {
+    "digest": "1192bf14da0b893d2f4d",
+    "match": true,
+    "observable": true,
+    "why": "There shall be an agreed mechanism before conveying NF service signalling over N32-f."
+   },
+   "FiveG.Security.responderSelectsAMechanism": {
+    "digest": "d64059785ddde907516b",
+    "match": true,
+    "observable": true,
+    "why": "The responder compares the capabilities, selects by local policy a mechanism both support and answers with it."
+   },
+   "FiveG.Security.selectedMechanismIsApplied": {
+    "digest": "1e42fc5d7d8c6216d7fd",
+    "match": true,
+    "observable": true,
+    "why": "With PRINS the SEPPs follow 13.2; with TLS they follow 13.1.2, tear down N32-c and forward over N32-f by TLS."
+   },
+   "FiveG.Security.unknownMechanismEndsTheConnection": {
+    "digest": "18cc576c55f231c66c50",
+    "match": true,
+    "observable": true,
+    "why": "If a mechanism outside Table 13.5-1 is selected the SEPPs shall terminate the N32-c TLS connection."
+   },
+   "FiveG.Security.unsharedMechanismIsNotSelected": {
+    "digest": "3bbb51b66277f4fbe6e7",
+    "match": true,
+    "observable": true,
+    "why": "The selected mechanism shall be supported by both SEPPs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.1.0": {
+  "text": "4cd0a8497d906b53",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.certificateIdentitiesAreUsed": {
+    "digest": "0e593017296c7cc75a05",
+    "match": true,
+    "observable": true,
+    "why": "The clause requires the identities of the end entity certificates to be used for authentication and policy checks."
+   },
+   "FiveG.Security.clientNamesTheServer": {
+    "digest": "a96e53e152d905105fb1",
+    "match": true,
+    "observable": true,
+    "why": "TLS clients shall include the SNI extension."
+   },
+   "FiveG.Security.functionsSupportTls": {
+    "digest": "611f4b238860b3a7ddcf",
+    "match": true,
+    "observable": true,
+    "why": "Network functions shall support mutually authenticated TLS, HTTPS by RFC 9113 and RFC 9110, and server-side and client-side certificates."
+   },
+   "FiveG.Security.otherMeansMayReplaceTls": {
+    "digest": "46429f323124a293ddde",
+    "match": false,
+    "observable": true,
+    "why": "The clause lets TLS be left out whenever network security is provided by other means; the exclusion when the PLMN uses token-based authorization is not in it."
+   },
+   "FiveG.Security.tlsFollowsItsProfiles": {
+    "digest": "6eee81dfdf56349c377c",
+    "match": true,
+    "observable": true,
+    "why": "Certificates follow the SBA profile of TS 33.310 6.1.3c and the TLS profile follows TS 33.210 6.2 within the HTTP/2 profile."
+   },
+   "FiveG.Security.tlsProtectsTheNetwork": {
+    "digest": "ee0db671957d3b01132f",
+    "match": true,
+    "observable": true,
+    "why": "TLS is required for transport protection within the PLMN unless other means provide network security."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.1.1.0": {
+  "text": "9506d8d3681b7d55",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.seppSupportsBothWaysToNameTheTarget": {
+    "digest": "755504740080eddf1d00",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP shall support the wildcard certificate with telescopic FQDNs and the 3gpp-Sbi-Target-apiRoot header."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.1.1.1": {
+  "text": "c533511448f392f8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.foreignFqdnsBecomeTelescopic": {
+    "digest": "b356c44dcc18e88a5724",
+    "match": true,
+    "observable": true,
+    "why": "For the messages a to c the SEPP generates a telescopic FQDN and rewrites the original FQDN with it."
+   },
+   "FiveG.Security.rewrittenMessageGoesToItsTarget": {
+    "digest": "75abd59a1f792c81f647",
+    "match": true,
+    "observable": true,
+    "why": "The rewritten discovery response goes to the NRF, the subscription to the producer and the PDU session creation to the H-SMF, or to an SCP inside the PLMN."
+   },
+   "FiveG.Security.seppShowsItsWildcardCertificate": {
+    "digest": "e2e852d0a0f24997e24f",
+    "match": true,
+    "observable": true,
+    "why": "During TLS setup the SEPP shall authenticate with its wildcard certificate."
+   },
+   "FiveG.Security.telescopicFqdnHasItsForm": {
+    "digest": "209805d143015e3f404d",
+    "match": true,
+    "observable": true,
+    "why": "A telescopic FQDN is a single label followed by the SEPP's domain, the label uniquely representing the original FQDN."
+   },
+   "FiveG.Security.telescopicFqdnIsTheAddress": {
+    "digest": "9d9931ea98529765ea07",
+    "match": true,
+    "observable": true,
+    "why": "The NF or SCP uses the telescopic FQDN in the request URI, or in 3gpp-Sbi-Target-apiRoot when that header is used with the SEPP."
+   },
+   "FiveG.Security.telescopicFqdnIsUndone": {
+    "digest": "08ae8449491d559af527",
+    "match": true,
+    "observable": true,
+    "why": "Step 3 requires replacing the delimiter of the label by periods and removing the SEPP's own suffix."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.1.1.2": {
+  "text": "5cb803963675e755",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.headerNamesTheTarget": {
+    "digest": "0ddfdb1ff83d3b7fb14b",
+    "match": true,
+    "observable": true,
+    "why": "The NF conveys the target FQDN to the SEPPs in 3gpp-Sbi-Target-apiRoot."
+   },
+   "FiveG.Security.prinsConsumesTheHeader": {
+    "digest": "52f0af67fe09b8b06249",
+    "match": true,
+    "observable": true,
+    "why": "Under PRINS the sending SEPP takes the apiRoot from the header and removes the header before forwarding."
+   },
+   "FiveG.Security.tlsKeepsTheHeader": {
+    "digest": "2317f97dfd1949f33eab",
+    "match": true,
+    "observable": true,
+    "why": "Under TLS the sending SEPP shall not change 3gpp-Sbi-Target-apiRoot."
+   },
+   "FiveG.Security.tlsReplacesTheAuthority": {
+    "digest": "f8c166c4294378fd473f",
+    "match": true,
+    "observable": true,
+    "why": "Under TLS the sending SEPP replaces the authority with the FQDN of the receiving SEPP."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.1.2": {
+  "text": "46b4043052741ea4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.certificateFindsItsAnchor": {
+    "digest": "b77011d305d71cec7b76",
+    "match": true,
+    "observable": true,
+    "why": "During N32-c setup the SEPP shall map the PLMN-ID of the remote certificate to its trust anchor."
+   },
+   "FiveG.Security.certificateOfSeveralAnchorsIsRejected": {
+    "digest": "538cc04bc1fd7a9dde8e",
+    "match": true,
+    "observable": true,
+    "why": "A remote SEPP certificate whose PLMN-IDs map to different trust anchors shall be rejected."
+   },
+   "FiveG.Security.checkUsesTheRightAnchor": {
+    "digest": "9a5c9d25cbb62a94c4a3",
+    "match": true,
+    "observable": true,
+    "why": "The relevant trust anchor is that of the correlated N32-c setup under TLS and that of the NDS/IP or TLS VPN setup under PRINS."
+   },
+   "FiveG.Security.connectionsAreDistinct": {
+    "digest": "c9c8a67c7c5c568f3bd5",
+    "match": true,
+    "observable": true,
+    "why": "Different TLS connections are used for N32-c and N32-f."
+   },
+   "FiveG.Security.controlConnectionUsesTls": {
+    "digest": "548a929409c897c0b76e",
+    "match": true,
+    "observable": true,
+    "why": "TLS shall be used for N32-c connections."
+   },
+   "FiveG.Security.directSeppsUseTls": {
+    "digest": "78822ea99d5e0ffb4704",
+    "match": true,
+    "observable": true,
+    "why": "Without Roaming Intermediaries, TLS shall be used for N32-f."
+   },
+   "FiveG.Security.forwardingGoesWithItsControl": {
+    "digest": "731cd43c2ec0b69ea48f",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP shall correlate the connections and compares PLMN-IDs for a PLMN peer, SNPN-IDs for an SNPN peer."
+   },
+   "FiveG.Security.identifierHasOneAnchor": {
+    "digest": "666a62ddfb700da2aa7f",
+    "match": true,
+    "observable": false,
+    "why": "A PLMN-ID or an RI identifier appears in at most one trust anchor; restricting to anchors of the same use follows NOTE 3, as N32-c and PRINS anchors list PLMN-IDs with different meanings."
+   },
+   "FiveG.Security.intermediaryFindsItsAnchor": {
+    "digest": "9eb88ffbb86a7d345ca3",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP should map the RI identifier to its N32-f/PRINS trust anchor for chain verification."
+   },
+   "FiveG.Security.intermediaryOfSeveralAnchorsIsRejected": {
+    "digest": "18ba2f2ee05ee5a58dd1",
+    "match": true,
+    "observable": true,
+    "why": "An RI certificate whose identifiers map to different trust anchors should be rejected."
+   },
+   "FiveG.Security.mismatchesCanBeLogged": {
+    "digest": "9a6a8c3318fd9b34882f",
+    "match": true,
+    "observable": false,
+    "why": "The SEPP should support a mode that logs mismatches."
+   },
+   "FiveG.Security.negotiationIsProtected": {
+    "digest": "cffd86a652fad4ce14c1",
+    "match": true,
+    "observable": true,
+    "why": "N32-c negotiation is protected by mutually authenticated TLS with integrity, confidentiality and replay protection, following TS 33.210 6.2 (with clause 13.5)."
+   },
+   "FiveG.Security.otherRootsAreNotTrusted": {
+    "digest": "ceb603c59765f9bd0eea",
+    "match": true,
+    "observable": true,
+    "why": "Only the root certificates of the associated trust anchor shall be treated as trusted during N32-c chain verification."
+   },
+   "FiveG.Security.otherRootsOfAnIntermediaryAreNotTrusted": {
+    "digest": "761fea14ae2e4275c843",
+    "match": false,
+    "observable": true,
+    "why": "For RI certificates the paragraph is a recommendation (should map, are treated, should be rejected), unlike the shall of the N32-c case, so must is too strong."
+   },
+   "FiveG.Security.plmnOfMessagesIsChecked": {
+    "digest": "07d08a0308b0b95b9cde",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP checks the PLMN-IDs of incoming N32-f messages against the trust anchor or the remote PLMN-IDs of the N32-f context."
+   },
+   "FiveG.Security.prinsAnchorMayNameIntermediaries": {
+    "digest": "45ddf5a34ed0e08cafbd",
+    "match": true,
+    "observable": false,
+    "why": "A PRINS trust anchor may include identifiers of a Roaming Intermediary."
+   },
+   "FiveG.Security.prinsHasATransportProtection": {
+    "digest": "597fc50a6881a2af3a69",
+    "match": true,
+    "observable": true,
+    "why": "With PRINS, NDS/IP or a mutually authenticated TLS VPN shall be applied between SEPP and RI."
+   },
+   "FiveG.Security.prinsTransportFollowsTheProfiles": {
+    "digest": "c71115c1ee1f49e69925",
+    "match": true,
+    "observable": true,
+    "why": "NDS/IP follows TS 33.210 and 33.310; the TLS VPN follows the profiles of 33.210 6.2 and 33.310 6.1.3a, uses the end entity identities and stays within the HTTP/2 profile."
+   },
+   "FiveG.Security.routingIntermediariesLeaveTheChoice": {
+    "digest": "10d90ee84d93879208f1",
+    "match": true,
+    "observable": true,
+    "why": "With RIs offering only IP routing, either TLS or PRINS shall be used."
+   },
+   "FiveG.Security.seppHasTrustAnchors": {
+    "digest": "6cf2eaedf4a4e6af097a",
+    "match": true,
+    "observable": false,
+    "why": "The SEPP maintains trust anchors, each with trusted root certificates and PLMN-IDs for N32-c and for N32-f with TLS."
+   },
+   "FiveG.Security.servingIntermediariesNeedPrins": {
+    "digest": "154e933dfe2129b652e7",
+    "match": true,
+    "observable": true,
+    "why": "With RIs offering services beyond IP routing, PRINS shall be used."
+   },
+   "FiveG.Security.widerCertificateIsRejected": {
+    "digest": "f2c0dd4a1f222b29f76c",
+    "match": true,
+    "observable": true,
+    "why": "An N32-f certificate with a PLMN-ID absent from the N32-c certificate shall be rejected."
+   }
+  },
+  "missing": [
+   "When the SEPP maps an RI identifier to its PRINS trust anchor, only the root certificates of that anchor are treated as trusted, at the level of a recommendation; item 28 states it as a must."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.1": {
+  "text": "231989d8864803b2",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.intermediaryMayModify": {
+    "digest": "4688014335a98f8b6dc5",
+    "match": true,
+    "observable": true,
+    "why": "The cRI or pRI may modify the message as the modification policy allows."
+   },
+   "FiveG.Security.jweHasItsInputs": {
+    "digest": "9e969b5d6f5f4b6be5ca",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP uses JWE of RFC 7516 with dataToIntegrityProtectAndCipher as plaintext and dataToIntegrityProtect as AAD."
+   },
+   "FiveG.Security.messageIsDecrypted": {
+    "digest": "f30c50d384b47bd0660b",
+    "match": true,
+    "observable": true,
+    "why": "The receiving SEPP decrypts with the shared session key and the JWE parameters and checks integrity by the tag (with 13.2.4.7)."
+   },
+   "FiveG.Security.messageIsDelivered": {
+    "digest": "36b34dd2475828b70850",
+    "match": true,
+    "observable": true,
+    "why": "The pSEPP re-assembles the HTTP message and forwards it to the destination NF, after permitted patches if any."
+   },
+   "FiveG.Security.messageIsPreparedForN32": {
+    "digest": "32f4d8b46a865dc47fae",
+    "match": false,
+    "observable": true,
+    "why": "It requires HTTP POST for every message the SEPP sends on N32-f, responses included, while a reformatted response travels in the HTTP response to the N32-f POST; POST is stated only for the request (13.2.4.8 step 3)."
+   },
+   "FiveG.Security.permittedPatchesAreApplied": {
+    "digest": "f2a06c17c7fbd3066683",
+    "match": true,
+    "observable": true,
+    "why": "If the modifications are permitted, the receiving SEPP applies the patches in order, checks plausibility and builds the HTTP message."
+   },
+   "FiveG.Security.policiesAreApplied": {
+    "digest": "4da94015f6ada22878c3",
+    "match": true,
+    "observable": true,
+    "why": "The SEPPs enforce the protection policies, the data-type encryption policy and the modification policy, for N32-f protection."
+   },
+   "FiveG.Security.signatureHasItsForm": {
+    "digest": "d3ee2dd1306f5eeface9",
+    "match": true,
+    "observable": true,
+    "why": "RIs sign their modifications with JWS of RFC 7515, private key, flattened serialization, alg parameter (with 13.2.4.6)."
+   },
+   "FiveG.Security.signaturesAreVerified": {
+    "digest": "f6ba0046350399e984ac",
+    "match": true,
+    "observable": true,
+    "why": "The pSEPP verifies the JWS signatures with the keys from N32-c or configured for the peer, and matches the signer with the authorizedIPX ID (with 13.2.4.7)."
+   },
+   "FiveG.Security.valuesArePutBack": {
+    "digest": "e5664fda1bd1b83e09fa",
+    "match": true,
+    "observable": true,
+    "why": "After a correct tag the receiving SEPP replaces the references by the decrypted values (with 13.2.4.7 and 13.2.4.8)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.2.1": {
+  "text": "a261fb30d37f0ed0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.controlConnectionCarriesTheParameters": {
+    "digest": "dd6e5007f71eae399a63",
+    "match": true,
+    "observable": true,
+    "why": "The SEPPs negotiate the N32-f parameters over the established N32-c connection."
+   },
+   "FiveG.Security.errorGoesOverTheControlConnection": {
+    "digest": "121bfca260bc7e361f3c",
+    "match": true,
+    "observable": true,
+    "why": "The error message goes over N32-c, or a new N32-c connection if the old one has been terminated."
+   },
+   "FiveG.Security.errorIsToldToThePeer": {
+    "digest": "a79f4e6b587830c69e71",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP maps the error to a cause code and creates a signalling message with it to inform the peer SEPP."
+   },
+   "FiveG.Security.initiatorOffersItsSuites": {
+    "digest": "6e54aca138f38fb3200e",
+    "match": true,
+    "observable": true,
+    "why": "The initiating SEPP sends its supported cipher suites in priority order with its N32-f context ID."
+   },
+   "FiveG.Security.masterKeyIsExported": {
+    "digest": "a0474b718032904b8cd7",
+    "match": true,
+    "observable": true,
+    "why": "The SEPPs export keying material from the first N32-c TLS session (RFC 5705 or RFC 8446 7.5) and use it as master key."
+   },
+   "FiveG.Security.parametersMayBeExchanged": {
+    "digest": "915e6cb50f3ac6c892d9",
+    "match": true,
+    "observable": true,
+    "why": "Clause 13.2.2.1 says the four kinds of parameters may be exchanged."
+   },
+   "FiveG.Security.responderOpensASecondConnection": {
+    "digest": "7d85645f929a8fd13020",
+    "match": true,
+    "observable": true,
+    "why": "The responding SEPP sets up a second, mutually authenticated N32-c connection to send towards the peer."
+   },
+   "FiveG.Security.responderSelectsASuite": {
+    "digest": "60e24b49cd5cfa2f4723",
+    "match": true,
+    "observable": true,
+    "why": "The responding SEPP compares the suites, selects by local policy one that both support and returns it with its N32-f context ID."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.2.2": {
+  "text": "5915108a3794afba",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.controlConnectionMayComeBack": {
+    "digest": "256d914901a7dfd2ae0a",
+    "match": true,
+    "observable": true,
+    "why": "The SEPPs may initiate new N32-c TLS sessions for further N32-c communication."
+   },
+   "FiveG.Security.initiatorOffersItsSuites": {
+    "digest": "6e54aca138f38fb3200e",
+    "match": true,
+    "observable": true,
+    "why": "Step 1a is stated correctly."
+   },
+   "FiveG.Security.intermediaryListsAreExchanged": {
+    "digest": "13b4121f4182ce6fe858",
+    "match": true,
+    "observable": true,
+    "why": "The SEPPs shall exchange RI security information lists with the public keys or certificates that verify RI modifications."
+   },
+   "FiveG.Security.masterKeyIsExported": {
+    "digest": "a0474b718032904b8cd7",
+    "match": true,
+    "observable": true,
+    "why": "Step 4 is stated correctly."
+   },
+   "FiveG.Security.parametersMayBeExchanged": {
+    "digest": "915e6cb50f3ac6c892d9",
+    "match": false,
+    "observable": true,
+    "why": "Clause 13.2.2.2 makes the exchange of cipher suites and N32-f context IDs mandatory, so presenting them as optional is weaker than this clause."
+   },
+   "FiveG.Security.policiesGoBothWays": {
+    "digest": "d57f0536cdb5aca68297",
+    "match": true,
+    "observable": true,
+    "why": "When policies are exchanged, the initiator sends its data-type encryption and modification policies and the responder answers with its own."
+   },
+   "FiveG.Security.policiesOfThePeerAreStored": {
+    "digest": "e74fa682fc8d687673b8",
+    "match": true,
+    "observable": false,
+    "why": "Both SEPPs shall store the protection policies sent by the peer."
+   },
+   "FiveG.Security.profileMayReplaceThePolicies": {
+    "digest": "cbd96c27f2833a980f82",
+    "match": true,
+    "observable": true,
+    "why": "The SEPPs may indicate a security profile in place of complete policies."
+   },
+   "FiveG.Security.responderOpensASecondConnection": {
+    "digest": "7d85645f929a8fd13020",
+    "match": true,
+    "observable": true,
+    "why": "Step 5 requires the responding SEPP to set up a second mutually authenticated N32-c connection to initiate traffic."
+   },
+   "FiveG.Security.responderSelectsASuite": {
+    "digest": "60e24b49cd5cfa2f4723",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1b and 1c are stated correctly."
+   },
+   "FiveG.Security.signallingFollowsTheNegotiation": {
+    "digest": "64e2e2a868e66e52fdb7",
+    "match": true,
+    "observable": true,
+    "why": "Step 6: the SEPPs exchange the signalling over N32-f and tear down the N32-c connection."
+   },
+   "FiveG.Security.suiteAnswerSelectsOne": {
+    "digest": "321f9e6249898afd7556",
+    "match": true,
+    "observable": true,
+    "why": "The response carries a selected cipher suite taken from those offered and the responder's N32-f context ID."
+   },
+   "FiveG.Security.suiteRequestHasItsContext": {
+    "digest": "82ad883e17712bc8a884",
+    "match": true,
+    "observable": true,
+    "why": "The Security Parameter Exchange Request carries the supported cipher suites and the initiator's N32-f context ID."
+   },
+   "FiveG.Security.unsharedSuiteIsNotSelected": {
+    "digest": "897aca3bc8ef34a19112",
+    "match": true,
+    "observable": true,
+    "why": "The responder shall select a suite supported by both SEPPs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.2.3": {
+  "text": "7c418100062ae921",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.errorForIntermediariesGoesWithTheMessages": {
+    "digest": "079fa077762fe0d12b9c",
+    "match": true,
+    "observable": true,
+    "why": "Errors relevant for RIs go over N32-f, and over N32-c if delivery over N32-f failed."
+   },
+   "FiveG.Security.errorGoesOverTheControlConnection": {
+    "digest": "121bfca260bc7e361f3c",
+    "match": true,
+    "observable": true,
+    "why": "The error message goes over N32-c, or a new N32-c connection if the old one was terminated, when not relevant for RIs."
+   },
+   "FiveG.Security.errorIsToldToThePeer": {
+    "digest": "a79f4e6b587830c69e71",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP maps the error to a cause code and informs the peer SEPP in a message carrying it."
+   },
+   "FiveG.Security.errorNamesTheMessages": {
+    "digest": "35bb134d5da54208b21c",
+    "match": true,
+    "observable": true,
+    "why": "For an error in the processing of N32-f messages the SEPP includes their message IDs from the metadata."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.2.4.0": {
+  "text": "6635380698b88ccc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.contextHasItsParts": {
+    "digest": "19d8e21566395649acc2",
+    "match": true,
+    "observable": false,
+    "why": "The N32-f context consists of the context ID, peer information, security context and context information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.2.4.1": {
+  "text": "69d0f3910b5494ce",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.contextGivesTheKey": {
+    "digest": "97c43edccbd52cc66729",
+    "match": true,
+    "observable": true,
+    "why": "The receiving SEPP uses the N32-f context ID to apply the correct key and parameters."
+   },
+   "FiveG.Security.contextIdIdentifiesThePeer": {
+    "digest": "6f80c3a04e4549407737",
+    "match": true,
+    "observable": true,
+    "why": "Each SEPP uses the N32-f context ID sent by the peer to identify the N32-f connection with it."
+   },
+   "FiveG.Security.contextIdIsRandom": {
+    "digest": "814954a1ffc31792f7ce",
+    "match": true,
+    "observable": true,
+    "why": "The SEPPs create the N32-f context ID during the N32-c negotiation and select it as a random value."
+   },
+   "FiveG.Security.initiatorOffersItsSuites": {
+    "digest": "6e54aca138f38fb3200e",
+    "match": true,
+    "observable": true,
+    "why": "The initiating SEPP sends its N32-f context ID with its offer."
+   },
+   "FiveG.Security.metadataAreGiven": {
+    "digest": "ff504e35e20fd14b6631",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP includes the N32-f context ID in a separate IE of the metadata, with the message ID and authorizedIPX ID."
+   },
+   "FiveG.Security.metadataShowTheirElements": {
+    "digest": "8b48f5401d3b905c34f7",
+    "match": true,
+    "observable": true,
+    "why": "The metadata of each N32-f message carry the message ID, the authorizedIPX ID and the N32-f context ID."
+   },
+   "FiveG.Security.responderSelectsASuite": {
+    "digest": "60e24b49cd5cfa2f4723",
+    "match": true,
+    "observable": true,
+    "why": "The responding SEPP sends its N32-f context ID to the initiator."
+   },
+   "FiveG.Security.suiteAnswerSelectsOne": {
+    "digest": "321f9e6249898afd7556",
+    "match": true,
+    "observable": true,
+    "why": "The response carries the selected suite and the responder's N32-f context ID."
+   },
+   "FiveG.Security.suiteRequestHasItsContext": {
+    "digest": "82ad883e17712bc8a884",
+    "match": true,
+    "observable": true,
+    "why": "The request carries the offered suites and the initiator's N32-f context ID."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.2.4.2": {
+  "text": "0c82696ec46c801d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.contextKnowsThePeer": {
+    "digest": "073490610a90747faa1e",
+    "match": true,
+    "observable": false,
+    "why": "The peer information consists of the remote PLMN ID, SEPP ID and SEPP address."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.2.4.3": {
+  "text": "e8c1be13d6ba4a1b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.contextHasItsSecurity": {
+    "digest": "fdbc6a86f414c3eae13f",
+    "match": true,
+    "observable": false,
+    "why": "The security context consists of session keys, suites, policy IDs, counters, IVs, the RI security information list and, with RIs, the modification policy list."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.2.4.4": {
+  "text": "5246081f4529d94a",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.contextHasItsInformation": {
+    "digest": "c3f97df87ee7cd489e97",
+    "match": true,
+    "observable": false,
+    "why": "The context information consists of the validity and the usage (PRINS)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.3.1": {
+  "text": "5fa6707557cf6cc1",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.mappingTellsWhereTheDataAre": {
+    "digest": "61799889de12eb519cb2",
+    "match": true,
+    "observable": false,
+    "why": "The mapping gives the IEs of each data type, at their places after rewriting for N32-f (with 13.2.3.3)."
+   },
+   "FiveG.Security.policiesAreApplied": {
+    "digest": "4da94015f6ada22878c3",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP shall apply the protection policies for application layer protection on N32-f."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.3.2": {
+  "text": "9bdb8626dc258b67",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.encryptionPolicyHasItsTypes": {
+    "digest": "fd5e7f27fa770a2c177d",
+    "match": true,
+    "observable": false,
+    "why": "The five data types are those defined for the policy."
+   },
+   "FiveG.Security.encryptionPolicyIsKept": {
+    "digest": "ca0f345ff45e323c1a90",
+    "match": true,
+    "observable": false,
+    "why": "The policy is operator-controlled, specific per roaming partner, with a policy identifier and a release number."
+   },
+   "FiveG.Security.partnersEncryptAlike": {
+    "digest": "7ce121a5933547ca2f60",
+    "match": true,
+    "observable": false,
+    "why": "The data-type encryption policies of the two partner SEPPs shall be equal."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.3.3": {
+  "text": "562c1422a08cab4d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.mappingIsInTheSepp": {
+    "digest": "727efd13cf8ef2212151",
+    "match": true,
+    "observable": false,
+    "why": "The mapping shall reside in the SEPP."
+   },
+   "FiveG.Security.mappingNamesItsApi": {
+    "digest": "5d137f156eb68841c3a0",
+    "match": true,
+    "observable": false,
+    "why": "The mapping identifies the NF name, API version, mapping identifier and 3GPP release."
+   },
+   "FiveG.Security.mappingTellsWhereTheDataAre": {
+    "digest": "61799889de12eb519cb2",
+    "match": true,
+    "observable": false,
+    "why": "The mapping lists the IEs of each data type, SUPI or NAI included, as located after rewriting."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.3.4": {
+  "text": "3a01c3682bf45dec",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.basicRulesAlwaysHold": {
+    "digest": "dac3b4edcb18fcc3408c",
+    "match": true,
+    "observable": true,
+    "why": "The basic validation rules apply always, and the receiving SEPP checks that no encrypted IE was moved or copied into a clear place."
+   },
+   "FiveG.Security.encryptedElementsStayInPlace": {
+    "digest": "bfdee1a70f1187bf7d1b",
+    "match": true,
+    "observable": true,
+    "why": "IEs requiring encryption shall not be inserted at a different location in the JSON object."
+   },
+   "FiveG.Security.modifiableElementsAreListed": {
+    "digest": "34d39328ca10578efd6e",
+    "match": true,
+    "observable": false,
+    "why": "The modifiable IEs are listed as JSON paths within the JSON object created by the SEPP."
+   },
+   "FiveG.Security.modificationPoliciesAreExchanged": {
+    "digest": "07f75c74a591197312de",
+    "match": true,
+    "observable": true,
+    "why": "Both roaming partners shall exchange their modification policies; the conditions on RIs and on a security profile follow the alternative of 13.2.2.2."
+   },
+   "FiveG.Security.modificationPolicyIsKept": {
+    "digest": "7d7cb3e17b864300fab2",
+    "match": true,
+    "observable": false,
+    "why": "The policy resides in the SEPP, is operator-controlled, names the IEs the related RI provider may modify after rewriting, and is specific per partner and RI provider."
+   },
+   "FiveG.Security.pathsMayHaveWildcards": {
+    "digest": "5517cbf360627573a9be",
+    "match": true,
+    "observable": false,
+    "why": "Wildcards may be used in the paths."
+   },
+   "FiveG.Security.receivingPolicyCanBeStored": {
+    "digest": "aa2e08cc9f6f2e49863e",
+    "match": true,
+    "observable": false,
+    "why": "For each roaming partner the SEPP shall be able to store a policy for receiving."
+   }
+  },
+  "missing": [
+   "Each PLMN operator shall agree the modification policy with the RI provider it has a business relationship with before an N32 connection is established."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.3.5": {
+  "text": "80b4d84183cf966f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.incomingPoliciesAreSupported": {
+    "digest": "7338860f33b646d62de0",
+    "match": true,
+    "observable": false,
+    "why": "These are the policies the SEPP shall store and process for incoming messages."
+   },
+   "FiveG.Security.outgoingPoliciesAreSupported": {
+    "digest": "175c24c967c17894ecdf",
+    "match": true,
+    "observable": false,
+    "why": "These are the policies the SEPP shall store and process for outgoing messages."
+   },
+   "FiveG.Security.partnerPolicyComesFirst": {
+    "digest": "5eeb83ff9f25d3f466e4",
+    "match": true,
+    "observable": true,
+    "why": "Roaming partner specific encryption policies take precedence over the generic one."
+   },
+   "FiveG.Security.policiesCanBeConfigured": {
+    "digest": "b35eb9376f54c72623c7",
+    "match": true,
+    "observable": false,
+    "why": "The SEPP shall have an interface to configure the policies manually."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.3.6": {
+  "text": "3af717b87e44a8d0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.configuredPoliciesComeOverTheDefault": {
+    "digest": "51e34ef898f920a51023",
+    "match": true,
+    "observable": true,
+    "why": "The default rules apply and manually configured policies take precedence over them."
+   },
+   "FiveG.Security.matchingPolicyIsNoError": {
+    "digest": "f745821b45dfad9efe9a",
+    "match": true,
+    "observable": true,
+    "why": "The error action is tied to a mismatch, which excludes a mismatch error when the policies match."
+   },
+   "FiveG.Security.mismatchOfPoliciesIsTold": {
+    "digest": "a28bb3b3fe7fbf912a13",
+    "match": true,
+    "observable": true,
+    "why": "On a mismatch the SEPP sends the error of TS 29.573 6.1.4.3.2 or creates a local warning, per operator policy."
+   },
+   "FiveG.Security.receivedPolicyIsCompared": {
+    "digest": "20912df38269acf81c48",
+    "match": true,
+    "observable": true,
+    "why": "A policy received on N32-c shall be compared with the one configured for this partner and RI provider."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.1": {
+  "text": "9c739e9a1534d176",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.basicRulesAlwaysHold": {
+    "digest": "dac3b4edcb18fcc3408c",
+    "match": true,
+    "observable": true,
+    "why": "A SEPP shall verify that no RI moved or copied an encrypted IE to a place reflected without encryption."
+   },
+   "FiveG.Security.encryptedElementsAreNowhereInClear": {
+    "digest": "1e243018d48ead4eea7a",
+    "match": true,
+    "observable": true,
+    "why": "A SEPP shall not include in clear IEs that are encrypted elsewhere in the JSON object."
+   },
+   "FiveG.Security.encryptionIsEndToEnd": {
+    "digest": "4cb3b0e9cf603b9187ed",
+    "match": true,
+    "observable": true,
+    "why": "Encryption of IEs takes place end to end between cSEPP and pSEPP."
+   },
+   "FiveG.Security.firstIntermediaryRecordsItsChanges": {
+    "digest": "f06d5efbb2dba511c99e",
+    "match": true,
+    "observable": true,
+    "why": "The first RI parses the clear part, determines the changes and records them in an operations JSON patch."
+   },
+   "FiveG.Security.forbiddenPatchesAreNotApplied": {
+    "digest": "76526eba020d575207bf",
+    "match": true,
+    "observable": true,
+    "why": "The patches are applied only after verifying they conform to the modification policy."
+   },
+   "FiveG.Security.intermediaryMayModify": {
+    "digest": "4688014335a98f8b6dc5",
+    "match": true,
+    "observable": true,
+    "why": "The one or two RIs may modify messages according to the modification policy."
+   },
+   "FiveG.Security.messageIsPreparedForN32": {
+    "digest": "32f4d8b46a865dc47fae",
+    "match": false,
+    "observable": true,
+    "why": "It requires HTTP POST also for responses, which the SEPP sends on N32-f in the HTTP response to the POST; the clause only says the JWE object is sent in the body of an HTTP/2 message."
+   },
+   "FiveG.Security.modificationsAreHeldAgainstThePolicies": {
+    "digest": "48eb597d52e567ce0718",
+    "match": true,
+    "observable": true,
+    "why": "The receiving SEPP checks the modifications against the policy of the peer's RI received on N32-c and that of its own RI configured in it."
+   },
+   "FiveG.Security.modificationsFollowThePolicy": {
+    "digest": "5f0ab8e7a087606a7b7c",
+    "match": true,
+    "observable": true,
+    "why": "RIs modify only according to the modification policy."
+   },
+   "FiveG.Security.permittedPatchesAreApplied": {
+    "digest": "f2a06c17c7fbd3066683",
+    "match": true,
+    "observable": true,
+    "why": "Permitted patches are applied in order, with plausibility checks, before the HTTP message is built."
+   },
+   "FiveG.Security.recordIsSignedAndAppended": {
+    "digest": "31e6e879cf2a6b0cdb94",
+    "match": true,
+    "observable": true,
+    "why": "The RI signs its record with JWS, appends it and sends the message on (to the receiving SEPP for the second RI)."
+   },
+   "FiveG.Security.telescopicFqdnIsUndone": {
+    "digest": "08ae8449491d559af527",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP rewrites the telescopic FQDN of the receiving NF to the original FQDN (step a)."
+   }
+  },
+  "missing": [
+   "The SEPP shall encapsulate the JWE object as the body of an HTTP/2 message and send it over N32-f to the SEPP of the other PLMN; the items that say so also require HTTP POST for responses."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.2": {
+  "text": "8de4ac238ad21894",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.clearPartHasNoSecret": {
+    "digest": "5b1523d1d69b5fc828e6",
+    "match": true,
+    "observable": true,
+    "why": "The clear part excludes attribute values that require encryption."
+   },
+   "FiveG.Security.messageBecomesTwoObjects": {
+    "digest": "f9994196acd9aa7081c4",
+    "match": true,
+    "observable": true,
+    "why": "The message becomes dataToIntegrityProtect (clear part and metadata) and dataToIntegrityProtectAndCipher (values to encrypt)."
+   },
+   "FiveG.Security.metadataAreGiven": {
+    "digest": "ff504e35e20fd14b6631",
+    "match": true,
+    "observable": true,
+    "why": "The metadata carry the authorizedIPX ID, message ID and context ID."
+   },
+   "FiveG.Security.metadataShowTheirElements": {
+    "digest": "8b48f5401d3b905c34f7",
+    "match": true,
+    "observable": true,
+    "why": "The metadata contain the authorizedIPX ID, N32-f message ID and N32-f context ID."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.3.1.1": {
+  "text": "fc872b9cbb531c6c",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.clearPartHasItsObjects": {
+    "digest": "ba41c9e671c9b603a3f1",
+    "match": true,
+    "observable": true,
+    "why": "The clear part has Pseudo_Headers, HTTP_Headers as name and value entries and Payload with one entry per attribute."
+   },
+   "FiveG.Security.clearPartHasNoSecret": {
+    "digest": "5b1523d1d69b5fc828e6",
+    "match": true,
+    "observable": true,
+    "why": "No value requiring encryption stays in the clear part."
+   },
+   "FiveG.Security.clearPartShowsThePseudoHeaders": {
+    "digest": "bc90fe6799393c745c04",
+    "match": true,
+    "observable": true,
+    "why": "The clear part of a request has :method, :path, :scheme and :authority, and that of a response :status (requestLine and statusLine of TS 29.573)."
+   },
+   "FiveG.Security.pathIsSplit": {
+    "digest": "9a86c78a3b9924e407a8",
+    "match": true,
+    "observable": true,
+    "why": "A :path with several parts or a query is an array with one element per part."
+   },
+   "FiveG.Security.secretValuesMove": {
+    "digest": "3b4c209cdd28c9e6eeef",
+    "match": true,
+    "observable": true,
+    "why": "A value requiring encryption is moved into the encrypted part and replaced by {\"encBlockIdx\": num}."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.3.1.2": {
+  "text": "7a36153d6cb6effc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authorizedIntermediaryIsNamed": {
+    "digest": "5c8ef6ca5b5ec121b23a",
+    "match": true,
+    "observable": true,
+    "why": "The authorizedIPX ID names the first-hop RI chosen from the list exchanged over N32-c, or is null."
+   },
+   "FiveG.Security.messageIdIsOfTheTransaction": {
+    "digest": "fa149b1d29c59c4d2421",
+    "match": true,
+    "observable": true,
+    "why": "The sending SEPP generates a unique 64-bit message ID for the request and the response reuses it."
+   },
+   "FiveG.Security.metadataAreGiven": {
+    "digest": "ff504e35e20fd14b6631",
+    "match": true,
+    "observable": true,
+    "why": "The metadata contain the three elements."
+   },
+   "FiveG.Security.metadataShowTheirElements": {
+    "digest": "8b48f5401d3b905c34f7",
+    "match": true,
+    "observable": true,
+    "why": "The metadata shall contain the message ID, the authorizedIPX ID (always present) and the context ID."
+   },
+   "FiveG.Security.responseShowsTheMessageId": {
+    "digest": "a282622c6cc310a19c99",
+    "match": true,
+    "observable": true,
+    "why": "The receiving SEPP uses the same N32-f message ID in the response."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.3.2": {
+  "text": "c43cb7491d886b2e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.secretValuesMove": {
+    "digest": "3b4c209cdd28c9e6eeef",
+    "match": true,
+    "observable": true,
+    "why": "Each value needing encryption has its own entry, referenced by its index from dataToIntegrityProtect."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.4.0": {
+  "text": "9a532ac9795a1b43",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.jweFollowsItsProfile": {
+    "digest": "5a0cf2d2b03d907771d2",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP follows the JWE profile of TS 33.210 (with 13.2.4.9)."
+   },
+   "FiveG.Security.jweHasItsForm": {
+    "digest": "a72e7731aa5c40112a8c",
+    "match": true,
+    "observable": true,
+    "why": "Flattened JWE JSON Serialization, the shared session key as CEK and alg set to dir."
+   },
+   "FiveG.Security.jweHasItsInputs": {
+    "digest": "9e969b5d6f5f4b6be5ca",
+    "match": true,
+    "observable": true,
+    "why": "The clause states JWE of RFC 7516 with the two blocks as plaintext and AAD."
+   },
+   "FiveG.Security.jweShowsItsForm": {
+    "digest": "809f58d1bd85cab5f4bc",
+    "match": true,
+    "observable": true,
+    "why": "The JWE object is in Flattened JSON Serialization with aad, iv, ciphertext and tag, alg dir and an enc parameter."
+   },
+   "FiveG.Security.messageIsPreparedForN32": {
+    "digest": "32f4d8b46a865dc47fae",
+    "match": false,
+    "observable": true,
+    "why": "It requires HTTP POST also for responses, while the clause only requires the JWE object in the body of a SEPP-to-SEPP HTTP/2 message."
+   }
+  },
+  "missing": [
+   "The generated JWE object shall be transmitted on N32-f in the payload body of a SEPP-to-SEPP HTTP/2 message; item 164 checks only the form of a JWE object where one is found."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.4.1": {
+  "text": "31afd650ea84a63b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.countersAreKept": {
+    "digest": "4c0d0b3cf456c4bdaeed",
+    "match": true,
+    "observable": true,
+    "why": "The counter is a 32-bit unsigned integer from zero, incremented at each encryption, one per IV salt."
+   },
+   "FiveG.Security.exporterHasItsArguments": {
+    "digest": "213694a98b7f80a36a68",
+    "match": true,
+    "observable": true,
+    "why": "Label EXPORTER_3GPP_N32_MASTER, empty context and length 64."
+   },
+   "FiveG.Security.labelsFollowTheClient": {
+    "digest": "61d561c28d0372954da8",
+    "match": true,
+    "observable": true,
+    "why": "Parallel labels when the N32-c initiator is HTTP client, reverse otherwise."
+   },
+   "FiveG.Security.masterKeyIsExported": {
+    "digest": "a0474b718032904b8cd7",
+    "match": true,
+    "observable": true,
+    "why": "The master key comes from the TLS exporter and the session keys and IVs derive from it."
+   },
+   "FiveG.Security.n32KeysAreExpanded": {
+    "digest": "329a3a639029fb796e5b",
+    "match": true,
+    "observable": true,
+    "why": "N32-KDF is HKDF-Expand of the 64-octet master key with \"N32\" || context ID || label; the hash is a condition, not a demand."
+   },
+   "FiveG.Security.n32LabelsAreKnown": {
+    "digest": "b740d52fcb8222dc8241",
+    "match": true,
+    "observable": true,
+    "why": "The labels are the four key labels and the four IV salt labels, the salts being 8 octets long."
+   },
+   "FiveG.Security.nonceIsSaltAndCounter": {
+    "digest": "10cd1eb676b3e2fa258c",
+    "match": true,
+    "observable": true,
+    "why": "The nonce is the 8-octet IV salt followed by the 32-bit counter."
+   },
+   "FiveG.Security.onlyTheExpansionIsUsed": {
+    "digest": "a053a9f20ab5f545ef78",
+    "match": true,
+    "observable": true,
+    "why": "N32-KDF shall use only HKDF-Expand."
+   },
+   "FiveG.Security.otherLabelsAreNotUsed": {
+    "digest": "eb06caa0521ca8150485",
+    "match": true,
+    "observable": true,
+    "why": "Keys labelled parallel serve the session where the N32-c initiator is client and reverse the other."
+   },
+   "FiveG.Security.reusedSecretNeedsANewContext": {
+    "digest": "a9a7c555b8547d8c318e",
+    "match": true,
+    "observable": true,
+    "why": "A reused master secret requires a new and unique N32-f context ID."
+   },
+   "FiveG.Security.twoPairsOfKeysAreDerived": {
+    "digest": "6ef897a02dda1ca7f29d",
+    "match": true,
+    "observable": true,
+    "why": "Two pairs of session keys and two pairs of IV salts, one per run of N32-KDF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.5.1": {
+  "text": "5a1d6c2aaabfe326",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.firstIntermediaryRecordsItsChanges": {
+    "digest": "f06d5efbb2dba511c99e",
+    "match": true,
+    "observable": true,
+    "why": "The first RI parses the clear part, determines the changes and describes them in a JSON patch."
+   },
+   "FiveG.Security.recordIsMadeInEveryCase": {
+    "digest": "2a726cc7b056eaec12d4",
+    "match": true,
+    "observable": true,
+    "why": "Each RI creates the object with its identity and the JWE tag, operations null when no patch is required."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.5.2": {
+  "text": "3882b7c4aa8eed70",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.firstIntermediaryRecordsItsChanges": {
+    "digest": "f06d5efbb2dba511c99e",
+    "match": true,
+    "observable": true,
+    "why": "The first RI parses, determines the changes and records them in an operations patch."
+   },
+   "FiveG.Security.intermediariesHaveTheirOrder": {
+    "digest": "43f100ed5893a05297f8",
+    "match": false,
+    "observable": true,
+    "why": "It makes every RI that is not the cRI act as second (or first) RI, though the order is defined for the cRI and pRI only and further transparent RIs may be on the path (13.2.1)."
+   },
+   "FiveG.Security.onlyTwoIntermediariesModify": {
+    "digest": "b2038df0eac14bdb75f4",
+    "match": true,
+    "observable": true,
+    "why": "Only the cRI and pRI shall be able to modify messages."
+   },
+   "FiveG.Security.recordIsMadeInEveryCase": {
+    "digest": "2a726cc7b056eaec12d4",
+    "match": true,
+    "observable": true,
+    "why": "Each RI creates the record even without a patch, with operations null."
+   },
+   "FiveG.Security.recordIsSignedAndAppended": {
+    "digest": "31e6e879cf2a6b0cdb94",
+    "match": true,
+    "observable": true,
+    "why": "Each RI signs its object with JWS and appends it; the first sends to the next hop, the second to the receiving SEPP."
+   },
+   "FiveG.Security.secondIntermediaryBuildsOnTheFirst": {
+    "digest": "3e78c51cc2ee1fc6f057",
+    "match": true,
+    "observable": true,
+    "why": "The second RI applies the first patch and records further changes in an additional patch against its result."
+   }
+  },
+  "missing": [
+   "For messages from the cSEPP to the pSEPP the cRI is the first RI and the pRI the second, and the reverse for messages from the pSEPP to the cSEPP; item 188 gives this order to every RI that is not the cRI."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.5.2a": {
+  "text": "e770eeed8725fa88",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.hubErrorHasItsElements": {
+    "digest": "d0d130e567d91e6201ad",
+    "match": true,
+    "observable": true,
+    "why": "The hub applies 13.2.4.5.2 and inserts reformattedData with metadata holding the message ID and context ID, basing its patches on it."
+   },
+   "FiveG.Security.hubErrorHasNothingElse": {
+    "digest": "a08f78aa4c9ceca25ed0",
+    "match": true,
+    "observable": true,
+    "why": "The reformattedData element shall only contain the metadata."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.6": {
+  "text": "9425b2220ca97760",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.recordIsSignedAndAppended": {
+    "digest": "31e6e879cf2a6b0cdb94",
+    "match": true,
+    "observable": true,
+    "why": "The RI signs its modifiedDataToIntegrityProtect object and appends the JWS object."
+   },
+   "FiveG.Security.signatureFollowsItsProfile": {
+    "digest": "62da2751085a73d10e5f",
+    "match": true,
+    "observable": true,
+    "why": "RIs follow the JWS profile of TS 33.210 (with 13.2.4.9)."
+   },
+   "FiveG.Security.signatureHasItsForm": {
+    "digest": "d3ee2dd1306f5eeface9",
+    "match": true,
+    "observable": true,
+    "why": "JWS of RFC 7515 with the RI provider's private key, Flattened JWS JSON Serialization and the algorithm in alg."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.7": {
+  "text": "c87c01530ad4e2cc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.forbiddenPatchesAreNotApplied": {
+    "digest": "76526eba020d575207bf",
+    "match": true,
+    "observable": true,
+    "why": "Patches are applied only if the modifications were permitted."
+   },
+   "FiveG.Security.hubErrorIsRecognized": {
+    "digest": "6e3e079004c1d21401f9",
+    "match": true,
+    "observable": true,
+    "why": "The receiving SEPP determines from reformattedData whether the message is a hub error."
+   },
+   "FiveG.Security.hubErrorIsVerified": {
+    "digest": "09f8188badea4f1a929d",
+    "match": true,
+    "observable": true,
+    "why": "For a hub error the SEPP checks the signer against the adjacent hub and finds the message in error by its message ID."
+   },
+   "FiveG.Security.messageIsDecrypted": {
+    "digest": "f30c50d384b47bd0660b",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP decrypts with the shared key and the JWE parameters and checks integrity by the tag."
+   },
+   "FiveG.Security.modificationsAreHeldAgainstThePolicies": {
+    "digest": "48eb597d52e567ce0718",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP checks the modifications against the cRI policy from N32-c and the pRI policy configured in it."
+   },
+   "FiveG.Security.permittedPatchesAreApplied": {
+    "digest": "f2a06c17c7fbd3066683",
+    "match": true,
+    "observable": true,
+    "why": "If permitted, the patches are applied in order, with plausibility checks, and the request is built from the patched clear part."
+   },
+   "FiveG.Security.plmnIsHeldAgainstTheAnchor": {
+    "digest": "e42da9a80807cba8947d",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP should verify the PLMN-ID against the TLS VPN trust anchor and should log a mismatch."
+   },
+   "FiveG.Security.plmnOfTheMessageIsVerified": {
+    "digest": "57fceff2c34cb2f5fe9f",
+    "match": true,
+    "observable": true,
+    "why": "The PLMN-ID in headers and JSON elements shall match that of the N32-f context."
+   },
+   "FiveG.Security.requestChangesWithThePolicyOnly": {
+    "digest": "ece11246da65f2ba81a2",
+    "match": true,
+    "observable": true,
+    "why": "Modification is allowed only if the MNO's policy allows it."
+   },
+   "FiveG.Security.requestMayBeSentAgain": {
+    "digest": "50d551c42e67fe71b962",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP can modify and resend the request if the hub requires it and the MNO's policy allows it."
+   },
+   "FiveG.Security.signaturesAreVerified": {
+    "digest": "f6ba0046350399e984ac",
+    "match": true,
+    "observable": true,
+    "why": "The SEPP verifies the RI signatures with the keys from N32-c or configured, and matches them with the authorizedIPX ID."
+   },
+   "FiveG.Security.valuesArePutBack": {
+    "digest": "e5664fda1bd1b83e09fa",
+    "match": true,
+    "observable": true,
+    "why": "The references in the clear part are replaced by the decrypted values."
+   },
+   "FiveG.Security.wrongTagGivesNoPlaintext": {
+    "digest": "4dab72bf54d6242b57da",
+    "match": true,
+    "observable": true,
+    "why": "The plaintext is returned only if the tag is correct."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.8": {
+  "text": "0f749beab0371e95",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.clearPartHasItsObjects": {
+    "digest": "ba41c9e671c9b603a3f1",
+    "match": true,
+    "observable": true,
+    "why": "The clear part has Pseudo_Headers, HTTP_Headers one per header, and Payload."
+   },
+   "FiveG.Security.firstIntermediaryRecordsItsChanges": {
+    "digest": "f06d5efbb2dba511c99e",
+    "match": true,
+    "observable": true,
+    "why": "The first RI records its modifications in an operations JSON patch."
+   },
+   "FiveG.Security.jweHasItsInputs": {
+    "digest": "9e969b5d6f5f4b6be5ca",
+    "match": true,
+    "observable": true,
+    "why": "The two blocks are protected as per 13.2.4.4."
+   },
+   "FiveG.Security.messageBecomesTwoObjects": {
+    "digest": "f9994196acd9aa7081c4",
+    "match": true,
+    "observable": true,
+    "why": "The cSEPP builds the integrity-protected and the encrypted blocks."
+   },
+   "FiveG.Security.messageIsDecrypted": {
+    "digest": "f30c50d384b47bd0660b",
+    "match": true,
+    "observable": true,
+    "why": "The pSEPP invokes the JWE AEAD algorithm to check integrity and decrypt."
+   },
+   "FiveG.Security.messageIsDelivered": {
+    "digest": "36b34dd2475828b70850",
+    "match": true,
+    "observable": true,
+    "why": "The pSEPP re-assembles the HTTP request and sends it to the NF of its network."
+   },
+   "FiveG.Security.messageIsPreparedForN32": {
+    "digest": "32f4d8b46a865dc47fae",
+    "match": false,
+    "observable": true,
+    "why": "It requires HTTP POST also for responses, while step 3 gives POST for the request to the first RI; the response goes back in the HTTP response."
+   },
+   "FiveG.Security.metadataAreGiven": {
+    "digest": "ff504e35e20fd14b6631",
+    "match": true,
+    "observable": true,
+    "why": "The metadata block has the context ID, the message ID and the next hop identity."
+   },
+   "FiveG.Security.modificationsAreHeldAgainstThePolicies": {
+    "digest": "48eb597d52e567ce0718",
+    "match": true,
+    "observable": true,
+    "why": "The pSEPP checks that the modifications were permitted by policy."
+   },
+   "FiveG.Security.permittedPatchesAreApplied": {
+    "digest": "f2a06c17c7fbd3066683",
+    "match": true,
+    "observable": true,
+    "why": "The pSEPP applies the modifications in order and re-assembles the request."
+   },
+   "FiveG.Security.plmnOfTheMessageIsVerified": {
+    "digest": "57fceff2c34cb2f5fe9f",
+    "match": true,
+    "observable": true,
+    "why": "The pSEPP verifies that the PLMN-ID equals the remote PLMN-ID of the N32-f context."
+   },
+   "FiveG.Security.recordIsMadeInEveryCase": {
+    "digest": "2a726cc7b056eaec12d4",
+    "match": true,
+    "observable": true,
+    "why": "The first RI creates the object with its identity and the copied tag."
+   },
+   "FiveG.Security.recordIsSignedAndAppended": {
+    "digest": "31e6e879cf2a6b0cdb94",
+    "match": true,
+    "observable": true,
+    "why": "The RIs execute JWS, append it and send the message on."
+   },
+   "FiveG.Security.secondIntermediaryBuildsOnTheFirst": {
+    "digest": "3e78c51cc2ee1fc6f057",
+    "match": true,
+    "observable": true,
+    "why": "The second RI makes further modifications, signs with JWS and appends."
+   },
+   "FiveG.Security.secretValuesMove": {
+    "digest": "3b4c209cdd28c9e6eeef",
+    "match": true,
+    "observable": true,
+    "why": "Values requiring encryption go into dataToIntegrityProtectAndCipher and are replaced by their index."
+   },
+   "FiveG.Security.signaturesAreVerified": {
+    "digest": "f6ba0046350399e984ac",
+    "match": true,
+    "observable": true,
+    "why": "The pSEPP verifies the RI updates (with 13.2.4.7)."
+   },
+   "FiveG.Security.telescopicFqdnIsUndone": {
+    "digest": "08ae8449491d559af527",
+    "match": true,
+    "observable": true,
+    "why": "The cSEPP removes its domain from a telescopic FQDN to obtain the original."
+   },
+   "FiveG.Security.valuesArePutBack": {
+    "digest": "e5664fda1bd1b83e09fa",
+    "match": true,
+    "observable": true,
+    "why": "The pSEPP replaces the references by the decrypted values."
+   }
+  },
+  "missing": [
+   "The cSEPP shall use HTTP POST to send the protected request to the first Roaming Intermediary; item 214 extends POST to responses."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.2.4.9": {
+  "text": "f6672090236a5ac0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.jweFollowsItsProfile": {
+    "digest": "5a0cf2d2b03d907771d2",
+    "match": true,
+    "observable": true,
+    "why": "SEPPs shall follow the JWE profile of TS 33.210."
+   },
+   "FiveG.Security.onlyEs256IsAccepted": {
+    "digest": "71caf543684825fbcbf7",
+    "match": true,
+    "observable": true,
+    "why": "SEPPs shall only use ES256, so they do not accept another algorithm."
+   },
+   "FiveG.Security.signatureFollowsItsProfile": {
+    "digest": "62da2751085a73d10e5f",
+    "match": true,
+    "observable": true,
+    "why": "RIs shall follow the JWS profile of TS 33.210."
+   },
+   "FiveG.Security.signatureIsEs256": {
+    "digest": "6e249226bf8fa5e5065a",
+    "match": true,
+    "observable": true,
+    "why": "RIs shall only use ES256."
+   }
+  },
+  "missing": [
+   "SEPPs shall also follow the JWS profile of TS 33.210 when they handle RI signatures; for SEPPs only the ES256 restriction is stated."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.0": {
+  "text": "2cfdeca6eb04740f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authorizedConsumerGetsAccess": {
+    "digest": "197804fba52596d7610a",
+    "match": true,
+    "observable": true,
+    "why": "An authorized consumer shall be granted access to the service API."
+   },
+   "FiveG.Security.nrfAuthorizesTheDiscovery": {
+    "digest": "fe8d7245da518c8a9e4e",
+    "match": true,
+    "observable": true,
+    "why": "The NRF checks the authorization parameters, by NF profile and consumer type, adding the serving network ID for the producer's NRF in roaming (with 13.3.1.3)."
+   },
+   "FiveG.Security.producerChecksItsPolicy": {
+    "digest": "1062764a8a0d6b76ada3",
+    "match": true,
+    "observable": true,
+    "why": "Without token-based authorization the producer checks the consumer by its local policy."
+   },
+   "FiveG.Security.staticAuthorizationDoesNotReplaceTokens": {
+    "digest": "c242468f1825b2fd7add",
+    "match": true,
+    "observable": true,
+    "why": "Static authorization is tied to the absence of token-based authorization."
+   },
+   "FiveG.Security.staticAuthorizationMayBeUsed": {
+    "digest": "370d08233496a752c816",
+    "match": true,
+    "observable": true,
+    "why": "Static authorization can be used when token-based authorization is not used."
+   },
+   "FiveG.Security.unauthorizedConsumerGetsNoAccess": {
+    "digest": "8b5be6ab57e219f2f1f0",
+    "match": true,
+    "observable": true,
+    "why": "Access is granted only to a consumer authorized by the local policy."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.1.1": {
+  "text": "f2a6776fb8ef6a35",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authenticationMayBeImplicit": {
+    "digest": "4db020e979dd3b00dfc3",
+    "match": true,
+    "observable": true,
+    "why": "Without transport layer protection, mutual authentication may be implicit by NDS/IP or physical security."
+   },
+   "FiveG.Security.implicitAuthenticationHasItsCase": {
+    "digest": "1e48838b69d310a63eed",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection, its authentication shall be used, not an implicit one."
+   },
+   "FiveG.Security.nrfAndFunctionsAuthenticate": {
+    "digest": "a0383467f92b64cd6a1c",
+    "match": true,
+    "observable": true,
+    "why": "NRF and NF authenticate each other during discovery, registration and token request."
+   },
+   "FiveG.Security.peersAuthenticateAtTheTransport": {
+    "digest": "39741937dca141329d90",
+    "match": true,
+    "observable": true,
+    "why": "With transport layer protection, its authentication shall be used for mutual authentication."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.1.2": {
+  "text": "c7a4790908bfcc77",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.indirectPeersOfTheNrfAuthenticate": {
+    "digest": "9d9f74febfb69a04bbbc",
+    "match": true,
+    "observable": true,
+    "why": "In indirect communication they use transport layer mutual authentication, CCA or implicit hop-by-hop authentication."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
  }
 }

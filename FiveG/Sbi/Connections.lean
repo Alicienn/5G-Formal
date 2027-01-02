@@ -297,24 +297,26 @@ abbrev alternativeServerIsPreferred : Rule Attempt where
   broken_ok := by decide +kernel
 def alternativeServerIsPreferred.watch : Watch alternativeServerIsPreferred where read := observe attempts
 
-/-- A request with 3gpp-Sbi-Retry-Info, or that an SCP sends for such a request. `retried`: it repeats another one.
+/-- A request that an SCP sends for one with 3gpp-Sbi-Retry-Info. `retried`: it repeats another one that the SCP has sent for it.
 From: 29.500 5.2.3.3.13
 Also: 3gpp-Sbi-Retry-Info header -/
 structure SentOnce where
   retried : Bool
 deriving DecidableEq
-/-- A request with 3gpp-Sbi-Retry-Info: no-retries is sent only once: it is not retried, neither at the same NF service instance nor at another one. -/
+/-- An SCP sends a request with 3gpp-Sbi-Retry-Info: no-retries only once: it does not retry it, neither at the same NF service instance nor at another one. -/
 abbrev noRetriesMeansOnce : Rule SentOnce where
   sources := [⟨"29.500", "5.2.3.3.1"⟩, ⟨"29.500", "5.2.3.3.13"⟩]
   strength := .must
-  actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
+  actors := ["SCP"]
   applies _ := True
   demands x := x.retried = false
   respected := ⟨false⟩
   broken := ⟨true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noRetriesMeansOnce.watch : Watch noRetriesMeansOnce where read := observe fun s => (attempts s).filterMap fun a => if (a.headers :: a.earlier).any fun h => (headerIn h "3gpp-sbi-retry-info").isSome then some ⟨a.previous.isSome⟩ else none
+def noRetriesMeansOnce.watch : Watch noRetriesMeansOnce where read := observe fun s => match s.message? with
+  | some x => if x.sender.kind != .scp then [] else (attempts s).filterMap fun a => if (a.headers :: a.earlier ++ x.carried.toList).any fun h => (headerIn h "3gpp-sbi-retry-info").isSome then some ⟨a.previous.isSome⟩ else none
+  | none => []
 
 /-- If the response to a request has no-retry=true in 3gpp-Sbi-Response-Info, the request is not retried at an alternative NF instance. -/
 abbrev noRetryAtAlternatives : Rule Attempt where

@@ -232,13 +232,13 @@ abbrev eirTargetMayBeNamed : Rule (EirSent "new target of a redirected check") w
   broken_ok := by decide +kernel
 def eirTargetMayBeNamed.watch : Watch eirTargetMayBeNamed where read := eirMessages "new target of a redirected check"
 
-/-- An SCP may answer a check with 307 or 308 and a RedirectResponse of its own, which leads to another SCP. -/
+/-- An SCP may itself answer a check with 307 or 308: to lead the client to another SCP, or to another service instance of the 5G-EIR. -/
 abbrev scpMayRedirectTheCheck : Rule (EirSent "redirection by an SCP") where
   sources := [⟨"29.511", "6.1.3.2.3.1"⟩]
   strength := .may
   actors := ["SCP"]
   applies x := x.isRequest = false ∧ x.isOfCheck = true ∧ x.sent.originates = true ∧ x.is .redirects = true ∧ x.sent.sender.kind = .scp
-  demands x := (x.status = 307 ∨ x.status = 308) ∧ x.json.has "targetScp" = true
+  demands x := x.status = 307 ∨ x.status = 308
   respected := { sent := eirAnswer eirAsk 307 "{\"cause\":\"SCP_REDIRECTION\",\"targetScp\":\"https://scp2.example.com\"}" [("location", "https://scp2.example.com/")] [] Nrf.nrfScp, told := [(.redirects, true)] }
   broken := { sent := eirAnswer eirAsk 504 "" [] [] Nrf.nrfScp, told := [(.redirects, true)] }
   respected_ok := by decide +kernel

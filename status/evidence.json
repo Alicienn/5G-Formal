@@ -5215,6 +5215,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.CommonData.dnnHasOneOfItsForms": {
+  "sources": [
+   [
+    "29.571",
+    "5.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer",
+   "NF service producer"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"form of a dnn\"",
+  "digest": "ee409d5468b6a8e6c496",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.CommonData.eNodeBIsNamedForUesWithoutNas": {
   "sources": [
    [
@@ -6232,6 +6251,33 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.CommonData.identifierNamesOneThing": {
+  "sources": [
+   [
+    "29.571",
+    "5.4.4.97"
+   ],
+   [
+    "29.571",
+    "5.9.2"
+   ],
+   [
+    "29.571",
+    "5.11.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer",
+   "NF service producer"
+  ],
+  "on": "FiveG.CommonData.CommonValue \"identifier used once in its area\"",
+  "digest": "086e2d6cdc1dfde65f23",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.CommonData.identitiesAreNotGivenTwice": {
   "sources": [
    [
@@ -6400,7 +6446,7 @@
    "NF service producer"
   ],
   "on": "FiveG.CommonData.CommonValue \"ims enumerations have one of their values\"",
-  "digest": "a8774cd4bd9b00a05063",
+  "digest": "46bafed57becd5edce40",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -6521,7 +6567,7 @@
    "NF service producer"
   ],
   "on": "FiveG.CommonData.CommonValue \"ims event objects have their attributes\"",
-  "digest": "5e6664f6467c63857284",
+  "digest": "119990d09f2814afe095",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -14585,6 +14631,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Eir.featuresAreGivenOnce": {
+  "sources": [
+   [
+    "29.511",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Eir.EirSent \"number of supported-features in a check\"",
+  "digest": "5164e3faa0da57ebdb49",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Eir.identityCheckUsesTheOperation": {
   "sources": [
    [
@@ -14688,6 +14752,42 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Eir.redirectionBodyHasItsMediaType": {
+  "sources": [
+   [
+    "29.511",
+    "6.1.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "5G-EIR"
+  ],
+  "on": "FiveG.Eir.EirSent \"media type of the body of a redirection\"",
+  "digest": "2012e24d4154e576483d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Eir.scpGivesAUriOfTheSet": {
+  "sources": [
+   [
+    "29.511",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SCP"
+  ],
+  "on": "FiveG.Eir.EirSent \"URI of a check that an SCP redirects\"",
+  "digest": "bb4586144f4ca912cb3f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Eir.scpMayRedirectTheCheck": {
   "sources": [
    [
@@ -14700,7 +14800,7 @@
    "SCP"
   ],
   "on": "FiveG.Eir.EirSent \"redirection by an SCP\"",
-  "digest": "8ba59389ac66d8d0f356",
+  "digest": "61d6b8037b67777637bf",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -15635,6 +15735,37 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.answersGoToTheGnbCu": {
+  "sources": [
+   [
+    "38.473",
+    "8.5.1.2"
+   ],
+   [
+    "38.473",
+    "8.10.1.2"
+   ],
+   [
+    "38.473",
+    "8.10.2.2"
+   ],
+   [
+    "38.473",
+    "8.10.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU",
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.PassedAnswer",
+  "digest": "ad1b2a5aa40a3e02e534",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.answersTheInitiatingMessage": {
   "sources": [
    [
@@ -15979,6 +16110,24 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"Available SNPN ID List\"",
   "digest": "05b7bd1e68a88c884779",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.averagingWindowHasADefault": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.53"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementHandled \"QoS descriptor that can have an Averaging Window\"",
+  "digest": "07a9288c2b8cf4257bf4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -18584,6 +18733,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.cellSwitchNotificationHasItsPurpose": {
+  "sources": [
+   [
+    "38.473",
+    "8.3.10.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.MessageSent \"CU-DU CELL SWITCH NOTIFICATION\"",
+  "digest": "082fd3a2b3788d92594a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.cellTrafficTraceComposition": {
   "sources": [
    [
@@ -19202,6 +19369,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.conditionalFieldsAreThere": {
+  "sources": [
+   [
+    "38.473",
+    "9.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ConditionalElement",
+  "digest": "ad1049b65d270ed7576d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.configuredEpsTacIeComposition": {
   "sources": [
    [
@@ -19563,6 +19749,25 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"CSI Resource Configuration\"",
   "digest": "9e350a940819ed4fec99",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.csiRsReleaseListIsNotSent": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.360"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"CSI-RS Resource Configuration as this version has it\"",
+  "digest": "e6933d978fa6866477f0",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -23345,6 +23550,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.emptyPotentialListMeansNone": {
+  "sources": [
+   [
+    "38.473",
+    "8.3.1.3"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.Conduct \"UE CONTEXT SETUP FAILURE\"",
+  "digest": "7a6931efa889fa1c73f8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.errorIndicationComposition": {
   "sources": [
    [
@@ -23434,7 +23657,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.SendingMoment \"ERROR INDICATION\"",
-  "digest": "75bf2a9785f74a43d81a",
+  "digest": "d14f88c8908446094b8b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -24299,12 +24522,12 @@
     "8.2.3.3"
    ]
   ],
-  "strength": "must",
+  "strength": "should",
   "actors": [
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.MessageSent \"F1 SETUP FAILURE\"",
-  "digest": "c8070289a9f9068521ba",
+  "digest": "7f07924cbac6c49b5569",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -24792,6 +25015,32 @@
   ],
   "on": "FiveG.F1ap.Handled \"F1 SETUP RESPONSE\"",
   "digest": "b5731d273ae7cc134a76",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.failureIsSentInItsCase": {
+  "sources": [
+   [
+    "38.473",
+    "8.3.1.3"
+   ],
+   [
+    "38.473",
+    "8.3.4.3"
+   ],
+   [
+    "38.473",
+    "8.13.9.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.RequestAnswered",
+  "digest": "585ae9ec142389d919aa",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -27712,6 +27961,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.hyperSfnOnlyForTheLongestPeriod": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.194"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"Positioning SRS Resource with its period\"",
+  "digest": "d75bde9e2f1975652df9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.iabCongestionIndicationIeComposition": {
   "sources": [
    [
@@ -28756,6 +29024,37 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.iesForOneCaseStayOut": {
+  "sources": [
+   [
+    "38.473",
+    "8.2.3.2"
+   ],
+   [
+    "38.473",
+    "8.2.4.2"
+   ],
+   [
+    "38.473",
+    "8.2.10.2"
+   ],
+   [
+    "38.473",
+    "8.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.SparingMessage",
+  "digest": "a18af729222df233851d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.importedBitsKeepTheirFirst": {
   "sources": [
    [
@@ -29004,7 +29303,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.ElementSent \"Intended TDD DL-UL Configuration\"",
-  "digest": "0f692409a233b7e2a884",
+  "digest": "3794ea1385d3a8a3942a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -29042,7 +29341,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.ElementSent \"Intended TDD DL-UL Configuration\"",
-  "digest": "13284c199587defdd3d7",
+  "digest": "90bc0872c4240693aede",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -29299,6 +29598,25 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"LCS to GCS Translation\"",
   "digest": "87a68f8079152d3e8d5e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.listsWithinTheirConstants": {
+  "sources": [
+   [
+    "38.473",
+    "9.4.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.SizedList",
+  "digest": "ae433c74315a3c8c2bcb",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -31734,6 +32052,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.mobilityInitiationHasItsPurpose": {
+  "sources": [
+   [
+    "38.473",
+    "8.3.11.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.MessageSent \"CU-DU MOBILITY INITIATION REQUEST\"",
+  "digest": "4038ea13944b0457cf62",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.mrbIdIeComposition": {
   "sources": [
    [
@@ -33508,6 +33844,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.multicastDistributionHasEveryMrb": {
+  "sources": [
+   [
+    "38.473",
+    "8.14.10.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.MessageSent \"MULTICAST DISTRIBUTION SETUP REQUEST\"",
+  "digest": "5e98bff81ebfef1d1f37",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.multicastDistributionReleaseCommandComposition": {
   "sources": [
    [
@@ -34592,7 +34946,7 @@
    "gNB-DU"
   ],
   "on": "FiveG.F1ap.Conduct \"NETWORK ACCESS RATE REDUCTION\"",
-  "digest": "95f1cede0d95e8c8d824",
+  "digest": "919df9e7af119063870b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -34902,6 +35256,24 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"NID\"",
   "digest": "ed6e7aba0d5f48147013",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.noAntennaPlaceForResultsPerTrp": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.199"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"E-CID Measurement Result per TRP\"",
+  "digest": "7b56c22d8675425eadc0",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -35707,7 +36079,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.ElementSent \"NR PRACH Configuration List\"",
-  "digest": "d2abe67b62da0e65ff00",
+  "digest": "9bf6c1b6c0c1af65c1f5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -35764,7 +36136,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.ElementSent \"NR PRACH Configuration List\"",
-  "digest": "01a96af56805e98e2841",
+  "digest": "7e700e0eb31bc8f76283",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -36205,6 +36577,42 @@
   ],
   "on": "FiveG.F1ap.ElementHandled \"On-demand PRS TRP Information\"",
   "digest": "73dad6ef7330f2bda987",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.onePdcResultInThisRelease": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.232"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"PDC Measurement Result with its items\"",
+  "digest": "ab8d93953242ee01bd2c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.oneTranslationInThisVersion": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.198"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"NR-PRS Beam Information with a translation\"",
+  "digest": "72577d2cf7a3ceac2b38",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -37398,7 +37806,7 @@
    "gNB-DU"
   ],
   "on": "FiveG.F1ap.ElementSent \"PDC Measurement Result\"",
-  "digest": "4ef21700ca9c162417fb",
+  "digest": "b0cc60b9960672baa722",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -37416,7 +37824,7 @@
    "gNB-DU"
   ],
   "on": "FiveG.F1ap.ElementSent \"PDC Measurement Result\"",
-  "digest": "df393e6453c35e734c0d",
+  "digest": "c91e330bec143e4d573c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -43046,6 +43454,44 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.F1ap.removalErasesAtTheOtherNodeToo": {
+  "sources": [
+   [
+    "38.473",
+    "8.2.8.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU",
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.Conduct \"F1 REMOVAL REQUEST\"",
+  "digest": "3995198a3cf47d848e69",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.removalWaitsForItsResponse": {
+  "sources": [
+   [
+    "38.473",
+    "8.2.8.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.StarterConduct",
+  "digest": "4353c71a3e058e889fab",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.F1ap.repetitionPeriodIeComposition": {
   "sources": [
    [
@@ -43365,6 +43811,29 @@
   ],
   "on": "FiveG.F1ap.ElementHandled \"Requested SRS Transmission Characteristics\"",
   "digest": "253e7c7ee1e12c9cd449",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.resetAbortsAtItsSenderToo": {
+  "sources": [
+   [
+    "38.473",
+    "8.2.1.2.1"
+   ],
+   [
+    "38.473",
+    "8.2.1.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-CU",
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.StarterConduct",
+  "digest": "b92887f58a6b5aa96b9b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -46710,6 +47179,24 @@
   ],
   "on": "FiveG.F1ap.ElementSent \"Survival Time\"",
   "digest": "08f0ac6d3cc3c72d2e6a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.symbolIndexOnlyForRscp": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.171"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "gNB-DU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"Time Stamp of a measured result\"",
+  "digest": "3aa5d8cf883a50c7642f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -50947,7 +51434,7 @@
    "gNB-CU"
   ],
   "on": "FiveG.F1ap.Conduct \"UE CONTEXT SETUP FAILURE\"",
-  "digest": "4fbf98d0f5e7bd008cf9",
+  "digest": "a2f6595b9a40cf8160df",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -51858,6 +52345,24 @@
   ],
   "on": "FiveG.F1ap.MessageSent \"UE INACTIVITY NOTIFICATION\"",
   "digest": "45a03d079d02805e2be0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.F1ap.ueMappingGivesTheBapRoutingId": {
+  "sources": [
+   [
+    "38.473",
+    "9.3.1.96"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "gNB-CU"
+  ],
+  "on": "FiveG.F1ap.ElementSent \"IP-to-layer-2 mapping of a UE\"",
+  "digest": "c67d1c9275189ba29e27",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -104304,6 +104809,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.noCapabilitiesWhileHeldBack": {
+  "sources": [
+   [
+    "24.501",
+    "6.4.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.capabilitiesToGive FiveG.Nas.Part.whole",
+  "digest": "286a6ebe5f9a78657504",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.noCapabilitiesWhileNotAllowed": {
   "sources": [
    [
@@ -107763,6 +108286,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.noPortContainerWithoutSupport": {
+  "sources": [
+   [
+    "24.501",
+    "6.3.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.buildsModificationCommand FiveG.Nas.Part.whole",
+  "digest": "ebca166e14acbb8f46dc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.noPortTransferBitWithoutSupport": {
   "sources": [
    [
@@ -108034,6 +108575,24 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.rejectsSm FiveG.Nas.Part.whole",
   "digest": "04eb8a3a5cd9a1198ebf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.noRediscoveryWithoutSupport": {
+  "sources": [
+   [
+    "24.501",
+    "6.3.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.buildsModificationCommand FiveG.Nas.Part.whole",
+  "digest": "67c8fb9efa0c91d4cb94",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -189737,6 +190296,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.NrRrc.generalLogsGoOnSrb2": {
+  "sources": [
+   [
+    "38.331",
+    "4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "network"
+  ],
+  "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.Act.mk (FiveG.Nas.Act.verb (FiveG.NrRrc.generalCarriesOn \"\" \"\")) \"\" \"\" (Option.none.{0} FiveG.Nas.Access) (List.nil.{0} UInt8)) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "8b194cc54b07c3f817a7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.NrRrc.generalLogsWhenConfigured": {
   "sources": [
    [
@@ -189913,6 +190491,24 @@
   ],
   "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrRrc.generalDeactivates (List.nil.{0} FiveG.Nas.Act))",
   "digest": "305404ca1b69a5154004",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NrRrc.generalNia0BringsNea0": {
+  "sources": [
+   [
+    "38.331",
+    "5.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "network"
+  ],
+  "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NrRrc.submission FiveG.NrRrc.rrcReconfiguration) (List.cons.{0} FiveG.Nas.Act (FiveG.NrRrc.submission FiveG.NrRrc.rrcResume) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "cdabfbe6de0041cc1871",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -199356,6 +199952,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.NrRrc.siDedicatedRequestIsSent": {
+  "sources": [
+   [
+    "38.331",
+    "5.2.2.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NrRrc.submission FiveG.NrRrc.dedicatedSibRequest) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "fb39be58d3677ca43eb2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.NrRrc.siDedicatedRequestNames": {
   "sources": [
    [
@@ -200779,6 +201393,24 @@
   ],
   "on": "FiveG.NrRrc.RrcDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrRrc.sib1UsesOldAssistance (List.nil.{0} FiveG.Nas.Act))",
   "digest": "46aef8405dbf9e23bad9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NrRrc.sib1NoDelayTimerNoDelay": {
+  "sources": [
+   [
+    "38.331",
+    "SIB1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.NrRrc.RrcDeed (List.map.{0, 0} (Prod.{0, 0} FiveG.Nas.Act FiveG.NrRrc.SiCase) FiveG.Nas.Act (fun (x._@.FiveG.NrRrc.Further.3031682466._hygCtx._hyg.11 : Prod.{0, 0} FiveG.Nas.Act FiveG.NrRrc.SiCase) => Prod.fst.{0, 0} FiveG.Nas.Act FiveG.NrRrc.SiCase x._@.FiveG.NrRrc.Further.3031682466._hygCtx._hyg.11) FiveG.NrRrc.sib1DelayCases)",
+  "digest": "4d83ca1c410053779ce7",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -202613,7 +203245,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"complete result of a discovery\"",
-  "digest": "a931e117f43ecbd8f9d3",
+  "digest": "12944aefd0672894ff4c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -205647,7 +206279,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"empty result of a discovery\"",
-  "digest": "37d0c3f673f9c8952904",
+  "digest": "d3d296b46248b33f09e5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -205666,6 +206298,24 @@
   ],
   "on": "FiveG.Nrf.NrfSent \"MB-SMF of an MBS session\"",
   "digest": "f45b6cafed80032881ee",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.mbSmfServesTheAreaSession": {
+  "sources": [
+   [
+    "29.510",
+    "6.2.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"MB-SMF of an area session\"",
+  "digest": "12684fc2982c9427bad4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -206702,7 +207352,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfInvoked \"permission\"",
-  "digest": "0a15fef264df22e78224",
+  "digest": "6d3c9abc45387ef3f02a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -207496,7 +208146,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"candidates by precedence of the preferences\"",
-  "digest": "1da524a747953537b779",
+  "digest": "e007a72950f72532524e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -209847,6 +210497,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nrf.smfGivesThePlmnOfTheChf": {
+  "sources": [
+   [
+    "29.510",
+    "6.2.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"PLMN that a CHF supports\"",
+  "digest": "6810e6a0d4ef2eefe116",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nrf.snpnRequesterIsNamed": {
   "sources": [
    [
@@ -210908,7 +211576,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"target of a discovery by a list of tracking areas\"",
-  "digest": "4fcdb0f376f9852238d9",
+  "digest": "48264074cd605690b029",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -211993,7 +212661,7 @@
    "NSSF"
   ],
   "on": "FiveG.Nssf.NssfSent \"other slices in the Allowed NSSAI\"",
-  "digest": "f616aacb459a0c5e094f",
+  "digest": "6164ad77f0c9821b01c6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -212136,6 +212804,24 @@
   ],
   "on": "FiveG.Nssf.NssfSent \"tracking areas without authorized slice\"",
   "digest": "265b68c2d3de70c12837",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nssf.attributesAnswerTheirParameter": {
+  "sources": [
+   [
+    "29.531",
+    "6.1.6.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NSSF"
+  ],
+  "on": "FiveG.Nssf.NssfSent \"attributes that depend on one parameter\"",
+  "digest": "57244f44fc1b5596972a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -213299,6 +213985,28 @@
   ],
   "on": "FiveG.Nssf.NssfDecided FiveG.Nssf.NssfChoice.ignoresHomePlmn",
   "digest": "0bc68df82de6be739162",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nssf.homePlmnIsGivenInTheProcedure": {
+  "sources": [
+   [
+    "29.531",
+    "5.2.2.2.3"
+   ],
+   [
+    "29.531",
+    "5.2.2.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nssf.NssfSent \"home PLMN in a session establishment or a configuration update\"",
+  "digest": "b7f7c443a0114baa4ba5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -247500,7 +248208,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Sbi.Decided FiveG.Sbi.SbiChoice.discoversAndSelectsItself",
-  "digest": "087c1ed8c9ac40440743",
+  "digest": "d2c9033780ef04022ceb",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -250045,7 +250753,7 @@
    "SEPP"
   ],
   "on": "FiveG.Sbi.RequestOutcome",
-  "digest": "8834e66e064bc890ee55",
+  "digest": "cb2cda2d04a258a1e0d6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -254104,13 +254812,10 @@
   ],
   "strength": "must",
   "actors": [
-   "NF service consumer",
-   "NF service producer",
-   "SCP",
-   "SEPP"
+   "SCP"
   ],
   "on": "FiveG.Sbi.SentOnce",
-  "digest": "5a97f46a9c08b3a7a864",
+  "digest": "ecb200ed504ce74ad03e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -256735,7 +257440,7 @@
    "NF service producer"
   ],
   "on": "FiveG.Sbi.NotificationSent",
-  "digest": "e76d80051eaccb6cc06f",
+  "digest": "ab467b4b12407240e3b6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -258883,6 +259588,25 @@
   ],
   "on": "FiveG.Sbi.About \"3gpp-sbi-nf-peer-info\"",
   "digest": "b62403cc74ae57068508",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Sbi.relaysProcessTheStandardHeaders": {
+  "sources": [
+   [
+    "29.500",
+    "5.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SCP",
+   "SEPP"
+  ],
+  "on": "FiveG.Sbi.CapabilityTold",
+  "digest": "6d1f0482a884ce05f826",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -263447,6 +264171,24 @@
   ],
   "on": "FiveG.Sbi.About \"authorization\"",
   "digest": "f95e59b51eee3e6fe493",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Sbi.tokenRequestIsShownAsItWas": {
+  "sources": [
+   [
+    "29.500",
+    "6.10.11.2.2A"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SCP"
+  ],
+  "on": "FiveG.Sbi.About \"values in the details of the access token request\"",
+  "digest": "fcd1becdb1501ae27f93",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -279883,6 +280625,26 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.keySetChangeNeedsTheIndicator": {
+  "sources": [
+   [
+    "33.501",
+    "6.9.2.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NG-RAN",
+   "gNB",
+   "ng-eNB"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives a NGAP PATH SWITCH REQUEST ACKNOWLEDGE\"",
+  "digest": "23771a34aafe0ee8e4eb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.keyingDataAreDerived": {
   "sources": [
    [
@@ -281738,6 +282500,25 @@
   ],
   "on": "FiveG.Security.SecurityStep \"is registered in two PLMNs over two accesses\"",
   "digest": "b27453bcf6d558bf941c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.memoryIsNotUsedBesideTheUsim": {
+  "sources": [
+   [
+    "33.501",
+    "6.8.1.1.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Security.SecurityStep \"starts to leave RM-DEREGISTERED in order to register\"",
+  "digest": "3088806ee3b3f4419aab",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -285538,6 +286319,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Security.noTriggerDuringAnAuthentication": {
+  "sources": [
+   [
+    "33.501",
+    "6.1.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UDM"
+  ],
+  "on": "FiveG.Security.SecurityStep \"has an event that can call for an authentication\"",
+  "digest": "c8c3c300d3200c844480",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Security.noTrustWithoutIt": {
   "sources": [
    [
@@ -288021,6 +288820,25 @@
   ],
   "on": "FiveG.Security.SecurityStep \"moves without the N26 interface in single-registration mode\"",
   "digest": "742d5c462c3e1360c693",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.ownFailureWaitsForTheAusf": {
+  "sources": [
+   [
+    "33.501",
+    "6.1.3.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SEAF",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives RES* from the UE\"",
+  "digest": "0bc0353a4c79106c308b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -297289,6 +298107,25 @@
   ],
   "on": "FiveG.Security.SecurityStep \"verifies an authentication that runs while an emergency PDU session is set up\"",
   "digest": "06d7d270637c3c69a95b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Security.suciIsNotAskedForAgain": {
+  "sources": [
+   [
+    "33.501",
+    "6.1.3.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SEAF",
+   "AMF"
+  ],
+  "on": "FiveG.Security.SecurityStep \"receives the result of an authentication from the AUSF\"",
+  "digest": "bf7d1455304feca9526d",
   "proved": true,
   "unobservable": "",
   "watched": true,

@@ -384,7 +384,12 @@ abbrev restrictedNotificationHasNoBinding : Rule NotificationSent where
   broken_ok := by decide +kernel
 def restrictedNotificationHasNoBinding.watch : Watch restrictedNotificationHasNoBinding where read := observe notificationsSent
 
-/-- If the NF service producer delegates the reselection of the NF service consumer to the SCP, its notification requests have 3gpp-Sbi-Nrf-Uri with the NRF URI received in 3gpp-Sbi-Nrf-Uri-Callback. -/
+/-- The same notification requests, with indirect communication of both kinds: a producer also leaves the reselection of the consumer to the SCP without delegated discovery. -/
+def notificationsLeftToTheScp (s : SbiStep) : List NotificationSent := match s.message? with
+  | none => []
+  | some x => (notificationsSent s).map fun n => { n with delegates := isIndirect x.facts && (x.facts.contains .selectionAtScp || x.facts.contains (.holds .delegatesReselection true)) }
+
+/-- If the NF service producer delegates the reselection of the NF service consumer to the SCP, with or without delegated discovery, its notification requests have 3gpp-Sbi-Nrf-Uri with the NRF URI received in 3gpp-Sbi-Nrf-Uri-Callback. -/
 abbrev producerGivesTheNrfOfTheConsumer : Rule NotificationSent where
   sources := [⟨"29.500", "5.2.3.2.1"⟩, ⟨"29.500", "6.10.7"⟩]
   strength := .should
@@ -395,7 +400,7 @@ abbrev producerGivesTheNrfOfTheConsumer : Rule NotificationSent where
   broken := ⟨[("3gpp-sbi-nrf-uri-callback", "nnrf-disc: \"https://nrf1/disc\"")], "https://a.example/n", false, true, []⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def producerGivesTheNrfOfTheConsumer.watch : Watch producerGivesTheNrfOfTheConsumer where read := observe notificationsSent
+def producerGivesTheNrfOfTheConsumer.watch : Watch producerGivesTheNrfOfTheConsumer where read := observe notificationsLeftToTheScp
 
 /-- When a subscription gives several callback URIs, 3gpp-Sbi-Binding-Indication-Notify-Restricted may have callback-root or callback-uri-prefix to identify the one that is restricted. -/
 abbrev restrictionMayNameTheCallback : Rule SbiSent where

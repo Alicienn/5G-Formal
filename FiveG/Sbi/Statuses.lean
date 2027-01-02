@@ -326,12 +326,12 @@ abbrev loopIsRejected : Rule RequestOutcome where
   broken_ok := by decide +kernel
 def loopIsRejected.watch : Watch loopIsRejected where read := inMessages outcomes
 
-/-- When an SCP or a SEPP detects that an NF service consumer sends so much traffic that this may lead to an overload of the SCP or SEPP, it sends 429 with the cause NF_CONGESTION_RISK. If it finds several faults, the answer is the one for any of them. -/
+/-- When an SCP or a SEPP detects that an NF service consumer sends so much traffic that this may lead to an overload of the SCP or SEPP, and it rejects a request for it, it sends 429 with the cause NF_CONGESTION_RISK. It may also serve the request, or redirect it. If it finds several faults, the answer is the one for any of them. -/
 abbrev excessiveTrafficIsRejected : Rule RequestOutcome where
   sources := [⟨"29.500", "5.2.7.4"⟩]
   strength := .must
   actors := ["SCP", "SEPP"]
-  applies x := (x.node = .scp ∨ x.node = .sepp) ∧ .excessiveTraffic ∈ x.found
+  applies x := (x.node = .scp ∨ x.node = .sepp) ∧ .excessiveTraffic ∈ x.found ∧ 400 ≤ x.status
   demands x := x.fits = true
   respected := congestedScp
   broken := { node := .scp, method := "POST", found := [.excessiveTraffic], answer := errorAnswer 503 "NF_CONGESTION" }

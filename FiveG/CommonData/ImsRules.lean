@@ -17,13 +17,20 @@ abbrev channelObjectsHaveTheirAttributes : Rule (CommonValue "channel objects ha
   broken_ok := by decide +kernel
 def channelObjectsHaveTheirAttributes.watch : Watch channelObjectsHaveTheirAttributes where read := commonValues "channel objects have their attributes"
 
-/-- Every object of the types about IMS events is as its table says: each mandatory attribute is there once, each other one at most once, and each has the type, the range and the number of elements of its row (`imsEventTypes`). An object may have more attributes than these. -/
+/-- The object with an event of the table in place of its event, if this is a text that is not empty: the events of the IMS are open, so an event that the table does not have is no fault of form. -/
+def withListedEvent : Json → Json
+  | .object l => .object (l.map fun (n, v) => (n, match v with
+    | .string s => if (n == "imsEvent" || n == "imsevent") && s != "" then .string "ADC_RELEASE" else v
+    | _ => v))
+  | j => j
+
+/-- Every object of the types about IMS events is as its table says: each mandatory attribute is there once, each other one at most once, and each has the type, the range and the number of elements of its row (`imsEventTypes`). An object may have more attributes than these, and its event may be one that the table of events does not have (`withListedEvent`). -/
 abbrev imsEventObjectsHaveTheirAttributes : Rule (CommonValue "ims event objects have their attributes") where
   sources := [⟨"29.571", "5.11.4.8"⟩, ⟨"29.571", "5.11.4.9"⟩, ⟨"29.571", "5.11.4.10"⟩, ⟨"29.571", "5.11.4.11"⟩, ⟨"29.571", "5.11.4.12"⟩, ⟨"29.571", "5.11.4.13"⟩, ⟨"29.571", "5.11.4.14"⟩, ⟨"29.571", "5.11.4.15"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.isOf imsEventTypes
-  demands x := fitsType x.type x.value
+  demands x := fitsType x.type (withListedEvent x.value)
   respected := { type := "ImsEventFilter", value := readJson "{\"callingId\":\"sip:bob@ims.a1.org\"}" }
   broken := { type := "ImsEventFilter", value := readJson "{\"callingId\":\"tel:0123456\"}" }
   respected_ok := by decide +kernel

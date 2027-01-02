@@ -161,7 +161,7 @@ abbrev trackingAreasSuitTheTarget : Rule (NrfSent "target of a discovery by a li
   strength := .must
   actors := ["NF service consumer", "SCP", "NRF"]
   applies x := x.asksFor [.discover] = true ∧ hasParam x "tai-list" = true ∧ x.asked "target-nf-type" ≠ []
-  demands x := targetIs x ["NEF", "MB-SMF", "AMF", "NWDAF", "DCCF", "MFAF"] = true
+  demands x := targetIs x ["NEF", "MB_SMF", "AMF", "NWDAF", "DCCF", "MFAF"] = true
   respected := { sent := seeks "AMF" [("tai-list", "[{'plmnId':{'mcc':'123','mnc':'45'},'tac':'000001'}]")] }
   broken := { sent := seeks "UDM" [("tai-list", "[{'plmnId':{'mcc':'123','mnc':'45'},'tac':'000001'}]")] }
   respected_ok := by decide +kernel

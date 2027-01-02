@@ -30,8 +30,8 @@ def resetProcedureSubject : Subject where
 /-- What the two nodes send, know and do in the procedure. -/
 def errorIndicationProcedureCourse : List Event := [
   knows 1 1 "gNB-CU1" 0 "ERROR INDICATION" { what := "it has detected an error in a message that came" },
-  knows 2 2 "gNB-CU1" 0 "ERROR INDICATION" { what := "an appropriate failure message can report the error", yes := false },
-  sends 3 3 "gNB-CU1" "gNB-DU1" 0 { name := "ERROR INDICATION", ies := [num "Transaction ID" 7, num "gNB-CU UE F1AP ID" 7, num "gNB-DU UE F1AP ID" 7, num "Cause" 7, num "gNB-CU MBS F1AP ID" 7, num "gNB-DU MBS F1AP ID" 7] },
+  knows 2 2 "gNB-CU1" 0 "ERROR INDICATION" { what := "an appropriate failure message can report the error" },
+  omits 3 3 "gNB-CU1" 0 "ERROR INDICATION",
   knows 4 4 "gNB-CU1" 0 "ERROR INDICATION" { what := "the conditions of clause 10 are fulfilled" },
   knows 5 5 "gNB-CU1" 0 "ERROR INDICATION" { what := "an appropriate failure message can report the error", yes := false },
   sends 6 6 "gNB-CU1" "gNB-DU1" 0 { name := "ERROR INDICATION", ies := [num "Transaction ID" 7, num "gNB-CU UE F1AP ID" 7, num "gNB-DU UE F1AP ID" 7, num "Cause" 7, num "gNB-CU MBS F1AP ID" 7, num "gNB-DU MBS F1AP ID" 7] },
@@ -135,7 +135,7 @@ theorem resetHandlingInGeneralOrResetHandlingFromDu : Apart resetHandlingInGener
 
 def resetHandlingOrResetHandlingAllowed : Agree resetHandling resetHandlingAllowed := ⟨{ node := "gNB-DU", ies := [num "Cause" 7, group "F1 interface" [word "Reset All" "Reset all"]], found := [{ what := "it has released the F1 resources and the F1AP IDs of all the UE associations concerned" }, { what := "some of the radio resources are still to be released" }], deed := { what := "sends RESET ACKNOWLEDGE" } }, by decide +kernel⟩
 
-def errorIndicationOccasionsInGeneralOrErrorIndicationOccasions : Agree errorIndicationOccasionsInGeneral errorIndicationOccasions := ⟨{ node := "gNB-DU", known := [{ what := "it has detected an error in a message that came" }, { what := "an appropriate failure message can report the error", yes := false }, { what := "the conditions of clause 10 are fulfilled" }], sent := true }, by decide +kernel⟩
+theorem errorIndicationOccasionsInGeneralOrErrorIndicationOccasions : Apart errorIndicationOccasionsInGeneral errorIndicationOccasions := ⟨fun x h k => moments_apart (by decide +kernel) x h k⟩
 
 theorem f1SetupRequestHandlingInGeneralOrF1SetupRequestHandling : Apart f1SetupRequestHandlingInGeneral f1SetupRequestHandling := ⟨fun x h k => asked_apart (by decide +kernel) x h k⟩
 
