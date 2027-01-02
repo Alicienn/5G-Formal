@@ -8178,6 +8178,630 @@
   "why": "Case b) of 6.6.2.4 says 'the PDU session indicated ... is the PDU session ID', equating a session with its identity."
  },
  {
+  "id": "24.501/288",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.2.3.2.3"
+  ],
+  "problem": "Item n) on a de-registration for switch-off in 3GPP access stops after the de-registration type, without closing its quotation marks or giving a condition, if one was meant.",
+  "quotes": [
+   [
+    "24.501 5.2.3.2.3",
+    "with de-registration type \"switch off and"
+   ]
+  ],
+  "reading": "The UE may de-register with the type switch off, without a condition.",
+  "rules": [
+   "FiveG.Nas.updatingMay"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/289",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.2.3.2.3",
+   "24.501 5.2.2.3.3"
+  ],
+  "problem": "For non-3GPP access, item g) forbids the signalling of a de-registration unless the congestion timer T3346 runs, which looks like the reverse of what is meant: while T3346 runs, signalling is what a UE avoids.",
+  "quotes": [
+   [
+    "24.501 5.2.3.2.3",
+    "unless timer T3346 is running"
+   ]
+  ],
+  "reading": "The rule keeps the words: no signalling of a de-registration while T3346 is not running.",
+  "rules": [
+   "FiveG.Nas.updatingMayNotNon"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/290",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.2.3.2.3",
+   "24.501 5.2.2.3.3"
+  ],
+  "problem": "On entering a new PLMN or SNPN, item c) makes the UE register only when T3346 is running for another, not equivalent network. It says nothing of T3346 not running, and names no forbidden SNPN lists, while the corresponding item of ATTEMPTING-REGISTRATION covers both.",
+  "quotes": [
+   [
+    "24.501 5.2.3.2.3",
+    "if timer T3346 is running and the new PLMN or SNPN is not equivalent"
+   ]
+  ],
+  "reading": "The rule asks for the registration only in the case that the item names.",
+  "rules": [
+   "FiveG.Nas.updatingUpdates"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/291",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.2.2.2.1",
+   "24.501 5.2.2.4"
+  ],
+  "problem": "The lists that choose the substate of 5GMM-DEREGISTERED give no order between their cases, and some can hold together: a UE in eCall only mode whose timers have expired, in a suitable cell, satisfies both the normal service case and the eCall inactive case.",
+  "quotes": [
+   [
+    "24.501 5.2.2.4",
+    "the substate shall be NORMAL-SERVICE"
+   ]
+  ],
+  "reading": "The rules apply the eCall inactive case to a UE in eCall only mode, and the normal service case to the others.",
+  "rules": [
+   "FiveG.Nas.substateAfterPowerOn",
+   "FiveG.Nas.substateWhenBack"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/292",
+  "kind": "reference",
+  "clauses": [
+   "24.501 5.5.3"
+  ],
+  "problem": "The specification of the USIM, 31.102, is cited with number 23 in the second paragraph, and with number 22 everywhere else.",
+  "quotes": [
+   [
+    "24.501 5.5.3",
+    "as specified in 3GPP TS 31.102 [23]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/293",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.2.3.1"
+  ],
+  "problem": "The state 5GMM-REGISTERED is said to be entered by the initial registration only, while the UE also comes back to it from a service request, a de-registration that is given up and a registration update.",
+  "quotes": [
+   [
+    "24.501 5.2.3.1",
+    "when the initial registration procedure is performed by the UE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/294",
+  "kind": "reference",
+  "clauses": [
+   "24.501 5.5.4.6",
+   "24.501 5.5.4.7",
+   "24.501 8.2.37"
+  ],
+  "problem": "The abnormal cases of the relay key procedure speak of a RELAY KEY AUTHENTICATION RESPONSE, a message that does not exist: the message is RELAY AUTHENTICATION RESPONSE.",
+  "quotes": [
+   [
+    "24.501 5.5.4.6",
+    "RELAY KEY REQUEST message or RELAY KEY AUTHENTICATION RESPONSE message indication"
+   ]
+  ],
+  "reading": "The rules take it as RELAY AUTHENTICATION RESPONSE.",
+  "rules": [
+   "FiveG.Nas.relayAbortsOnFailure",
+   "FiveG.Nas.relayRepeats",
+   "FiveG.Nas.relayFailsAtNetwork"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/295",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.4.6"
+  ],
+  "problem": "On a transmission failure the UE aborts the procedure for a UE-to-network relay; the other cases of the clause also name the UE-to-UE relay, left out here.",
+  "quotes": [
+   [
+    "24.501 5.5.4.6",
+    "Transmission failure of RELAY KEY REQUEST message"
+   ]
+  ],
+  "reading": "The rule asks for the abort for a UE-to-network relay only.",
+  "rules": [
+   "FiveG.Nas.relayAbortsOnFailure"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/296",
+  "kind": "wording",
+  "clauses": [
+   "24.501 D.2.1.6",
+   "24.501 D.5.2.1"
+  ],
+  "problem": "Annex D ends the delivery with a message that it calls sometimes MANAGE UE POLICY COMPLETE and sometimes MANAGE UE POLICY COMMAND COMPLETE.",
+  "quotes": [],
+  "reading": "The rules use one message for both names.",
+  "rules": [
+   "FiveG.Nas.ueAnswers",
+   "FiveG.Nas.pcfStopsOnComplete"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/297",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 D.6.8",
+   "24.501 D.5.1.1"
+  ],
+  "problem": "The VPS URSP configuration has a minimum length of 3 octets, those of its identifier and length, yet its figure always has octet 4 with the replacement type.",
+  "quotes": [
+   [
+    "24.501 D.6.8",
+    "a minimum length of 3 octets and a maximum length of 65533 octets"
+   ]
+  ],
+  "reading": "The rules take the length from the clause and read the replacement type when the octet is there.",
+  "rules": [
+   "FiveG.Nas.mmPolicyFollowTheirFigure",
+   "FiveG.Nas.mmPolicyLengthsAreInRange"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/298",
+  "kind": "wording",
+  "clauses": [
+   "24.501 9.3"
+  ],
+  "problem": "The title of the table places the security header type in octet 1, which holds the extended protocol discriminator; the header type is in the second octet of the message.",
+  "quotes": [
+   [
+    "24.501 9.3",
+    "Security header type (octet 1)"
+   ]
+  ],
+  "reading": "The rules read the second octet.",
+  "rules": [
+   "FiveG.Nas.headerTypeWritten",
+   "FiveG.Nas.headerTypeNot"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/299",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.2.14"
+  ],
+  "problem": "The bits of the two result fields are headed 1 2 and 3 4, the lowest bit first, while every other table writes the highest bit first. With the heading as written, success would be the value 2 and refusal the value 1.",
+  "quotes": [],
+  "reading": "The rules take the usual order, the highest bit first: 1 is success and 2 refusal.",
+  "rules": [
+   "FiveG.Nas.mmCommonMeanWhatTheTextSays",
+   "FiveG.Nas.mmCommonValuesAsDemanded"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/300",
+  "kind": "wording",
+  "clauses": [
+   "24.501 9.11.2.18"
+  ],
+  "problem": "The figure of the service status indication draws eight spare bits and the UAS bit in one octet, nine bits in all.",
+  "quotes": [
+   [
+    "24.501 9.11.2.18",
+    "Bits 2 to 8 of octet 3 are spare"
+   ]
+  ],
+  "reading": "The rules take seven spare bits, as the table says.",
+  "rules": [
+   "FiveG.Nas.mmCommonFollowTheirFigure",
+   "FiveG.Nas.mmCommonSpareBitsAreZero"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/301",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.3.4"
+  ],
+  "problem": "For a 5G-GUTI, the significance of the bits of the AMF Region ID is given in octet 7 and that of the AMF Pointer in octet 9, but the fields are in octets 8 and 10.",
+  "quotes": [
+   [
+    "24.501 9.11.3.4",
+    "Bit 8 of octet 7 is the most significant bit"
+   ]
+  ],
+  "reading": "The rules follow the octets of the figure.",
+  "rules": [
+   "FiveG.Nas.mmFirstFollowTheirFigure"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/302",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.3.18C"
+  ],
+  "problem": "The value 1 of the bit for NR positioning SIB type 6-2 is described with type 6-3.",
+  "quotes": [],
+  "reading": "The bit is read as that of type 6-2.",
+  "rules": [
+   "FiveG.Nas.mmSecondMeanWhatTheTextSays"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/303",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.3.47"
+  ],
+  "problem": "The request type value is said to be in bits 1 to 4, but the figure and the values give it three bits, with bit 4 spare.",
+  "quotes": [
+   [
+    "24.501 9.11.3.47",
+    "Request type value (octet 1, bit 1 to bit 4)"
+   ]
+  ],
+  "reading": "The rules take three bits and a spare bit.",
+  "rules": [
+   "FiveG.Nas.mmThirdFollowTheirFigure",
+   "FiveG.Nas.mmThirdSpareBitsAreZero"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/304",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 9.11.3.51"
+  ],
+  "problem": "The geographical area descriptions have a number of shapes but no length, and the shapes are defined in 23.032; a receiver that does not know a type of shape cannot find where the following fields start.",
+  "quotes": [
+   [
+    "24.501 9.11.3.51",
+    "Shape description is coded as specified in clause 7.3 in 3GPP TS 23.032"
+   ]
+  ],
+  "reading": "The rules do not read what follows these descriptions in the same entry.",
+  "rules": [
+   "FiveG.Nas.mmThirdFollowTheirFigure"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/305",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.3.51"
+  ],
+  "problem": "The sentence on the octets to ignore at the end of the SOR-SNPN-SI-LS names the SOR-SNPN-SI instead.",
+  "quotes": [],
+  "reading": "The rule applies it to the SOR-SNPN-SI-LS.",
+  "rules": [
+   "FiveG.Nas.mmThirdNodesTreatThemAsTold"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/306",
+  "kind": "wording",
+  "clauses": [
+   "24.501 9.11.3.53A"
+  ],
+  "problem": "Two figures of the UE parameters update data sets use the same octet label d, and the notes jump from NOTE 2 to NOTE 4.",
+  "quotes": [],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/307",
+  "kind": "gap",
+  "clauses": [
+   "24.501 9.11.3.80"
+  ],
+  "problem": "The reserved values of the type of information in the PEIPS assistance information have no treatment at the receiver, while the unused values of both fields that follow have one.",
+  "quotes": [
+   [
+    "24.501 9.11.3.80",
+    "All other values are reserved."
+   ]
+  ],
+  "reading": "The sender uses no reserved type; no rule says what a receiver does.",
+  "rules": [
+   "FiveG.Nas.mmFourthValuesAsDemanded"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/308",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.3.86"
+  ],
+  "problem": "When the MNC has two digits, the filler is placed in octet q+2; in this IE, whose length takes two octets, the third MNC digit is in octet q+3.",
+  "quotes": [
+   [
+    "24.501 9.11.3.86",
+    "bits 5 to 8 of octet q+2 shall be coded as \"1111\""
+   ]
+  ],
+  "reading": "The rules follow the figure.",
+  "rules": [
+   "FiveG.Nas.mmFourthValuesAsDemanded",
+   "FiveG.Nas.mmFourthFollowTheirFigure"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/309",
+  "kind": "wording",
+  "clauses": [
+   "24.501 9.11.3.86"
+  ],
+  "problem": "The figure of a CAG-ID with additional information puts six spare validity bits in an octet but the text speaks of one such bit, without its position.",
+  "quotes": [
+   [
+    "24.501 9.11.3.86",
+    "The SVII bit indicates presence of a validity information not specified"
+   ]
+  ],
+  "reading": "Any of the six bits set makes the receiver ignore the field.",
+  "rules": [
+   "FiveG.Nas.mmFourthNodesTreatThemAsTold"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/310",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.3.96"
+  ],
+  "problem": "The tracking area identity list of an extended LADN is said to start at octet m+1, where the S-NSSAI starts; the figure puts it at n+1.",
+  "quotes": [
+   [
+    "24.501 9.11.3.96",
+    "5GS tracking area identity list (octet m+1 to octet a)"
+   ]
+  ],
+  "reading": "The rules follow the figure.",
+  "rules": [
+   "FiveG.Nas.mmFifthFollowTheirFigure"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/311",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.3.92"
+  ],
+  "problem": "The filler of a two-digit MNC is placed in octet 6 for every SNPN of the list, though only the first one has its MNC there.",
+  "quotes": [
+   [
+    "24.501 9.11.3.92",
+    "bits 5 to 8 of octet 6 shall be coded as \"1111\""
+   ]
+  ],
+  "reading": "The rules apply it to the MNC of each SNPN.",
+  "rules": [
+   "FiveG.Nas.mmFifthValuesAsDemanded"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/312",
+  "kind": "wording",
+  "clauses": [
+   "24.501 9.11.3.98",
+   "24.501 9.11.3.24"
+  ],
+  "problem": "The IE is of type 6, with a length of two octets, but the figure gives the length octet 2 only; the figure of the EPS NAS message container does the same.",
+  "quotes": [],
+  "reading": "The rules take two octets of length.",
+  "rules": [
+   "FiveG.Nas.mmFifthLengthsAreInRange",
+   "FiveG.Nas.mmSecondLengthsAreInRange"
+  ],
+  "found_by": "author of 24.501, Opus 5.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/313",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 8.2.7.5"
+  ],
+  "problem": "In item b) the two onboarding conditions are joined by 'or'. An initial registration for onboarding comes from a UE that is not yet registered for onboarding, so the exception never applies. Read as 'and', it excludes onboarding.",
+  "quotes": [
+   [
+    "24.501 8.2.7.5",
+    "if the initial registration request is not for onboarding services in SNPN or the UE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 24.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/314",
+  "kind": "wording",
+  "clauses": [
+   "24.501 8.2.7.23"
+  ],
+  "problem": "'operatory policy' stands for operator policy.",
+  "quotes": [
+   [
+    "24.501 8.2.7.23",
+    "This IE shall be included if required by operatory policy."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 24.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/315",
+  "kind": "reference",
+  "clauses": [
+   "24.501 8.2.15.1"
+  ],
+  "problem": "The text points to table 8.2.15.1.1, but the table of the clause is captioned 8.2.15.1.1.1.",
+  "quotes": [
+   [
+    "24.501 8.2.15.1",
+    "is sent by the UE to the AMF. See table 8.2.15.1.1."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 24.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/316",
+  "kind": "wording",
+  "clauses": [
+   "24.501 8.2.10.7"
+  ],
+  "problem": "A space is missing between a closing quotation mark and \"or\", twice.",
+  "quotes": [
+   [
+    "24.501 8.2.10.7",
+    "\"LTE Positioning Protocol (LPP) message container\"or \"SLPP message container\""
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 24.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/317",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.30.4",
+   "24.501 8.2.30.2"
+  ],
+  "problem": "For small uplink data sent alone, 8.2.30.2 obliges the CIoT small data container with no other optional IE, while 8.2.30.4 obliges the Payload container for any uplink CIoT user data, SMS or location services message.",
+  "quotes": [
+   [
+    "24.501 8.2.30.4",
+    "This IE shall be included if the UE needs to send uplink CIoT user data"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 24.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/318",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 8.2.25.5",
+   "24.501 5.4.2.2"
+  ],
+  "problem": "8.2.25.5 lists REGISTRATION REQUEST, CONTROL PLANE SERVICE REQUEST and SERVICE REQUEST without restriction, while 5.4.2.2 asks for RINMR also after a failed DEREGISTRATION REQUEST and for service requests only from a UE with an emergency PDU session.",
+  "quotes": [
+   [
+    "24.501 8.2.25.5",
+    "REGISTRATION REQUEST, CONTROL PLANE SERVICE REQUEST or SERVICE REQUEST"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 24.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [

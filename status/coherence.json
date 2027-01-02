@@ -8785,6 +8785,21 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.capabilityOctets": {
+   "title": "The octets of the UE security capability",
+   "rules": [
+    "FiveG.Nas.capabilityOctetsPaired"
+   ],
+   "level": "no conflict",
+   "captures": [
+    "ueransim_session.tsv",
+    "ueransim_wrong_key.tsv",
+    "ueransim_wrong_dnn.tsv"
+   ],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.cipheringSubject": {
    "title": "NAS: ciphering and initial NAS messages",
    "rules": [
@@ -9262,6 +9277,107 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 29,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.coordination0Subject": {
+   "title": "The coordination of 5GMM with 5GSM and with EMM, the access technology restrictions, and the choice of domain by the usage setting, part 1",
+   "rules": [
+    "FiveG.Nas.smNeedsContext",
+    "FiveG.Nas.mmSuspendsSm",
+    "FiveG.Nas.smRunsBeside",
+    "FiveG.Nas.mmOutlivesSm",
+    "FiveG.Nas.smMayGoOn",
+    "FiveG.Nas.smWaitsForRegistration",
+    "FiveG.Nas.smWaitsForRelease"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.coordination1Subject": {
+   "title": "The coordination of 5GMM with 5GSM and with EMM, the access technology restrictions, and the choice of domain by the usage setting, part 2",
+   "rules": [
+    "FiveG.Nas.smOverItsAccess",
+    "FiveG.Nas.smNotElsewhere",
+    "FiveG.Nas.smDownOver3gpp",
+    "FiveG.Nas.smMovesOverTarget",
+    "FiveG.Nas.smAnswerMay",
+    "FiveG.Nas.smAnswerNotOverIdle",
+    "FiveG.Nas.onlySubjectTechnologies",
+    "FiveG.Nas.mayRestrictTechnologies",
+    "FiveG.Nas.lowerLayersGetTechList"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 13,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.coordination2Subject": {
+   "title": "The coordination of 5GMM with 5GSM and with EMM, the access technology restrictions, and the choice of domain by the usage setting, part 3",
+   "rules": [
+    "FiveG.Nas.techListApplied",
+    "FiveG.Nas.storesTechEntry",
+    "FiveG.Nas.keepsTechListClean",
+    "FiveG.Nas.techListSurvivesOff",
+    "FiveG.Nas.supportOfVoice",
+    "FiveG.Nas.supportOfVoiceNot",
+    "FiveG.Nas.voiceNotAvailable",
+    "FiveG.Nas.voiceAvailable",
+    "FiveG.Nas.oneUsageSetting"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.coordination3Subject": {
+   "title": "The coordination of 5GMM with 5GSM and with EMM, the access technology restrictions, and the choice of domain by the usage setting, part 4",
+   "rules": [
+    "FiveG.Nas.voiceCentricLeavesN1",
+    "FiveG.Nas.voiceCentricMayLeaveN1",
+    "FiveG.Nas.voiceCentricWaits",
+    "FiveG.Nas.voiceSearchesCell",
+    "FiveG.Nas.onVoiceCentric",
+    "FiveG.Nas.onVoiceCentricWaits"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.coordination4Subject": {
+   "title": "The coordination of 5GMM with 5GSM and with EMM, the access technology restrictions, and the choice of domain by the usage setting, part 5",
+   "rules": [
+    "FiveG.Nas.onDataCentric",
+    "FiveG.Nas.onVoiceAvailability",
+    "FiveG.Nas.onVoiceAvailabilityWaits",
+    "FiveG.Nas.afterRejectInS1",
+    "FiveG.Nas.oneCommonRegistration",
+    "FiveG.Nas.unregisteredInBoth",
+    "FiveG.Nas.registeredInN1",
+    "FiveG.Nas.registeredInS1"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.coordination5Subject": {
+   "title": "The coordination of 5GMM with 5GSM and with EMM, the access technology restrictions, and the choice of domain by the usage setting, part 6",
+   "rules": [
+    "FiveG.Nas.fromS1ToN1",
+    "FiveG.Nas.fromN1ToS1"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -9995,6 +10111,55 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.formats0Subject": {
+   "title": "How a NAS message is made up, the causes related to the subscription, and how timers get values from other timers, part 1",
+   "rules": [
+    "FiveG.Nas.plainComposed",
+    "FiveG.Nas.elementsInOrder",
+    "FiveG.Nas.no5gsmOctets",
+    "FiveG.Nas.noRepeatedIe",
+    "FiveG.Nas.headerTypeWritten",
+    "FiveG.Nas.headerTypeNot",
+    "FiveG.Nas.headerTypeMay",
+    "FiveG.Nas.macIncluded",
+    "FiveG.Nas.plainInside",
+    "FiveG.Nas.protectedNotInside"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 45,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.formats1Subject": {
+   "title": "How a NAS message is made up, the causes related to the subscription, and how timers get values from other timers, part 2",
+   "rules": [
+    "FiveG.Nas.zeroIsPlain",
+    "FiveG.Nas.unknownIeJumped",
+    "FiveG.Nas.ptiReleased",
+    "FiveG.Nas.ptiNotAtOnce",
+    "FiveG.Nas.subscriptionCauses",
+    "FiveG.Nas.disasterCauses"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.formats2Subject": {
+   "title": "How a NAS message is made up, the causes related to the subscription, and how timers get values from other timers, part 3",
+   "rules": [
+    "FiveG.Nas.ueTimersDerived",
+    "FiveG.Nas.amfTimersDerived",
+    "FiveG.Nas.smfTimersDerived"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -11420,6 +11585,34 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.mmCommonCoding": {
+   "title": "NAS: how information elements common to both protocols are written",
+   "rules": [
+    "FiveG.Nas.mmCommonFollowTheirFigure",
+    "FiveG.Nas.mmCommonLengthsAreInRange",
+    "FiveG.Nas.mmCommonSpareBitsAreZero",
+    "FiveG.Nas.mmCommonValuesAsDemanded",
+    "FiveG.Nas.mmCommonValuesMayBeSo"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmCommonHandling": {
+   "title": "NAS: what information elements common to both protocols mean and what is done with them",
+   "rules": [
+    "FiveG.Nas.mmCommonMeanWhatTheTextSays",
+    "FiveG.Nas.mmCommonNodesTreatThemAsTold",
+    "FiveG.Nas.mmCommonUeMayTreatsThemAsTold"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.mmCongestion0Subject": {
    "title": "5GMM: congestion control, part 1",
    "rules": [
@@ -11693,6 +11886,97 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.mmFifthCoding": {
+   "title": "NAS: how information elements of 24.501 9.11.3.87 to 9.11.3.112 are written",
+   "rules": [
+    "FiveG.Nas.mmFifthFollowTheirFigure",
+    "FiveG.Nas.mmFifthLengthsAreInRange",
+    "FiveG.Nas.mmFifthSpareBitsAreZero",
+    "FiveG.Nas.mmFifthValuesAsDemanded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmFifthHandling": {
+   "title": "NAS: what information elements of 24.501 9.11.3.87 to 9.11.3.112 mean and what is done with them",
+   "rules": [
+    "FiveG.Nas.mmFifthMeanWhatTheTextSays",
+    "FiveG.Nas.mmFifthUnusedValuesAreTakenAsTold",
+    "FiveG.Nas.mmFifthNodesTreatThemAsTold",
+    "FiveG.Nas.mmFifthNetworkTreatsThemAsTold",
+    "FiveG.Nas.mmFifthUeTreatsThemAsTold"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmFirstCoding": {
+   "title": "NAS: how information elements of 24.501 9.11.3.1 to 9.11.3.18 are written",
+   "rules": [
+    "FiveG.Nas.mmFirstFollowTheirFigure",
+    "FiveG.Nas.mmFirstLengthsAreInRange",
+    "FiveG.Nas.mmFirstSpareBitsAreZero",
+    "FiveG.Nas.mmFirstValuesAsDemanded",
+    "FiveG.Nas.mmFirstValuesShouldBeSo"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmFirstHandling": {
+   "title": "NAS: what information elements of 24.501 9.11.3.1 to 9.11.3.18 mean and what is done with them",
+   "rules": [
+    "FiveG.Nas.mmFirstMeanWhatTheTextSays",
+    "FiveG.Nas.mmFirstUnusedValuesAreTakenAsTold",
+    "FiveG.Nas.mmFirstNodesTreatThemAsTold",
+    "FiveG.Nas.mmFirstNetworkMayTreatsThemAsTold",
+    "FiveG.Nas.mmFirstNetworkTreatsThemAsTold",
+    "FiveG.Nas.mmFirstUeTreatsThemAsTold",
+    "FiveG.Nas.mmFirstUeShouldTreatsThemAsTold"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmFourthCoding": {
+   "title": "NAS: how information elements of 24.501 9.11.3.54 to 9.11.3.86 are written",
+   "rules": [
+    "FiveG.Nas.mmFourthFollowTheirFigure",
+    "FiveG.Nas.mmFourthLengthsAreInRange",
+    "FiveG.Nas.mmFourthSpareBitsAreZero",
+    "FiveG.Nas.mmFourthValuesAsDemanded",
+    "FiveG.Nas.mmFourthValuesMayBeSo"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmFourthHandling": {
+   "title": "NAS: what information elements of 24.501 9.11.3.54 to 9.11.3.86 mean and what is done with them",
+   "rules": [
+    "FiveG.Nas.mmFourthMeanWhatTheTextSays",
+    "FiveG.Nas.mmFourthUnusedValuesAreTakenAsTold",
+    "FiveG.Nas.mmFourthNodesTreatThemAsTold",
+    "FiveG.Nas.mmFourthNetworkTreatsThemAsTold",
+    "FiveG.Nas.mmFourthUeTreatsThemAsTold"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.mmIdentities0Subject": {
    "title": "5GMM: identities and registration areas, part 1",
    "rules": [
@@ -11930,6 +12214,46 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.mmListsAsAWhole": {
+   "title": "NAS: how many tracking areas a list holds and which entries differ",
+   "rules": [
+    "FiveG.Nas.mmListsHoldAtMost16Tais",
+    "FiveG.Nas.mmEntriesAreDifferent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmPolicyCoding": {
+   "title": "NAS: how information elements of UE policy delivery are written",
+   "rules": [
+    "FiveG.Nas.mmPolicyFollowTheirFigure",
+    "FiveG.Nas.mmPolicyLengthsAreInRange",
+    "FiveG.Nas.mmPolicySpareBitsAreZero",
+    "FiveG.Nas.mmPolicyValuesAsDemanded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmPolicyHandling": {
+   "title": "NAS: what information elements of UE policy delivery mean and what is done with them",
+   "rules": [
+    "FiveG.Nas.mmPolicyMeanWhatTheTextSays",
+    "FiveG.Nas.mmPolicyUnusedValuesAreTakenAsTold",
+    "FiveG.Nas.mmPolicyNetworkTreatsThemAsTold",
+    "FiveG.Nas.mmPolicyUeTreatsThemAsTold"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.mmRelease0Subject": {
    "title": "5GMM: N1 NAS signalling connection, release, part 1",
    "rules": [
@@ -12015,6 +12339,36 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmSecondCoding": {
+   "title": "NAS: how information elements of 24.501 9.11.3.18A to 9.11.3.37A are written",
+   "rules": [
+    "FiveG.Nas.mmSecondFollowTheirFigure",
+    "FiveG.Nas.mmSecondLengthsAreInRange",
+    "FiveG.Nas.mmSecondSpareBitsAreZero",
+    "FiveG.Nas.mmSecondValuesAsDemanded",
+    "FiveG.Nas.mmSecondValuesMayBeSo"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmSecondHandling": {
+   "title": "NAS: what information elements of 24.501 9.11.3.18A to 9.11.3.37A mean and what is done with them",
+   "rules": [
+    "FiveG.Nas.mmSecondMeanWhatTheTextSays",
+    "FiveG.Nas.mmSecondUnusedValuesAreTakenAsTold",
+    "FiveG.Nas.mmSecondNodesTreatThemAsTold",
+    "FiveG.Nas.mmSecondNetworkTreatsThemAsTold",
+    "FiveG.Nas.mmSecondUeTreatsThemAsTold"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -12138,6 +12492,39 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 18,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmThirdCoding": {
+   "title": "NAS: how information elements of 24.501 9.11.3.38 to 9.11.3.53A are written",
+   "rules": [
+    "FiveG.Nas.mmThirdFollowTheirFigure",
+    "FiveG.Nas.mmThirdLengthsAreInRange",
+    "FiveG.Nas.mmThirdSpareBitsAreZero",
+    "FiveG.Nas.mmThirdValuesAsDemanded"
+   ],
+   "level": "no conflict",
+   "captures": [
+    "ueransim_session.tsv",
+    "ueransim_wrong_dnn.tsv"
+   ],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmThirdHandling": {
+   "title": "NAS: what information elements of 24.501 9.11.3.38 to 9.11.3.53A mean and what is done with them",
+   "rules": [
+    "FiveG.Nas.mmThirdMeanWhatTheTextSays",
+    "FiveG.Nas.mmThirdUnusedValuesAreTakenAsTold",
+    "FiveG.Nas.mmThirdNodesTreatThemAsTold",
+    "FiveG.Nas.mmThirdNetworkTreatsThemAsTold",
+    "FiveG.Nas.mmThirdUeMayTreatsThemAsTold",
+    "FiveG.Nas.mmThirdUeTreatsThemAsTold"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -12951,6 +13338,124 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 118,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.policy0Subject": {
+   "title": "The delivery of UE policies between the PCF and the UE, part 1",
+   "rules": [
+    "FiveG.Nas.pcfPti",
+    "FiveG.Nas.uePti",
+    "FiveG.Nas.samePti",
+    "FiveG.Nas.noOtherPti",
+    "FiveG.Nas.upsiOfHplmn",
+    "FiveG.Nas.pcfSendsCommand",
+    "FiveG.Nas.pcfMayAdd",
+    "FiveG.Nas.pcfAddsNot"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.policy1Subject": {
+   "title": "The delivery of UE policies between the PCF and the UE, part 2",
+   "rules": [
+    "FiveG.Nas.ueExecutes",
+    "FiveG.Nas.ueTakesHandling",
+    "FiveG.Nas.ueTakesVps",
+    "FiveG.Nas.nidTied",
+    "FiveG.Nas.sectionsMayStay",
+    "FiveG.Nas.ueAnswers",
+    "FiveG.Nas.pcfStopsOnComplete",
+    "FiveG.Nas.pcfHoldsPti"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 7,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.policy2Subject": {
+   "title": "The delivery of UE policies between the PCF and the UE, part 3",
+   "rules": [
+    "FiveG.Nas.pcfStopsOnReject",
+    "FiveG.Nas.pcfHoldsPtiOnReject",
+    "FiveG.Nas.pcfStopsUnreachable",
+    "FiveG.Nas.pcfRepeats",
+    "FiveG.Nas.pcfRepeatsNoMore",
+    "FiveG.Nas.badInstructionRefused",
+    "FiveG.Nas.lostAnswerEnds",
+    "FiveG.Nas.lostAnswerNoError",
+    "FiveG.Nas.repeatedCommand"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.policy3Subject": {
+   "title": "The delivery of UE policies between the PCF and the UE, part 4",
+   "rules": [
+    "FiveG.Nas.ueTellsState",
+    "FiveG.Nas.ueMayTellOs",
+    "FiveG.Nas.pcfTakesState",
+    "FiveG.Nas.policyAssembled",
+    "FiveG.Nas.vpsSorted"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.policyErrors0Subject": {
+   "title": "The handling of unknown, unforeseen and erroneous data of the UE policy delivery protocol, part 1",
+   "rules": [
+    "FiveG.Nas.errorsInOrder",
+    "FiveG.Nas.shortIgnored",
+    "FiveG.Nas.badPtiAtNetwork",
+    "FiveG.Nas.badPtiAtUe",
+    "FiveG.Nas.unknownTypeIgnored",
+    "FiveG.Nas.mismatchIgnored",
+    "FiveG.Nas.mandatoryAtUe",
+    "FiveG.Nas.mandatoryAtNetwork",
+    "FiveG.Nas.semanticAtUe",
+    "FiveG.Nas.semanticAtNetwork"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 33,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.policyErrors1Subject": {
+   "title": "The handling of unknown, unforeseen and erroneous data of the UE policy delivery protocol, part 2",
+   "rules": [
+    "FiveG.Nas.unknownIeIgnored",
+    "FiveG.Nas.orderAtUe",
+    "FiveG.Nas.orderAtNetwork",
+    "FiveG.Nas.repeatsAtUe",
+    "FiveG.Nas.repeatsAtNetwork",
+    "FiveG.Nas.badOptionalAbsent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 11,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.policyMessages": {
+   "title": "The messages of the UE policy delivery protocol",
+   "rules": [
+    "FiveG.Nas.policyMessagesFollowTheirTable",
+    "FiveG.Nas.policyPtiInRange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -14176,6 +14681,59 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.relayAndECall0Subject": {
+   "title": "The eCall inactivity procedure and the authentication and key agreement for 5G ProSe relays, part 1",
+   "rules": [
+    "FiveG.Nas.eCallInactivityStarts",
+    "FiveG.Nas.eCallInactivityOnly",
+    "FiveG.Nas.eCallInactivityActs",
+    "FiveG.Nas.eCallInactivitySpares",
+    "FiveG.Nas.eCallFromGeran",
+    "FiveG.Nas.prtiAllocated",
+    "FiveG.Nas.relayRequestSent",
+    "FiveG.Nas.prtiReleased",
+    "FiveG.Nas.relayAuthRequested"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.relayAndECall1Subject": {
+   "title": "The eCall inactivity procedure and the authentication and key agreement for 5G ProSe relays, part 2",
+   "rules": [
+    "FiveG.Nas.relayAuthForwarded",
+    "FiveG.Nas.relayAnswerSent",
+    "FiveG.Nas.relayAuthAgain",
+    "FiveG.Nas.relayAccepted",
+    "FiveG.Nas.relayAcceptUsed",
+    "FiveG.Nas.relayRejected",
+    "FiveG.Nas.relayRejectUsed",
+    "FiveG.Nas.relayAbortsOnFailure"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.relayAndECall2Subject": {
+   "title": "The eCall inactivity procedure and the authentication and key agreement for 5G ProSe relays, part 3",
+   "rules": [
+    "FiveG.Nas.relayRepeats",
+    "FiveG.Nas.relayRepeatsNoMore",
+    "FiveG.Nas.relayYieldsToDereg",
+    "FiveG.Nas.relayYieldsAtNetwork",
+    "FiveG.Nas.relayFailsAtNetwork",
+    "FiveG.Nas.relayBesidesOthers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.requestIdentitySubject": {
    "title": "NAS: what identifies the UE and its past in REGISTRATION REQUEST",
    "rules": [
@@ -15084,6 +15642,17 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 93,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.servingNameSubject": {
+   "title": "The serving network name",
+   "rules": [
+    "FiveG.Nas.servingNameWritten"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -15997,6 +16566,222 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.stateDeregistered0Subject": {
+   "title": "What the UE does in each substate of 5GMM-DEREGISTERED, part 1",
+   "rules": [
+    "FiveG.Nas.normalRegisters",
+    "FiveG.Nas.normalMayRegisterEarly",
+    "FiveG.Nas.normalWaitsForTimer",
+    "FiveG.Nas.limitedRegisters",
+    "FiveG.Nas.limitedMayRegisterForEmergency"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.stateDeregistered1Subject": {
+   "title": "What the UE does in each substate of 5GMM-DEREGISTERED, part 2",
+   "rules": [
+    "FiveG.Nas.attemptingRegisters",
+    "FiveG.Nas.attemptingMayRegister"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.stateDeregistered2Subject": {
+   "title": "What the UE does in each substate of 5GMM-DEREGISTERED, part 3",
+   "rules": [
+    "FiveG.Nas.attemptingRegistersNon",
+    "FiveG.Nas.attemptingMayRegisterNon",
+    "FiveG.Nas.searchRegisters",
+    "FiveG.Nas.searchMayRegisterForEmergency",
+    "FiveG.Nas.noSupiMayRegisterForEmergency",
+    "FiveG.Nas.noCellSelectsCell",
+    "FiveG.Nas.registrationNeededRegisters",
+    "FiveG.Nas.registrationNeededMayRegisterForEmergency"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.stateRegistered0Subject": {
+   "title": "What the UE does in each substate of 5GMM-REGISTERED, part 1",
+   "rules": [
+    "FiveG.Nas.normalServiceActs",
+    "FiveG.Nas.normalServiceNoPeriodicNon",
+    "FiveG.Nas.nonAllowedActs"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.stateRegistered1Subject": {
+   "title": "What the UE does in each substate of 5GMM-REGISTERED, part 2",
+   "rules": [
+    "FiveG.Nas.updatingUpdates",
+    "FiveG.Nas.updatingMay",
+    "FiveG.Nas.updatingMayNot"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.stateRegistered2Subject": {
+   "title": "What the UE does in each substate of 5GMM-REGISTERED, part 3",
+   "rules": [
+    "FiveG.Nas.updatingUpdatesNon",
+    "FiveG.Nas.updatingMayNon",
+    "FiveG.Nas.updatingMayNotNon",
+    "FiveG.Nas.limitedRegActs",
+    "FiveG.Nas.limitedRegMay",
+    "FiveG.Nas.searchRegActs",
+    "FiveG.Nas.searchRegMay",
+    "FiveG.Nas.noCellRegActs"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.stateRegistered3Subject": {
+   "title": "What the UE does in each substate of 5GMM-REGISTERED, part 4",
+   "rules": [
+    "FiveG.Nas.updateNeededActs",
+    "FiveG.Nas.updateNeededNot"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.states0Subject": {
+   "title": "The states of 5GMM in the UE and in the network, their substates, and what the UE does in each, part 1",
+   "rules": [
+    "FiveG.Nas.nullStateDoesNothing",
+    "FiveG.Nas.contextComesByInitialRegistration",
+    "FiveG.Nas.registeredMayUpdate",
+    "FiveG.Nas.noPeriodicOverNon3gpp",
+    "FiveG.Nas.registeredAfterInitial",
+    "FiveG.Nas.eCallInactiveChosen",
+    "FiveG.Nas.eCallInactiveNotOtherwise",
+    "FiveG.Nas.eCallInactiveSilent",
+    "FiveG.Nas.eCallInactiveCalls"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.states1Subject": {
+   "title": "The states of 5GMM in the UE and in the network, their substates, and what the UE does in each, part 2",
+   "rules": [
+    "FiveG.Nas.eCallInactiveLeft",
+    "FiveG.Nas.eCallInactiveLeftOnlyThen",
+    "FiveG.Nas.attemptingUpdateChosen",
+    "FiveG.Nas.attemptingUpdateOnly",
+    "FiveG.Nas.noCellNoProcedure",
+    "FiveG.Nas.noCellLeavesMico",
+    "FiveG.Nas.updateNeededEntered",
+    "FiveG.Nas.updateNeededOnly",
+    "FiveG.Nas.networkMayAnswer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.states2Subject": {
+   "title": "The states of 5GMM in the UE and in the network, their substates, and what the UE does in each, part 3",
+   "rules": [
+    "FiveG.Nas.deregisteredEntered",
+    "FiveG.Nas.searchAtPowerOn",
+    "FiveG.Nas.substateAfterPowerOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.states3Subject": {
+   "title": "The states of 5GMM in the UE and in the network, their substates, and what the UE does in each, part 4",
+   "rules": [
+    "FiveG.Nas.substateWhenBack"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.storage0Subject": {
+   "title": "What the UE stores of 5GMM, and where, part 1",
+   "rules": [
+    "FiveG.Nas.usimKeepsMm",
+    "FiveG.Nas.meKeepsMm",
+    "FiveG.Nas.meShouldKeepMm",
+    "FiveG.Nas.meMayKeepMm",
+    "FiveG.Nas.emergencyKeepsNothing",
+    "FiveG.Nas.emergencyKeepsForNow",
+    "FiveG.Nas.temporaryDropped",
+    "FiveG.Nas.otherSupiDrops",
+    "FiveG.Nas.otherSupiUsesNot"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 16,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.storage1Subject": {
+   "title": "What the UE stores of 5GMM, and where, part 2",
+   "rules": [
+    "FiveG.Nas.kausfMayGo",
+    "FiveG.Nas.contextRecords",
+    "FiveG.Nas.radioIdsKept",
+    "FiveG.Nas.radioIdsOnce",
+    "FiveG.Nas.radioIdsMayGo",
+    "FiveG.Nas.snpnKeepsMm",
+    "FiveG.Nas.snpnShouldKeepMm",
+    "FiveG.Nas.snpnMayKeepMm",
+    "FiveG.Nas.onboardingKeepsMm"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.storage2Subject": {
+   "title": "What the UE stores of 5GMM, and where, part 3",
+   "rules": [
+    "FiveG.Nas.snpnOtherSupiDrops",
+    "FiveG.Nas.snpnOtherUsesNot",
+    "FiveG.Nas.snpnRadioIdsKept",
+    "FiveG.Nas.snpnRadioIdsOnce",
+    "FiveG.Nas.snpnRadioIdsMayGo"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.tablesSubject": {
    "title": "NAS: the tables of the registration, relay and 5GSM messages",
    "rules": [
@@ -16008,6 +16793,19 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.timerValues": {
+   "title": "How long the NAS timers run",
+   "rules": [
+    "FiveG.Nas.mmTimersHaveTheirValue",
+    "FiveG.Nas.smTimersHaveTheirValue",
+    "FiveG.Nas.timersMayBeShorter"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -35540,7 +36338,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 36508,
+ "pairs": 36719,
  "skipped": [
   [
    "5G-RG",
@@ -35979,7 +36777,7 @@
   [
    "AMF",
    "UE",
-   176,
+   180,
    "FiveG.Nas.amfProcessesDespiteMac",
    "FiveG.Nas.failedCommandAsIn"
   ],
@@ -37487,6 +38285,13 @@
    2,
    "FiveG.Security.ngEnbSupportsInactive",
    "FiveG.Security.nssaafSupports"
+  ],
+  [
+   "PCF",
+   "UE",
+   16,
+   "FiveG.Nas.orderAtNetwork",
+   "FiveG.Nas.orderAtUe"
   ],
   [
    "PDCP entity",
