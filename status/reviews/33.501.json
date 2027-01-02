@@ -16500,34 +16500,34 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Security.authenticationMayBeImplicit": {
-    "digest": "4db020e979dd3b00dfc3",
+    "digest": "eae0775a8452c33e99dc",
     "match": true,
     "observable": true,
-    "why": "Clause 13.3.2.1 allows this of NF, NRF, SCP and others (authentication may be implicit) with the same condition and values."
+    "why": "Without transport protection, authentication between NFs may be implicit by NDS/IP or physical security."
    },
    "FiveG.Security.implicitAuthenticationHasItsCase": {
-    "digest": "1e48838b69d310a63eed",
+    "digest": "df87c4840e9324c8c826",
     "match": true,
     "observable": true,
-    "why": "Clause 13.3.2.1 requires this of NF, NRF, SCP and others (implicit authentication has its case) with the same condition and values."
+    "why": "With transport protection the transport-layer authentication shall be used between NFs, so implicit authentication is excluded."
    },
    "FiveG.Security.otherMeansMayReplaceTls": {
     "digest": "c07103272441d2ad25e5",
-    "match": false,
-    "observable": true,
-    "why": "Clause 13.3.2.1 only lets authentication be implicit where no transport protection is used; it says nothing of leaving TLS out when security is provided by other means."
-   },
-   "FiveG.Security.peersAuthenticateAtTheTransport": {
-    "digest": "39741937dca141329d90",
     "match": true,
     "observable": true,
-    "why": "Clause 13.3.2.1 requires this of NF, NRF, SCP and others (peers authenticate at the transport) with the same condition and values."
+    "why": "The clause makes transport protection optional unless token-based authorization is used, so leaving TLS out is allowed when security comes from other means and no tokens are used."
+   },
+   "FiveG.Security.peersAuthenticateAtTheTransport": {
+    "digest": "7782dc2b7bfab1436df7",
+    "match": true,
+    "observable": true,
+    "why": "With transport protection the transport-layer authentication shall be used between NFs."
    },
    "FiveG.Security.tokensNeedTransportProtection": {
     "digest": "2d8a5d7c68aed90234fb",
     "match": true,
     "observable": true,
-    "why": "Clause 13.3.2.1 requires this of NF (tokens need transport protection) with the same condition and values."
+    "why": "If the PLMN uses token-based authorization, transport layer protection shall be used."
    }
   },
   "missing": [],
@@ -16596,28 +16596,28 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Security.authenticationMayBeImplicit": {
-    "digest": "4db020e979dd3b00dfc3",
+    "digest": "eae0775a8452c33e99dc",
     "match": true,
     "observable": true,
-    "why": "Without transport layer protection, SEPP and NFs may authenticate implicitly by NDS/IP or physical security."
+    "why": "Without transport protection, SEPP-NF authentication may be implicit by NDS/IP or physical security."
    },
    "FiveG.Security.implicitAuthenticationHasItsCase": {
-    "digest": "1e48838b69d310a63eed",
+    "digest": "df87c4840e9324c8c826",
     "match": true,
     "observable": true,
-    "why": "With transport layer protection its authentication shall be used between SEPP and NFs, excluding implicit authentication."
+    "why": "With transport protection the transport-layer authentication shall be used, excluding implicit authentication."
    },
    "FiveG.Security.peersAuthenticateAtTheTransport": {
-    "digest": "39741937dca141329d90",
+    "digest": "7782dc2b7bfab1436df7",
     "match": true,
     "observable": true,
-    "why": "With transport layer protection, its authentication shall be used between SEPP and NFs."
+    "why": "With transport protection the transport-layer authentication shall be used between SEPP and NFs."
    },
    "FiveG.Security.unauthenticatedPeersAreNotServed": {
-    "digest": "a84bca55bece070a4df8",
+    "digest": "ddce076a873c3343213b",
     "match": true,
     "observable": true,
-    "why": "NF and SEPP shall mutually authenticate before the SEPP forwards messages in either direction, so forwarding without it is forbidden."
+    "why": "NF and SEPP shall mutually authenticate before the SEPP forwards messages to or from other PLMNs, so forwarding without it is forbidden."
    }
   },
   "missing": [],
@@ -16625,39 +16625,15 @@
   "failed": 0
  },
  "13.3.4": {
-  "text": "0367a82572d7cda0",
+  "text": "dfbcc26bcd4e653b",
   "reader": "Opus 5.5",
   "date": "2027-01-02",
   "rules": {
-   "FiveG.Security.authenticationMayBeImplicit": {
-    "digest": "4db020e979dd3b00dfc3",
-    "match": true,
-    "observable": true,
-    "why": "Without transport layer protection, SEPP and SCP may authenticate implicitly by NDS/IP or physical security."
-   },
-   "FiveG.Security.implicitAuthenticationHasItsCase": {
-    "digest": "1e48838b69d310a63eed",
-    "match": true,
-    "observable": true,
-    "why": "With transport layer protection, SEPP and SCP shall use its authentication, excluding implicit authentication."
-   },
-   "FiveG.Security.peersAuthenticateAtTheTransport": {
-    "digest": "39741937dca141329d90",
-    "match": true,
-    "observable": true,
-    "why": "With transport layer protection, SEPP and SCP shall use the authentication it provides."
-   },
    "FiveG.Security.seppsAuthenticateByTheirOwnClause": {
     "digest": "ba59c0b3221bd23f7436",
     "match": true,
     "observable": true,
-    "why": "Authentication and authorization between SEPPs of different PLMNs is defined by clause 13.2."
-   },
-   "FiveG.Security.unauthenticatedPeersAreNotServed": {
-    "digest": "a84bca55bece070a4df8",
-    "match": true,
-    "observable": true,
-    "why": "SCP and SEPP shall mutually authenticate before forwarding requests, so forwarding without it is forbidden."
+    "why": "Authentication and authorization between SEPPs follow clause 13.2."
    }
   },
   "missing": [],
@@ -16670,16 +16646,16 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Security.authenticationMayBeImplicit": {
-    "digest": "4db020e979dd3b00dfc3",
+    "digest": "eae0775a8452c33e99dc",
     "match": true,
     "observable": true,
-    "why": "Without transport layer protection, SCP and NFs may authenticate implicitly by NDS/IP or physical security."
+    "why": "Without transport protection, SCP-NF mutual authentication may be implicit by NDS/IP or physical security."
    },
    "FiveG.Security.colocationIsNeededForThat": {
     "digest": "92b57718899667eb5492",
     "match": true,
     "observable": true,
-    "why": "Implicit authentication by co-location is allowed only for a co-located SCP and NF."
+    "why": "Implicit authentication by co-location is permitted only for an SCP and an NF that are co-located."
    },
    "FiveG.Security.colocationMayAuthenticate": {
     "digest": "28ab30b1b85e2e481a74",
@@ -16688,16 +16664,16 @@
     "why": "Authentication between the SCP and the NF may be implicit by co-location."
    },
    "FiveG.Security.implicitAuthenticationHasItsCase": {
-    "digest": "1e48838b69d310a63eed",
+    "digest": "df87c4840e9324c8c826",
     "match": true,
     "observable": true,
-    "why": "With transport layer protection its authentication shall be used, excluding implicit authentication, with the co-location exception of this clause."
+    "why": "With transport protection the transport-layer authentication shall be used, excluding implicit authentication except for co-location."
    },
    "FiveG.Security.peersAuthenticateAtTheTransport": {
-    "digest": "39741937dca141329d90",
+    "digest": "7782dc2b7bfab1436df7",
     "match": true,
     "observable": true,
-    "why": "With transport layer protection, SCP and NFs shall use its authentication, unless co-located."
+    "why": "With transport protection the transport-layer authentication shall be used between SCP and NFs."
    },
    "FiveG.Security.scpAuthorizationIsLocal": {
     "digest": "4fbac196854d8040380d",
@@ -16706,10 +16682,10 @@
     "why": "Authorization between the SCP and NFs is based on local authorization policy."
    },
    "FiveG.Security.unauthenticatedPeersAreNotServed": {
-    "digest": "a84bca55bece070a4df8",
+    "digest": "ddce076a873c3343213b",
     "match": true,
     "observable": true,
-    "why": "SCP and NFs shall mutually authenticate before service layer messages are exchanged, so exchange without it is forbidden."
+    "why": "SCP and NFs shall mutually authenticate before service layer messages are exchanged, so exchanging without it is forbidden."
    }
   },
   "missing": [],
@@ -16722,22 +16698,22 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Security.authenticationMayBeImplicit": {
-    "digest": "4db020e979dd3b00dfc3",
+    "digest": "eae0775a8452c33e99dc",
     "match": true,
     "observable": true,
-    "why": "Without transport layer protection, two SCPs may authenticate implicitly by NDS/IP or physical security."
+    "why": "Without transport protection, mutual authentication of two SCPs may be implicit by NDS/IP or physical security."
    },
    "FiveG.Security.implicitAuthenticationHasItsCase": {
-    "digest": "1e48838b69d310a63eed",
+    "digest": "df87c4840e9324c8c826",
     "match": true,
     "observable": true,
-    "why": "With transport layer protection, SCPs shall use its authentication, excluding implicit authentication."
+    "why": "With transport protection the transport-layer authentication shall be used between SCPs, excluding implicit authentication."
    },
    "FiveG.Security.peersAuthenticateAtTheTransport": {
-    "digest": "39741937dca141329d90",
+    "digest": "7782dc2b7bfab1436df7",
     "match": true,
     "observable": true,
-    "why": "With transport layer protection, SCPs shall use the authentication it provides."
+    "why": "With transport protection the transport-layer authentication shall be used for mutual authentication of the SCPs."
    },
    "FiveG.Security.scpAuthorizationIsLocal": {
     "digest": "4fbac196854d8040380d",
@@ -16746,10 +16722,10 @@
     "why": "Authorization between SCPs is based on local authorization policy."
    },
    "FiveG.Security.unauthenticatedPeersAreNotServed": {
-    "digest": "a84bca55bece070a4df8",
+    "digest": "ddce076a873c3343213b",
     "match": true,
     "observable": true,
-    "why": "SCPs shall mutually authenticate before service layer messages are exchanged."
+    "why": "SCPs shall mutually authenticate before service layer messages are exchanged, so exchanging without it is forbidden."
    }
   },
   "missing": [],
@@ -19578,28 +19554,28 @@
   "date": "2027-01-02",
   "rules": {
    "FiveG.Security.authenticationMayBeImplicit": {
-    "digest": "4db020e979dd3b00dfc3",
+    "digest": "eae0775a8452c33e99dc",
     "match": true,
     "observable": true,
-    "why": "Without transport layer protection, mutual authentication may be implicit by NDS/IP or physical security."
+    "why": "Without transport protection, mutual authentication of NRF and NF may be implicit by NDS/IP or physical security."
    },
    "FiveG.Security.implicitAuthenticationHasItsCase": {
-    "digest": "1e48838b69d310a63eed",
+    "digest": "df87c4840e9324c8c826",
     "match": true,
     "observable": true,
-    "why": "With transport layer protection, its authentication shall be used, not an implicit one."
+    "why": "With transport protection the transport-layer authentication shall be used, which excludes falling back to implicit authentication outside SCP-NF co-location."
    },
    "FiveG.Security.nrfAndFunctionsAuthenticate": {
     "digest": "a0383467f92b64cd6a1c",
     "match": true,
     "observable": true,
-    "why": "NRF and NF authenticate each other during discovery, registration and token request."
+    "why": "NRF and NF shall authenticate each other during discovery, registration and access token request."
    },
    "FiveG.Security.peersAuthenticateAtTheTransport": {
-    "digest": "39741937dca141329d90",
+    "digest": "7782dc2b7bfab1436df7",
     "match": true,
     "observable": true,
-    "why": "With transport layer protection, its authentication shall be used for mutual authentication."
+    "why": "With transport protection the authentication of the transport layer solution shall be used, as stated."
    }
   },
   "missing": [],
@@ -19616,6 +19592,1012 @@
     "match": true,
     "observable": true,
     "why": "In indirect communication they use transport layer mutual authentication, CCA or implicit hop-by-hop authentication."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.5.3": {
+  "text": "2a73d726b2ab05ad",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.initialAttachUsesTheTauSecurity": {
+    "digest": "37f94ff7e236e195a6e3",
+    "match": true,
+    "observable": true,
+    "why": "The Initial Attach shall use the TAU security mechanism of 8.5.2, as the item demands of UE, MME and AMF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3.5": {
+  "text": "0637678c417c8eb7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.authenticationMayBeImplicit": {
+    "digest": "eae0775a8452c33e99dc",
+    "match": true,
+    "observable": true,
+    "why": "Without transport protection, SEPP-SCP authentication may be implicit by NDS/IP or physical security."
+   },
+   "FiveG.Security.implicitAuthenticationHasItsCase": {
+    "digest": "df87c4840e9324c8c826",
+    "match": true,
+    "observable": true,
+    "why": "With transport protection the transport-layer authentication shall be used, excluding implicit authentication."
+   },
+   "FiveG.Security.peersAuthenticateAtTheTransport": {
+    "digest": "7782dc2b7bfab1436df7",
+    "match": true,
+    "observable": true,
+    "why": "With transport protection the transport-layer authentication shall be used between SEPP and SCP."
+   },
+   "FiveG.Security.unauthenticatedPeersAreNotServed": {
+    "digest": "ddce076a873c3343213b",
+    "match": true,
+    "observable": true,
+    "why": "SCP and SEPP shall mutually authenticate before forwarding requests, so forwarding without it is forbidden."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.2": {
+  "text": "b4993f6340a83759",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.consumerAsksTheDccf": {
+    "digest": "49fe1a590f3596c46250",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-4: the consumer requests a token for the DCCF, sends the request with it, and generates and includes a CCA per 13.3.8."
+   },
+   "FiveG.Security.dccfAsksATokenForTwo": {
+    "digest": "8b70e647cfb6b719d0cc",
+    "match": true,
+    "observable": true,
+    "why": "Step 7 lists producer and consumer information, the DCCF as nfInstanceId, the consumer as sourceNfInstanceId and the CCA."
+   },
+   "FiveG.Security.dccfAsksTheProducer": {
+    "digest": "41ce8a7a15b5207da3c7",
+    "match": true,
+    "observable": true,
+    "why": "Step 10: the DCCF requests the service from the producer with the content of the consumer's CCA."
+   },
+   "FiveG.Security.dccfChecksTheConsumer": {
+    "digest": "6d52b482862777d502cd",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: the DCCF verifies the token, executes the service, and authorizes the consumer itself when the NRF cannot."
+   },
+   "FiveG.Security.dccfDeterminesTheProducers": {
+    "digest": "34f00ae770e57d7f1ca1",
+    "match": true,
+    "observable": true,
+    "why": "Step 6 and NOTE 1: the DCCF determines the producers per TS 23.288 unless the consumer named them."
+   },
+   "FiveG.Security.dccfServesNoInvalidToken": {
+    "digest": "6522d658daa5e2f77c30",
+    "match": true,
+    "observable": true,
+    "why": "Step 5: the DCCF verifies that the token is valid and executes the service, so serving an invalid token is excluded."
+   },
+   "FiveG.Security.nrfChecksBoth": {
+    "digest": "397bfdc8f4c34bce7c18",
+    "match": true,
+    "observable": true,
+    "why": "Steps 8-9 and NOTEs 2 and 4: a post-Rel-16 NRF checks both DCCF and consumer, authenticates both, and after success issues the token with the DCCF as subject and a claim for the consumer."
+   },
+   "FiveG.Security.nrfGivesNoTokenForTheProxy": {
+    "digest": "5d7169f22c40d1da732d",
+    "match": true,
+    "observable": true,
+    "why": "The token is generated only after verification, so issuing it without successful verification is excluded."
+   },
+   "FiveG.Security.nrfGivesNoTokenUnverified": {
+    "digest": "f6ba31a0dec477772153",
+    "match": true,
+    "observable": true,
+    "why": "Step 9 issues the token only after successful verification, so issuing without it is excluded."
+   },
+   "FiveG.Security.nrfGivesTheTokenForTheProxy": {
+    "digest": "576a8d80c9decca5656d",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-3: the NRF verifies the request and after verifying generates the token and sends it."
+   },
+   "FiveG.Security.producerChecksBoth": {
+    "digest": "78fba94344ed71244f26",
+    "match": true,
+    "observable": true,
+    "why": "Steps 10-11 and NOTE 5: the producer authenticates the consumer by its CCA, checks the CCA subject against the source claim when present, checks the extra claim, authenticates and authorizes the DCCF, then executes the service."
+   },
+   "FiveG.Security.producerGivesTheData": {
+    "digest": "95087f3561ddf7044c30",
+    "match": true,
+    "observable": true,
+    "why": "The producers shall provide the requested data to the DCCF (X.2 step 12) or to the MFAF (X.3 step 15)."
+   },
+   "FiveG.Security.producerServesNobodyUnchecked": {
+    "digest": "fcc5709cfa80061c89c9",
+    "match": true,
+    "observable": true,
+    "why": "Step 11: the producer executes the service after authentication and authorization succeed, so executing without them is excluded."
+   },
+   "FiveG.Security.proxyForwardsTheData": {
+    "digest": "f9268cb76961b2dfbe52",
+    "match": true,
+    "observable": true,
+    "why": "The DCCF (X.2 step 13) or the MFAF (X.3 step 16) forwards the received data to the consumers."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.3": {
+  "text": "81d484a4ce537cc6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.consumerAsksTheDccf": {
+    "digest": "49fe1a590f3596c46250",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-9 of X.2 apply, including steps 1-4."
+   },
+   "FiveG.Security.dccfAsksATokenForTwo": {
+    "digest": "8b70e647cfb6b719d0cc",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-9 of X.2 apply in X.3, including the DCCF token request of step 7."
+   },
+   "FiveG.Security.dccfAsksTheProducer": {
+    "digest": "41ce8a7a15b5207da3c7",
+    "match": true,
+    "observable": true,
+    "why": "Steps 13-14 repeat step 10 of X.2."
+   },
+   "FiveG.Security.dccfChecksTheConsumer": {
+    "digest": "6d52b482862777d502cd",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-9 of X.2 apply, including step 5."
+   },
+   "FiveG.Security.dccfConfiguresTheMfaf": {
+    "digest": "0f3ad3161618cf739e93",
+    "match": true,
+    "observable": true,
+    "why": "Steps 10-12: the DCCF gets a token for the MFAF and shall send Nmfaf_3daDataManagement_Configure with it."
+   },
+   "FiveG.Security.dccfDeterminesTheProducers": {
+    "digest": "34f00ae770e57d7f1ca1",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-9 of X.2 apply in X.3, including step 6 and NOTE 1."
+   },
+   "FiveG.Security.dccfServesNoInvalidToken": {
+    "digest": "6522d658daa5e2f77c30",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-9 of X.2 apply, including step 5."
+   },
+   "FiveG.Security.nrfChecksBoth": {
+    "digest": "397bfdc8f4c34bce7c18",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-9 of X.2 apply, including the NRF checks of steps 8-9."
+   },
+   "FiveG.Security.nrfGivesNoTokenForTheProxy": {
+    "digest": "5d7169f22c40d1da732d",
+    "match": true,
+    "observable": true,
+    "why": "Steps 10-11: the NRF sends access_token_dccf only after verifying."
+   },
+   "FiveG.Security.nrfGivesNoTokenUnverified": {
+    "digest": "f6ba31a0dec477772153",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-9 of X.2 apply, so the NRF issues no token without successful verification."
+   },
+   "FiveG.Security.nrfGivesTheTokenForTheProxy": {
+    "digest": "576a8d80c9decca5656d",
+    "match": true,
+    "observable": true,
+    "why": "Steps 10-11: the NRF verifies and then sends access_token_dccf."
+   },
+   "FiveG.Security.producerChecksBoth": {
+    "digest": "78fba94344ed71244f26",
+    "match": true,
+    "observable": true,
+    "why": "Steps 13-14 of X.3 repeat steps 10-11 of X.2."
+   },
+   "FiveG.Security.producerGivesTheData": {
+    "digest": "95087f3561ddf7044c30",
+    "match": true,
+    "observable": true,
+    "why": "Step 15: the producers shall provide the requested data to the MFAF."
+   },
+   "FiveG.Security.producerServesNobodyUnchecked": {
+    "digest": "fcc5709cfa80061c89c9",
+    "match": true,
+    "observable": true,
+    "why": "Steps 13-14 repeat steps 10-11 of X.2, so the producer serves only after successful authentication and authorization."
+   },
+   "FiveG.Security.proxyForwardsTheData": {
+    "digest": "f9268cb76961b2dfbe52",
+    "match": true,
+    "observable": true,
+    "why": "Step 16: the MFAF forwards the received data to the consumers."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.4": {
+  "text": "69c11cb5cefbab61",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.messagingFrameworkIsProtected": {
+    "digest": "c199639d407a13121a11",
+    "match": true,
+    "observable": true,
+    "why": "The transfer via the messaging framework shall be confidentiality, integrity and replay protected."
+   },
+   "FiveG.Security.mfafInterfacesSupportProtection": {
+    "digest": "649922b92ca74fc5f155",
+    "match": true,
+    "observable": true,
+    "why": "Confidentiality, integrity and replay protection shall be supported on the MFAF interfaces by reusing clause 13."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.5": {
+  "text": "766622015b86e030",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nwdafMayCollectFromTheAf": {
+    "digest": "dfe2f93ca5a94e5075d0",
+    "match": true,
+    "observable": true,
+    "why": "The NWDAF may collect UE application data from the AF and the existing 5G security can be reused."
+   },
+   "FiveG.Security.nwdafReachesTheAf": {
+    "digest": "8a40b1cc87c1b86edf13",
+    "match": true,
+    "observable": true,
+    "why": "The AF-NWDAF communication is secured: directly over SBI when the AF is in the operator network, through the NEF with clause 12 security otherwise."
+   },
+   "FiveG.Security.outerAfIsNotReachedDirectly": {
+    "digest": "86b9d233c6853d69a9a8",
+    "match": true,
+    "observable": true,
+    "why": "When the AF is outside the operator network the NEF is used, which excludes direct NWDAF-AF communication."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.6": {
+  "text": "581cf984a2fe2414",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.analyticsNeedAToken": {
+    "digest": "3102edc08d2d445411d3",
+    "match": true,
+    "observable": true,
+    "why": "NFs shall obtain an access token from the NRF to request analytics or provide data to an analytics function."
+   },
+   "FiveG.Security.functionsUseTls": {
+    "digest": "adc80d22f285daba5200",
+    "match": true,
+    "observable": true,
+    "why": "NFs shall support mTLS and HTTPS, TLS shall be used within a PLMN unless other means apply, and the communication is thus protected."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.7": {
+  "text": "423e802ba334ece8",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.analyticsRespectConsent": {
+    "digest": "3c8b7d6f11e6e3038ba9",
+    "match": true,
+    "observable": true,
+    "why": "Consent requirements shall comply with Annex V and TS 23.288, and where local regulations permit the NWDAF is the enforcement point subject to Annex V."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.8.1": {
+  "text": "15b3e8899c299bc4",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.entryNwdafControlsWhatLeaves": {
+    "digest": "cd6773f9f6cb69e7a931",
+    "match": true,
+    "observable": true,
+    "why": "The roaming entry NWDAF producer enforces authorization at data and analytics level and controls and abstracts what it exposes."
+   },
+   "FiveG.Security.entryNwdafMayHoldPolicies": {
+    "digest": "f7cab2bad73e675d0e0b",
+    "match": true,
+    "observable": false,
+    "why": "The operator authorization policies can be configured locally in the NWDAF producer."
+   },
+   "FiveG.Security.roamingRequestMayNameTheAnalytics": {
+    "digest": "21f8b6dab48b3642c8da",
+    "match": true,
+    "observable": true,
+    "why": "The access token request of the NWDAF may contain the Analytics ID."
+   },
+   "FiveG.Security.roamingTokenMayNameTheAnalytics": {
+    "digest": "83a3923b751ea9da0e10",
+    "match": true,
+    "observable": true,
+    "why": "X.8.1 and X.8.2.2 step 4: the access token claims may contain the (allowed) Analytics ID."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.8.2.1": {
+  "text": "79d55ab5d007bb30",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.entryNwdafIsConfigured": {
+    "digest": "60166ef0fe11d84a5fa9",
+    "match": true,
+    "observable": false,
+    "why": "The NWDAFp shall be pre-configured with allowed analytics per PLMN; the producer NRF has the NF profile with allowed Analytics IDs per PLMN."
+   },
+   "FiveG.Security.entryNwdafRefusesOtherAnalytics": {
+    "digest": "c9f85b9286a09799be5e",
+    "match": true,
+    "observable": true,
+    "why": "Analytics are returned only after successful verification and when allowed, so returning them otherwise is excluded."
+   },
+   "FiveG.Security.entryNwdafVerifiesAndProcesses": {
+    "digest": "5b68417e576107fd747d",
+    "match": true,
+    "observable": true,
+    "why": "X.8.2.1 steps 2-4 and X.8.2.2 steps 7-9: the NWDAFp verifies request, token and PLMN, then applies the per-PLMN policies and returns processed analytics."
+   },
+   "FiveG.Security.roamingConsumerAsks": {
+    "digest": "a70bcb0858661b2f28a5",
+    "match": true,
+    "observable": true,
+    "why": "X.8.2.1 pre-requisites and step 1, X.8.2.2 steps 1 and 6: the NWDAFc holds a token when required and sends the request, with the token when within its claims."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.8.2.2": {
+  "text": "c86a3632e7fa51a6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.entryNwdafIsConfigured": {
+    "digest": "60166ef0fe11d84a5fa9",
+    "match": true,
+    "observable": false,
+    "why": "The pre-requisites of X.8.2.1 and X.8.2.2 give the NWDAFp list and the producer NRF profile."
+   },
+   "FiveG.Security.entryNwdafRefusesOtherAnalytics": {
+    "digest": "c9f85b9286a09799be5e",
+    "match": true,
+    "observable": true,
+    "why": "Analytics are returned only after successful verification and when allowed, so returning them otherwise is excluded."
+   },
+   "FiveG.Security.entryNwdafVerifiesAndProcesses": {
+    "digest": "5b68417e576107fd747d",
+    "match": true,
+    "observable": true,
+    "why": "Steps 7-9: the NWDAFp verifies request, token and allowed Analytics IDs, applies the policies and returns processed analytics."
+   },
+   "FiveG.Security.nrfIssuesNoTokenForOtherAnalytics": {
+    "digest": "43a8758e407b2440c3fa",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the hNRF issues the token only if verification is successful."
+   },
+   "FiveG.Security.nrfsOfBothNetworksAct": {
+    "digest": "f34a8011a4611c68d0dc",
+    "match": true,
+    "observable": true,
+    "why": "Steps 2-5: the vNRF forwards request and response, the hNRF verifies and determines, and issues the token on success."
+   },
+   "FiveG.Security.roamingConsumerAsks": {
+    "digest": "a70bcb0858661b2f28a5",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1 and 6 of X.8.2.2 and the pre-requisites and step 1 of X.8.2.1 match the cases."
+   },
+   "FiveG.Security.roamingConsumerStaysInItsClaims": {
+    "digest": "ae8f96859eed5e6f3de9",
+    "match": true,
+    "observable": true,
+    "why": "Step 6 sends the request only if the analytics are within the token claims, so sending otherwise is excluded."
+   },
+   "FiveG.Security.roamingRequestMayNameTheAnalytics": {
+    "digest": "21f8b6dab48b3642c8da",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the access token request may contain the Analytics ID."
+   },
+   "FiveG.Security.roamingTokenMayNameTheAnalytics": {
+    "digest": "83a3923b751ea9da0e10",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the allowed Analytics IDs of the visited PLMN may be included in the token."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.9": {
+  "text": "7c19b87092b8da71",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.flClientAcceptsNoOtherToken": {
+    "digest": "478fef5ce94030add399",
+    "match": true,
+    "observable": true,
+    "why": "Steps 7-8: the success response follows a successful token verification, so it is excluded otherwise."
+   },
+   "FiveG.Security.flClientJoinsOnlyWhenSelected": {
+    "digest": "a880faaff258d7ea6480",
+    "match": true,
+    "observable": true,
+    "why": "An FL client can join a group and receive the global model only when selected by the FL server."
+   },
+   "FiveG.Security.flClientVerifiesTheToken": {
+    "digest": "f50157c9837dc95728e9",
+    "match": true,
+    "observable": true,
+    "why": "Steps 7-8: the FL client verifies the token and sends a success response on success."
+   },
+   "FiveG.Security.flRequestMayNameTheAnalytics": {
+    "digest": "412e9e90f9e53d059a5e",
+    "match": true,
+    "observable": true,
+    "why": "Step 3: the access token request may contain the Analytics ID."
+   },
+   "FiveG.Security.flServerSelectsWithAToken": {
+    "digest": "5d3cdeb642088e2db3aa",
+    "match": true,
+    "observable": true,
+    "why": "Steps 2, 3 and 6: discovery, token request, then service request with the token and the Analytics ID."
+   },
+   "FiveG.Security.flTokenMayNameTheAnalytics": {
+    "digest": "943ca6625424e58a849a",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the access token claims may include the Analytics ID."
+   },
+   "FiveG.Security.learnersRegister": {
+    "digest": "c87f7198341380afe230",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1a and 1b list the registered information of FL client and FL server."
+   },
+   "FiveG.Security.learningStartsAfterTheSuccess": {
+    "digest": "23f051dbd6cefc192103",
+    "match": true,
+    "observable": true,
+    "why": "Step 9: after a successful response the FL server initiates the Federated Learning process."
+   },
+   "FiveG.Security.learningWaitsForTheSuccess": {
+    "digest": "13c3a2bd9f798746e8bc",
+    "match": true,
+    "observable": true,
+    "why": "Step 9 starts learning only after a successful response, so starting without it is excluded."
+   },
+   "FiveG.Security.nrfAnswersTheFlDiscovery": {
+    "digest": "8f53d6880480b8fa901a",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the NRF returns the available NWDAFs acting as FL clients."
+   },
+   "FiveG.Security.nrfAuthorizesTheFlServer": {
+    "digest": "8423448173618428c3fa",
+    "match": true,
+    "observable": true,
+    "why": "Steps 4-5: the NRF authorizes and checks the Vendor ID, issues the token on success, rejects on failure."
+   },
+   "FiveG.Security.nrfGivesNoTokenToOtherVendors": {
+    "digest": "6a8c7df125b4289b7d9a",
+    "match": true,
+    "observable": true,
+    "why": "The token is generated only if authorization succeeds and the Vendor ID check holds, so issuing otherwise is excluded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.10": {
+  "text": "c7c14bff25ec5f1d",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.addressSparesTheRetrieval": {
+    "digest": "83c6bc681c1d9a7ad5dc",
+    "match": true,
+    "observable": true,
+    "why": "Step 7: if the model address is provided, steps 8a to 10 are skipped."
+   },
+   "FiveG.Security.adrfChecksTheRetrieval": {
+    "digest": "592a342e260e85f3298f",
+    "match": true,
+    "observable": true,
+    "why": "Step 10 and step 1: the ADRF authenticates, verifies token2 and the allowed list or storing MTLF, and returns the address on success."
+   },
+   "FiveG.Security.adrfGivesNoModelToOthers": {
+    "digest": "939fc57ca9c470eced37",
+    "match": true,
+    "observable": true,
+    "why": "Step 10 and step 1: no address is given without verification, or to a consumer neither listed nor the storing MTLF, or when no list was given to another."
+   },
+   "FiveG.Security.adrfUpdatesForNobodyElse": {
+    "digest": "349e74c176355115f9a6",
+    "match": true,
+    "observable": true,
+    "why": "Step 6b: the ADRF stores the list only after verifying the MTLF is the one that stored the model."
+   },
+   "FiveG.Security.adrfUpdatesForTheOwner": {
+    "digest": "5d8236e398fee1386eb2",
+    "match": true,
+    "observable": true,
+    "why": "Steps 6b-6c: the ADRF verifies the requester, stores the list and responds with the Model ID."
+   },
+   "FiveG.Security.consumerRetrievesTheModel": {
+    "digest": "84bbdda6a6eeb16d6aff",
+    "match": true,
+    "observable": true,
+    "why": "Steps 8a, 9 and 11: token2 and retrieval when only an ADRF ID is given, retrieval by address, and decryption."
+   },
+   "FiveG.Security.modelConsumerAsksByAnother": {
+    "digest": "4605c408ce6f48d2fd38",
+    "match": true,
+    "observable": true,
+    "why": "Step 3 paragraph: the ML model consumer obtains a token and sends the request with Analytics ID, token, Vendor ID and CCA."
+   },
+   "FiveG.Security.modelConsumerAsksWithItsVendor": {
+    "digest": "267be93aa2a6c0b72e2b",
+    "match": true,
+    "observable": true,
+    "why": "Steps 3, 4a and 5: discovery, token request contents, MTLF indicator, on-behalf fields, and the subscription contents."
+   },
+   "FiveG.Security.modelFunctionsRegister": {
+    "digest": "f94eb7eb222105ab03bb",
+    "match": true,
+    "observable": true,
+    "why": "Steps 0a and 0b: the MTLF registers its ML model interoperability indicator, consumers their Vendor ID, an MTLF consumer its indicator."
+   },
+   "FiveG.Security.modelsAreStoredEncrypted": {
+    "digest": "6d98f1bfa66586177fdf",
+    "match": true,
+    "observable": false,
+    "why": "Step 0c: the model is stored encrypted unless producer and ADRF are both in the same system and the same vendor and operator domain."
+   },
+   "FiveG.Security.mtlfChecksAndShares": {
+    "digest": "550b7e988842a5f891e8",
+    "match": true,
+    "observable": true,
+    "why": "Step 6a and 7: the MTLF authenticates, verifies the token and the Analytics ID, handles the ML model consumer, stores the IDs and notifies with the Model ID and address."
+   },
+   "FiveG.Security.mtlfSharesWithNobodyElse": {
+    "digest": "e5606ed5c59b4e37785e",
+    "match": true,
+    "observable": true,
+    "why": "Step 6a stores the consumer and step 7 notifies only after successful verification, so doing so otherwise is excluded."
+   },
+   "FiveG.Security.mtlfStoresInTheAdrf": {
+    "digest": "27c76dbe1ae810448682",
+    "match": true,
+    "observable": true,
+    "why": "Steps 1-2: the MTLF sends the StorageRequest and the ADRF responds."
+   },
+   "FiveG.Security.mtlfUpdatesTheAdrf": {
+    "digest": "7b3910a23d8717642c35",
+    "match": true,
+    "observable": true,
+    "why": "Step 6b: if the model is in the ADRF and the consumer is not yet allowed, the MTLF sends the update with its NF ID, Model ID and the consumer."
+   },
+   "FiveG.Security.nrfChecksTheVendors": {
+    "digest": "c9df225ab7988bc71d0b",
+    "match": true,
+    "observable": true,
+    "why": "Step 4b: the NRF checks authorization, Vendor ID, subset, the ML model consumer, and grants token1 with Analytics ID and source ID."
+   },
+   "FiveG.Security.nrfGrantsNoModelToOthers": {
+    "digest": "caaf36cae2db273e4285",
+    "match": true,
+    "observable": true,
+    "why": "Step 4b grants token1 only if authorization is successful."
+   },
+   "FiveG.Security.nrfGrantsNoOtherRetrieval": {
+    "digest": "9a503b6c0dcc3c5c88fc",
+    "match": true,
+    "observable": true,
+    "why": "Step 8b grants token2 only if verification is successful."
+   },
+   "FiveG.Security.nrfGrantsTheRetrieval": {
+    "digest": "a239544927e61d7a2b88",
+    "match": true,
+    "observable": true,
+    "why": "Step 8b: the NRF verifies the consumer's authorization for the ADRF and grants token2 on success."
+   },
+   "FiveG.Security.storageMayListTheAllowed": {
+    "digest": "6fc58ace0a637557feaa",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the StorageRequest optionally includes an allowed NFc list."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.11.2": {
+  "text": "2aa856e385b9becc",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.lmfEnforcesTheConsent": {
+    "digest": "d3489100fcfa709586b4",
+    "match": true,
+    "observable": true,
+    "why": "Consent for training and monitoring is required by regulation or policy under Annex V, and the LMF is the enforcement point."
+   },
+   "FiveG.Security.locationNeedsThePrivacyProfileOnly": {
+    "digest": "0a171d21f181d6b68dab",
+    "match": true,
+    "observable": true,
+    "why": "For UE location determination with the trained model the LCS privacy profile is sufficient and Annex V is not required."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.11.3": {
+  "text": "d710e96a3144cba0",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.lmfRetrievesModelsAsX10Says": {
+    "digest": "c32a89dd379936726919",
+    "match": true,
+    "observable": true,
+    "why": "The security of X.10 shall apply to the LMF retrieval of the model."
+   },
+   "FiveG.Security.positioningFunctionsRegister": {
+    "digest": "26f144e2c2b626e6909e",
+    "match": true,
+    "observable": true,
+    "why": "The supporting MTLF shall register its interoperability ID for the positioning indication and the LMF shall register its Vendor ID."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.12.1": {
+  "text": "b0ed4ff3e230d179",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.afServerTakesNoAf": {
+    "digest": "2f0238c67a79fef81942",
+    "match": true,
+    "observable": true,
+    "why": "When an AF acts as VFL server only NWDAFs can be VFL clients."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.12.2.1": {
+  "text": "f4e4173e76b83f4f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.afServerTakesNoAf": {
+    "digest": "2f0238c67a79fef81942",
+    "match": true,
+    "observable": true,
+    "why": "When an AF acts as VFL server only NWDAFs are discovered as clients, so an AF is not taken as client."
+   },
+   "FiveG.Security.externalAfAuthorizesTheRequest": {
+    "digest": "92d0ce9945bc9ff9beae",
+    "match": true,
+    "observable": true,
+    "why": "Steps 8-9a: the external AF authorizes by local policy and sends the response to the NEF."
+   },
+   "FiveG.Security.nefForwardsTheVflResponse": {
+    "digest": "f05361dc0d51f4e25c0b",
+    "match": true,
+    "observable": true,
+    "why": "X.12.2.1 step 9b and X.12.2.2 step 9b: the NEF forwards the response to the NWDAF or the AF server."
+   },
+   "FiveG.Security.nefVerifiesTheVflToken": {
+    "digest": "01266443242e0aa0ed70",
+    "match": true,
+    "observable": true,
+    "why": "Step 7a: the NEF verifies the token and matches Analytics ID, and AF ID and indicators when present in the token."
+   },
+   "FiveG.Security.nrfAuthorizesTheVflServer": {
+    "digest": "418b536a53bdf4753874",
+    "match": true,
+    "observable": true,
+    "why": "Steps 4-5: the NRF checks authorization, issues and sends the token, or rejects on failure."
+   },
+   "FiveG.Security.nrfIssuesNoOtherVflToken": {
+    "digest": "08e0e3919de97cd4d25a",
+    "match": true,
+    "observable": true,
+    "why": "The token is issued only if the requester is authorized, so issuing otherwise is excluded."
+   },
+   "FiveG.Security.nrfMayUseTheIndicator": {
+    "digest": "2f487101898721bc9fbd",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the NRF optionally verifies the indicator and the claims may include indicator, Analytics ID and AF ID."
+   },
+   "FiveG.Security.vflClientAnswers": {
+    "digest": "8e49e89dd04051010c12",
+    "match": true,
+    "observable": true,
+    "why": "Step 10 of X.12.2.1 and 9a of X.12.2.2: the client responds to the server or the NEF after verification."
+   },
+   "FiveG.Security.vflClientVerifiesTheToken": {
+    "digest": "92345d0f2bfad34bd958",
+    "match": true,
+    "observable": true,
+    "why": "X.12.2.1 step 7b and X.12.2.2 step 8 give the checks of the client on the token."
+   },
+   "FiveG.Security.vflMembersRegister": {
+    "digest": "dccbaa1a533144604392",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the NEF updates its profile for an external AF, and NWDAFs and internal AFs register their profiles."
+   },
+   "FiveG.Security.vflRequestHasItsToken": {
+    "digest": "cfdadd4589381330dc86",
+    "match": true,
+    "observable": true,
+    "why": "Steps 6a, 6b of X.12.2.1 and 3, 7 of X.12.2.2 give the destinations and contents of the service requests."
+   },
+   "FiveG.Security.vflRequestMayHaveTheIndicator": {
+    "digest": "ce73050ee9cf98e47c6c",
+    "match": true,
+    "observable": true,
+    "why": "The service requests optionally include the VFL interoperability indicator."
+   },
+   "FiveG.Security.vflRequestMayPassTheIndicator": {
+    "digest": "e7ceff7cf31259856871",
+    "match": true,
+    "observable": true,
+    "why": "Step 8: the NEF request to the external AF optionally includes the indicator."
+   },
+   "FiveG.Security.vflRequestPassesToTheAf": {
+    "digest": "aa7ea8dfab11819814fe",
+    "match": true,
+    "observable": true,
+    "why": "Step 8: the NEF sends the request to the external AF with the Analytics ID and the AF ID."
+   },
+   "FiveG.Security.vflServerDiscovers": {
+    "digest": "1700f49bf6cbfd3f956e",
+    "match": true,
+    "observable": true,
+    "why": "X.12.2.1 step 2 and X.12.2.2 step 2: discovery with capability type, Analytics ID and indicator, through the NEF for an external AF."
+   },
+   "FiveG.Security.vflServerMayAsk": {
+    "digest": "905e12d2360e4eeafe9d",
+    "match": true,
+    "observable": true,
+    "why": "Steps 6a-6b: the server may send the service request, to the NEF for an external AF client."
+   },
+   "FiveG.Security.vflServesNoOtherToken": {
+    "digest": "8d729280ee8e4ce9a415",
+    "match": true,
+    "observable": true,
+    "why": "The NEF forwards to the AF after verification and the NWDAF answers the NEF in case of success, so doing so otherwise is excluded."
+   },
+   "FiveG.Security.vflTokenIsRequested": {
+    "digest": "bb69056502aef94b3216",
+    "match": true,
+    "observable": true,
+    "why": "X.12.2.1 step 3 and X.12.2.2 step 4 give the token request and its Analytics ID and AF ID."
+   },
+   "FiveG.Security.vflTokenRequestMayHaveTheIndicator": {
+    "digest": "0ac70cebb9b41c3a6202",
+    "match": true,
+    "observable": true,
+    "why": "The token requests optionally include the VFL interoperability indicator."
+   },
+   "FiveG.Security.vflUsesTheSbaMechanisms": {
+    "digest": "124c7c637f1cf9e4022b",
+    "match": true,
+    "observable": true,
+    "why": "Clause 12 protects the NEF-AF interface and clause 13.1 the communication among participants."
+   }
+  },
+  "missing": [
+   "When an internal AF is the VFL server, the NRF discovery returns only NWDAFs as VFL clients; no item states this for the NRF."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "X.12.2.2": {
+  "text": "e1ee331989a185a7",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nefChecksTheDiscovery": {
+    "digest": "1369315125b3fc1bd021",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the NEF checks entitlement by configured policies and discovers the NWDAF through the NRF."
+   },
+   "FiveG.Security.nefDiscoversNothingForOthers": {
+    "digest": "47a001f19ab9befe3807",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: discovery for the AF depends on its entitlement by the configured policies."
+   },
+   "FiveG.Security.nefForwardsTheVflResponse": {
+    "digest": "f05361dc0d51f4e25c0b",
+    "match": true,
+    "observable": true,
+    "why": "Step 9b: the NEF sends the response to the AF server."
+   },
+   "FiveG.Security.nrfAuthorizesTheVflServer": {
+    "digest": "418b536a53bdf4753874",
+    "match": true,
+    "observable": true,
+    "why": "Steps 5-6: the NRF checks the NEF on behalf of the AF and issues the token if authorized."
+   },
+   "FiveG.Security.nrfIssuesNoOtherVflToken": {
+    "digest": "08e0e3919de97cd4d25a",
+    "match": true,
+    "observable": true,
+    "why": "Step 6 issues the token only if the NEF is authorized."
+   },
+   "FiveG.Security.nrfMayUseTheIndicator": {
+    "digest": "2f487101898721bc9fbd",
+    "match": true,
+    "observable": true,
+    "why": "Steps 5-6: optional verification of the indicator and optional claims."
+   },
+   "FiveG.Security.vflClientAnswers": {
+    "digest": "8e49e89dd04051010c12",
+    "match": true,
+    "observable": true,
+    "why": "Step 9a: the NWDAF sends the response to the NEF after successful verification."
+   },
+   "FiveG.Security.vflClientVerifiesTheToken": {
+    "digest": "92345d0f2bfad34bd958",
+    "match": true,
+    "observable": true,
+    "why": "Step 8: the NWDAF verifies the token and matches its claims with the request."
+   },
+   "FiveG.Security.vflMembersRegister": {
+    "digest": "dccbaa1a533144604392",
+    "match": true,
+    "observable": true,
+    "why": "Step 1: the NEF updates its profile and the NWDAF shall register."
+   },
+   "FiveG.Security.vflRequestHasItsToken": {
+    "digest": "cfdadd4589381330dc86",
+    "match": true,
+    "observable": true,
+    "why": "Steps 3 and 7: the AF sends to the NEF, the NEF sends to the NWDAF with the token and the Analytics ID and AF ID."
+   },
+   "FiveG.Security.vflRequestMayHaveTheIndicator": {
+    "digest": "ce73050ee9cf98e47c6c",
+    "match": true,
+    "observable": true,
+    "why": "Steps 3 and 7: the requests optionally include the indicator."
+   },
+   "FiveG.Security.vflServerDiscovers": {
+    "digest": "1700f49bf6cbfd3f956e",
+    "match": true,
+    "observable": true,
+    "why": "Step 2: the AF sends Nnef_NFDiscovery_Request with Analytics ID, capability type and indicator."
+   },
+   "FiveG.Security.vflServesNoOtherToken": {
+    "digest": "8d729280ee8e4ce9a415",
+    "match": true,
+    "observable": true,
+    "why": "The NWDAF answers the NEF in case of successful verification, so answering otherwise is excluded."
+   },
+   "FiveG.Security.vflTokenIsRequested": {
+    "digest": "bb69056502aef94b3216",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the NEF token request shall contain the Analytics ID and the AF ID."
+   },
+   "FiveG.Security.vflTokenRequestMayHaveTheIndicator": {
+    "digest": "0ac70cebb9b41c3a6202",
+    "match": true,
+    "observable": true,
+    "why": "Step 4: the token request optionally includes the indicator."
+   },
+   "FiveG.Security.vflUsesTheSbaMechanisms": {
+    "digest": "124c7c637f1cf9e4022b",
+    "match": true,
+    "observable": true,
+    "why": "Step 9b: the NEF-AF interface is protected as in clause 12."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.12.3": {
+  "text": "21403f34ee1f5bb3",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.nefHidesTheInstances": {
+    "digest": "dc334f3b19c6a0fba733",
+    "match": true,
+    "observable": true,
+    "why": "NF instance IDs shall not be transmitted outside the operator domain via the NEF."
+   },
+   "FiveG.Security.nefMayMapTheUsers": {
+    "digest": "eadb1037298b899fdfbd",
+    "match": true,
+    "observable": true,
+    "why": "The NEF can be responsible for mapping the SUPI to an external UE ID per 5.9.2.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "X.12.4": {
+  "text": "2ba3834965be8b6e",
+  "reader": "Opus 5.5",
+  "date": "2027-01-02",
+  "rules": {
+   "FiveG.Security.vflUsesTheSbaMechanisms": {
+    "digest": "124c7c637f1cf9e4022b",
+    "match": true,
+    "observable": true,
+    "why": "The SBA mechanisms of 12.2, 12.3 and 13.1 shall be used for the VFL communication."
    }
   },
   "missing": [],
